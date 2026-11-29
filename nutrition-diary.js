@@ -124,6 +124,11 @@
 
   return recipeOptions;
  }
+ function filterRecipeOptions(options,query=''){
+  const normalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('nl-NL').replace(/[-_/]+/g,' ').replace(/\s+/g,' ').trim();
+  const terms=normalize(query).split(' ').filter(Boolean);
+  return options.map((option,index)=>({option,index})).filter(({option})=>terms.every(term=>normalize(option.title).includes(term)));
+ }
  function weekOverview(state,selectedDay){
   const day=new Date(selectedDay+'T12:00:00'),rows=[];
   let sum=0,count=0;
@@ -135,5 +140,5 @@
   }
   return {rows,sum,count};
  }
- return {KEYS,SLOTS,MAX_DIARY_BYTES,validNum,dateValid,newState,diarySize,cleanData,pendingEntry,includedEntries,totals,applyWeekdays,buildRecipeOptions,weekOverview};
+ return {KEYS,SLOTS,MAX_DIARY_BYTES,validNum,dateValid,newState,diarySize,cleanData,pendingEntry,includedEntries,totals,applyWeekdays,buildRecipeOptions,filterRecipeOptions,weekOverview};
 });

@@ -40,6 +40,17 @@ async function ready() {
       page.on('pageerror', error => errors.push(error.message));
 
       await page.goto(url);
+      await page.locator('#cards .card').last().waitFor();
+      // Terugkeren uit een recept herstelt de positie én de focus op de kaart.
+      const lastCard=page.locator('#cards .card[data-recipe]').last();
+      await lastCard.locator('a.btn').scrollIntoViewIfNeeded();
+      const beforeScroll=await page.evaluate(()=>window.scrollY);
+      assert.ok(beforeScroll>100);
+      const lastId=await lastCard.getAttribute('data-recipe');
+      await lastCard.locator('a.btn').click();
+      await page.locator('#back').click();
+      await page.waitForFunction(y=>Math.abs(window.scrollY-y)<80,beforeScroll);
+      assert.equal(await page.evaluate(()=>document.activeElement?.closest('[data-recipe]')?.dataset.recipe),lastId);
       await page.locator('#search').fill('saucijzen');
       await page.locator(`#cards a[href="#recept/${recipe.id}"]`).click();
       await page.locator('#plus').click();
@@ -86,6 +97,23 @@ async function ready() {
       const calories = Math.round(recipe.nutrition.kcal * 0.5).toLocaleString('nl-NL');
       assert.equal(await page.locator('#entries .entry-kcal').innerText(), `${calories} kcal`);
       assert.match(await page.locator('#calories').innerText(), new RegExp(`^${calories} `));
+      // Filteren in het dagboek behoudt de variant-ID en registreert niets vanzelf.
+      if(!await page.locator('#recipeSearch').isVisible())await page.locator('#addMealButton').click();
+      await page.locator('#recipeSearch').fill('bestaat nergens 123');
+      assert.equal(await page.locator('#recipeSelect').inputValue(),'');
+      assert.equal(await page.locator('#addRecipe').isDisabled(),true);
+      assert.match(await page.locator('#recipeSearchStatus').innerText(),/^0 van /);
+      await page.locator('#recipeSearch').press('Enter');
+      assert.equal(await page.locator('#entries > li').count(),1);
+      await page.locator('#recipeSearch').fill('poesta');
+      assert.equal(await page.locator('#recipeSelect option').count(),2);
+      const variantOption=page.locator('#recipeSelect option').filter({hasText:'poestabroodjes'});
+      await page.locator('#recipeSelect').selectOption(await variantOption.getAttribute('value'));
+      assert.match(await page.locator('#recipePortion').innerText(),/2 poestabroodjes/);
+      assert.equal(await page.locator('#addRecipe').isDisabled(),false);
+      await page.locator('#recipeSearch').fill('');
+      assert.match(await page.locator('#recipeSelect option:checked').innerText(),/poestabroodjes/);
+      assert.equal(await page.locator('#entries > li').count(),1);
       assert.deepEqual(errors, []);
       await page.screenshot({ path: path.join(output, `dagboek-${width}.png`), fullPage: true });
       results.push({ width, passed: true, journey: 'Zoeken → porties → boodschappen → kookervaring → halve portie registreren' });

@@ -926,6 +926,12 @@ function save(k,v){
  }catch(e){return false;}
 }
 let recipes=[],favoriteOnly=false,quickOnly=false,cookedOnly=false,recipeTypeFilter='';
+// Tijdelijke navigatiecontext; geen persoonlijke opslag of wijziging aan gedeelde links.
+let browseScroll=0,browseReturnId=null,previousPage=null;
+function rememberBrowsePosition(id=null){
+ if(Number.isFinite(window.scrollY))browseScroll=Math.max(0,window.scrollY);
+ browseReturnId=id;
+}
 let favorites=new Set(Array.isArray(load(STORAGE.fav,[]))?load(STORAGE.fav,[]):[]);
 let checked=load(STORAGE.checked,{}),basket=load(STORAGE.basket,{}),basketChecked=load(STORAGE.basketChecked,{});
 let personalNotes=load(STORAGE.notes,{}),cookProgress=load(STORAGE.cook,{}),activeCook=null;
@@ -1392,7 +1398,11 @@ function renderCards(){
  document.querySelectorAll('#cards [data-fav]').forEach(b=>b.addEventListener('click',()=>toggleFav(b.dataset.fav)));
  document.querySelectorAll('#cards .card[data-recipe]').forEach(card=>{
   card.addEventListener('click',event=>{
-   if(event.target.closest('a,button'))return;
+   if(event.target.closest('button'))return;
+   // Ook klikken op de gewone link (of openen via Enter) bewaart de positie.
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
+   rememberBrowsePosition(card.dataset.recipe);
+   if(event.target.closest('a'))return;
    location.hash='#recept/'+encodeURIComponent(card.dataset.recipe);
   });
  });
@@ -2316,6 +2326,10 @@ function renderDetail(){
 function route(){
  closeCookMode(false);
  const onBasket=location.hash==='#boodschappenlijst';
+ const page=onBasket?'basket':location.hash.startsWith('#recept/')?'detail':'overview';
+ const returning=page==='overview'&&previousPage!==null&&previousPage!=='overview';
+ if(previousPage==='overview'&&page!=='overview'&&!browseReturnId)rememberBrowsePosition();
+ previousPage=page;
  el('recipesNav').removeAttribute('aria-current');
  el('shoppingNav').removeAttribute('aria-current');
  el(onBasket?'shoppingNav':'recipesNav').setAttribute('aria-current','page');
@@ -2323,8 +2337,21 @@ function route(){
  if(location.hash==='#boodschappenlijst')renderBasket();
  else if(location.hash.startsWith('#recept/'))renderDetail();
  else{el('detail').hidden=true;el('basket').hidden=true;el('detail').dataset.recipeId='';el('detail').dataset.routeId='';el('overview').hidden=false;document.title='Mijn Kookboek';renderCards()}
+ if(returning){
+  window.scrollTo(0,browseScroll);
+  const card=browseReturnId&&[...document.querySelectorAll('#cards .card[data-recipe]')].find(item=>item.dataset.recipe===browseReturnId);
+  browseReturnId=null;
+  return card?.querySelector?.('a.btn')||null;
+ }
  window.scrollTo(0,0);
+ return null;
 }
+// Gebruik dezelfde sessie bij terugkeer via de hoofdnavigatie.
+el('recipesNav').addEventListener('click',event=>{
+ if(location.hash&&(location.hash.startsWith('#recept/')||location.hash==='#boodschappenlijst')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&!(event.button>0)){
+  event.preventDefault();location.hash='';
+ }
+});
 el('search').addEventListener('input',renderCards);
 el('search').addEventListener('keydown',event=>{if(event.key==='Escape'&&el('search').value){el('search').value='';renderCards()}});
 el('category').addEventListener('change',renderCards);
@@ -2579,7 +2606,8 @@ if('serviceWorker' in navigator&&window.isSecureContext){
 // Schermwissels binnen de eenpagina-app geven schermlezers en toetsenbordgebruikers
 // een duidelijke startpositie. De kop staat niet in de normale Tab-volgorde.
 window.addEventListener('hashchange',()=>{
- route();
+ const returned=route();
+ if(returned){returned.focus({preventScroll:true});return;}
  const target=location.hash==='#boodschappenlijst'?
   el('basket').querySelector('.basket-page-heading h2'):
   location.hash.startsWith('#recept/')?

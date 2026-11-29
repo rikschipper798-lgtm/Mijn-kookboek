@@ -55,3 +55,14 @@ test('Receptopties behouden varianten, portielabel en historische versie voor ni
  assert.equal(registered.recipe.version,poesta.version);assert.equal(registered.recipe.baseVersion,classic.version);
  assert.equal(options.some(x=>x.id.startsWith('kerstmenu-')),false);
 });
+
+test('Zoeken behoudt oorspronkelijke index en afzonderlijke receptvarianten',()=>{
+ const options=D.buildRecipeOptions(catalog);
+ const results=D.filterRecipeOptions(options,'POESTA');assert.equal(results.length,1);
+ assert.equal(results[0].option.variant,'poesta');assert.equal(options[results[0].index],results[0].option);
+ assert.equal(D.filterRecipeOptions(options,'bestaat nergens 123').length,0);
+ assert.equal(D.filterRecipeOptions(options,'').length,options.length);
+ const custom=[{title:'Rösti — kip-piri'},{title:'Kip'}];
+ assert.deepEqual(D.filterRecipeOptions(custom,'ROSTI piri').map(x=>x.index),[0]);
+ assert.deepEqual(D.filterRecipeOptions(custom,'  kip  ').map(x=>x.index),[0,1]);
+});
