@@ -77,7 +77,7 @@ function app(data=diary()){
   elements[id]=n;return n;
  };
  class FixedDate extends Date{constructor(...args){super(...(args.length?args:[DATE+'T12:00:00Z']));}}
- const sandbox={window:{CookbookNutrition:N,CookbookCloud:{enabled:true,
+ const sandbox={window:{CookbookNutrition:N,CookbookDiary:require('../nutrition-diary.js'),CookbookCloud:{enabled:true,
   start(h){hooks=h;h.onData(clone(data));},enqueue(value){if(!allow)return false;saved=clone(value);writes++;return true;}},confirm(){return true;}},
   document:{getElementById:el},location:{search:'',hash:''},
   localStorage:{getItem(){return null;},setItem(){},removeItem(){}},fetch:async()=>({ok:true,json:async()=>[]}),
