@@ -89,6 +89,7 @@ function harness(db,id='user-1',{local=data(),store=storage(),signedIn=true,revi
   setTimeout:(fn,delay)=>setTimeout(fn,Math.min(delay,2)),
   clearTimeout,Date,Math,JSON,Error,Promise
  };
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../cloud-client.js'),'utf8'),context,{filename:'cloud-client.js',timeout:1000});
  vm.runInNewContext(code,context,{filename:'personal-cloud.js',timeout:1000});
  const cloud=context.window.CookbookPersonalCloud;
  cloud.start({

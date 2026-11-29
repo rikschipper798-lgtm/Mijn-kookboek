@@ -375,21 +375,10 @@
   const download=el('personalCloudBackup');
   if(download)download.addEventListener('click',()=>hooks.download());
   message('Bestaande accounts en persoonlijke gegevens controleren…');
-  async function loadSdk(){
-   if(root.supabase?.createClient)return root.supabase;
-   return new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0';
-    script.async=true;
-    script.onload=()=>root.supabase?.createClient?resolve(root.supabase):reject(Error('Inlogmodule niet beschikbaar.'));
-    script.onerror=()=>reject(Error('Inlogmodule kon niet worden geladen.'));
-    document.head.appendChild(script);
-   });
-  }
   void (async()=>{
    try{
-    if(root.CookbookClient)client=await root.CookbookClient.get();
-    else{const sdk=await loadSdk();client=sdk.createClient(cfg.url.replace(/\/$/,''),cfg.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}
+    if(!root.CookbookClient)throw Error('De gedeelde inlogdienst is niet beschikbaar. Herlaad de pagina.');
+    client=await root.CookbookClient.get();
     client.auth.onAuthStateChange((event,session)=>{
      setTimeout(()=>{
       if(event==='SIGNED_OUT')reset();
