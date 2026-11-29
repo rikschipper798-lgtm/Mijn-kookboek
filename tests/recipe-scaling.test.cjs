@@ -126,3 +126,22 @@ test('Nieuwe module is beschikbaar voor de app en offline',()=>{
  assert.match(worker,/CORE_ASSETS=.*'recipe-scaling.js'/);
  assert.match(worker,/pathname==='recipe-scaling.js'/);
 });
+
+test('Alle ingrediënten, ook smaakmakers en optionele ingrediënten, zijn aan een bereidingsstap gekoppeld',()=>{
+ for(const r of catalog)for(const v of [r,...r.variants||[]]){
+  const current={...r,...v},used=new Set(current.steps.flatMap(s=>s.ingredientIndices));
+  for(const [index,item] of current.ingredients.entries())
+   assert.ok(used.has(index),r.id+' / '+v.id+': '+item.name);
+ }
+});
+test('Vlaamse friet: veilige vaste olievulling en beide citroensaphoeveelheden schalen correct',()=>{
+ const id='vlaamse-friet-kruidenzout-mayonaise',v=view(id);
+ for(const servings of [1,2,4,6]){
+  assert.equal(scaling.ingredientQty(v.ingredients[1],servings/v.servings),1200);
+  assert.match(render(id,1,servings),/1200 ml geraffineerde zonnebloemolie/);
+ }
+ assert.match(render(id,5,4),/2 tl van de 4 tl citroensap/);
+ assert.match(render(id,5,4),/2 tl resterend citroensap/);
+ assert.match(render(id,5,1),/½ tl van de 1 tl citroensap/);
+ assert.match(render(id,5,1),/½ tl resterend citroensap/);
+});
