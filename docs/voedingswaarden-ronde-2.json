@@ -26,13 +26,13 @@
     },
     "spices": {
       "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gedroogde-kruiden-en-specerijen.aspx",
-      "grams": 100,
+      "grams": 1,
       "values": {
-        "kcal": 360,
-        "proteinG": 11,
-        "carbsG": 49,
-        "fatG": 10,
-        "fiberG": 15
+        "kcal": 4,
+        "proteinG": 0.1,
+        "carbsG": 0.5,
+        "fatG": 0.1,
+        "fiberG": 0.2
       }
     },
     "butter": {
@@ -266,7 +266,7 @@
         "proteinG": 28.6,
         "carbsG": 1.4,
         "fatG": 32,
-        "fiberG": 0.8
+        "fiberG": 0.9
       }
     },
     "kruidenboter": {
