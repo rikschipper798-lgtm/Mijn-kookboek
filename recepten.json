@@ -3437,14 +3437,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 395,
-      "proteinG": 29,
-      "carbsG": 1,
-      "fatG": 31,
-      "fiberG": 0.4,
+      "kcal": 410,
+      "proteinG": 28.6,
+      "carbsG": 1.4,
+      "fatG": 32,
+      "fiberG": 0.9,
       "estimated": true,
       "portionLabel": "1 gekruide burger (150 g rauw gehakt), zonder broodje en cheddar",
-      "basis": "Energie globaal getoetst aan gemiddeld rundergehakt (225 kcal per 100 g) en circa 7 g bakolie per burger. Het broodje, de cheddar en extra garnituur tellen niet mee. De exacte waarden hangen af van het vetpercentage en het achterblijvende bakvet."
+      "basis": "Herberekend met gemiddelde waarden van het Voedingscentrum: per burger 150 g rundergehakt, circa 7 g geconsumeerde bakolie en 2,25 g kruiden (gemiddelde kruidenmix). Broodje, cheddar en extra garnituur niet meegerekend. Vetpercentage van het gehakt en achterblijvend bakvet kunnen de waarden wijzigen."
     },
     "heat": "Mild pittig",
     "difficulty": "Makkelijk",
@@ -3645,7 +3645,7 @@
     "optionalWaitMinMinutes": 15,
     "optionalWaitMaxMinutes": 30,
     "optionalWaitType": "rusten",
-    "version": 5,
+    "version": 6,
     "updatedAt": "2026-11-29",
     "changeLog": [
       {
@@ -3667,6 +3667,11 @@
         "version": 5,
         "date": "2026-11-29",
         "description": "Voedingsportie verduidelijkt; bestaande schatting op energie gecontroleerd aan de hand van gemiddelde voedingswaarden."
+      },
+      {
+        "version": 6,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend op basis van gemiddelde bronwaarden van het Voedingscentrum; portie en rekenaannames gedocumenteerd."
       }
     ],
     "recipeType": "maaltijd"
@@ -6299,12 +6304,14 @@
     "servingUnit": "stokbroden",
     "nutrition": {
       "per": "portie",
-      "kcal": 625,
+      "kcal": 600,
       "proteinG": 18,
-      "carbsG": 130,
-      "fatG": 3,
-      "fiberG": 5.4,
-      "estimated": true
+      "carbsG": 124.6,
+      "fatG": 1.8,
+      "fiberG": 7,
+      "estimated": true,
+      "portionLabel": "1 heel stokbrood (½ basisrecept)",
+      "basis": "Herberekend met gemiddelde waarden van het Voedingscentrum: 175 g tarwebloem en 1 g gedroogde gist per stokbrood. Water, stoomwater en zout leveren geen energie of getoonde macronutriënten. De berekening gaat uit van de totale ingrediënten vóór fermentatie en bakken; het exacte type bloem kan afwijken."
     },
     "heat": "Niet pittig",
     "difficulty": "Gemiddeld",
@@ -6487,8 +6494,8 @@
     "coolMinutes": 25,
     "totalTimeEstimated": true,
     "benchRestMinutes": 15,
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -6504,6 +6511,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend op basis van gemiddelde bronwaarden van het Voedingscentrum; portie en rekenaannames gedocumenteerd."
       }
     ],
     "recipeType": "onderdeel"
@@ -6916,13 +6928,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 345,
-      "proteinG": 11,
-      "carbsG": 23,
-      "fatG": 24,
-      "fiberG": 2.3,
+      "kcal": 350,
+      "proteinG": 10.9,
+      "carbsG": 21.6,
+      "fatG": 23.8,
+      "fiberG": 3.1,
       "estimated": true,
-      "portionLabel": "1 mok (½ basisrecept), inclusief slagroom, zonder optionele chocolade"
+      "portionLabel": "1 mok (½ basisrecept), inclusief slagroom, zonder optionele chocolade",
+      "basis": "Herberekend met gemiddelde waarden van het Voedingscentrum: per mok 250 ml volle melk (circa 258 g), 9 g ongezoete cacao, 8 g suiker en 37,5 ml ongeklopte slagroom (circa 37,5 g). Optionele kaneel, pure chocolade en extra suiker of honing niet meegerekend. Het type melk en slagroom beïnvloedt de uitkomst."
     },
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
@@ -7093,7 +7106,7 @@
     "tips": "Dit recept gaat uit van ongezoet bakcacaopoeder. Gebruik je instant cacaodrankpoeder (bijvoorbeeld Nesquik), volg dan de aanwijzingen op de verpakking en voeg niet automatisch 16 g suiker toe. Een glad cacaopapje voorkomt klontjes. De slagroom is ongezoet, omdat de chocolademelk al suiker bevat; zo blijft het geheel in balans. Gebruik eventueel spuitslagroom als snelle vervanger voor de zelfgeklopte topping. Voor een rijkere chocoladesmaak kun je 20 g pure chocolade toevoegen.",
     "image": "images/chocolademelk.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor zelfgemaakte warme chocolademelk met slagroomtopping",
-    "version": 5,
+    "version": 6,
     "updatedAt": "2026-11-29",
     "changeLog": [
       {
@@ -7115,6 +7128,11 @@
         "version": 5,
         "date": "2026-11-29",
         "description": "Voedingsportie verduidelijkt; bestaande voedingswaardeschatting ongewijzigd."
+      },
+      {
+        "version": 6,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend op basis van gemiddelde bronwaarden van het Voedingscentrum; portie en rekenaannames gedocumenteerd."
       }
     ],
     "recipeType": "overig"
@@ -7134,13 +7152,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 160,
-      "proteinG": 1,
-      "carbsG": 3,
-      "fatG": 17,
-      "fiberG": 0.9,
+      "kcal": 150,
+      "proteinG": 0.2,
+      "carbsG": 0.5,
+      "fatG": 16.3,
+      "fiberG": 0.1,
       "estimated": true,
-      "portionLabel": "½ basisrecept (circa 20 g kruidenboter, op basis van 20 g roomboter)"
+      "portionLabel": "½ basisrecept (circa 22 g kruidenboter, op basis van 20 g roomboter)",
+      "basis": "Herberekend met gemiddelde waarden van het Voedingscentrum: 20 g ongezouten boter, circa 0,5 g knoflook, 0,7 g peterselie, 0,6 g citroensap en een snuf peper per portie. Optionele oregano niet meegerekend. De kruidenboter weegt iets meer dan 20 g door de smaakmakers."
     },
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
@@ -7278,7 +7297,7 @@
     "timeNote": "Direct klaar in 5 minuten zodra de boter zacht is. Voor meer smaak kun je de kruidenboter daarna optioneel 30 minuten in de koelkast laten rusten; dat is niet meegerekend.",
     "outputQty": 40,
     "outputUnit": "g",
-    "version": 5,
+    "version": 6,
     "updatedAt": "2026-11-29",
     "changeLog": [
       {
@@ -7300,6 +7319,11 @@
         "version": 5,
         "date": "2026-11-29",
         "description": "Voedingsportie verduidelijkt; bestaande voedingswaardeschatting ongewijzigd."
+      },
+      {
+        "version": 6,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend op basis van gemiddelde bronwaarden van het Voedingscentrum; portie en rekenaannames gedocumenteerd."
       }
     ],
     "recipeType": "onderdeel"

@@ -65,3 +65,18 @@ etiket van de gekozen AH-rösti en de opname van bakvet. Voor kerst: noteer de
 etiketwaarden van de drie kant-en-klare onderdelen en de portieverdeling
 (bij voorkeur afzonderlijk per gang); behoud voor nu de expliciete null-waarde.
 Geen claim van laboratoriumprecisie of volledige audit van de 38 schattingen.
+
+## Ronde 2 – volledige ingredientberekeningen voor vier recepten
+
+De reproduceerbare berekeningen staan in [voedingswaarden-ronde-2.json](voedingswaarden-ronde-2.json). Per bron is de door het Voedingscentrum weergegeven referentiehoeveelheid vastgelegd (geraadpleegd 29 november 2026), per recept de hoeveelheid per portie en de reden voor niet meegerekende ingrediënten. Alle vijf waarden zijn opnieuw berekend. Dit vervangt de globale hamburgercontrole hierboven en de nog niet gecontroleerde schattingen voor kruidenboter, chocolademelk en stokbrood. De bronwaarden zijn gemiddelden, afgeronde rekengegevens en geen productetiketten. Aannames voor melk, olie, kruiden en volume-gewichtsconversie staan bij de regels. Bij stokbrood is fermentatieverlies niet apart gemodelleerd.
+
+| Recept | Oude kcal | Nieuwe kcal | Eiwit (g) | KH (g) | Vet (g) | Vezels (g) |
+|---|---:|---:|---:|---:|---:|---:|
+| Zelfgemaakte gekruide hamburgers | 395 | 410 | 28.6 | 1.4 | 32 | 0.9 |
+| Zelfgemaakte knoflook-kruidenboter (40 g) | 160 | 150 | 0.2 | 0.5 | 16.3 | 0.1 |
+| Zelfgemaakte warme chocolademelk | 345 | 350 | 10.9 | 21.6 | 23.8 | 3.1 |
+| Zelfgebakken stokbrood met nachtrijs | 625 | 600 | 18 | 124.6 | 1.8 | 7 |
+
+De nieuwe regressietest controleert de rekensommen, bronverwijzingen en volledige dekking van alle ingrediënten. Bij een latere wijziging aan ingrediënten of porties moeten de bijbehorende auditregels en voedingswaarden mee worden herzien. Geen wijziging aan de voedingsdagboekopslag of historische snapshots. De overige schattingen en de twee ontbrekende afbeeldingen blijven open; het kerstmenu blijft bewust zonder voedingswaarden.
+
+Bij de broncontrole van PR #38 is voor de generieke gedroogde kruiden de rechtstreeks weergegeven referentie van 1 g overgenomen (4 kcal, 0,1 g eiwit, 0,5 g koolhydraten, 0,1 g vet en 0,2 g vezels). De afgeronde referentiewaarden en de geschatte kruidenmassa beperken de precisie. Alle overige bronwaarden van deze ronde zijn opnieuw vergeleken met de gepubliceerde waarden. De portietest controleert nu zowel het expliciete stokbroodlabel als de oorspronkelijke fallback en een historische dagboekregistratie.

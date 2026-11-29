@@ -1,0 +1,550 @@
+{
+  "date": "2026-11-29",
+  "method": "Bronwaarden per aangegeven referentiehoeveelheid, hoeveelheden per voedingsportie. Energie afgerond op dichtstbijzijnde 5 kcal; macro's en vezels op 0,1 g. Gewichten en olieopname zijn aannames. Geen laboratoriumanalyse.",
+  "sources": {
+    "beef": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/rundergehakt-100-procent.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 225,
+        "proteinG": 18.9,
+        "carbsG": 0.2,
+        "fatG": 16.5,
+        "fiberG": 0.3
+      }
+    },
+    "oil": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/zonnebloemolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      }
+    },
+    "spices": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gedroogde-kruiden-en-specerijen.aspx",
+      "grams": 1,
+      "values": {
+        "kcal": 4,
+        "proteinG": 0.1,
+        "carbsG": 0.5,
+        "fatG": 0.1,
+        "fiberG": 0.2
+      }
+    },
+    "butter": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/boter-ongezouten.aspx",
+      "grams": 15,
+      "values": {
+        "kcal": 111,
+        "proteinG": 0.1,
+        "carbsG": 0.2,
+        "fatG": 12.2,
+        "fiberG": 0
+      }
+    },
+    "garlic": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/knoflook.aspx",
+      "grams": 2,
+      "values": {
+        "kcal": 3,
+        "proteinG": 0.1,
+        "carbsG": 0.6,
+        "fatG": 0,
+        "fiberG": 0
+      }
+    },
+    "parsley": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/peterselie-vers.aspx",
+      "grams": 2,
+      "values": {
+        "kcal": 1,
+        "proteinG": 0.1,
+        "carbsG": 0,
+        "fatG": 0,
+        "fiberG": 0.1
+      }
+    },
+    "lemon": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/citroensap.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 5,
+        "proteinG": 0,
+        "carbsG": 0.8,
+        "fatG": 0,
+        "fiberG": 0
+      }
+    },
+    "milk": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/volle-melk.aspx",
+      "grams": 250,
+      "values": {
+        "kcal": 152,
+        "proteinG": 8.2,
+        "carbsG": 11.2,
+        "fatG": 8.5,
+        "fiberG": 0
+      }
+    },
+    "cocoa": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/cacaopoeder.aspx",
+      "grams": 7,
+      "values": {
+        "kcal": 27,
+        "proteinG": 1.3,
+        "carbsG": 0.7,
+        "fatG": 1.5,
+        "fiberG": 2.4
+      }
+    },
+    "sugar": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/suiker.aspx",
+      "grams": 13,
+      "values": {
+        "kcal": 52,
+        "proteinG": 0,
+        "carbsG": 13,
+        "fatG": 0,
+        "fiberG": 0
+      }
+    },
+    "cream": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/slagroom-ongeklopt.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 34,
+        "proteinG": 0.2,
+        "carbsG": 0.3,
+        "fatG": 3.5,
+        "fiberG": 0
+      }
+    },
+    "flour": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/bloem.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 34,
+        "proteinG": 1,
+        "carbsG": 7.1,
+        "fatG": 0.1,
+        "fiberG": 0.4
+      }
+    },
+    "yeast": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gist-gedroogd.aspx",
+      "grams": 5,
+      "values": {
+        "kcal": 20,
+        "proteinG": 2.4,
+        "carbsG": 1.8,
+        "fatG": 0.3,
+        "fiberG": 0
+      }
+    }
+  },
+  "recipes": {
+    "hamburgers": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Rundergehakt",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Komijn",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Paprikapoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Uienpoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Olie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Hamburgerbroodjes",
+          "qty": 2,
+          "unit": "stuks",
+          "optional": true
+        },
+        {
+          "name": "Cheddar",
+          "qty": 2,
+          "unit": "plakken",
+          "optional": true
+        }
+      ],
+      "rows": [
+        {
+          "source": "beef",
+          "grams": 150,
+          "indices": [
+            0
+          ],
+          "assumption": "150 g gemiddeld rundergehakt per persoon, benadering op basis van generiek gehakt"
+        },
+        {
+          "source": "spices",
+          "grams": 2.25,
+          "indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "assumption": "Samen 2,25 tl per basisrecept, geschat 2 g per tl; gedeeld door twee"
+        },
+        {
+          "source": "oil",
+          "grams": 7,
+          "indices": [
+            8
+          ],
+          "assumption": "Geschat 7 g olie per burger, vrijwel de volledige toegevoegde eetlepel verdeeld over twee burgers"
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            7
+          ],
+          "reason": "Zout levert geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            9,
+            10
+          ],
+          "reason": "Optioneel, broodje en cheddar uitgesloten."
+        }
+      ],
+      "previous": {
+        "kcal": 395,
+        "proteinG": 29,
+        "carbsG": 1,
+        "fatG": 31,
+        "fiberG": 0.4
+      },
+      "values": {
+        "kcal": 410,
+        "proteinG": 28.6,
+        "carbsG": 1.4,
+        "fatG": 32,
+        "fiberG": 0.9
+      }
+    },
+    "kruidenboter": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Ongezouten roomboter",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 0.5,
+          "unit": "teentje"
+        },
+        {
+          "name": "Verse peterselie",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Oregano",
+          "qty": 0.125,
+          "unit": "tl",
+          "optional": true
+        }
+      ],
+      "rows": [
+        {
+          "source": "butter",
+          "grams": 20,
+          "indices": [
+            0
+          ],
+          "assumption": "20 g boter per halve basisportie"
+        },
+        {
+          "source": "garlic",
+          "grams": 0.5,
+          "indices": [
+            1
+          ],
+          "assumption": "Een teentje circa 2 g; ¼ teentje per portie"
+        },
+        {
+          "source": "parsley",
+          "grams": 0.6666666666666666,
+          "indices": [
+            2
+          ],
+          "assumption": "1 tl gehakte peterselie per portie, 2 g per eetlepel"
+        },
+        {
+          "source": "lemon",
+          "grams": 0.625,
+          "indices": [
+            3
+          ],
+          "assumption": "⅛ tl per portie, 5 ml per tl en dichtheid afgerond 1 g/ml"
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            5
+          ],
+          "assumption": "1/16 tl peper per portie, geschat 2 g per tl, generieke specerijen"
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            4
+          ],
+          "reason": "Zout levert geen getoonde energie of macro's."
+        },
+        {
+          "indices": [
+            6
+          ],
+          "reason": "Optionele oregano niet meegerekend."
+        }
+      ],
+      "previous": {
+        "kcal": 160,
+        "proteinG": 1,
+        "carbsG": 3,
+        "fatG": 17,
+        "fiberG": 0.9
+      },
+      "values": {
+        "kcal": 150,
+        "proteinG": 0.2,
+        "carbsG": 0.5,
+        "fatG": 16.3,
+        "fiberG": 0.1
+      }
+    },
+    "chocolademelk": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Melk",
+          "qty": 500,
+          "unit": "ml"
+        },
+        {
+          "name": "Ongezoet cacaopoeder",
+          "qty": 18,
+          "unit": "g"
+        },
+        {
+          "name": "Suiker",
+          "qty": 16,
+          "unit": "g"
+        },
+        {
+          "name": "Kaneel",
+          "qty": 0.25,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Pure chocolade",
+          "qty": 20,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "name": "Slagroom",
+          "qty": 75,
+          "unit": "ml"
+        }
+      ],
+      "rows": [
+        {
+          "source": "milk",
+          "grams": 257.5,
+          "indices": [
+            0
+          ],
+          "assumption": "250 ml volle melk per mok; 1,03 g/ml aangenomen"
+        },
+        {
+          "source": "cocoa",
+          "grams": 9,
+          "indices": [
+            1
+          ],
+          "assumption": "9 g cacaopoeder per mok"
+        },
+        {
+          "source": "sugar",
+          "grams": 8,
+          "indices": [
+            2
+          ],
+          "assumption": "8 g suiker per mok"
+        },
+        {
+          "source": "cream",
+          "grams": 37.5,
+          "indices": [
+            5
+          ],
+          "assumption": "37,5 ml slagroom per mok; 1 g/ml als benadering"
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            3,
+            4
+          ],
+          "reason": "Optionele kaneel en pure chocolade uitgesloten."
+        }
+      ],
+      "previous": {
+        "kcal": 345,
+        "proteinG": 11,
+        "carbsG": 23,
+        "fatG": 24,
+        "fiberG": 2.3
+      },
+      "values": {
+        "kcal": 350,
+        "proteinG": 10.9,
+        "carbsG": 21.6,
+        "fatG": 23.8,
+        "fiberG": 3.1
+      }
+    },
+    "stokbrood": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Tarwebloem",
+          "qty": 350,
+          "unit": "g"
+        },
+        {
+          "name": "Water",
+          "qty": 245,
+          "unit": "ml"
+        },
+        {
+          "name": "Instantgist",
+          "qty": 2,
+          "unit": "g"
+        },
+        {
+          "name": "Zout",
+          "qty": 7,
+          "unit": "g"
+        },
+        {
+          "name": "Heet water voor stoom",
+          "qty": 150,
+          "unit": "ml"
+        }
+      ],
+      "rows": [
+        {
+          "source": "flour",
+          "grams": 175,
+          "indices": [
+            0
+          ],
+          "assumption": "175 g bloem per stokbrood"
+        },
+        {
+          "source": "yeast",
+          "grams": 1,
+          "indices": [
+            2
+          ],
+          "assumption": "1 g instantgist per stokbrood; gedroogde gist als benadering"
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            1,
+            3,
+            4
+          ],
+          "reason": "Water, stoomwater en zout leveren geen getoonde energie of macro's."
+        }
+      ],
+      "previous": {
+        "kcal": 625,
+        "proteinG": 18,
+        "carbsG": 130,
+        "fatG": 3,
+        "fiberG": 5.4
+      },
+      "values": {
+        "kcal": 600,
+        "proteinG": 18,
+        "carbsG": 124.6,
+        "fatG": 1.8,
+        "fiberG": 7
+      }
+    }
+  }
+}

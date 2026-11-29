@@ -21,8 +21,26 @@ const diary=(entries=[manual()])=>({goals:{kcal:2300,proteinG:160,carbsG:246,fat
 test('Porties leggen broodjes, variant en heel stokbrood expliciet uit',()=>{
  assert.equal(N.portionLabel(recipe),'2 saucijzenbroodjes');
  assert.equal(N.portionLabel({...recipe,...recipe.variants[0]}),'2 poestabroodjes');
- assert.equal(N.portionLabel(recipes.find(r=>r.id==='stokbrood')),'1 heel stokbrood');
+ const bread=recipes.find(r=>r.id==='stokbrood');
+ assert.equal(N.portionLabel(bread),'1 heel stokbrood (½ basisrecept)');
+ // Oudere recepten zonder expliciet label behouden de oorspronkelijke fallback.
+ assert.equal(N.portionLabel({servings:2,servingUnit:'stokbroden'}),'1 heel stokbrood');
  assert.equal(N.portionLabel({servings:4}),'1/4 van het basisrecept (voor 1 persoon)');
+});
+test('Een halve stokbroodportie gebruikt de huidige waarden en behoudt oudere snapshots',()=>{
+ const bread=recipes.find(r=>r.id==='stokbrood');
+ const current=N.fromRecipe(option(bread),0.5,'half-bread');
+ assert.equal(current.portion.label,'1 heel stokbrood (½ basisrecept)');
+ assert.equal(current.nutrition.kcal,300);
+ assert.equal(current.portion.nutrition.kcal,600);
+ const previous=option(bread);previous.version=4;previous.baseVersion=4;
+ previous.portionLabel='1 heel stokbrood';previous.nutrition={kcal:625,proteinG:18,carbsG:130,fatG:3,fiberG:5.4};
+ const historic=N.fromRecipe(previous,1,'historic-bread');
+ const adjusted=N.adjustedEntry(historic,{quantity:0.5});
+ assert.equal(adjusted.nutrition.kcal,312.5);
+ assert.equal(adjusted.portion.label,'1 heel stokbrood');
+ assert.equal(adjusted.recipe.version,4);
+ assert.deepEqual(N.cleanEntry(clone(adjusted)),adjusted);
 });
 test('Een halve portie bewaart eigen voedingswaarden, portiegrootte, ID en versies',()=>{
  const selected=option(recipe,recipe.variants[0]);
