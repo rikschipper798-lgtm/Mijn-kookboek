@@ -85,3 +85,14 @@ worden getest. De pagina beheert nog DOM, toetsenbordfocus, intervalplanning,
 geluid/trilling, scherm aanhouden en atomair opslaan van persoonlijke feedback.
 Geen wijziging aan bestaande opslagkeys of gebruikersdata. De module wordt
 gepubliceerd en offline gecachet; de volgende stap is het voedingsdagboek.
+
+## Vierde module-extractie: voedingsdagboek
+
+`nutrition-diary.js` bevat de bestaande dagboekvalidatie, standaarddoelen,
+UTF-8-opslagmeting, dagtotalen, weekoverzicht, receptopties en automatische
+werkdagmaaltijden. `nutrition-entries.js` blijft verantwoordelijk voor
+porties en historische voedingswaardesnapshots. De pagina beheert mutaties
+van invoerformulieren, bevestigingen, de rollback rond opslag en synchronisatie.
+Automatische werkdagmaaltijden ontvangen de bestaande staat, datum en ID-functie;
+de module schrijft niet zelf naar opslag. De opslagkeys, validatielimieten,
+accountcontracten en structuur van dagregistraties veranderen niet.
