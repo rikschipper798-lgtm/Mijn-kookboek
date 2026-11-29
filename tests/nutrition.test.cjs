@@ -65,3 +65,29 @@ test('De toelichting maakt de onzekerheid en optionele ingrediënten duidelijk',
  assert.match(out,/bakolie/);
 });
 
+
+test('Receptspecifieke berekeningsbasis wordt getoond in plaats van generieke toelichting',()=>{
+ const r=recipes.find(x=>x.id==='vlaamse-friet-kruidenzout-mayonaise');
+ assert.match(show(r,2),/820 kcal/);
+ assert.match(show(r,2),/30 g geschat opgenomen zonnebloemolie/);
+ assert.match(show(r,2),/30 g mayonaise/);
+ assert.doesNotMatch(show(r,2),/nog niet afzonderlijk per ingrediënt gecontroleerd/);
+});
+test('Een bestaande schatting zonder berekeningsbasis is herkenbaar als nog niet gecontroleerd',()=>{
+ assert.match(show(recipes.find(x=>x.id==='gnocchi'),4),/nog niet afzonderlijk per ingrediënt gecontroleerd/);
+});
+test('Afwijkende portiedefinities blijven identiek in receptdetail en dagboek',()=>{
+ const N=require('../nutrition-entries.js');
+ for(const id of ['hamburgers','bruschetta','kruidenboter','chocolademelk','aperol-spritz','vlaamse-friet-kruidenzout-mayonaise']){
+  const r=recipes.find(x=>x.id===id);
+  assert.equal(N.portionLabel(r),r.nutrition.portionLabel);
+  assert.ok(show(r,r.servings).includes(r.nutrition.portionLabel));
+ }
+});
+test('Berekeningsbasis mag niet leeg, te lang of ongestructureerd zijn',()=>{
+ const {validateRecipes}=require('../scripts/validate-recipes.cjs');
+ for(const basis of ['',{},'x'.repeat(601)]){
+  const copy=JSON.parse(JSON.stringify(recipes));copy[0].nutrition.basis=basis;
+  assert.ok(validateRecipes(copy,{rootDir:root}).errors.some(x=>x.includes('.nutrition.basis')));
+ }
+});

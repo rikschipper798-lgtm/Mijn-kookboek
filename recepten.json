@@ -2208,7 +2208,8 @@
       "carbsG": 23,
       "fatG": 4,
       "fiberG": 2.1,
-      "estimated": true
+      "estimated": true,
+      "portionLabel": "1/20 van het basisrecept (circa 2–3 belegde broodplakjes)"
     },
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
@@ -2374,8 +2375,8 @@
     "image": "images/bruschetta.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
     "timeNote": "De totale tijd bevat circa 5 minuten speling voor voorverwarmen, het beleggen en het uitserveren van de bruschetta. Tomaten uitlekken en oven voorverwarmen kunnen tegelijk.",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -2391,6 +2392,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingsportie voor het borrelhapje verduidelijkt; bestaande voedingswaardeschatting ongewijzigd."
       }
     ],
     "recipeType": "overig"
@@ -3436,7 +3442,9 @@
       "carbsG": 1,
       "fatG": 31,
       "fiberG": 0.4,
-      "estimated": true
+      "estimated": true,
+      "portionLabel": "1 gekruide burger (150 g rauw gehakt), zonder broodje en cheddar",
+      "basis": "Energie globaal getoetst aan gemiddeld rundergehakt (225 kcal per 100 g) en circa 7 g bakolie per burger. Het broodje, de cheddar en extra garnituur tellen niet mee. De exacte waarden hangen af van het vetpercentage en het achterblijvende bakvet."
     },
     "heat": "Mild pittig",
     "difficulty": "Makkelijk",
@@ -3637,8 +3645,8 @@
     "optionalWaitMinMinutes": 15,
     "optionalWaitMaxMinutes": 30,
     "optionalWaitType": "rusten",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -3654,6 +3662,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingsportie verduidelijkt; bestaande schatting op energie gecontroleerd aan de hand van gemiddelde voedingswaarden."
       }
     ],
     "recipeType": "maaltijd"
@@ -6908,7 +6921,8 @@
       "carbsG": 23,
       "fatG": 24,
       "fiberG": 2.3,
-      "estimated": true
+      "estimated": true,
+      "portionLabel": "1 mok (½ basisrecept), inclusief slagroom, zonder optionele chocolade"
     },
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
@@ -7079,8 +7093,8 @@
     "tips": "Dit recept gaat uit van ongezoet bakcacaopoeder. Gebruik je instant cacaodrankpoeder (bijvoorbeeld Nesquik), volg dan de aanwijzingen op de verpakking en voeg niet automatisch 16 g suiker toe. Een glad cacaopapje voorkomt klontjes. De slagroom is ongezoet, omdat de chocolademelk al suiker bevat; zo blijft het geheel in balans. Gebruik eventueel spuitslagroom als snelle vervanger voor de zelfgeklopte topping. Voor een rijkere chocoladesmaak kun je 20 g pure chocolade toevoegen.",
     "image": "images/chocolademelk.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor zelfgemaakte warme chocolademelk met slagroomtopping",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -7096,6 +7110,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingsportie verduidelijkt; bestaande voedingswaardeschatting ongewijzigd."
       }
     ],
     "recipeType": "overig"
@@ -7120,7 +7139,8 @@
       "carbsG": 3,
       "fatG": 17,
       "fiberG": 0.9,
-      "estimated": true
+      "estimated": true,
+      "portionLabel": "½ basisrecept (circa 20 g kruidenboter, op basis van 20 g roomboter)"
     },
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
@@ -7258,8 +7278,8 @@
     "timeNote": "Direct klaar in 5 minuten zodra de boter zacht is. Voor meer smaak kun je de kruidenboter daarna optioneel 30 minuten in de koelkast laten rusten; dat is niet meegerekend.",
     "outputQty": 40,
     "outputUnit": "g",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -7275,6 +7295,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingsportie verduidelijkt; bestaande voedingswaardeschatting ongewijzigd."
       }
     ],
     "recipeType": "onderdeel"
@@ -8481,7 +8506,8 @@
       "carbsG": 17,
       "fatG": 0,
       "fiberG": 0.3,
-      "estimated": true
+      "estimated": true,
+      "portionLabel": "1 glas (½ basisrecept)"
     },
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
@@ -8636,8 +8662,8 @@
     "tips": "De klassieke 3-2-1-verhouding geeft een goede balans tussen frisheid, bitterheid en zoetheid. Kies droge prosecco (Brut) om het drankje niet te zoet te maken. Gebruik royaal ijs om de cocktail koud te houden en verdunning te beperken. Voor een iets minder bittere variant gebruik je per glas 100 ml prosecco, 50 ml Aperol en 30 ml bruiswater. Sodawater kan het bruiswater vervangen; tonic geeft een duidelijk bitterdere smaak.",
     "image": "images/aperol-spritz.webp",
     "image_source": "AI-gegenereerde afbeelding speciaal gemaakt voor Aperol Spritz met twee glazen, sinaasappel en ijsblokjes",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -8653,6 +8679,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingsportie verduidelijkt; bestaande voedingswaardeschatting ongewijzigd."
       }
     ],
     "recipeType": "overig"
@@ -12072,12 +12103,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 830,
-      "proteinG": 9,
-      "carbsG": 70,
-      "fatG": 56,
-      "fiberG": 7,
-      "estimated": true
+      "kcal": 820,
+      "proteinG": 8.3,
+      "carbsG": 77,
+      "fatG": 51.5,
+      "fiberG": 7.2,
+      "estimated": true,
+      "portionLabel": "1 portie friet uit 400 g rauwe aardappelen met 30 g mayonaise",
+      "basis": "Herberekend met gemiddelde waarden van het Voedingscentrum: per persoon 400 g rauwe aardappelen, 30 g geschat opgenomen zonnebloemolie en 30 g mayonaise (gemiddelde mayonaise als benadering voor zelfgemaakte). Kruiden zijn vanwege de kleine hoeveelheden niet meegerekend. De 1.200 ml frituurolie en resterende mayonaise zijn niet geconsumeerd in deze schatting."
     },
     "heat": "Mild kruidig",
     "difficulty": "Gemiddeld",
@@ -12343,13 +12376,18 @@
       }
     ],
     "tips": "Gebruik bij voorkeur Bintje- of Agria-aardappelen en snijd de frieten circa 12 mm dik. Benodigd: hoge stevige pan met dikke bodem, frituurthermometer, schuimspaan, rooster, garde en kom. Houd de olie op 145–150 °C bij het voorbakken en op 175 °C bij het afbakken; kleine porties geven de beste structuur. Vul de pan nooit verder dan een derde met olie en blijf bij het frituren. Houd een passend deksel paraat; blus een oliebrand nooit met water. Het kruidenzout hoort pas na de tweede bakronde op de frieten. De mayonaise wordt gemaakt met gepasteuriseerde eidooier en citroensap, zonder wittewijnazijn; bewaar afgedekt bij maximaal 4 °C en gebruik bij voorkeur binnen 24 uur. Aanvullende boodschappen: Bintje- of Agria-aardappelen, gepasteuriseerde eidooier en Dijonmosterd; controleer of er voldoende zonnebloemolie is. De 1200 ml frituurolie is een vulhoeveelheid en geen geconsumeerde hoeveelheid. Voedingswaarden zijn een zeer grove schatting per persoon op basis van 400 g rauwe aardappelen, circa 30 g opgenomen frituurvet en 30 g mayonaise. De werkelijk opgenomen olie varieert flink; niet alle gemaakte mayonaise wordt meegeteld.",
-    "version": 2,
+    "version": 3,
     "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
         "date": "2026-11-29",
         "description": "Vulhoeveelheid frituurolie blijft vast bij andere porties; beide citroensaphoeveelheden in de mayonaisestap schalen correct mee."
+      },
+      {
+        "version": 3,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden herberekend op de bestaande aannames voor opgenomen frituurvet en geserveerde mayonaise; portie en bronbasis expliciet gemaakt."
       }
     ],
     "image": "images/vlaamse-friet-kruidenzout.webp",
