@@ -104,3 +104,17 @@ Volledige berekeningen en gecontroleerde bronwaarden: [voedingswaarden-pasta-bol
 | Romige bolognese | 845 | 855 | 41.4 | 85.8 | 35.3 | 11.7 |
 
 Hoofdrecept en variant afzonderlijk geversioneerd; historische dagboekregistraties blijven intact. De auditregressies ondersteunen voortaan ook varianten. Geen wijziging aan ingrediënten of bereidingswijze.
+
+## Ronde 4b – gnocchi uit de oven met kip en mozzarella
+
+Volledige berekening en bronwaarden: [voedingswaarden-gnocchi.json](voedingswaarden-gnocchi.json). Bronwaarden rechtstreeks gecontroleerd op 29 november 2026. AH gewone aardappelgnocchi (ook geschikt om te bakken) en AH rauwe kipdijfilet als productreferenties, overige waarden Voedingscentrum. Gewichten vóór bereiden, kaas uitgelekt; courgette 250 g/stuk aangenomen, paprika 135 g/stuk, ui 100 g/stuk, knoflook 2 g/teen, verse peper 10 g/stuk. Tomatenpuree 25 g/el. Oregano en paprikapoeder 1 g/tl, zwarte peper 2 g/tl aangenomen. Gewoon paprikapoeder als benadering voor gerookt paprikapoeder. Olijfolie 13,5 g/el (15 ml, dichtheid 0,9 g/ml), volledig geconsumeerd aangenomen. Zout en optionele kookroom uitgesloten. Energie afgerond op 5 kcal, overige waarden op 0,1 g.
+
+| Voedingswaarde | Voorheen | Herberekend per persoon |
+|---|---:|---:|
+| kcal | 740 | 745 |
+| proteinG | 41 | 42 |
+| carbsG | 85 | 80 |
+| fatG | 27 | 26.7 |
+| fiberG | 9.3 | 7.9 |
+
+Optionele kookroom: 25 g per persoon, circa 52,5 kcal, 0,5 g eiwit, 1,25 g koolhydraten, 5 g vet extra. Niet opgenomen in de standaardregistratie. AH-aardappelgnocchi is een productreferentie, geen vastgesteld merk in het recept. Andere soorten gnocchi kunnen aanzienlijk afwijken. Historische registraties en bereiding blijven ongewijzigd.

@@ -2,7 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const catalog=require('../recepten.json');
-const audits=[require('../docs/voedingswaarden-ronde-2.json'),require('../docs/voedingswaarden-ronde-3.json'),require('../docs/voedingswaarden-pasta-bolognese.json')];
+const audits=[require('../docs/voedingswaarden-ronde-2.json'),require('../docs/voedingswaarden-ronde-3.json'),require('../docs/voedingswaarden-pasta-bolognese.json'),require('../docs/voedingswaarden-gnocchi.json')];
 const keys=['kcal','proteinG','carbsG','fatG','fiberG'];
 function recipeView(id){
  const [baseId,variantId]=id.split('::');const base=catalog.find(x=>x.id===baseId);
@@ -45,4 +45,12 @@ for(const [id,entry] of Object.entries(audits[2].recipes))test('Dagboek halve pa
  const r=recipeView(id);
  const e=N.fromRecipe({id:r.id,variant:r.variantId||'klassiek',title:r.title,version:r.version,baseVersion:r.baseVersion||r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
  assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.equal(e.recipe.baseVersion,r.baseVersion||r.version);assert.equal(e.recipe.variantId,r.variantId||'klassiek');assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
+});
+
+test('Dagboek halve gnocchiportie en optionele kookroom',()=>{
+ const r=recipeView('gnocchi'),audit=audits[3],entry=audit.recipes.gnocchi;
+ const e=N.fromRecipe({id:r.id,variant:'klassiek',title:r.title,version:r.version,baseVersion:r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-gnocchi');
+ assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
+ assert.ok(entry.excluded.some(x=>x.indices.includes(16)));assert.ok(!entry.rows.some(x=>x.indices.includes(16)));
+ const cream=audit.optionalCream,source=audit.sources[cream.source];assert.equal(cream.gramsPerPortion/source.grams*source.values.kcal,cream.extraKcal);
 });
