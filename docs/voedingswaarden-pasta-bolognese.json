@@ -1,0 +1,758 @@
+{
+  "date": "2026-11-29",
+  "method": "Alle bronwaarden in deze ronde rechtstreeks gecontroleerd op 29 november 2026. Rauwe ingrediënten, droge pasta; stuksgewicht volgens bronportie behalve courgette 250 g/stuk als aanname. Olijfolie 13,5 g per el van 15 ml bij dichtheid 0,9 g/ml, volledig gegeten aangenomen; gehaktvet blijft in de saus. Gedroogde kruiden gemiddeld 2 g/tl, peper naar smaak 0,25 g per basisrecept; gedroogde basilicum aangenomen in romige variant. Kookroom 1 g/ml aangenomen, generieke kookroom met circa 20% vet. Tomatenpuree 25 g/el volgens bron. Optionele ingrediënten uitgesloten; zout, water en verwijderd laurierblad leveren geen relevante getoonde voedingswaarden. Bronwaarden afgerond, energie op 5 kcal, overige waarden op 0,1 g.",
+  "sources": {
+    "pasta": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/pasta-wit.aspx",
+      "grams": 75,
+      "values": {
+        "kcal": 267,
+        "proteinG": 9.2,
+        "carbsG": 54,
+        "fatG": 1.1,
+        "fiberG": 2.2
+      }
+    },
+    "beef": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/rundergehakt-100-procent.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 225,
+        "proteinG": 18.9,
+        "carbsG": 0.2,
+        "fatG": 16.5,
+        "fiberG": 0.3
+      }
+    },
+    "basilico": {
+      "url": "https://www.granditalia.nl/product/pastasaus-basilico/",
+      "grams": 100,
+      "values": {
+        "kcal": 69,
+        "proteinG": 1.6,
+        "carbsG": 5.1,
+        "fatG": 4.1,
+        "fiberG": 2.8
+      }
+    },
+    "paste": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/tomatenpuree.aspx",
+      "grams": 25,
+      "values": {
+        "kcal": 22,
+        "proteinG": 1.1,
+        "carbsG": 3.9,
+        "fatG": 0,
+        "fiberG": 0.9
+      }
+    },
+    "courgette": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/courgette.aspx",
+      "grams": 50,
+      "values": {
+        "kcal": 9,
+        "proteinG": 0.6,
+        "carbsG": 1.2,
+        "fatG": 0.1,
+        "fiberG": 0.5
+      }
+    },
+    "paprika": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/paprika-rode-rauw.aspx",
+      "grams": 135,
+      "values": {
+        "kcal": 34,
+        "proteinG": 1.1,
+        "carbsG": 5.8,
+        "fatG": 0.1,
+        "fiberG": 2.4
+      }
+    },
+    "carrot": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/wortels-rauw.aspx",
+      "grams": 70,
+      "values": {
+        "kcal": 22,
+        "proteinG": 0.6,
+        "carbsG": 3.7,
+        "fatG": 0.2,
+        "fiberG": 2
+      }
+    },
+    "onion": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/ui-rauw.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 37,
+        "proteinG": 1.3,
+        "carbsG": 6.3,
+        "fatG": 0.2,
+        "fiberG": 2.7
+      }
+    },
+    "tomato": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/tomaat.aspx",
+      "grams": 70,
+      "values": {
+        "kcal": 18,
+        "proteinG": 0.6,
+        "carbsG": 2.4,
+        "fatG": 0.4,
+        "fiberG": 1.1
+      }
+    },
+    "chili": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/peper-vers.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 3,
+        "proteinG": 0.2,
+        "carbsG": 0.4,
+        "fatG": 0,
+        "fiberG": 0.2
+      }
+    },
+    "garlic": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/knoflook.aspx",
+      "grams": 2,
+      "values": {
+        "kcal": 3,
+        "proteinG": 0.1,
+        "carbsG": 0.6,
+        "fatG": 0,
+        "fiberG": 0
+      }
+    },
+    "oil": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/olijfolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      }
+    },
+    "spices": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gedroogde-kruiden-en-specerijen.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 360,
+        "proteinG": 11,
+        "carbsG": 49,
+        "fatG": 10,
+        "fiberG": 15
+      }
+    },
+    "mushroom": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/champignons.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 2,
+        "proteinG": 0.2,
+        "carbsG": 0,
+        "fatG": 0,
+        "fiberG": 0.2
+      }
+    },
+    "cream": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/kookroom.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 21,
+        "proteinG": 0.2,
+        "carbsG": 0.5,
+        "fatG": 2,
+        "fiberG": 0
+      }
+    }
+  },
+  "recipes": {
+    "pasta-rundergehakt-groenten": {
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "Pasta (penne of fusilli)",
+          "qty": 320,
+          "unit": "g"
+        },
+        {
+          "name": "Rundergehakt",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "name": "Grand'Italia Basilico pastasaus",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "name": "Tomatenpuree",
+          "qty": 70,
+          "unit": "g"
+        },
+        {
+          "name": "Courgette",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "name": "Rode paprika",
+          "qty": 2,
+          "unit": "stuks"
+        },
+        {
+          "name": "Wortel",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Ui",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Verse tomaten",
+          "qty": 2,
+          "unit": "stuks"
+        },
+        {
+          "name": "Verse rode peper",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 3,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Oregano",
+          "qty": 1.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Gedroogde basilicum",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Tijm",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": null,
+          "unit": "naar smaak"
+        },
+        {
+          "name": "Balsamicoazijn",
+          "qty": 1,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Parmezaanse kaas",
+          "qty": 30,
+          "unit": "g",
+          "optional": true
+        }
+      ],
+      "rows": [
+        {
+          "source": "pasta",
+          "grams": 80,
+          "indices": [
+            0
+          ],
+          "assumption": "Pasta (penne of fusilli): 320 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "beef",
+          "grams": 125,
+          "indices": [
+            1
+          ],
+          "assumption": "Rundergehakt: 500 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "basilico",
+          "grams": 125,
+          "indices": [
+            2
+          ],
+          "assumption": "Grand'Italia Basilico pastasaus: 500 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "paste",
+          "grams": 17.5,
+          "indices": [
+            3
+          ],
+          "assumption": "Tomatenpuree: 70 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "courgette",
+          "grams": 50,
+          "indices": [
+            4
+          ],
+          "assumption": "Courgette: 200 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "paprika",
+          "grams": 67.5,
+          "indices": [
+            5
+          ],
+          "assumption": "Rode paprika: 270 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "carrot",
+          "grams": 17.5,
+          "indices": [
+            6
+          ],
+          "assumption": "Wortel: 70 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "onion",
+          "grams": 25,
+          "indices": [
+            7
+          ],
+          "assumption": "Ui: 100 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "tomato",
+          "grams": 35,
+          "indices": [
+            8
+          ],
+          "assumption": "Verse tomaten: 140 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "chili",
+          "grams": 2.5,
+          "indices": [
+            9
+          ],
+          "assumption": "Verse rode peper: 10 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "garlic",
+          "grams": 1.5,
+          "indices": [
+            10
+          ],
+          "assumption": "Knoflook: 6 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "oil",
+          "grams": 3.375,
+          "indices": [
+            11
+          ],
+          "assumption": "Olijfolie: 13.5 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "spices",
+          "grams": 0.75,
+          "indices": [
+            12
+          ],
+          "assumption": "Oregano: 3 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            13
+          ],
+          "assumption": "Gedroogde basilicum: 2 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "spices",
+          "grams": 0.375,
+          "indices": [
+            14
+          ],
+          "assumption": "Gerookt paprikapoeder: 1.5 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            15
+          ],
+          "assumption": "Tijm: 0.5 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            16
+          ],
+          "assumption": "Zwarte peper: 1 g per basisrecept; zie rekenmethode."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            17
+          ],
+          "reason": "Zout levert geen getoonde energie of macro's."
+        },
+        {
+          "indices": [
+            18
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            19
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        }
+      ],
+      "previous": {
+        "kcal": 745,
+        "proteinG": 39,
+        "carbsG": 83,
+        "fatG": 27,
+        "fiberG": 10.5
+      },
+      "values": {
+        "kcal": 760,
+        "proteinG": 38.5,
+        "carbsG": 76.3,
+        "fatG": 30.9,
+        "fiberG": 10.6
+      }
+    },
+    "pasta-rundergehakt-groenten::romig": {
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "Rundergehakt",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "name": "Pasta",
+          "qty": 375,
+          "unit": "g"
+        },
+        {
+          "name": "Ui",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 3,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Wortel",
+          "qty": 2,
+          "unit": "stuks"
+        },
+        {
+          "name": "Paprika",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Courgette",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Champignons",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "name": "Verse tomaten",
+          "qty": 3,
+          "unit": "stuks"
+        },
+        {
+          "name": "Basilico pastasaus",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "name": "Tomatenpuree",
+          "qty": 2,
+          "unit": "el"
+        },
+        {
+          "name": "Kookroom",
+          "qty": 100,
+          "unit": "ml"
+        },
+        {
+          "name": "Oregano",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Basilicum",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Tijm",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Rozemarijn",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Laurierblad",
+          "qty": 1,
+          "unit": "blad"
+        },
+        {
+          "name": "Nootmuskaat",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilipoeder",
+          "qty": 0.25,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Peper en zout",
+          "qty": null,
+          "unit": "naar smaak"
+        }
+      ],
+      "rows": [
+        {
+          "source": "beef",
+          "grams": 125,
+          "indices": [
+            0
+          ],
+          "assumption": "Rundergehakt: 500 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "pasta",
+          "grams": 93.75,
+          "indices": [
+            1
+          ],
+          "assumption": "Pasta: 375 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "onion",
+          "grams": 25,
+          "indices": [
+            2
+          ],
+          "assumption": "Ui: 100 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "garlic",
+          "grams": 1.5,
+          "indices": [
+            3
+          ],
+          "assumption": "Knoflook: 6 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "carrot",
+          "grams": 35,
+          "indices": [
+            4
+          ],
+          "assumption": "Wortel: 140 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "paprika",
+          "grams": 33.75,
+          "indices": [
+            5
+          ],
+          "assumption": "Paprika: 135 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "courgette",
+          "grams": 62.5,
+          "indices": [
+            6
+          ],
+          "assumption": "Courgette: 250 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "mushroom",
+          "grams": 62.5,
+          "indices": [
+            7
+          ],
+          "assumption": "Champignons: 250 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "tomato",
+          "grams": 52.5,
+          "indices": [
+            8
+          ],
+          "assumption": "Verse tomaten: 210 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "basilico",
+          "grams": 100,
+          "indices": [
+            9
+          ],
+          "assumption": "Basilico pastasaus: 400 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "paste",
+          "grams": 12.5,
+          "indices": [
+            10
+          ],
+          "assumption": "Tomatenpuree: 50 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "cream",
+          "grams": 25,
+          "indices": [
+            11
+          ],
+          "assumption": "Kookroom: 100 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "spices",
+          "grams": 1,
+          "indices": [
+            12
+          ],
+          "assumption": "Oregano: 4 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            13
+          ],
+          "assumption": "Basilicum: 2 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            14
+          ],
+          "assumption": "Gerookt paprikapoeder: 1 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            15
+          ],
+          "assumption": "Tijm: 1 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            16
+          ],
+          "assumption": "Rozemarijn: 0.5 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "spices",
+          "grams": 0.0625,
+          "indices": [
+            18
+          ],
+          "assumption": "Nootmuskaat: 0.25 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "oil",
+          "grams": 3.375,
+          "indices": [
+            20
+          ],
+          "assumption": "Olijfolie: 13.5 g per basisrecept; zie rekenmethode."
+        },
+        {
+          "source": "spices",
+          "grams": 0.0625,
+          "indices": [
+            21
+          ],
+          "assumption": "Peper en zout: 0.25 g per basisrecept; zie rekenmethode."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            17
+          ],
+          "reason": "Wordt verwijderd voor serveren."
+        },
+        {
+          "indices": [
+            19
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        }
+      ],
+      "previous": {
+        "kcal": 845,
+        "proteinG": 43,
+        "carbsG": 93,
+        "fatG": 32,
+        "fiberG": 11.7
+      },
+      "values": {
+        "kcal": 855,
+        "proteinG": 41.4,
+        "carbsG": 85.8,
+        "fatG": 35.3,
+        "fiberG": 11.7
+      }
+    }
+  }
+}
