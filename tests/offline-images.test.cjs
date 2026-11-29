@@ -240,3 +240,45 @@ test('Cloudmodule blijft actueel en werkt na de installatie ook offline',async()
  assert.equal(offlineUnknown.status,200);
  assert.match(await offlineUnknown.text(),/bestand:voeding-cloud\.js/);
 });
+
+test('Offline navigatie met een query behoudt de juiste vooraf opgeslagen pagina',async()=>{
+ const pwa=createWorker([catalog[0]]);await pwa.install();pwa.state.online=false;
+ for(const page of ['index.html','voeding.html','privacy.html','instellen-vaste-maaltijden.html']){
+  const response=await pwa.dispatch('fetch',{url:baseUrl+page+'?test=1',method:'GET',mode:'navigate'});
+  assert.equal(response.status,200,page);assert.equal(await response.text(),'bestand:'+page);
+ }
+ const home=await pwa.dispatch('fetch',{url:baseUrl+'?test=1',method:'GET',mode:'navigate'});
+ assert.equal(await home.text(),'bestand:index.html');
+ const unknown=await pwa.dispatch('fetch',{url:baseUrl+'niet-bestaand.html',method:'GET',mode:'navigate'});
+ assert.equal(unknown.status,503);
+});
+test('Elke lokale script- en linkafhankelijkheid van een offline pagina is gepubliceerd en offline bereikbaar',async()=>{
+ const {PUBLIC_FILES}=require('../scripts/build-site.cjs');
+ const pwa=createWorker([catalog[0]]);await pwa.install();pwa.state.online=false;
+ for(const page of ['index.html','voeding.html','privacy.html','instellen-vaste-maaltijden.html']){
+  const html=fs.readFileSync(path.join(root,page),'utf8');
+  for(const match of html.matchAll(/<(?:script\b[^>]*\bsrc|link\b[^>]*\bhref)=["']([^"']+)["']/gi)){
+   const url=new URL(match[1],baseUrl+page);
+   if(url.origin!==new URL(baseUrl).origin)continue;
+   const asset=url.pathname.slice(new URL(baseUrl).pathname.length);
+   assert.ok(PUBLIC_FILES.includes(asset)||asset.startsWith('icons/'),page+': niet gepubliceerd '+asset);
+   const response=await pwa.dispatch('fetch',new Request(url.href));
+   assert.ok(response&&response.ok,page+': offline niet bereikbaar '+asset);
+  }
+ }
+ const core=await pwa.cacheFor('core');
+ for(const url of core.items.keys()){
+  const entry=new URL(url);
+  if(entry.origin!==new URL(baseUrl).origin)continue;
+  const asset=entry.pathname.slice(new URL(baseUrl).pathname.length);
+  assert.ok(PUBLIC_FILES.includes(asset)||asset.startsWith('icons/'),'offline bestand niet gepubliceerd: '+asset);
+ }
+});
+test('Alle drie cloudclientladers en de serviceworker gebruiken dezelfde vastgepinde SDK',()=>{
+ const urls=['cloud-client.js','voeding-cloud.js','personal-cloud.js','sw.js'].map(file=>{
+  const source=fs.readFileSync(path.join(root,file),'utf8');
+  const match=source.match(/https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@\d+\.\d+\.\d+/);
+  assert.ok(match,file+': SDK-versie ontbreekt');return match[0];
+ });
+ assert.equal(new Set(urls).size,1);
+});
