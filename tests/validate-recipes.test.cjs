@@ -30,8 +30,15 @@ test('Afbeeldingen bestaan of ontbreken met een expliciete toelichting',()=>{
  assert.equal(result.errors.filter(x=>x.includes('.image')).length,0);
 });
 test('Los ingrediënt zonder stapverwijzing is waarschuwing',()=>{
- const result=check(catalog);
- assert.ok(result.warnings.some(x=>x.includes('Zout')));
+ const data=clone();
+ const name='Testingrediënt zonder stapverwijzing';
+ const index=data[0].ingredients.length;
+ data[0].ingredients.push({name,qty:null,unit:'naar smaak',group:'Testgroep'});
+ const result=check(data);
+ assert.deepEqual(result.errors,[]);
+ assert.ok(result.warnings.some(x=>x.includes(name+' niet gekoppeld aan een stap')));
+ data[0].steps[0].ingredientIndices.push(index);
+ assert.ok(!check(data).warnings.some(x=>x.includes(name)));
 });
 test('Null is toegestaan bij kruiden naar smaak',()=>{
  const data=clone();
