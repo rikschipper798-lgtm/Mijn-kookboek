@@ -93,3 +93,14 @@ Rekenregels en bronwaarden: [voedingswaarden-ronde-3.json](voedingswaarden-ronde
 | Mexicaanse kipwraps met mais en knoflooksaus | 1110 | 985 | 58.4 | 64.3 | 52.7 | 8.4 |
 | Krokante kipshawarmawraps | 1025 | 1050 | 53.7 | 78.2 | 54.9 | 9.3 |
 | Kruidige kipdij met satésaus, rijst en wokgroenten | 700 | 745 | 39.4 | 72 | 31.9 | 5.6 |
+
+## Ronde 4a – klassieke Basilico-pasta en romige bolognese
+
+Volledige berekeningen en gecontroleerde bronwaarden: [voedingswaarden-pasta-bolognese.json](voedingswaarden-pasta-bolognese.json). Alle bronwaarden in deze ronde rechtstreeks gecontroleerd op 29 november 2026. Rauwe ingrediënten, droge pasta; stuksgewicht volgens bronportie behalve courgette 250 g/stuk als aanname. Olijfolie 13,5 g per el van 15 ml bij dichtheid 0,9 g/ml, volledig gegeten aangenomen; gehaktvet blijft in de saus. Gedroogde kruiden gemiddeld 2 g/tl, peper naar smaak 0,25 g per basisrecept; gedroogde basilicum aangenomen in romige variant. Kookroom 1 g/ml aangenomen, generieke kookroom met circa 20% vet. Tomatenpuree 25 g/el volgens bron. Optionele ingrediënten uitgesloten; zout, water en verwijderd laurierblad leveren geen relevante getoonde voedingswaarden. Bronwaarden afgerond, energie op 5 kcal, overige waarden op 0,1 g.
+
+| Variant | Oude kcal | Nieuwe kcal | Eiwit (g) | KH (g) | Vet (g) | Vezels (g) |
+|---|---:|---:|---:|---:|---:|---:|
+| Klassieke Basilico | 745 | 760 | 38.5 | 76.3 | 30.9 | 10.6 |
+| Romige bolognese | 845 | 855 | 41.4 | 85.8 | 35.3 | 11.7 |
+
+Hoofdrecept en variant afzonderlijk geversioneerd; historische dagboekregistraties blijven intact. De auditregressies ondersteunen voortaan ook varianten. Geen wijziging aan ingrediënten of bereidingswijze.

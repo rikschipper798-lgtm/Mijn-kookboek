@@ -757,12 +757,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 745,
-      "proteinG": 39,
-      "carbsG": 83,
-      "fatG": 27,
-      "fiberG": 10.5,
-      "estimated": true
+      "kcal": 760,
+      "proteinG": 38.5,
+      "carbsG": 76.3,
+      "fatG": 30.9,
+      "fiberG": 10.6,
+      "estimated": true,
+      "portionLabel": "1/4 van het basisrecept (voor 1 persoon)",
+      "basis": "Herberekend met gemiddelde waarden van het Voedingscentrum en de fabrikant van Grand'Italia Basilico (69 kcal/100 g). Per persoon 80 g droge pasta, 125 g rundergehakt, 125 g Basilico en een kwart van de overige ingrediënten. Alle bakolie en gehaktvet meegerekend; optionele balsamico en Parmezaanse kaas niet. Groentegewichten, vetpercentage en sausreceptuur kunnen afwijken."
     },
     "heat": "Gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -1040,12 +1042,14 @@
         "label": "Romige bolognese",
         "nutrition": {
           "per": "portie",
-          "kcal": 845,
-          "proteinG": 43,
-          "carbsG": 93,
-          "fatG": 32,
+          "kcal": 855,
+          "proteinG": 41.4,
+          "carbsG": 85.8,
+          "fatG": 35.3,
           "fiberG": 11.7,
-          "estimated": true
+          "estimated": true,
+          "portionLabel": "1/4 van het basisrecept (voor 1 persoon)",
+          "basis": "Herberekend met gemiddelde waarden van het Voedingscentrum en Grand'Italia Basilico als referentie voor de saus. Per persoon 93,75 g droge pasta, 125 g rundergehakt, 100 g saus, 25 ml kookroom en een kwart van de groenten en olie. Laurier verwijderd, optionele chili uitgesloten. Volledige olie en gehaktvet meegerekend; werkelijke room, saus en vetpercentage kunnen afwijken."
         },
         "subtitle": "Een romige pastasaus met rundergehakt, wortel, paprika, courgette en champignons.",
         "minutes": 55,
@@ -1356,8 +1360,8 @@
         "tips": "Bak de 250 g champignons op voldoende hoog vuur tot het vocht grotendeels verdampt is en ze goudbruin kleuren. Voeg de 100 ml kookroom pas toe nadat de saus is ingekookt. Minder gerookt paprikapoeder en slechts ⅛ tl nootmuskaat houden de tomaat, het gehakt en de Italiaanse kruiden in balans.",
         "image": "images/bolognese.webp",
         "image_source": "AI-afbeelding uit eerdere kookboekversie",
-        "version": 4,
-        "updatedAt": "2026-11-11",
+        "version": 5,
+        "updatedAt": "2026-11-29",
         "changeLog": [
           {
             "version": 2,
@@ -1373,13 +1377,18 @@
             "version": 4,
             "date": "2026-11-11",
             "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+          },
+          {
+            "version": 5,
+            "date": "2026-11-29",
+            "description": "Voedingswaarden per ingrediënt herberekend met gecontroleerde bronwaarden; portie en rekenaannames vastgelegd."
           }
         ]
       }
     ],
     "image_source": "Herkomst afbeelding uit eerdere kookboekversie niet vastgelegd",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -1395,6 +1404,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend met gecontroleerde bronwaarden; portie en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"

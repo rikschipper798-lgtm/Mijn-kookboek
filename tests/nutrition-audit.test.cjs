@@ -2,11 +2,17 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const catalog=require('../recepten.json');
-const audits=[require('../docs/voedingswaarden-ronde-2.json'),require('../docs/voedingswaarden-ronde-3.json')];
+const audits=[require('../docs/voedingswaarden-ronde-2.json'),require('../docs/voedingswaarden-ronde-3.json'),require('../docs/voedingswaarden-pasta-bolognese.json')];
 const keys=['kcal','proteinG','carbsG','fatG','fiberG'];
+function recipeView(id){
+ const [baseId,variantId]=id.split('::');const base=catalog.find(x=>x.id===baseId);
+ assert.ok(base,id);if(!variantId)return base;
+ const variant=base.variants?.find(x=>x.id===variantId);assert.ok(variant,id);
+ return {...base,...variant,id:baseId,variantId,baseVersion:base.version};
+}
 for(const audit of audits)for(const [id,entry] of Object.entries(audit.recipes)){
  test('Reproduceerbare voedingsberekening: '+id,()=>{
-  const r=catalog.find(x=>x.id===id);
+  const r=recipeView(id);
   assert.ok(r);assert.equal(r.servings,entry.servings);
   assert.deepEqual(r.ingredients.map(({name,qty,unit,optional})=>({name,qty,unit,...(optional?{optional:true}:{})})),entry.ingredients);
   const covered=[...entry.rows,...entry.excluded].flatMap(row=>row.indices).sort((a,b)=>a-b);
@@ -14,7 +20,7 @@ for(const audit of audits)for(const [id,entry] of Object.entries(audit.recipes))
   for(const row of entry.rows){
    const source=audit.sources[row.source];
    assert.ok(source&&source.grams>0&&row.grams>0&&row.assumption);
-   assert.match(source.url,/^https:\/\/www\.(?:voedingscentrum\.nl|ah\.nl|ah\.be)\//);
+   assert.match(source.url,/^https:\/\/www\.(?:voedingscentrum\.nl|ah\.nl|ah\.be|granditalia\.nl)\//);
    for(const k of keys)assert.ok(Number.isFinite(source.values[k])&&source.values[k]>=0);
   }
   for(const row of entry.excluded)assert.ok(row.reason);
@@ -33,4 +39,10 @@ for(const [id,entry] of Object.entries(audits[1].recipes))test('Dagboek halve po
  const r=catalog.find(x=>x.id===id);
  const e=N.fromRecipe({id:r.id,variant:'klassiek',title:r.title,version:r.version,baseVersion:r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
  assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
+});
+
+for(const [id,entry] of Object.entries(audits[2].recipes))test('Dagboek halve pastaportie: '+id,()=>{
+ const r=recipeView(id);
+ const e=N.fromRecipe({id:r.id,variant:r.variantId||'klassiek',title:r.title,version:r.version,baseVersion:r.baseVersion||r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
+ assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.equal(e.recipe.baseVersion,r.baseVersion||r.version);assert.equal(e.recipe.variantId,r.variantId||'klassiek');assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
 });

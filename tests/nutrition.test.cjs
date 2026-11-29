@@ -48,9 +48,9 @@ test('Detail toont alle vijf voedingswaarden en schaalt alleen het recepttotaal'
 
 test('Eigen voedingswaarden van een variant worden zichtbaar',()=>{
  const r=recipes.find(x=>x.id==='pasta-rundergehakt-groenten');
- assert.match(show(r,4),/745 kcal/);
+ assert.match(show(r,4),/760 kcal/);
  const variant={...r,...r.variants[0]};
- assert.match(show(variant,4),/845 kcal/);
+ assert.match(show(variant,4),/855 kcal/);
 });
 
 test('Bij stokbrood worden de waarden per stokbrood getoond',()=>{
