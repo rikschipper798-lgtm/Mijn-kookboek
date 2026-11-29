@@ -2,9 +2,9 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const catalog=require('../recepten.json');
-const audit=require('../docs/voedingswaarden-ronde-2.json');
+const audits=[require('../docs/voedingswaarden-ronde-2.json'),require('../docs/voedingswaarden-ronde-3.json')];
 const keys=['kcal','proteinG','carbsG','fatG','fiberG'];
-for(const [id,entry] of Object.entries(audit.recipes)){
+for(const audit of audits)for(const [id,entry] of Object.entries(audit.recipes)){
  test('Reproduceerbare voedingsberekening: '+id,()=>{
   const r=catalog.find(x=>x.id===id);
   assert.ok(r);assert.equal(r.servings,entry.servings);
@@ -14,7 +14,7 @@ for(const [id,entry] of Object.entries(audit.recipes)){
   for(const row of entry.rows){
    const source=audit.sources[row.source];
    assert.ok(source&&source.grams>0&&row.grams>0&&row.assumption);
-   assert.match(source.url,/^https:\/\/www\.voedingscentrum\.nl\//);
+   assert.match(source.url,/^https:\/\/www\.(?:voedingscentrum\.nl|ah\.nl|ah\.be)\//);
    for(const k of keys)assert.ok(Number.isFinite(source.values[k])&&source.values[k]>=0);
   }
   for(const row of entry.excluded)assert.ok(row.reason);
@@ -27,3 +27,10 @@ for(const [id,entry] of Object.entries(audit.recipes)){
   assert.ok(r.nutrition.basis&&r.nutrition.portionLabel);
  });
 }
+
+const N=require('../nutrition-entries.js');
+for(const [id,entry] of Object.entries(audits[1].recipes))test('Dagboek halve portie: '+id,()=>{
+ const r=catalog.find(x=>x.id===id);
+ const e=N.fromRecipe({id:r.id,variant:'klassiek',title:r.title,version:r.version,baseVersion:r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
+ assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
+});

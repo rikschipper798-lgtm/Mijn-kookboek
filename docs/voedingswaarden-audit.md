@@ -80,3 +80,16 @@ De reproduceerbare berekeningen staan in [voedingswaarden-ronde-2.json](voedings
 De nieuwe regressietest controleert de rekensommen, bronverwijzingen en volledige dekking van alle ingrediënten. Bij een latere wijziging aan ingrediënten of porties moeten de bijbehorende auditregels en voedingswaarden mee worden herzien. Geen wijziging aan de voedingsdagboekopslag of historische snapshots. De overige schattingen en de twee ontbrekende afbeeldingen blijven open; het kerstmenu blijft bewust zonder voedingswaarden.
 
 Bij de broncontrole van PR #38 is voor de generieke gedroogde kruiden de rechtstreeks weergegeven referentie van 1 g overgenomen (4 kcal, 0,1 g eiwit, 0,5 g koolhydraten, 0,1 g vet en 0,2 g vezels). De afgeronde referentiewaarden en de geschatte kruidenmassa beperken de precisie. Alle overige bronwaarden van deze ronde zijn opnieuw vergeleken met de gepubliceerde waarden. De portietest controleert nu zowel het expliciete stokbroodlabel als de oorspronkelijke fallback en een historische dagboekregistratie.
+
+## Ronde 3 – zes kipgerechten
+
+Rekenregels en bronwaarden: [voedingswaarden-ronde-3.json](voedingswaarden-ronde-3.json). Referentiewaarden en geschatte eetbare gewichten per portie; rauwe kip, droge rijst. Olie 13,5 g/el (15 ml), 4,5 g/tl; volledige olie tenzij satémarinade (50% van alle marinade-ingrediënten behouden). Grote wrap 62 g, medium 40 g. Groentegewichten geschat indien stuks. Gedroogde kruiden 2 g/tl, naar smaak 0,25 g per recept. Rode peper benaderd met paprika, rode ui met gewone ui. Lepelgewichten geschat, bronwaarden kleine smaakmakers zijn referenties, niet alle afzonderlijk opnieuw gecontroleerd in hervatte beurt. Energie afgerond op 5 kcal; overige waarden op 0,1 g. AH-producten zijn rekenreferenties, niet noodzakelijk het werkelijk gebruikte merk. Jasmijnrijst betreft een historisch etiket van een product uit het assortiment. Historische dagboekregels blijven ongewijzigd.
+
+| Recept | Oude kcal | Nieuwe kcal | Eiwit (g) | KH (g) | Vet (g) | Vezels (g) |
+|---|---:|---:|---:|---:|---:|---:|
+| Kip piri piri met rijst | 545 | 570 | 29.4 | 69.5 | 18.1 | 5.2 |
+| Kruidige kip met rijst en groenten | 750 | 765 | 39.5 | 91.6 | 25.1 | 7.6 |
+| Kruidige kipwraps met groenten | 790 | 765 | 43.2 | 80 | 27.6 | 10.6 |
+| Mexicaanse kipwraps met mais en knoflooksaus | 1110 | 985 | 58.4 | 64.3 | 52.7 | 8.4 |
+| Krokante kipshawarmawraps | 1025 | 1050 | 53.7 | 78.2 | 54.9 | 9.3 |
+| Kruidige kipdij met satésaus, rijst en wokgroenten | 700 | 745 | 39.4 | 72 | 31.9 | 5.6 |

@@ -1,0 +1,2451 @@
+{
+  "date": "2026-11-29",
+  "method": "Referentiewaarden en geschatte eetbare gewichten per portie; rauwe kip, droge rijst. Olie 13,5 g/el (15 ml), 4,5 g/tl; volledige olie tenzij satémarinade (50% van alle marinade-ingrediënten behouden). Grote wrap 62 g, medium 40 g. Groentegewichten geschat indien stuks. Gedroogde kruiden 2 g/tl, naar smaak 0,25 g per recept. Rode peper benaderd met paprika, rode ui met gewone ui. Lepelgewichten geschat, bronwaarden kleine smaakmakers zijn referenties, niet alle afzonderlijk opnieuw gecontroleerd in hervatte beurt. Energie afgerond op 5 kcal; overige waarden op 0,1 g.",
+  "sources": {
+    "chicken": {
+      "url": "https://www.ah.be/producten/product/wi168029/ah-kipdijfilet",
+      "grams": 100,
+      "values": {
+        "kcal": 154,
+        "proteinG": 19,
+        "carbsG": 0,
+        "fatG": 8.7,
+        "fiberG": 0
+      }
+    },
+    "rice": {
+      "url": "https://www.ah.nl/producten/product/wi421641/witte-rijst",
+      "grams": 100,
+      "values": {
+        "kcal": 352,
+        "proteinG": 7,
+        "carbsG": 78,
+        "fatG": 1,
+        "fiberG": 1.5
+      }
+    },
+    "jasmine": {
+      "url": "https://www.ah.nl/producten/product/wi199746/lucky-label-jasmine-rice-thai-hom-mali",
+      "grams": 100,
+      "values": {
+        "kcal": 348,
+        "proteinG": 8.6,
+        "carbsG": 78,
+        "fatG": 0.4,
+        "fiberG": 0.4
+      }
+    },
+    "large": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/tortilla.aspx",
+      "grams": 62,
+      "values": {
+        "kcal": 185,
+        "proteinG": 5.3,
+        "carbsG": 31.5,
+        "fatG": 3.4,
+        "fiberG": 2.5
+      }
+    },
+    "medium": {
+      "url": "https://www.ah.nl/producten/product/wi136836/ah-tortilla-wraps",
+      "grams": 100,
+      "values": {
+        "kcal": 311,
+        "proteinG": 9.9,
+        "carbsG": 52,
+        "fatG": 6.5,
+        "fiberG": 2.3
+      }
+    },
+    "olive": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/olijfolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      }
+    },
+    "sunflower": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/zonnebloemolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      }
+    },
+    "spices": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gedroogde-kruiden-en-specerijen.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 360,
+        "proteinG": 11,
+        "carbsG": 49,
+        "fatG": 10,
+        "fiberG": 15
+      }
+    },
+    "courgette": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/courgette.aspx",
+      "grams": 50,
+      "values": {
+        "kcal": 9,
+        "proteinG": 0.6,
+        "carbsG": 1.2,
+        "fatG": 0.1,
+        "fiberG": 0.5
+      }
+    },
+    "pepper": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/paprika-rauw.aspx",
+      "grams": 135,
+      "values": {
+        "kcal": 34,
+        "proteinG": 1.1,
+        "carbsG": 5.7,
+        "fatG": 0.1,
+        "fiberG": 2.6
+      }
+    },
+    "redpepper": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/paprika-rode-rauw.aspx",
+      "grams": 135,
+      "values": {
+        "kcal": 34,
+        "proteinG": 1.1,
+        "carbsG": 5.8,
+        "fatG": 0.1,
+        "fiberG": 2.4
+      }
+    },
+    "tomato": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/tomaat.aspx",
+      "grams": 70,
+      "values": {
+        "kcal": 18,
+        "proteinG": 0.6,
+        "carbsG": 2.4,
+        "fatG": 0.4,
+        "fiberG": 1.1
+      }
+    },
+    "onion": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/ui-rauw.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 37,
+        "proteinG": 1.3,
+        "carbsG": 6.3,
+        "fatG": 0.2,
+        "fiberG": 2.7
+      }
+    },
+    "carrot": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/wortels-rauw.aspx",
+      "grams": 70,
+      "values": {
+        "kcal": 22,
+        "proteinG": 0.6,
+        "carbsG": 3.7,
+        "fatG": 0.2,
+        "fiberG": 2
+      }
+    },
+    "garlic": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/knoflook.aspx",
+      "grams": 2,
+      "values": {
+        "kcal": 3,
+        "proteinG": 0.1,
+        "carbsG": 0.6,
+        "fatG": 0,
+        "fiberG": 0
+      }
+    },
+    "lemon": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/citroensap.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 5,
+        "proteinG": 0,
+        "carbsG": 0.8,
+        "fatG": 0,
+        "fiberG": 0
+      }
+    },
+    "paste": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/tomatenpuree.aspx",
+      "grams": 25,
+      "values": {
+        "kcal": 22,
+        "proteinG": 1.1,
+        "carbsG": 3.9,
+        "fatG": 0,
+        "fiberG": 0.9
+      }
+    },
+    "soy": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/sojasaus.aspx",
+      "grams": 16,
+      "values": {
+        "kcal": 6,
+        "proteinG": 0.9,
+        "carbsG": 0.7,
+        "fatG": 0,
+        "fiberG": 0
+      }
+    },
+    "ketjap": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/ketjap.aspx",
+      "grams": 16,
+      "values": {
+        "kcal": 37,
+        "proteinG": 0.6,
+        "carbsG": 8.8,
+        "fatG": 0,
+        "fiberG": 0
+      }
+    },
+    "yogurt": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/griekse-yoghurt-vol.aspx",
+      "grams": 150,
+      "values": {
+        "kcal": 183,
+        "proteinG": 5.7,
+        "carbsG": 5.7,
+        "fatG": 15,
+        "fiberG": 0
+      }
+    },
+    "mayo": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/mayonaise.aspx",
+      "grams": 20,
+      "values": {
+        "kcal": 133,
+        "proteinG": 0.2,
+        "carbsG": 0.7,
+        "fatG": 14.3,
+        "fiberG": 0
+      }
+    },
+    "cucumber": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/komkommer.aspx",
+      "grams": 50,
+      "values": {
+        "kcal": 6,
+        "proteinG": 0.4,
+        "carbsG": 0.6,
+        "fatG": 0.2,
+        "fiberG": 0.3
+      }
+    },
+    "lettuce": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/ijsbergsla-rauw.aspx",
+      "grams": 25,
+      "values": {
+        "kcal": 4,
+        "proteinG": 0.2,
+        "carbsG": 0.4,
+        "fatG": 0,
+        "fiberG": 0.3
+      }
+    },
+    "corn": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/mais-in-blik-glas.aspx",
+      "grams": 58,
+      "values": {
+        "kcal": 53,
+        "proteinG": 1.7,
+        "carbsG": 8.6,
+        "fatG": 0.9,
+        "fiberG": 1.9
+      }
+    },
+    "cheese": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/geraspte-kaas.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 37,
+        "proteinG": 2.3,
+        "carbsG": 0,
+        "fatG": 3.1,
+        "fiberG": 0
+      }
+    },
+    "honey": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/honing.aspx",
+      "grams": 20,
+      "values": {
+        "kcal": 64,
+        "proteinG": 0.1,
+        "carbsG": 16,
+        "fatG": 0,
+        "fiberG": 0
+      }
+    },
+    "ginger": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gemberwortel.aspx",
+      "grams": 15,
+      "values": {
+        "kcal": 12,
+        "proteinG": 0.3,
+        "carbsG": 2.4,
+        "fatG": 0.1,
+        "fiberG": 0.3
+      }
+    },
+    "sate": {
+      "url": "https://www.ah.nl/producten/product/wi457009/ah-satesaus-kant-en-klaar",
+      "grams": 100,
+      "values": {
+        "kcal": 242,
+        "proteinG": 8.4,
+        "carbsG": 17,
+        "fatG": 15,
+        "fiberG": 2.5
+      }
+    }
+  },
+  "recipes": {
+    "piripiri": {
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "Kipdijfilet",
+          "qty": 450,
+          "unit": "g"
+        },
+        {
+          "name": "Rijst (ongekookt)",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Oregano",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilipoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Courgette",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "name": "Paprika",
+          "qty": 180,
+          "unit": "g"
+        },
+        {
+          "name": "Verse tomaten",
+          "qty": 225,
+          "unit": "g"
+        },
+        {
+          "name": "Rode ui",
+          "qty": 120,
+          "unit": "g"
+        },
+        {
+          "name": "Rode peper",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Tomatenpuree",
+          "qty": 1.5,
+          "unit": "el"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Oregano",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Honing",
+          "qty": 0.5,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Water",
+          "qty": 2,
+          "unit": "el",
+          "optional": true
+        }
+      ],
+      "rows": [
+        {
+          "source": "chicken",
+          "grams": 112.5,
+          "indices": [
+            0
+          ],
+          "assumption": "Kipdijfilet: 450 g gerekend voor het basisrecept (450 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "rice",
+          "grams": 75,
+          "indices": [
+            1
+          ],
+          "assumption": "Rijst (ongekookt): 300 g gerekend voor het basisrecept (300 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "olive",
+          "grams": 3.375,
+          "indices": [
+            2
+          ],
+          "assumption": "Olijfolie: 13.5 g gerekend voor het basisrecept (1 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "lemon",
+          "grams": 3.75,
+          "indices": [
+            3
+          ],
+          "assumption": "Citroensap: 15 g gerekend voor het basisrecept (1 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 1,
+          "indices": [
+            4
+          ],
+          "assumption": "Gerookt paprikapoeder: 4 g gerekend voor het basisrecept (2 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            5
+          ],
+          "assumption": "Oregano: 2 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            6
+          ],
+          "assumption": "Knoflookpoeder: 2 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            7
+          ],
+          "assumption": "Chilipoeder: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            9
+          ],
+          "assumption": "Zwarte peper: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "courgette",
+          "grams": 62.5,
+          "indices": [
+            10
+          ],
+          "assumption": "Courgette: 250 g gerekend voor het basisrecept (250 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "pepper",
+          "grams": 45,
+          "indices": [
+            11
+          ],
+          "assumption": "Paprika: 180 g gerekend voor het basisrecept (180 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "tomato",
+          "grams": 56.25,
+          "indices": [
+            12
+          ],
+          "assumption": "Verse tomaten: 225 g gerekend voor het basisrecept (225 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "onion",
+          "grams": 30,
+          "indices": [
+            13
+          ],
+          "assumption": "Rode ui: 120 g gerekend voor het basisrecept (120 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "redpepper",
+          "grams": 3.75,
+          "indices": [
+            14
+          ],
+          "assumption": "Rode peper: 15 g gerekend voor het basisrecept (1 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "garlic",
+          "grams": 1,
+          "indices": [
+            15
+          ],
+          "assumption": "Knoflook: 4 g gerekend voor het basisrecept (2 teentjes); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "paste",
+          "grams": 9.375,
+          "indices": [
+            16
+          ],
+          "assumption": "Tomatenpuree: 37.5 g gerekend voor het basisrecept (1.5 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            17
+          ],
+          "assumption": "Gerookt paprikapoeder: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            18
+          ],
+          "assumption": "Oregano: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "olive",
+          "grams": 3.375,
+          "indices": [
+            19
+          ],
+          "assumption": "Olijfolie: 13.5 g gerekend voor het basisrecept (1 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "lemon",
+          "grams": 1.25,
+          "indices": [
+            21
+          ],
+          "assumption": "Citroensap: 5 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            8
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            20
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            22
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            23
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        }
+      ],
+      "previous": {
+        "kcal": 545,
+        "proteinG": 29,
+        "carbsG": 70,
+        "fatG": 16,
+        "fiberG": 4.9
+      },
+      "values": {
+        "kcal": 570,
+        "proteinG": 29.4,
+        "carbsG": 69.5,
+        "fatG": 18.1,
+        "fiberG": 5.2
+      }
+    },
+    "kiprijst": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Kipdijfilet",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Rijst",
+          "qty": 170,
+          "unit": "g"
+        },
+        {
+          "name": "Paprika",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Courgette",
+          "qty": 0.5,
+          "unit": "stuk"
+        },
+        {
+          "name": "Wortel",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Verse tomaten",
+          "qty": 2,
+          "unit": "stuks"
+        },
+        {
+          "name": "Rode ui",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Rode peper",
+          "qty": 0.5,
+          "unit": "stuk"
+        },
+        {
+          "name": "Tomatenpuree",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Sojasaus",
+          "qty": 1.5,
+          "unit": "el"
+        },
+        {
+          "name": "Ketjap",
+          "qty": 2,
+          "unit": "el"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Paprikapoeder",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Komijn",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": null,
+          "unit": "naar smaak"
+        },
+        {
+          "name": "Zout",
+          "qty": null,
+          "unit": "naar smaak"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1.5,
+          "unit": "el"
+        }
+      ],
+      "rows": [
+        {
+          "source": "chicken",
+          "grams": 150,
+          "indices": [
+            0
+          ],
+          "assumption": "Kipdijfilet: 300 g gerekend voor het basisrecept (300 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "rice",
+          "grams": 85,
+          "indices": [
+            1
+          ],
+          "assumption": "Rijst: 170 g gerekend voor het basisrecept (170 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "pepper",
+          "grams": 67.5,
+          "indices": [
+            2
+          ],
+          "assumption": "Paprika: 135 g gerekend voor het basisrecept (1 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "courgette",
+          "grams": 62.5,
+          "indices": [
+            3
+          ],
+          "assumption": "Courgette: 125 g gerekend voor het basisrecept (0.5 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "carrot",
+          "grams": 35,
+          "indices": [
+            4
+          ],
+          "assumption": "Wortel: 70 g gerekend voor het basisrecept (1 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "tomato",
+          "grams": 70,
+          "indices": [
+            5
+          ],
+          "assumption": "Verse tomaten: 140 g gerekend voor het basisrecept (2 stuks); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "onion",
+          "grams": 50,
+          "indices": [
+            6
+          ],
+          "assumption": "Rode ui: 100 g gerekend voor het basisrecept (1 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "garlic",
+          "grams": 2,
+          "indices": [
+            7
+          ],
+          "assumption": "Knoflook: 4 g gerekend voor het basisrecept (2 teentjes); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "redpepper",
+          "grams": 3.75,
+          "indices": [
+            8
+          ],
+          "assumption": "Rode peper: 7.5 g gerekend voor het basisrecept (0.5 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "paste",
+          "grams": 12.5,
+          "indices": [
+            9
+          ],
+          "assumption": "Tomatenpuree: 25 g gerekend voor het basisrecept (1 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "soy",
+          "grams": 12,
+          "indices": [
+            10
+          ],
+          "assumption": "Sojasaus: 24 g gerekend voor het basisrecept (1.5 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "ketjap",
+          "grams": 16,
+          "indices": [
+            11
+          ],
+          "assumption": "Ketjap: 32 g gerekend voor het basisrecept (2 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "lemon",
+          "grams": 2.5,
+          "indices": [
+            12
+          ],
+          "assumption": "Citroensap: 5 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 1,
+          "indices": [
+            13
+          ],
+          "assumption": "Paprikapoeder: 2 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            14
+          ],
+          "assumption": "Gerookt paprikapoeder: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            15
+          ],
+          "assumption": "Komijn: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            16
+          ],
+          "assumption": "Knoflookpoeder: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            17
+          ],
+          "assumption": "Zwarte peper: 0.25 g gerekend voor het basisrecept (naar smaak naar smaak); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "olive",
+          "grams": 10.125,
+          "indices": [
+            19
+          ],
+          "assumption": "Olijfolie: 20.25 g gerekend voor het basisrecept (1.5 el); zie algemene conversies en marinade-aanname."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            18
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        }
+      ],
+      "previous": {
+        "kcal": 750,
+        "proteinG": 39,
+        "carbsG": 96,
+        "fatG": 23,
+        "fiberG": 8.4
+      },
+      "values": {
+        "kcal": 765,
+        "proteinG": 39.5,
+        "carbsG": 91.6,
+        "fatG": 25.1,
+        "fiberG": 7.6
+      }
+    },
+    "kipwraps": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Grote wraps",
+          "qty": 4,
+          "unit": "stuks"
+        },
+        {
+          "name": "Kipdijfilet",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Paprika",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Courgette",
+          "qty": 0.75,
+          "unit": "stuk"
+        },
+        {
+          "name": "Rode ui",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Tomaat",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Tomatenpuree",
+          "qty": 1.5,
+          "unit": "el"
+        },
+        {
+          "name": "Water",
+          "qty": 25,
+          "unit": "ml",
+          "optional": true
+        },
+        {
+          "name": "Honing",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Paprikapoeder",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Oregano",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Komijn",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Uienpoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilipoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "el"
+        }
+      ],
+      "rows": [
+        {
+          "source": "large",
+          "grams": 124,
+          "indices": [
+            0
+          ],
+          "assumption": "Grote wraps: 248 g gerekend voor het basisrecept (4 stuks); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "chicken",
+          "grams": 150,
+          "indices": [
+            1
+          ],
+          "assumption": "Kipdijfilet: 300 g gerekend voor het basisrecept (300 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "pepper",
+          "grams": 67.5,
+          "indices": [
+            2
+          ],
+          "assumption": "Paprika: 135 g gerekend voor het basisrecept (1 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "courgette",
+          "grams": 93.75,
+          "indices": [
+            3
+          ],
+          "assumption": "Courgette: 187.5 g gerekend voor het basisrecept (0.75 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "onion",
+          "grams": 50,
+          "indices": [
+            4
+          ],
+          "assumption": "Rode ui: 100 g gerekend voor het basisrecept (1 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "tomato",
+          "grams": 35,
+          "indices": [
+            5
+          ],
+          "assumption": "Tomaat: 70 g gerekend voor het basisrecept (1 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "garlic",
+          "grams": 2,
+          "indices": [
+            6
+          ],
+          "assumption": "Knoflook: 4 g gerekend voor het basisrecept (2 teentjes); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "paste",
+          "grams": 18.75,
+          "indices": [
+            7
+          ],
+          "assumption": "Tomatenpuree: 37.5 g gerekend voor het basisrecept (1.5 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "honey",
+          "grams": 1.6666666666666667,
+          "indices": [
+            9
+          ],
+          "assumption": "Honing: 3.3333333333333335 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "lemon",
+          "grams": 2.5,
+          "indices": [
+            10
+          ],
+          "assumption": "Citroensap: 5 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 1,
+          "indices": [
+            11
+          ],
+          "assumption": "Paprikapoeder: 2 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            12
+          ],
+          "assumption": "Gerookt paprikapoeder: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 1,
+          "indices": [
+            13
+          ],
+          "assumption": "Oregano: 2 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.75,
+          "indices": [
+            14
+          ],
+          "assumption": "Komijn: 1.5 g gerekend voor het basisrecept (0.75 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            15
+          ],
+          "assumption": "Knoflookpoeder: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            16
+          ],
+          "assumption": "Uienpoeder: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            17
+          ],
+          "assumption": "Chilipoeder: 0.5 g gerekend voor het basisrecept (0.25 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            18
+          ],
+          "assumption": "Zwarte peper: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "olive",
+          "grams": 6.75,
+          "indices": [
+            20
+          ],
+          "assumption": "Olijfolie: 13.5 g gerekend voor het basisrecept (1 el); zie algemene conversies en marinade-aanname."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            8
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            19
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        }
+      ],
+      "previous": {
+        "kcal": 790,
+        "proteinG": 43,
+        "carbsG": 86,
+        "fatG": 30,
+        "fiberG": 11.1
+      },
+      "values": {
+        "kcal": 765,
+        "proteinG": 43.2,
+        "carbsG": 80,
+        "fatG": 27.6,
+        "fiberG": 10.6
+      }
+    },
+    "mexicaanse-kipwraps": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Kipdijfilet",
+          "qty": 375,
+          "unit": "g"
+        },
+        {
+          "name": "Middelgrote wraps",
+          "qty": 4,
+          "unit": "stuks"
+        },
+        {
+          "name": "Rode paprika",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Ui",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Mais (uitgelekt)",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Tomaat",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "IJsbergsla",
+          "qty": 70,
+          "unit": "g"
+        },
+        {
+          "name": "Geraspte kaas",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Paprikapoeder",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Komijnzaad",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Oregano",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilipoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Griekse yoghurt (naturel)",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Mayonaise",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 0.5,
+          "unit": "teentje"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": null,
+          "unit": "naar smaak"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": null,
+          "unit": "naar smaak"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 0.5,
+          "unit": "tl",
+          "optional": true
+        }
+      ],
+      "rows": [
+        {
+          "source": "chicken",
+          "grams": 187.5,
+          "indices": [
+            0
+          ],
+          "assumption": "Kipdijfilet: 375 g gerekend voor het basisrecept (375 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "medium",
+          "grams": 80,
+          "indices": [
+            1
+          ],
+          "assumption": "Middelgrote wraps: 160 g gerekend voor het basisrecept (4 stuks); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "redpepper",
+          "grams": 67.5,
+          "indices": [
+            2
+          ],
+          "assumption": "Rode paprika: 135 g gerekend voor het basisrecept (1 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "onion",
+          "grams": 50,
+          "indices": [
+            3
+          ],
+          "assumption": "Ui: 100 g gerekend voor het basisrecept (1 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "corn",
+          "grams": 75,
+          "indices": [
+            4
+          ],
+          "assumption": "Mais (uitgelekt): 150 g gerekend voor het basisrecept (150 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "tomato",
+          "grams": 35,
+          "indices": [
+            5
+          ],
+          "assumption": "Tomaat: 70 g gerekend voor het basisrecept (1 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "lettuce",
+          "grams": 35,
+          "indices": [
+            6
+          ],
+          "assumption": "IJsbergsla: 70 g gerekend voor het basisrecept (70 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "cheese",
+          "grams": 40,
+          "indices": [
+            7
+          ],
+          "assumption": "Geraspte kaas: 80 g gerekend voor het basisrecept (80 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "olive",
+          "grams": 6.75,
+          "indices": [
+            8
+          ],
+          "assumption": "Olijfolie: 13.5 g gerekend voor het basisrecept (1 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 1,
+          "indices": [
+            9
+          ],
+          "assumption": "Paprikapoeder: 2 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            10
+          ],
+          "assumption": "Gerookt paprikapoeder: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.75,
+          "indices": [
+            11
+          ],
+          "assumption": "Komijnzaad: 1.5 g gerekend voor het basisrecept (0.75 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            12
+          ],
+          "assumption": "Knoflookpoeder: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            13
+          ],
+          "assumption": "Oregano: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            14
+          ],
+          "assumption": "Chilipoeder: 0.5 g gerekend voor het basisrecept (0.25 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            16
+          ],
+          "assumption": "Zwarte peper: 0.5 g gerekend voor het basisrecept (0.25 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "yogurt",
+          "grams": 30,
+          "indices": [
+            17
+          ],
+          "assumption": "Griekse yoghurt (naturel): 60 g gerekend voor het basisrecept (60 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "mayo",
+          "grams": 10,
+          "indices": [
+            18
+          ],
+          "assumption": "Mayonaise: 20 g gerekend voor het basisrecept (1 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "garlic",
+          "grams": 0.5,
+          "indices": [
+            19
+          ],
+          "assumption": "Knoflook: 1 g gerekend voor het basisrecept (0.5 teentje); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "lemon",
+          "grams": 2.5,
+          "indices": [
+            20
+          ],
+          "assumption": "Citroensap: 5 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            22
+          ],
+          "assumption": "Zwarte peper: 0.25 g gerekend voor het basisrecept (naar smaak naar smaak); zie algemene conversies en marinade-aanname."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            15
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            21
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            23
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        }
+      ],
+      "previous": {
+        "kcal": 1110,
+        "proteinG": 62,
+        "carbsG": 93,
+        "fatG": 53,
+        "fiberG": 11.5
+      },
+      "values": {
+        "kcal": 985,
+        "proteinG": 58.4,
+        "carbsG": 64.3,
+        "fatG": 52.7,
+        "fiberG": 8.4
+      }
+    },
+    "shawarma": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Kipdijfilet",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "name": "Grote Libanese platbroden of dunne wraps",
+          "qty": 4,
+          "unit": "stuks"
+        },
+        {
+          "name": "Griekse yoghurt",
+          "qty": 2,
+          "unit": "el"
+        },
+        {
+          "name": "Tomatenpuree",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Gemalen komijn",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Gemalen korianderzaad",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Marjoraan (gedroogd)",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Uienpoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Kurkuma",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Kaneel",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilipoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Mayonaise",
+          "qty": 2,
+          "unit": "el"
+        },
+        {
+          "name": "Griekse yoghurt",
+          "qty": 3,
+          "unit": "el"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 1,
+          "unit": "teentje"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Peterselie (gedroogd)",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Rode ui",
+          "qty": 0.5,
+          "unit": "stuk"
+        },
+        {
+          "name": "Tomaten",
+          "qty": 2,
+          "unit": "stuks"
+        },
+        {
+          "name": "Komkommer",
+          "qty": 0.5,
+          "unit": "stuk"
+        },
+        {
+          "name": "IJsbergsla",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Sumak",
+          "qty": 0.5,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Tomatenpuree",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Water",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilipoeder",
+          "qty": 0.125,
+          "unit": "tl"
+        }
+      ],
+      "rows": [
+        {
+          "source": "chicken",
+          "grams": 200,
+          "indices": [
+            0
+          ],
+          "assumption": "Kipdijfilet: 400 g gerekend voor het basisrecept (400 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "large",
+          "grams": 124,
+          "indices": [
+            1
+          ],
+          "assumption": "Grote Libanese platbroden of dunne wraps: 248 g gerekend voor het basisrecept (4 stuks); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "yogurt",
+          "grams": 15,
+          "indices": [
+            2
+          ],
+          "assumption": "Griekse yoghurt: 30 g gerekend voor het basisrecept (2 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "paste",
+          "grams": 4.166666666666667,
+          "indices": [
+            3
+          ],
+          "assumption": "Tomatenpuree: 8.333333333333334 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "olive",
+          "grams": 6.75,
+          "indices": [
+            4
+          ],
+          "assumption": "Olijfolie: 13.5 g gerekend voor het basisrecept (1 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "lemon",
+          "grams": 7.5,
+          "indices": [
+            5
+          ],
+          "assumption": "Citroensap: 15 g gerekend voor het basisrecept (1 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "garlic",
+          "grams": 2,
+          "indices": [
+            6
+          ],
+          "assumption": "Knoflook: 4 g gerekend voor het basisrecept (2 teentjes); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 1,
+          "indices": [
+            7
+          ],
+          "assumption": "Gerookt paprikapoeder: 2 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 1,
+          "indices": [
+            8
+          ],
+          "assumption": "Gemalen komijn: 2 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.75,
+          "indices": [
+            9
+          ],
+          "assumption": "Gemalen korianderzaad: 1.5 g gerekend voor het basisrecept (0.75 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            10
+          ],
+          "assumption": "Marjoraan (gedroogd): 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            11
+          ],
+          "assumption": "Knoflookpoeder: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            12
+          ],
+          "assumption": "Uienpoeder: 1 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            13
+          ],
+          "assumption": "Kurkuma: 0.5 g gerekend voor het basisrecept (0.25 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            14
+          ],
+          "assumption": "Kaneel: 0.5 g gerekend voor het basisrecept (0.25 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            15
+          ],
+          "assumption": "Chilipoeder: 0.5 g gerekend voor het basisrecept (0.25 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            17
+          ],
+          "assumption": "Zwarte peper: 0.5 g gerekend voor het basisrecept (0.25 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "mayo",
+          "grams": 20,
+          "indices": [
+            18
+          ],
+          "assumption": "Mayonaise: 40 g gerekend voor het basisrecept (2 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "yogurt",
+          "grams": 22.5,
+          "indices": [
+            19
+          ],
+          "assumption": "Griekse yoghurt: 45 g gerekend voor het basisrecept (3 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "garlic",
+          "grams": 1,
+          "indices": [
+            20
+          ],
+          "assumption": "Knoflook: 2 g gerekend voor het basisrecept (1 teentje); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "lemon",
+          "grams": 2.5,
+          "indices": [
+            21
+          ],
+          "assumption": "Citroensap: 5 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            22
+          ],
+          "assumption": "Peterselie (gedroogd): 0.5 g gerekend voor het basisrecept (0.25 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            24
+          ],
+          "assumption": "Zwarte peper: 0.25 g gerekend voor het basisrecept (0.125 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "onion",
+          "grams": 25,
+          "indices": [
+            25
+          ],
+          "assumption": "Rode ui: 50 g gerekend voor het basisrecept (0.5 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "tomato",
+          "grams": 70,
+          "indices": [
+            26
+          ],
+          "assumption": "Tomaten: 140 g gerekend voor het basisrecept (2 stuks); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "cucumber",
+          "grams": 87.5,
+          "indices": [
+            27
+          ],
+          "assumption": "Komkommer: 175 g gerekend voor het basisrecept (0.5 stuk); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "lettuce",
+          "grams": 40,
+          "indices": [
+            28
+          ],
+          "assumption": "IJsbergsla: 80 g gerekend voor het basisrecept (80 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "lemon",
+          "grams": 2.5,
+          "indices": [
+            29
+          ],
+          "assumption": "Citroensap: 5 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "paste",
+          "grams": 12.5,
+          "indices": [
+            31
+          ],
+          "assumption": "Tomatenpuree: 25 g gerekend voor het basisrecept (1 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "olive",
+          "grams": 4.5,
+          "indices": [
+            32
+          ],
+          "assumption": "Olijfolie: 9 g gerekend voor het basisrecept (2 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            34
+          ],
+          "assumption": "Gerookt paprikapoeder: 0.5 g gerekend voor het basisrecept (0.25 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            35
+          ],
+          "assumption": "Chilipoeder: 0.25 g gerekend voor het basisrecept (0.125 tl); zie algemene conversies en marinade-aanname."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            16
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            23
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            30
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            33
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        }
+      ],
+      "previous": {
+        "kcal": 1025,
+        "proteinG": 53,
+        "carbsG": 83,
+        "fatG": 53,
+        "fiberG": 10.1
+      },
+      "values": {
+        "kcal": 1050,
+        "proteinG": 53.7,
+        "carbsG": 78.2,
+        "fatG": 54.9,
+        "fiberG": 9.3
+      }
+    },
+    "kip-satesaus": {
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "Kipdijfilet",
+          "qty": 530,
+          "unit": "g"
+        },
+        {
+          "name": "Zonnebloemolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Ketjap manis",
+          "qty": 4,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Kerrie",
+          "qty": 1.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Komijnzaad",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Uienpoeder",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.3333333333333333,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilipoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Sojasaus",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Verse gember",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Jasmijnrijst (ongekookt)",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "name": "Paprika",
+          "qty": 270,
+          "unit": "g"
+        },
+        {
+          "name": "Courgette",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Gele ui",
+          "qty": 180,
+          "unit": "g"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 3,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Zonnebloemolie",
+          "qty": 2,
+          "unit": "el"
+        },
+        {
+          "name": "Sojasaus",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Sesamolie",
+          "qty": 0.5,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Satésaus (bereid)",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Water",
+          "qty": 3,
+          "unit": "el",
+          "optional": true
+        },
+        {
+          "name": "Sambal oelek",
+          "qty": 0.5,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Citroensap",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Gebakken uitjes",
+          "qty": 2,
+          "unit": "el",
+          "optional": true
+        },
+        {
+          "name": "Bosui",
+          "qty": 2,
+          "unit": "stuks",
+          "optional": true
+        },
+        {
+          "name": "Geroosterde ongezouten pinda's",
+          "qty": 15,
+          "unit": "g",
+          "optional": true
+        }
+      ],
+      "rows": [
+        {
+          "source": "chicken",
+          "grams": 132.5,
+          "indices": [
+            0
+          ],
+          "assumption": "Kipdijfilet: 530 g gerekend voor het basisrecept (530 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "sunflower",
+          "grams": 1.6875,
+          "indices": [
+            1
+          ],
+          "assumption": "Zonnebloemolie: 6.75 g gerekend voor het basisrecept (1 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "ketjap",
+          "grams": 2,
+          "indices": [
+            2
+          ],
+          "assumption": "Ketjap manis: 8 g gerekend voor het basisrecept (4 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.1875,
+          "indices": [
+            3
+          ],
+          "assumption": "Gerookt paprikapoeder: 0.75 g gerekend voor het basisrecept (0.75 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.375,
+          "indices": [
+            4
+          ],
+          "assumption": "Kerrie: 1.5 g gerekend voor het basisrecept (1.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.1875,
+          "indices": [
+            5
+          ],
+          "assumption": "Komijnzaad: 0.75 g gerekend voor het basisrecept (0.75 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.1875,
+          "indices": [
+            6
+          ],
+          "assumption": "Knoflookpoeder: 0.75 g gerekend voor het basisrecept (0.75 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.1875,
+          "indices": [
+            7
+          ],
+          "assumption": "Uienpoeder: 0.75 g gerekend voor het basisrecept (0.75 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            8
+          ],
+          "assumption": "Zwarte peper: 0.5 g gerekend voor het basisrecept (0.5 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.0625,
+          "indices": [
+            10
+          ],
+          "assumption": "Chilipoeder: 0.25 g gerekend voor het basisrecept (0.25 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "soy",
+          "grams": 0.5,
+          "indices": [
+            11
+          ],
+          "assumption": "Sojasaus: 2 g gerekend voor het basisrecept (1 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "ginger",
+          "grams": 1.25,
+          "indices": [
+            12
+          ],
+          "assumption": "Verse gember: 5 g gerekend voor het basisrecept (10 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "lemon",
+          "grams": 1.25,
+          "indices": [
+            13
+          ],
+          "assumption": "Citroensap: 5 g gerekend voor het basisrecept (2 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "jasmine",
+          "grams": 62.5,
+          "indices": [
+            14
+          ],
+          "assumption": "Jasmijnrijst (ongekookt): 250 g gerekend voor het basisrecept (250 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "pepper",
+          "grams": 67.5,
+          "indices": [
+            15
+          ],
+          "assumption": "Paprika: 270 g gerekend voor het basisrecept (270 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "courgette",
+          "grams": 75,
+          "indices": [
+            16
+          ],
+          "assumption": "Courgette: 300 g gerekend voor het basisrecept (300 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "onion",
+          "grams": 45,
+          "indices": [
+            17
+          ],
+          "assumption": "Gele ui: 180 g gerekend voor het basisrecept (180 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "garlic",
+          "grams": 1.5,
+          "indices": [
+            18
+          ],
+          "assumption": "Knoflook: 6 g gerekend voor het basisrecept (3 teentjes); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "sunflower",
+          "grams": 6.75,
+          "indices": [
+            19
+          ],
+          "assumption": "Zonnebloemolie: 27 g gerekend voor het basisrecept (2 el); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "soy",
+          "grams": 2,
+          "indices": [
+            20
+          ],
+          "assumption": "Sojasaus: 8 g gerekend voor het basisrecept (2 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "lemon",
+          "grams": 2.5,
+          "indices": [
+            21
+          ],
+          "assumption": "Citroensap: 10 g gerekend voor het basisrecept (2 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            22
+          ],
+          "assumption": "Zwarte peper: 0.5 g gerekend voor het basisrecept (0.25 tl); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "sate",
+          "grams": 75,
+          "indices": [
+            24
+          ],
+          "assumption": "Satésaus (bereid): 300 g gerekend voor het basisrecept (300 g); zie algemene conversies en marinade-aanname."
+        },
+        {
+          "source": "lemon",
+          "grams": 2.5,
+          "indices": [
+            27
+          ],
+          "assumption": "Citroensap: 10 g gerekend voor het basisrecept (2 tl); zie algemene conversies en marinade-aanname."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            9
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            23
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            25
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            26
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            28
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            29
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            30
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        }
+      ],
+      "previous": {
+        "kcal": 700,
+        "proteinG": 35,
+        "carbsG": 73,
+        "fatG": 30,
+        "fiberG": 5
+      },
+      "values": {
+        "kcal": 745,
+        "proteinG": 39.4,
+        "carbsG": 72,
+        "fatG": 31.9,
+        "fiberG": 5.6
+      }
+    }
+  }
+}
