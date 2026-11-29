@@ -1427,12 +1427,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 740,
-      "proteinG": 41,
-      "carbsG": 85,
-      "fatG": 27,
-      "fiberG": 9.3,
-      "estimated": true
+      "kcal": 745,
+      "proteinG": 42,
+      "carbsG": 80,
+      "fatG": 26.7,
+      "fiberG": 7.9,
+      "estimated": true,
+      "portionLabel": "1/4 van het basisrecept (voor 1 persoon)",
+      "basis": "Herberekend met AH-aardappelgnocchi (154 kcal/100 g), rauwe AH-kipdijfilet en gemiddelde waarden van het Voedingscentrum. Per persoon 200 g gnocchi, 100 g kipdij, 31,25 g mozzarella, 12,5 g Parmezaanse kaas en een kwart van de groenten en olie. Alle bakolie meegerekend; optionele kookroom niet (circa 53 kcal extra per persoon bij 100 ml voor vier). Merk, stuksgewicht en olieopname kunnen afwijken."
     },
     "heat": "Gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -1762,8 +1764,8 @@
     "tips": "Bak de 1½ el tomatenpuree kort mee voor meer diepte en laat de verse tomaten 10–12 minuten zonder deksel inkoken: zo blijft de ovenschotel minder waterig. Laat de mozzarella goed uitlekken en dep droog. Kies bij voorkeur gnocchi die je volgens de verpakking kunt aanbakken; kookgnocchi kun je ook gebruiken mits goed uitgelekt. De kookroom blijft optioneel. Voeg alle verse basilicum pas na het bakken toe. Werk schoon met rauwe kip en controleer op 74 °C kerntemperatuur.",
     "image": "images/gnocchi.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -1779,6 +1781,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend met gecontroleerde referenties; portie en optionele kookroom verduidelijkt."
       }
     ],
     "recipeType": "maaltijd"

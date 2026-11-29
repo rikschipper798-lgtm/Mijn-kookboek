@@ -40,10 +40,11 @@ test('Detail toont alle vijf voedingswaarden en schaalt alleen het recepttotaal'
  const r=recipes.find(x=>x.id==='gnocchi');
  const base=show(r,4),scaled=show(r,6);
  for(const name of ['Energie','Eiwitten','Koolhydraten','Vetten','Vezels'])assert.match(base,new RegExp(name));
- assert.match(base,/740 kcal/);
- assert.match(base,/2\.960 kcal in totaal/);
- assert.match(scaled,/740 kcal/);
- assert.match(scaled,/4\.440 kcal in totaal/);
+ const kcal=r.nutrition.kcal;
+ assert.ok(base.includes(`${kcal} kcal`));
+ assert.ok(base.includes(`${(kcal*4).toLocaleString('nl-NL')} kcal in totaal`));
+ assert.ok(scaled.includes(`${kcal} kcal`));
+ assert.ok(scaled.includes(`${(kcal*6).toLocaleString('nl-NL')} kcal in totaal`));
 });
 
 test('Eigen voedingswaarden van een variant worden zichtbaar',()=>{
@@ -74,7 +75,10 @@ test('Receptspecifieke berekeningsbasis wordt getoond in plaats van generieke to
  assert.doesNotMatch(show(r,2),/nog niet afzonderlijk per ingrediënt gecontroleerd/);
 });
 test('Een bestaande schatting zonder berekeningsbasis is herkenbaar als nog niet gecontroleerd',()=>{
- assert.match(show(recipes.find(x=>x.id==='gnocchi'),4),/nog niet afzonderlijk per ingrediënt gecontroleerd/);
+ const r=recipes.find(x=>x.id==='gnocchi');
+ const {basis,...nutrition}=r.nutrition;
+ assert.match(show({...r,nutrition},4),/nog niet afzonderlijk per ingrediënt gecontroleerd/);
+ assert.doesNotMatch(show(r,4),/nog niet afzonderlijk per ingrediënt gecontroleerd/);
 });
 test('Afwijkende portiedefinities blijven identiek in receptdetail en dagboek',()=>{
  const N=require('../nutrition-entries.js');
