@@ -23,11 +23,15 @@ vastgelegd met respectievelijk `image: null` + `imageNote` en `nutrition: null` 
 `nutritionNote`. Zonder een niet-lege toelichting blijven ontbrekende gegevens
 een validatiefout. De app toont de voedingswaardentoelichting en biedt voor zo'n
 recept geen registratie met verzonnen calorieën aan. Dit is toegepast op het
-kerstmenu, waarvoor nog geen foto of voedingswaardenschatting beschikbaar is.
+kerstmenu, waarvoor nog geen voedingswaardenschatting beschikbaar is. Alle huidige recepten en varianten hebben inmiddels een afbeelding.
 
 Als automatisch kopiëren niet beschikbaar is, blijft de link zichtbaar en wordt
 hij geselecteerd om handmatig te kopiëren. **Kopieer recept** onder **Meer acties**
 blijft beschikbaar voor de volledige recepttekst.
+
+## Dagelijks gebruik
+
+Bij terugkeer uit een recept blijft de zoek- en filterselectie behouden en springt de receptenlijst binnen dezelfde sessie terug naar de eerder bekeken kaart. Ook de toetsenbordfocus keert terug naar die kaart. In het voedingsdagboek kun je recepten op naam en variant filteren. Kies expliciet een recept voordat je registreert; een lege zoekuitkomst kan nooit een andere maaltijd toevoegen. Directe receptlinks en de selectie na inloggen blijven werken. Er wordt geen extra persoonlijke informatie opgeslagen.
 
 ## Persoonlijke standaardgerechten
 

@@ -401,6 +401,7 @@ footer,footer a{color:#516153}
         <h3 id="recipeTitle">Uit mijn kookboek</h3>
         <p class="muted">Kies wat je daadwerkelijk hebt gegeten. De portiegrootte en geschatte voedingswaarden worden bij je registratie bewaard.</p>
         <form id="recipeForm">
+          <div class="field"><label for="recipeSearch">Zoek in recepten</label><input id="recipeSearch" type="search" autocomplete="off" placeholder="Bijv. kip, zalm of poesta" aria-describedby="recipeSearchStatus"><small id="recipeSearchStatus" class="muted" role="status" aria-live="polite">Recepten laden…</small></div>
           <div class="field"><label for="recipeSelect">Recept</label><select id="recipeSelect" required><option value="">Recepten laden…</option></select></div>
           <p id="recipePortion" class="help" aria-live="polite"></p>
           <div class="grid2">
@@ -813,7 +814,7 @@ footer,footer a{color:#516153}
   el('manualSection').hidden=!manual;
   el('mealRecipeChoice').setAttribute('aria-pressed',String(recipe));
   el('mealManualChoice').setAttribute('aria-pressed',String(manual));
-  if(open&&focus)el(recipe?'recipeSelect':'manualName').focus({preventScroll:true});
+  if(open&&focus)el(recipe?'recipeSearch':'manualName').focus({preventScroll:true});
  }
  el('addMealButton').onclick=()=>showMealEntry(el('mealEntryPanel').hidden?'recipe':null,true);
  el('closeMealEntry').onclick=()=>{showMealEntry(null);el('addMealButton').focus();};
@@ -938,8 +939,20 @@ footer,footer a{color:#516153}
   }
  });
  function uniqueId(){return Date.now()+'-'+Math.random().toString(36).slice(2,11);}
+ function selectedRecipeOption(){
+  const value=el('recipeSelect').value;
+  return typeof value==='string'&&/^\d+$/.test(value)?recipeOptions[Number(value)]:undefined;
+ }
+ function renderRecipeChoices(selected=el('recipeSelect').value){
+  const matches=Diary.filterRecipeOptions(recipeOptions,el('recipeSearch').value);
+  el('recipeSelect').innerHTML='<option value="">'+(matches.length?'Kies een recept':'Geen recepten gevonden')+'</option>'+matches.map(({option,index})=>'<option value="'+index+'">'+esc(option.title)+'</option>').join('');
+  el('recipeSelect').value=matches.some(({index})=>String(index)===String(selected)&&String(selected)!=='')?String(selected):'';
+  el('recipeSearchStatus').textContent=matches.length+' van '+recipeOptions.length+' recepten'+(matches.length?'':' — probeer een andere zoekterm.');
+  updatePreview();
+ }
  function updatePreview(){
-  const option=recipeOptions[Number(el('recipeSelect').value)];
+  const option=selectedRecipeOption();
+  el('addRecipe').disabled=!option;
   const qty=Number(el('recipeQty').value);
   el('recipePreview').textContent=option&&qty>=0.25&&qty<=20?fmt(option.nutrition.kcal*qty)+' kcal voor '+fmt(qty,2)+' portie(s)':'Kies een recept en aantal porties.';
   el('recipePortion').textContent=option?'1 portie = '+option.portionLabel+'.':'';
@@ -962,8 +975,8 @@ footer,footer a{color:#516153}
       !Number.isFinite(choice.expiresAt)||choice.expiresAt<Date.now())return;
    const index=recipeOptions.findIndex(r=>r.id===choice.recept&&r.variant===choice.variant);
    if(index<0)return;
-   el('recipeSelect').value=String(index);
-   updatePreview();
+   el('recipeSearch').value='';
+   renderRecipeChoices(String(index));
    showMealEntry('recipe');
    status('Je geselecteerde recept staat klaar om te registreren.');
   }catch(error){
@@ -977,24 +990,29 @@ footer,footer a{color:#516153}
    const recipes=await response.json();
    if(!Array.isArray(recipes))throw Error('Ongeldige receptenlijst.');
    recipeOptions=Diary.buildRecipeOptions(recipes);
-   el('recipeSelect').innerHTML=recipeOptions.map((r,i)=>'<option value="'+i+'">'+esc(r.title)+'</option>').join('');
-   if(!recipeOptions.length){el('recipeSelect').innerHTML='<option value="">Geen recepten gevonden</option>';return;}
    const params=new URLSearchParams(location.search);
    const selected=recipeOptions.findIndex(r=>r.id===params.get('recept')&&r.variant===(params.get('variant')||'klassiek'));
-   el('recipeSelect').value=String(selected>=0?selected:0);
-   updatePreview();
+   if(selected>=0)el('recipeSearch').value='';
+   renderRecipeChoices(selected>=0?String(selected):'');
    if(selected>=0){el('recipeSelect').focus({preventScroll:true});}
    restoreLoginRecipe();
   }catch(error){
+   recipeOptions=[];
    el('recipeSelect').innerHTML='<option value="">Recepten laden niet gelukt</option>';
+   el('recipeSelect').value='';el('recipeSearchStatus').textContent='Recepten niet beschikbaar.';updatePreview();
    status('Recepten konden niet worden geladen. Je kunt wel handmatig maaltijden toevoegen.',true);
   }
  }
+ el('addRecipe').disabled=true;
+ el('recipeSearch').addEventListener('input',()=>renderRecipeChoices());
+ el('recipeSearch').addEventListener('keydown',event=>{
+  if(event.key==='Enter'){event.preventDefault();el('recipeSelect').focus();}
+ });
  el('recipeSelect').addEventListener('change',updatePreview);
  el('recipeQty').addEventListener('input',updatePreview);
  el('recipeForm').addEventListener('submit',event=>{
   event.preventDefault();
-  const option=recipeOptions[Number(el('recipeSelect').value)],qty=Number(el('recipeQty').value);
+  const option=selectedRecipeOption(),qty=Number(el('recipeQty').value);
   if(!option||!Number.isFinite(qty)||qty<0.25||qty>20){status('Kies een geldig recept en aantal porties.',true);return;}
   try{addEntry(Nutrition.fromRecipe(option,qty,uniqueId()));}
   catch(error){status(error.message,true);}
