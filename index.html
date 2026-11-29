@@ -907,6 +907,7 @@ footer{color:#526454}
 <script src="./pantry.js"></script>
 <script src="./recipe-scaling.js?v=2026-11-11-porties-v1"></script>
 <script src="./nutrition-entries.js"></script>
+<script src="./recipe-search.js"></script>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
@@ -1350,32 +1351,15 @@ function toggleFav(id){
   if(button)button.focus({preventScroll:true});
  }else if(focusDetail&&el('favorite'))el('favorite').focus({preventScroll:true});
 }
-function normalizeSearch(text){
- return String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('nl-NL').replace(/[-_/]+/g,' ').replace(/\s+/g,' ').trim();
-}
-function searchable(r){
- const parts=[title(r),description(r),r.category,r.cuisine,r.kind,r.heat,r.defaultVariantLabel||'',recipeTypeLabel(r),r.recipeType||'',...(r.tags||[]),...allIngredients(r).map(i=>i.name)];
- for(const variant of r.variants||[]){
-  parts.push(variant.label,description(variant),variant.cuisine,variant.kind,...(variant.tags||[]),...allIngredients(variant).map(i=>i.name));
- }
- return normalizeSearch(parts.filter(Boolean).join(' '));
-}
-function searchScore(r,terms){
- if(!terms.length)return 0;
- const titleText=normalizeSearch(title(r)),tags=normalizeSearch((r.tags||[]).join(' '));
- const ingredientsText=normalizeSearch(allIngredients(r).map(i=>i.name).join(' '));
- const cuisine=normalizeSearch([r.category,r.cuisine].join(' '));
- return terms.reduce((score,term)=>score+
-  (titleText.includes(term)?12:0)+(tags.includes(term)?8:0)+
-  (ingredientsText.includes(term)?6:0)+(cuisine.includes(term)?3:0),0);
+function browseFilters(){
+ return {search:el('search').value,category:el('category').value,time:el('timeFilter').value,sort:el('sortRecipes').value,
+  favoriteOnly,cookedOnly,recipeTypeFilter,favorites};
 }
 function activeFilters(){
- const search=normalizeSearch(el('search').value);
- return Boolean(search||el('category').value||el('timeFilter').value||favoriteOnly||cookedOnly||recipeTypeFilter||el('sortRecipes').value!=='recommended');
+ return window.CookbookSearch.hasActiveFilters(browseFilters());
 }
 function renderCards(){
- const terms=normalizeSearch(el('search').value).split(' ').filter(Boolean);
- const category=el('category').value,time=el('timeFilter').value,sort=el('sortRecipes').value;
+ const filters=browseFilters(),time=filters.time;
  const counts=recipes.reduce((total,recipe)=>(total[recipe.recipeType]=(total[recipe.recipeType]||0)+1,total),{});
  document.querySelectorAll('[data-recipe-type]').forEach(button=>
   button.setAttribute('aria-pressed',String(button.dataset.recipeType===recipeTypeFilter)));
@@ -1383,29 +1367,9 @@ function renderCards(){
   const role=node.dataset.recipeTypeCount;
   node.textContent=role==='all'?recipes.length:counts[role]||0;
  });
- const records=recipes.map((recipe,index)=>({recipe,index,minutes:timeInfo(recipe).total}));
- const matched=records.filter(({recipe,minutes})=>{
-  if(category&&recipe.category!==category)return false;
-  if(recipeTypeFilter&&recipe.recipeType!==recipeTypeFilter)return false;
-  if(favoriteOnly&&!favorites.has(recipe.id))return false;
-   if(cookedOnly&&!personalLastCooked(recipe))return false;
-  if(time==='long'&&minutes<=60)return false;
-  if(time!==''&&time!=='long'&&minutes>Number(time))return false;
-  if(terms.length&&!terms.every(term=>searchable(recipe).includes(term)))return false;
-  return true;
- });
- const byName=(a,b)=>title(a.recipe).localeCompare(title(b.recipe),'nl');
- matched.sort((a,b)=>{
-  if(sort==='newest')return String(b.recipe.date||'').localeCompare(String(a.recipe.date||''))||a.index-b.index;
-   if(sort==='recently-updated')return String(latestRevisionDate(b.recipe)).localeCompare(String(latestRevisionDate(a.recipe)))||a.index-b.index;
-  if(sort==='last-cooked')return personalLastCooked(b.recipe).localeCompare(personalLastCooked(a.recipe))||byName(a,b);
-   if(sort==='my-rating')return personalCardRating(b.recipe)-personalCardRating(a.recipe)||byName(a,b);
-   if(sort==='fastest')return a.minutes-b.minutes||byName(a,b);
-  if(sort==='alphabetical')return byName(a,b)||a.index-b.index;
-  if(terms.length)return searchScore(b.recipe,terms)-searchScore(a.recipe,terms)||a.index-b.index;
-  return a.index-b.index;
- });
- const shown=matched.map(x=>x.recipe);
+ const shown=window.CookbookSearch.create({
+  title,description,allIngredients,recipeTypeLabel,minutesFor:r=>timeInfo(r).total,latestRevisionDate,personalLastCooked,personalCardRating
+ }).select(recipes,filters);
  el('count').textContent=shown.length+' van '+recipes.length+' recepten'+(activeFilters()?' gevonden':'');
  el('resetFilters').hidden=!activeFilters();
  el('quick').setAttribute('aria-pressed',time==='40');

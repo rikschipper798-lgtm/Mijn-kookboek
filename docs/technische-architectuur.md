@@ -51,3 +51,14 @@ geen volledige databasehersteltest en geen omzeiling van branchbeveiliging.
 Test desktop en mobiel, offline routes, accountwissels en delen bij iedere
 wijziging. De architectuuraudit is geen onafhankelijke beveiligingsaudit of
 gemeten prestatiebenchmark.
+
+## Eerste module-extractie: receptzoeker
+
+`recipe-search.js` bevat zoeknormalisatie, doorzoekbare receptvelden (inclusief
+varianten en ingrediënten), filters, zoekscore en sortering. De module heeft
+geen DOM- of opslagafhankelijkheden. `index.html` levert alleen de huidige
+filterwaarden, bestaande recepthelpers en persoonlijke statusaccessors en
+rendert de geselecteerde recepten. De module is expliciet gepubliceerd en
+opgenomen in de offline cache; bestaande tests gebruiken dezelfde module.
+De zoekrangschikking en bediening blijven gelijk. Volgende mogelijke extractie:
+boodschappenlijst, te beginnen met pure eenheidsconversie en aggregatie.
