@@ -782,6 +782,12 @@ body.cook-active{overflow:hidden}
 .cook-timer-note{color:#526653}
 .basket-heading-count{color:#516653}
 footer{color:#526454}
+#composer fieldset{border:0;padding:0;margin:1.25rem 0}
+#composer legend,#composer label[for]{font-weight:700}
+#composeServings{display:block;width:6em;margin:.4rem 0;padding:.65rem}
+#composer fieldset label{display:flex;gap:.65rem;align-items:center;min-height:44px}
+#composer fieldset small{display:block;color:#506653}
+#composer .btn:disabled{opacity:.55}
 </style>
 <link rel="stylesheet" href="./account.css">
 </head>
@@ -812,6 +818,7 @@ footer{color:#526454}
   <input id="search" class="search" type="search" placeholder="Bijv. kip rijst, courgette of satésaus" autocomplete="off" aria-describedby="searchHint">
   <p class="browse-hint" id="searchHint">Zoek ook op keuken of trefwoord. Gebruik meerdere woorden om gerichter te zoeken.</p>
  </div>
+ <a class="btn" href="#samenstellen">Stel je maaltijd samen</a>
  <div class="browse-suggestions"><span>Probeer eens</span><button type="button" data-search-term="kip">Kip</button><button type="button" data-search-term="rijst">Rijst</button><button type="button" data-search-term="wraps">Wraps</button><button type="button" data-search-term="stoofgerecht">Stoofgerecht</button></div>
  <div class="recipe-type-switcher" role="group" aria-label="Soort recept">
    <button type="button" class="recipe-type-option" data-recipe-type="" aria-pressed="true">Alle recepten <span data-recipe-type-count="all">0</span></button>
@@ -832,6 +839,17 @@ footer{color:#526454}
 </div>
 <div class="result-summary"><p class="count" id="count" role="status" aria-live="polite">Recepten laden…</p><button type="button" id="resetFilters" class="reset-filters" hidden>Wis filters</button></div>
 <div id="cards" class="cards"></div>
+</section>
+<section id="composer" class="details" hidden>
+ <a class="back" href="#overview">← Alle recepten</a>
+ <h2>Stel je maaltijd samen</h2>
+ <form id="composeForm">
+  <label for="composeServings">Aantal personen</label>
+  <input id="composeServings" type="number" min="1" max="1000" value="2" required>
+  <div id="composeChoices"></div>
+  <button class="btn" id="composeSubmit" disabled>Bekijk maaltijd</button>
+ </form>
+ <div id="composeSaved"></div>
 </section>
 <article id="detail" class="details" hidden></article>
 <section id="basket" class="details" hidden></section>
@@ -908,6 +926,7 @@ footer{color:#526454}
 <script src="./recipe-scaling.js?v=2026-11-11-porties-v1"></script>
 <script src="./nutrition-entries.js"></script>
 <script src="./recipe-search.js"></script>
+<script src="./meal-composer.js"></script>
 <script src="./recipe-basket.js"></script>
 <script src="./recipe-cook-mode.js"></script>
 <script>
@@ -1345,7 +1364,33 @@ function setRecipeTypeFilter(value){
  recipeTypeFilter=value;
  renderCards();
 }
-function findRecipe(id){return recipes.find(r=>r.id===id||(r.aliases||[]).includes(id))}
+function findRecipe(id){
+ return recipes.find(r=>r.id===id||(r.aliases||[]).includes(id))||window.CookbookMeals?.resolve(id,recipes);
+}
+function savedMeals(){
+ return [...favorites].filter(id=>id.startsWith('combi-')).map(findRecipe).filter(Boolean);
+}
+function renderComposer(){
+ el('overview').hidden=true;el('detail').hidden=true;el('basket').hidden=true;el('composer').hidden=false;
+ document.title='Stel je maaltijd samen | Mijn Kookboek';
+ const form=el('composeForm'),parts=window.CookbookMeals.parts;
+ const selected=()=>Array.from(form.querySelectorAll('[data-part]:checked'),input=>input.value);
+ const previous=selected();
+ el('composeChoices').innerHTML=[['main','Vlees of vis'],['veg','Groente'],['side','Aardappelen, rijst of pasta']].map(([type,label])=>{
+  const choices=parts.filter(part=>part.type===type&&recipes.some(recipe=>recipe.id===part.source));
+  const main=type==='main',control=main?'type="radio" name="composeMain"':'type="checkbox"';
+  const skip=main?'<label><input type="radio" name="composeMain"'+(choices.some(part=>previous.includes(part.key))?'':' checked')+'>Geen vlees of vis</label>':'';
+  return '<fieldset><legend>'+label+'</legend>'+skip+choices.map(part=>'<label><input '+control+' data-part="'+type+'" value="'+part.key+'"'+(previous.includes(part.key)?' checked':'')+'><span>'+safe(part.label)+'<small>'+safe(part.info)+'</small></span></label>').join('')+'</fieldset>';
+ }).join('');
+ form.onchange=()=>{el('composeSubmit').disabled=!selected().length;};
+ el('composeSubmit').disabled=!selected().length;
+ form.onsubmit=event=>{
+  event.preventDefault();
+  if(selected().length)location.hash='#recept/'+window.CookbookMeals.combinationId(selected())+'?porties='+el('composeServings').value;
+ };
+ const saved=savedMeals();
+ el('composeSaved').innerHTML=saved.length?'<h3>Bewaarde combinaties</h3><ul>'+saved.map(r=>'<li><a href="#recept/'+r.id+'">'+safe(r.title)+'</a></li>').join('')+'</ul>':'';
+}
 function basketCount(){el('basketCount').textContent=Object.keys(basket).length}
 function toggleFav(id){
  const focusCard=document.activeElement?.dataset?.fav===id;
@@ -1367,17 +1412,18 @@ function activeFilters(){
 }
 function renderCards(){
  const filters=browseFilters(),time=filters.time;
- const counts=recipes.reduce((total,recipe)=>(total[recipe.recipeType]=(total[recipe.recipeType]||0)+1,total),{});
+ const collection=recipes.concat(savedMeals());
+ const counts=collection.reduce((total,recipe)=>(total[recipe.recipeType]=(total[recipe.recipeType]||0)+1,total),{});
  document.querySelectorAll('[data-recipe-type]').forEach(button=>
   button.setAttribute('aria-pressed',String(button.dataset.recipeType===recipeTypeFilter)));
  document.querySelectorAll('[data-recipe-type-count]').forEach(node=>{
   const role=node.dataset.recipeTypeCount;
-  node.textContent=role==='all'?recipes.length:counts[role]||0;
+  node.textContent=role==='all'?collection.length:counts[role]||0;
  });
  const shown=window.CookbookSearch.create({
-  title,description,allIngredients,recipeTypeLabel,minutesFor:r=>timeInfo(r).total,latestRevisionDate,personalLastCooked,personalCardRating
- }).select(recipes,filters);
- el('count').textContent=shown.length+' van '+recipes.length+' recepten'+(activeFilters()?' gevonden':'');
+  title,description,allIngredients,recipeTypeLabel,minutesFor:r=>r.composed?Infinity:timeInfo(r).total,latestRevisionDate,personalLastCooked,personalCardRating
+ }).select(collection,filters);
+ el('count').textContent=shown.length+' van '+collection.length+' recepten'+(activeFilters()?' gevonden':'');
  el('resetFilters').hidden=!activeFilters();
  el('quick').setAttribute('aria-pressed',time==='40');
  el('favorites').setAttribute('aria-pressed',favoriteOnly);
@@ -1387,7 +1433,7 @@ function renderCards(){
   (r.image?'<div class="card-art with-photo"><img loading="lazy" decoding="async" src="'+safe(r.image)+'" alt="'+safe(title(r))+'">'+imageLabel(r)+'</div>':'<div class="card-art" aria-hidden="true">'+emoji(r)+'</div>')+
   '<div class="card-body"><div class="eyebrow">'+safe(r.category||'Recept')+' · '+safe(recipeTypeLabel(r))+'</div><h2>'+safe(title(r))+'</h2>'+
   '<p>'+safe(description(r))+'</p><div class="meta"><span class="tag">'+safe(portionsLabel(r,portions(r)))+'</span>'+
-  '<span class="tag">'+(timeInfo(r).estimated?'ca. ':'')+niceTime(timeInfo(r).total)+'</span>'+
+  (r.composed?'':'<span class="tag">'+(timeInfo(r).estimated?'ca. ':'')+niceTime(timeInfo(r).total)+'</span>')+
   (r.nutrition?'<span class="tag">ca. '+safe(r.nutrition.kcal)+' kcal / portie</span>':'')+
   (r.cuisine?'<span class="tag card-cuisine">'+safe(r.cuisine)+'</span>':'')+
    (hasRecordedChanges(r)?'<span class="tag">Bijgewerkt '+safe(revisionDateLabel(latestRevisionDate(r)))+'</span>':'')+'</div>'+personalCardSummary(r)+
@@ -1499,7 +1545,7 @@ function clearPantryBasketOverride(id){
  save(STORAGE.basketChecked,basketChecked);
 }
 function basketEngine(){
- return window.CookbookBasket.create({aliases:window.CookbookPantry.aliases,recipes,basket,checked,
+ return window.CookbookBasket.create({aliases:window.CookbookPantry.aliases,recipes,basket,checked,findRecipe,
   allIngredients,viewFor,portions,listKey,scaledIngredientQty,fmtQty,amount,title,number});
 }
 function componentRecipe(item){return basketEngine().componentRecipe(item)}
@@ -1528,7 +1574,7 @@ function renderBasket(){
  el('overview').hidden=true;el('detail').hidden=true;el('basket').hidden=false;
  document.title='Mijn Kookboek | Boodschappenlijst';
  const selected=Object.entries(basket).map(([key,entry])=>{
-  const recipe=recipes.find(r=>r.id===entry.id);
+  const recipe=findRecipe(entry.id);
   if(!recipe)return '';
   const view=viewFor(recipe,entry.variantId),hasOptional=hasOptionalIngredients(view,entry);
   const optional=hasOptional?'<label class="basket-optional"><input type="checkbox" data-optional="'+safe(key)+'"'+(entry.includeOptional!==false?' checked':'')+'> Optionele ingrediënten meenemen</label>':'';
@@ -2239,21 +2285,21 @@ function renderDetail(){
  '<p id="recipeShareStatus" class="recipe-share-status" role="status" aria-live="polite"></p></section></div>'+
  '<div class="recipe-minor-actions" aria-label="Overige receptacties">'+
  '<button type="button" class="recipe-inline-action" id="goBasket">Bekijk boodschappenlijst</button>'+
- '<button type="button" class="recipe-inline-action" id="favorite">'+(favorites.has(r.id)?'♥ Favoriet':'♡ Bewaar favoriet')+'</button>'+
+ '<button type="button" class="recipe-inline-action" id="favorite">'+(favorites.has(r.id)?'♥ Favoriet':(r.composed?'♡ Bewaar combinatie':'♡ Bewaar favoriet'))+'</button>'+
  (view.nutrition?'<a class="recipe-inline-action" href="./voeding.html?recept='+encodeURIComponent(r.id)+'&variant='+encodeURIComponent(variantId)+'">Registreer maaltijd</a>':'')+
  '<details class="recipe-more-actions"><summary>Meer acties</summary><div class="recipe-secondary-actions">'+
  '<button type="button" class="btn alt" id="copy">Kopieer recept</button>'+
  '<button type="button" class="btn alt" id="print">Print</button>'+
  '</div></details></div>';
- const extraDetails='<details class="recipe-extra-details">'+
+ const extraDetails=r.composed?'':'<details class="recipe-extra-details">'+
  '<summary><span><strong>Voedingswaarden en extra informatie</strong><small>Tijdsverdeling en receptgeschiedenis</small></span></summary>'+
  '<div class="recipe-extra-body">'+timeBreakdown(view)+nutritionPanel(view,current)+
  '<div class="recipe-extra-revisions"><div class="meta">'+recipeRevisionMeta(view)+'</div>'+revisionHistory(view)+'</div></div></details>';
- el('detail').innerHTML='<button class="back" id="back">← Alle recepten</button>'+
+ el('detail').innerHTML='<button class="back" id="back">'+(r.composed?'← Maaltijd samenstellen':'← Alle recepten')+'</button>'+
  '<section class="recipe-intro" aria-label="Recept in het kort"><div class="recipe-intro-main">'+
  '<div class="eyebrow">'+safe(view.category||'Recept')+' · '+safe(recipeTypeLabel(view))+'</div>'+
  '<h2>'+safe(title(view))+'</h2><p class="description">'+safe(description(view))+'</p>'+
- '<div class="meta recipe-key-facts"><span class="tag">'+safe(portionsLabel(view,current))+'</span>'+timeBadges(view)+
+ '<div class="meta recipe-key-facts"><span class="tag">'+safe(portionsLabel(view,current))+'</span>'+(r.composed?'':timeBadges(view))+
  (view.difficulty?'<span class="tag">'+safe(view.difficulty)+'</span>':'')+
  (view.heat?'<span class="tag">'+safe(view.heat)+'</span>':'')+
  (view.kind?'<span class="tag">'+safe(view.kind)+'</span>':'')+'</div>'+
@@ -2271,7 +2317,7 @@ function renderDetail(){
  extraDetails+
  '<section class="experience-overview" id="experienceOverview" aria-label="Mijn kookervaring">'+personalDetailSummary(key)+'</section>'+
  notesPanel(key);
- el('back').onclick=()=>location.hash='';
+ el('back').onclick=()=>location.hash=r.composed?'#samenstellen':'';
  el('favorite').onclick=()=>toggleFav(r.id);
  el('startCooking').onclick=()=>openCookMode(r,view,variantId,current);
   updateExperienceOverview(key);
@@ -2326,15 +2372,18 @@ function renderDetail(){
 function route(){
  closeCookMode(false);
  const onBasket=location.hash==='#boodschappenlijst';
- const page=onBasket?'basket':location.hash.startsWith('#recept/')?'detail':'overview';
+ const composing=location.hash==='#samenstellen';
+ el('composer').hidden=!composing;
+ const page=composing?'composer':onBasket?'basket':location.hash.startsWith('#recept/')?'detail':'overview';
  const returning=page==='overview'&&previousPage!==null&&previousPage!=='overview';
  if(previousPage==='overview'&&page!=='overview'&&!browseReturnId)rememberBrowsePosition();
  previousPage=page;
  el('recipesNav').removeAttribute('aria-current');
  el('shoppingNav').removeAttribute('aria-current');
  el(onBasket?'shoppingNav':'recipesNav').setAttribute('aria-current','page');
- document.querySelector('.top').classList.toggle('is-subpage',location.hash.startsWith('#recept/')||location.hash==='#boodschappenlijst');
- if(location.hash==='#boodschappenlijst')renderBasket();
+ document.querySelector('.top').classList.toggle('is-subpage',composing||location.hash.startsWith('#recept/')||location.hash==='#boodschappenlijst');
+ if(location.hash==='#samenstellen')renderComposer();
+ else if(location.hash==='#boodschappenlijst')renderBasket();
  else if(location.hash.startsWith('#recept/'))renderDetail();
  else{el('detail').hidden=true;el('basket').hidden=true;el('detail').dataset.recipeId='';el('detail').dataset.routeId='';el('overview').hidden=false;document.title='Mijn Kookboek';renderCards()}
  if(returning){
@@ -2608,7 +2657,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){
 window.addEventListener('hashchange',()=>{
  const returned=route();
  if(returned){returned.focus({preventScroll:true});return;}
- const target=location.hash==='#boodschappenlijst'?
+ const target=location.hash==='#samenstellen'?el('composer').querySelector('h2'):location.hash==='#boodschappenlijst'?
   el('basket').querySelector('.basket-page-heading h2'):
   location.hash.startsWith('#recept/')?
    el('detail').querySelector('.recipe-intro-main h2'):
@@ -2640,7 +2689,8 @@ function refreshCategoryOptions(data){
  select.value=categories.includes(current)?current:'';
 }
 function renderCurrentRecipes(){
- if(location.hash==='#boodschappenlijst')renderBasket();
+ if(location.hash==='#samenstellen')renderComposer();
+ else if(location.hash==='#boodschappenlijst')renderBasket();
  else if(location.hash.startsWith('#recept/'))renderDetail();
  else renderCards();
  // route() zou de pagina naar boven scrollen; bij synchronisatie doen we dat niet.
