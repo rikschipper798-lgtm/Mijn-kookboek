@@ -160,7 +160,7 @@ De pagina is een offline basisbestand van de PWA.
 
 ## Voedingswaarden per recept
 
-Alle recepten en hun varianten hebben een eigen `nutrition`-object in `recepten.json`.
+Recepten en varianten hebben een eigen `nutrition`-object in `recepten.json`, of expliciet `null` met een `nutritionNote` wanneer betrouwbare invoergegevens ontbreken.
 De website toont de voedingswaarden bij het gerecht en een compact kcal-label in het overzicht.
 
 ```json
@@ -196,6 +196,8 @@ laboratoriumbepaald of geverifieerd aan de hand van merkverpakkingen. Aannames:
   ook wanneer die niet in de getoonde macronutriënten is terug te vinden.
 - Voedingswaarden worden op een praktische precisie afgerond en zijn niet
   geschikt als gegarandeerde dieet-, allergenen- of medische voedingsinformatie.
+
+Leg waar mogelijk de concrete voedingsportie vast in `nutrition.portionLabel` en de rekenaannames in `nutrition.basis`. Een bestaande schatting zonder specifieke rekenbasis is nog niet onafhankelijk per ingrediënt gecontroleerd; de website vermeldt dit. Zie [voedingswaardenaudit](docs/voedingswaarden-audit.md) voor de eerste controleberekeningen en de werkwijze.
 
 **Bij een nieuw of gewijzigd recept:** actualiseer ook `nutrition` (en waar
 nodig de variant). Leg de inhoudelijke wijziging vast via de bestaande
