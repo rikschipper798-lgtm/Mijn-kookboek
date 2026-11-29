@@ -1,7 +1,7 @@
 'use strict';
 // Bestandsversie: verhoog deze waarde bij wijzigingen aan offline infrastructuur.
 // index.html en recepten.json worden online altijd opnieuw opgehaald.
-const CACHE_VERSION='2026-11-17-account-gegevens-v21';
+const CACHE_VERSION='2026-11-29-offline-navigatie-v22';
 const CORE_CACHE='mijn-kookboek-pwa-core-'+CACHE_VERSION;
 const IMAGE_CACHE='mijn-kookboek-pwa-images-'+CACHE_VERSION;
 const CACHE_PREFIX='mijn-kookboek-pwa-';
@@ -165,7 +165,11 @@ self.addEventListener('fetch',event=>{
  if(url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;
  const pathname=url.pathname.slice(ROOT.pathname.length);
  if(request.mode==='navigate'||pathname===''||pathname==='index.html'){
-  event.respondWith(networkFirst(request,CORE_CACHE,new URL(pathname==='voeding.html'?'voeding.html':'index.html',ROOT)));
+  // A query string may change the route, but not the underlying cached page.
+  // Unknown pages must not silently display the cookbook while offline.
+  const page=pathname===''?'index.html':pathname;
+  const fallback=page.endsWith('.html')&&CORE_ASSETS.includes(page)?new URL(page,ROOT):null;
+  event.respondWith(networkFirst(request,CORE_CACHE,fallback));
  }else if(pathname==='recepten.json'){
   event.respondWith(networkFirst(request,CORE_CACHE,null,response=>{
    // Zodra online een gewijzigde receptenlijst binnenkomt, worden ook nieuwe

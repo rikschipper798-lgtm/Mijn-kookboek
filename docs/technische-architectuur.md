@@ -1,0 +1,53 @@
+# Technische architectuur en onderhoudbaarheid
+
+## Uitgangssituatie (29 november 2026)
+
+De applicatie is een statische PWA met GitHub Pages, een JSON-receptencatalogus,
+lokale browseropslag en optionele Supabase-synchronisatie. Het publicatiepakket
+werkt met een expliciete allowlist. Een verplichte kwaliteitscontrole toetst
+regressies, recepten, revisies en elf browseronderdelen voordat publicatie kan
+plaatsvinden. Er is geen framework of bundler nodig om de app te gebruiken.
+
+De meting op main (commit 408af649) laat twee grote HTML-bestanden zien:
+index.html circa 2.999 regels, waarvan circa 2.085 inline JavaScript;
+voeding.html circa 1.382 regels, waarvan circa 800 inline JavaScript.
+De afzonderlijke modules voor porties, voeding, voorraad, accountdata en
+cloudclients zijn een goede basis, maar de pagina's combineren nog steeds
+presentatie, toestand, eventhandlers en bedrijfslogica. Verschillende bestaande
+regressietests lezen rechtstreeks de inline scripts of delen daarvan.
+
+## Prioriteiten en aanpak
+
+1. **Offline/publicatiecontract.** De serviceworker en de publicatie-allowlist
+   moeten overeenkomen; iedere lokale afhankelijkheid van een offline pagina
+   moet worden geleverd én offline bereikbaar zijn. Een query op een offline
+   pagina moet naar de eigen gecachte pagina terugvallen, niet naar de homepage.
+   Nieuwe automatische tests borgen dit en de gelijke SDK-versie in de vier
+   betrokken bestanden. De sleutelgenerator is geen verplichte offline pagina.
+2. **Modularisering in kleine stappen.** Eerst afgebakende pure functies voor
+   receptzoek/filterlogica of formattering extraheren; daarna eventueel
+   boodschappen, kookmodus en voedingsdagboek. Per stap de bestaande
+   testharnassen aanpassen en regressies draaien. Geen big-bang migratie.
+3. **Cloudcontract.** Er is al één gedeelde client per pagina. De twee
+   cloudmodules hebben daarnaast nog compatibiliteitsladers. De SDK-pins zijn
+   nu gelijk; ruim de duplicatie pas op nadat de losse testharnassen en
+   foutafhandeling aantoonbaar dezelfde werking ondersteunen. Geen wijziging
+   aan synchronisatiejournal, accountisolatie of databaseschema in deze stap.
+4. **Prestaties.** De afbeeldingenmap bevat circa 7,9 MB aan bestanden, inclusief
+   oudere assets. Niet alle bestanden worden door recepten gebruikt of vooraf
+   gecachet. Meet eerst daadwerkelijke netwerk-, cache- en laadtijden; verwijder
+   geen bestanden op basis van grootte alleen. De HTML-bestanden bevatten
+   samen circa 74 KB inline CSS; splits gedeelde stijlen alleen als dat
+   aantoonbaar nuttig is en de offline/visuele tests groen blijven.
+5. **Documentatie.** Leg het modulecontract en de testaanpak vast bij iedere
+   extractie. Actualiseer de kwaliteitscontroledocumentatie waar tellingen
+   achterlopen (elf browseronderdelen in de huidige matrix).
+
+## Acceptatiegrenzen
+
+Behoud publieke receptlinks, opslagkeys, gebruikersgegevens, recepten en
+databasecontracten. Geen frameworkmigratie, geen wijziging aan productiegegevens,
+geen volledige databasehersteltest en geen omzeiling van branchbeveiliging.
+Test desktop en mobiel, offline routes, accountwissels en delen bij iedere
+wijziging. De architectuuraudit is geen onafhankelijke beveiligingsaudit of
+gemeten prestatiebenchmark.
