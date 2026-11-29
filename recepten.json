@@ -1783,12 +1783,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 545,
-      "proteinG": 29,
-      "carbsG": 70,
-      "fatG": 16,
-      "fiberG": 4.9,
-      "estimated": true
+      "kcal": 570,
+      "proteinG": 29.4,
+      "carbsG": 69.5,
+      "fatG": 18.1,
+      "fiberG": 5.2,
+      "estimated": true,
+      "portionLabel": "¼ basisrecept, inclusief rijst en groenten",
+      "basis": "112,5 g rauwe kipdijfilet, 75 g droge rijst, groenten en 6,75 g olie per persoon. Volledige marinade meegerekend; optionele honing uitgesloten. Referenties Voedingscentrum en AH; stuksgewicht, merken, vetgehalte, kruiden en olieopname kunnen afwijken. Optionele ingrediënten uitgesloten."
     },
     "heat": "Gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -2168,8 +2170,8 @@
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
     "marinateTiming": "parallel",
     "timeNote": "De 10 minuten marineren vallen samen met het snijden van de groenten. Ze komen niet bovenop de totale bereidingstijd.",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -2185,6 +2187,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend en portie, bronwaarden en aannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -3690,12 +3697,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 1025,
-      "proteinG": 53,
-      "carbsG": 83,
-      "fatG": 53,
-      "fiberG": 10.1,
-      "estimated": true
+      "kcal": 1050,
+      "proteinG": 53.7,
+      "carbsG": 78.2,
+      "fatG": 54.9,
+      "fiberG": 9.3,
+      "estimated": true,
+      "portionLabel": "2 grote gevulde wraps met groenten en saus (½ basisrecept)",
+      "basis": "Twee wraps van 62 g (ook als proxy voor Libanees platbrood), 200 g rauwe kipdijfilet, alle groenten, volle Griekse yoghurt, mayonaise en coating per persoon. Extra friet uitgesloten. Referenties Voedingscentrum en AH; stuksgewicht, merken, vetgehalte, kruiden en olieopname kunnen afwijken. Optionele ingrediënten uitgesloten."
     },
     "heat": "Gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -4190,8 +4199,8 @@
     "marinateMinutes": 30,
     "marinateTiming": "included",
     "timeNote": "De 30 minuten marineren vallen binnen de 70 minuten totaaltijd. Maak de saus en snijd de groenten terwijl de kip in de koelkast marineert.",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -4207,6 +4216,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend en portie, bronwaarden en aannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -4225,12 +4239,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 750,
-      "proteinG": 39,
-      "carbsG": 96,
-      "fatG": 23,
-      "fiberG": 8.4,
-      "estimated": true
+      "kcal": 765,
+      "proteinG": 39.5,
+      "carbsG": 91.6,
+      "fatG": 25.1,
+      "fiberG": 7.6,
+      "estimated": true,
+      "portionLabel": "½ basisrecept, inclusief rijst en groenten",
+      "basis": "150 g rauwe kipdijfilet, 85 g droge rijst, groenten, sojasaus, ketjap en circa 10 g olie per persoon. Referenties Voedingscentrum en AH; stuksgewicht, merken, vetgehalte, kruiden en olieopname kunnen afwijken. Optionele ingrediënten uitgesloten."
     },
     "heat": "Gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -4586,7 +4602,7 @@
     "tips": "Bak de gekruide kip op voldoende hoog vuur en schep haar eerst uit de wok, zodat de groenten kunnen kleuren zonder te stoven. Verwijder de natste zaadlijsten van de tomaten en laat het vocht verdampen voordat de soja en ketjap erbij gaan. De 1 el tomatenpuree ondersteunt nu de ketjap-sojasaus in plaats van te overheersen. De oregano is bewust weggelaten voor een duidelijke, kruidige ketjapsmaak. Voeg 1 tl citroensap pas na het bakken toe voor frisheid. Proef vóór je zout toevoegt; sojasaus is al zout.",
     "image": "images/kiprijst.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor kruidige kip met rijst en groenten",
-    "version": 5,
+    "version": 6,
     "updatedAt": "2026-11-29",
     "changeLog": [
       {
@@ -4608,6 +4624,11 @@
         "version": 5,
         "date": "2026-11-29",
         "description": "Zout gekoppeld aan de proef- en bijstuurstap, zodat alle ingrediënten in de kookmodus zijn opgenomen."
+      },
+      {
+        "version": 6,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend en portie, bronwaarden en aannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -6534,12 +6555,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 790,
-      "proteinG": 43,
-      "carbsG": 86,
-      "fatG": 30,
-      "fiberG": 11.1,
-      "estimated": true
+      "kcal": 765,
+      "proteinG": 43.2,
+      "carbsG": 80,
+      "fatG": 27.6,
+      "fiberG": 10.6,
+      "estimated": true,
+      "portionLabel": "2 grote gevulde wraps (½ basisrecept)",
+      "basis": "Twee wraps van 62 g, 150 g rauwe kipdijfilet, groenten en circa 7 g olie per persoon. Referenties Voedingscentrum en AH; stuksgewicht, merken, vetgehalte, kruiden en olieopname kunnen afwijken. Optionele ingrediënten uitgesloten."
     },
     "heat": "Gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -6893,8 +6916,8 @@
     "tips": "Voor een evenwichtige smaak bevat de kip nu 1 tl gewoon paprikapoeder en ½ tl gerookt paprikapoeder; de overige kruiden blijven gelijk. Bak kip en courgette stevig aan en verwijder de natte zaadlijsten uit de tomaat, zodat de wrapvulling niet waterig wordt. Voeg de 25 ml water alleen toe als de saus te droog is. Houd de honing op ½ tl en voeg de 1 tl citroensap pas op het einde toe. Laat de saus voldoende inkoken en bak de gevouwen wraps circa 2 minuten per kant in een droge koekenpan.",
     "image": "images/kipwraps.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -6910,6 +6933,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend en portie, bronwaarden en aannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -7342,12 +7370,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 700,
-      "proteinG": 35,
-      "carbsG": 73,
-      "fatG": 30,
-      "fiberG": 5,
-      "estimated": true
+      "kcal": 745,
+      "proteinG": 39.4,
+      "carbsG": 72,
+      "fatG": 31.9,
+      "fiberG": 5.6,
+      "estimated": true,
+      "portionLabel": "¼ basisrecept, inclusief rijst, groenten en 75 g satésaus",
+      "basis": "132,5 g rauwe kipdijfilet, 62,5 g droge jasmijnrijst, groenten en 75 g bereide AH-satésaus per persoon. 50% marinade aangenomen na afdruipen; alle wokolie meegerekend. Referenties Voedingscentrum en AH; stuksgewicht, merken, vetgehalte, kruiden en olieopname kunnen afwijken. Optionele ingrediënten uitgesloten."
     },
     "heat": "Gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -7805,8 +7835,8 @@
     "optionalWaitMinMinutes": 20,
     "optionalWaitMaxMinutes": 50,
     "optionalWaitType": "marineren",
-    "version": 6,
-    "updatedAt": "2026-11-28",
+    "version": 7,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -7832,6 +7862,11 @@
         "version": 6,
         "date": "2026-11-28",
         "description": "Receptfoto vervangen door een AI-afbeelding die aansluit op de nieuwe bereiding met rijst, paprika, ui en courgette."
+      },
+      {
+        "version": 7,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend en portie, bronwaarden en aannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -7850,12 +7885,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 1110,
-      "proteinG": 62,
-      "carbsG": 93,
-      "fatG": 53,
-      "fiberG": 11.5,
-      "estimated": true
+      "kcal": 985,
+      "proteinG": 58.4,
+      "carbsG": 64.3,
+      "fatG": 52.7,
+      "fiberG": 8.4,
+      "estimated": true,
+      "portionLabel": "2 middelgrote gevulde wraps (½ basisrecept)",
+      "basis": "Twee wraps van 40 g, 187,5 g rauwe kipdijfilet, 40 g kaas, groenten en saus met volle Griekse yoghurt en mayonaise per persoon. Referenties Voedingscentrum en AH; stuksgewicht, merken, vetgehalte, kruiden en olieopname kunnen afwijken. Optionele ingrediënten uitgesloten."
     },
     "heat": "Gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -8213,8 +8250,8 @@
     "tips": "Gebaseerd op het eerdere Mexicaanse wraprecept van 8 augustus 2026, waarin voor twee personen 350–400 g kipdij, paprika, ui, mais, sla, tomaat, geraspte kaas en een saus van yoghurt en mayonaise werden gebruikt. In deze versie is 375 g kip gekozen, is het gerookte paprikapoeder teruggebracht van 1 naar ½ tl en het komijnzaad verhoogd naar ¾ tl voor een beter evenwicht. Gebruik 1 tl citroensap in de knoflooksaus in plaats van de eerder genoemde limoen. Laat mais uitlekken en voeg vochtige ingrediënten pas na krokant bakken toe. Als je geen Griekse yoghurt hebt, kun je crème fraîche gebruiken; gebruik geen gezoete vanillekwark.",
     "image": "images/mexicaanse-kipwraps.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor Mexicaanse kipwraps met mais en knoflooksaus",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -8230,6 +8267,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend en portie, bronwaarden en aannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
