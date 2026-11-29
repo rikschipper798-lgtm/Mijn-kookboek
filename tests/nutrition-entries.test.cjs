@@ -45,7 +45,7 @@ test('Een halve stokbroodportie gebruikt de huidige waarden en behoudt oudere sn
 test('Een halve portie bewaart eigen voedingswaarden, portiegrootte, ID en versies',()=>{
  const selected=option(recipe,recipe.variants[0]);
  const e=N.fromRecipe(selected,0.5,'new');
- assert.equal(e.nutrition.kcal,355);
+ assert.equal(e.nutrition.kcal,recipe.variants[0].nutrition.kcal/2);
  assert.equal(e.portion.quantity,0.5);
  assert.equal(e.portion.label,'2 poestabroodjes');
  assert.equal(e.recipe.id,recipe.id);
@@ -57,9 +57,9 @@ test('Latere receptwijzigingen en herhaald schalen veranderen de opgeslagen basi
  const selected=clone(option()),e=N.fromRecipe(selected,1,'stable');
  selected.nutrition.kcal=9999;selected.version++;
  const quarter=N.adjustedEntry(e,{quantity:0.25});
- assert.equal(quarter.nutrition.kcal,186.3);
+ assert.equal(quarter.nutrition.kcal,Math.round(recipe.nutrition.kcal*0.25*10)/10);
  const full=N.adjustedEntry(quarter,{quantity:1,nutrition:{kcal:0}});
- assert.equal(full.id,'stable');assert.equal(full.nutrition.kcal,745);
+ assert.equal(full.id,'stable');assert.equal(full.nutrition.kcal,recipe.nutrition.kcal);
  assert.deepEqual(full.recipe,e.recipe);assert.deepEqual(full.portion.nutrition,e.portion.nutrition);
 });
 test('Opschonen en JSON rondreis behouden de volledige receptregistratie',()=>{
@@ -160,5 +160,5 @@ test('Automatische maaltijd verplaatsen bevestigt zonder de oude werkdag opnieuw
 test('Recept aanpassen gebruikt de historische waarden en blokkeert directe wijziging daarvan',()=>{
  const e=N.fromRecipe(option(),0.5,'recipe'),a=app(diary([e]));a.open('recipe');
  assert.equal(a.el('editEntryKcal').readOnly,true);a.quantity(1);a.el('editEntryKcal').value='1';a.submit();
- assert.equal(a.saved.days[DATE][0].nutrition.kcal,745);assert.deepEqual(a.saved.days[DATE][0].recipe,e.recipe);
+ assert.equal(a.saved.days[DATE][0].nutrition.kcal,e.portion.nutrition.kcal);assert.deepEqual(a.saved.days[DATE][0].recipe,e.recipe);
 });

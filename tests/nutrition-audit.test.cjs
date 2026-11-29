@@ -2,7 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const catalog=require('../recepten.json');
-const audits=[require('../docs/voedingswaarden-ronde-2.json'),require('../docs/voedingswaarden-ronde-3.json'),require('../docs/voedingswaarden-pasta-bolognese.json'),require('../docs/voedingswaarden-gnocchi.json'),require('../docs/voedingswaarden-ronde-4c-5.json')];
+const audits=[require('../docs/voedingswaarden-ronde-2.json'),require('../docs/voedingswaarden-ronde-3.json'),require('../docs/voedingswaarden-pasta-bolognese.json'),require('../docs/voedingswaarden-gnocchi.json'),require('../docs/voedingswaarden-ronde-4c-5.json'),require('../docs/voedingswaarden-ronde-6-7.json')];
 const keys=['kcal','proteinG','carbsG','fatG','fiberG'];
 function recipeView(id){
  const [baseId,variantId]=id.split('::');const base=catalog.find(x=>x.id===baseId);
@@ -20,7 +20,7 @@ for(const audit of audits)for(const [id,entry] of Object.entries(audit.recipes))
   for(const row of entry.rows){
    const source=audit.sources[row.source];
    assert.ok(source&&source.grams>0&&row.grams>0&&row.assumption);
-   assert.match(source.url,/^https:\/\/www\.(?:voedingscentrum\.nl|ah\.nl|ah\.be|granditalia\.nl|rewe\.de)\//);
+   assert.match(source.url,/^https:\/\/www\.(?:voedingscentrum\.nl|ah\.nl|ah\.be|granditalia\.nl|rewe\.de|camparigroup\.info|tenutezanella\.it)\//);
    for(const k of keys)assert.ok(Number.isFinite(source.values[k])&&source.values[k]>=0);
   }
   for(const row of entry.excluded)assert.ok(row.reason);
@@ -62,4 +62,21 @@ for(const [id,entry] of Object.entries(audits[4].recipes))test('Dagboek halve po
 });
 test('Losse schnitzel en traybake hanteren dezelfde berekening voor kip en paneerlaag',()=>{
  const a=audits[4].recipes;assert.deepEqual(a.traybake.rows.filter(row=>row.indices[0]<15).map(({source,grams,indices})=>({source,grams,indices})),a['gekruide-kipschnitzel'].rows.map(({source,grams,indices})=>({source,grams,indices})));
+});
+
+for(const [id,entry] of Object.entries(audits[5].recipes))test('Dagboek halve portie laatste audit: '+id,()=>{
+ const r=recipeView(id),e=N.fromRecipe({id:r.id,variant:r.variantId||'klassiek',title:r.variantId?r.label:r.title,version:r.version,baseVersion:r.baseVersion||r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
+ assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.equal(e.recipe.baseVersion,r.baseVersion||r.version);assert.equal(e.recipe.variantId,r.variantId||'klassiek');assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
+ for(const row of entry.rows)assert.ok(['direct','eerdere-audit','afgeleid'].includes(audits[5].sources[row.source].status));
+});
+test('Alle bestaande voedingswaarden hebben een auditbasis en unieke rekenregistratie; kerstmenu blijft onbekend',()=>{
+ const audited=audits.flatMap(a=>Object.keys(a.recipes));assert.equal(new Set(audited).size,audited.length);
+ for(const base of catalog)for(const [id,r] of [[base.id,base],...(base.variants||[]).map(v=>[base.id+'::'+v.id,v])]){
+  if(r.nutrition===null){assert.ok(r.nutritionNote);continue;}
+  assert.ok(r.nutrition.basis,id);assert.ok(audited.includes(id)||id==='vlaamse-friet-kruidenzout-mayonaise',id);
+ }
+});
+test('Kruidenboter in gevuld stokbrood volgt de ongeronde componentberekening',()=>{
+ const old=audits[0],entry=old.recipes.kruidenboter,component=audits[5].sources.herbButter;
+ for(const k of keys)assert.equal(component.values[k],entry.rows.reduce((n,row)=>n+row.grams/old.sources[row.source].grams*old.sources[row.source].values[k],0)*entry.servings);
 });
