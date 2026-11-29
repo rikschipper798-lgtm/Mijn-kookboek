@@ -43,7 +43,7 @@ function app(initialNotes={}){
   elements.set(id,element);return element;
  }
  const location={hash:'',href:''},navigator={onLine:true};
- const window={CookbookData:require('../account-data.js'),CookbookNutrition:require('../nutrition-entries.js'),CookbookScaling:require('../recipe-scaling.js'),CookbookSearch:require('../recipe-search.js'),CookbookBasket:require('../recipe-basket.js'),
+ const window={CookbookData:require('../account-data.js'),CookbookNutrition:require('../nutrition-entries.js'),CookbookScaling:require('../recipe-scaling.js'),CookbookSearch:require('../recipe-search.js'),CookbookBasket:require('../recipe-basket.js'),CookbookMode:require('../recipe-cook-mode.js'),
   location,navigator,CookbookPantry,isSecureContext:false,
   matchMedia:()=>({matches:false}),addEventListener(){},
   confirm:()=>true,scrollTo(){},print(){}

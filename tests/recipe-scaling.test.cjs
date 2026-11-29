@@ -14,7 +14,7 @@ const source=slice('function scalingIngredients(', 'function isFixedPerServingAm
  slice('function recipeText(', 'async function copyText(')+
  slice('function cookSteps(', '/* Toon de keukentimer');
 const ui=new Function('window','fmtQty','portions','allIngredients','amount','title','portionsLabel','recipeVersion','revisionDateLabel',source+'\nreturn {scaledStepBody,cookSteps,recipeText};')(
- {CookbookScaling:scaling},scaling.formatQty,r=>r.servings,r=>r.ingredients,
+ {CookbookScaling:scaling,CookbookMode:require('../recipe-cook-mode.js')},scaling.formatQty,r=>r.servings,r=>r.ingredients,
  (i,m)=>i.qty===null?'naar smaak':scaling.formatQty(scaling.ingredientQty(i,m),i.unit)+' '+i.unit,
  r=>r.title,(r,n)=>n+' personen',r=>r.version,x=>x
 );

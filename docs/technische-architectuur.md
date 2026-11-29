@@ -74,3 +74,14 @@ opslag, handmatige voorraadoverschrijvingen en eventhandlers in eigen beheer.
 Bestaande product- en legacy-sleutels blijven identiek. De module heeft geen
 DOM-, opslag- of cloudafhankelijkheid en is opgenomen in de publicatie/offlineketen.
 Volgende extractie: kookmodus, beginnend met timer- en voortgangsberekeningen.
+
+## Derde module-extractie: kookmodus
+
+`recipe-cook-mode.js` bevat de vorming van schaalbare kookstappen, selectie van
+relevante ingrediënten, hervatten en vastleggen van de bestaande voortgangsstructuur,
+timersuggesties en de timerstatusovergangen (start, pauze, hervatten, verlopen).
+Tijd wordt expliciet meegegeven, zodat de timer onafhankelijk van de klok kan
+worden getest. De pagina beheert nog DOM, toetsenbordfocus, intervalplanning,
+geluid/trilling, scherm aanhouden en atomair opslaan van persoonlijke feedback.
+Geen wijziging aan bestaande opslagkeys of gebruikersdata. De module wordt
+gepubliceerd en offline gecachet; de volgende stap is het voedingsdagboek.
