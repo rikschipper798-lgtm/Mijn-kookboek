@@ -1,0 +1,49 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const B=require('../recipe-basket.js');
+const S=require('../recipe-scaling.js');
+const P=require('../pantry.js');
+const ing=(name,qty,unit,extra={})=>({name,qty,unit,...extra});
+const recipe=(id,ingredients,extra={})=>({id,title:id,servings:2,ingredients,...extra});
+const engine=(recipes,basket,checked={})=>B.create({aliases:P.aliases,recipes,basket,checked,
+ allIngredients:r=>r.ingredients||[],viewFor:(r,id)=>({...r,...r.variants?.find(v=>v.id===id)}),
+ portions:r=>r.servings||2,listKey:(id,v)=>id+':'+v,scaledIngredientQty:S.ingredientQty,
+ fmtQty:S.formatQty,amount:(i,m)=>S.formatQty(S.ingredientQty(i,m),i.unit)+' '+i.unit,title:r=>r.title,number:x=>Number(x)||0});
+const entry=(id,extra={})=>({id,servings:2,variantId:'default',...extra});
+const get=(rows,id)=>rows.find(r=>r.pantryId===id);
+test('Eenheden en koophoeveelheden: gram en kg, lepels, stuks, water en zout/peper',()=>{
+ const r=recipe('a',[ing('Rijst',500,'g'),ing('Rijst',.5,'kg'),ing('Olijfolie',2,'el'),ing('Olijfolie',1,'tl'),ing('Paprika',.5,'stuk'),ing('Water',1,'l'),ing('Zout en peper',null,'naar smaak')]);
+ const b=engine([r],{a:entry('a')});const rows=b.basketItems();
+ assert.equal(get(rows,'rijst').qty,1000);assert.equal(b.basketAmount(get(rows,'rijst')),'1 kg');
+ assert.equal(get(rows,'olijfolie').qty,35);assert.equal(b.basketAmount(get(rows,'olijfolie')),'1 fles');
+ assert.equal(b.basketAmount(get(rows,'paprika')),'1 stuk');assert.ok(!get(rows,'water'));
+ assert.ok(get(rows,'zout').text&&get(rows,'zwarte peper').text);
+});
+test('Porties, vaste hoeveelheden, afronden en optionele ingrediënten blijven behouden',()=>{
+ const r=recipe('a',[ing('Rijst',100,'g'),ing('Zonnebloemolie',1200,'ml',{scaleFixed:true}),ing('Ei',2,'stuks',{scaleRoundTo:2}),ing('Feta',50,'g',{optional:true})]);
+ const b=engine([r],{a:entry('a',{servings:3,includeOptional:false})});const rows=b.basketItems();
+ assert.equal(get(rows,'rijst').qty,150);assert.equal(get(rows,'zonnebloemolie').qty,1200);assert.equal(get(rows,'ei').qty,4);assert.ok(!get(rows,'feta'));
+});
+test('Basisrecept zelf maken of kopen gebruikt opbrengst en behoudt originele gegevens',()=>{
+ const base=recipe('basis',[ing('Ongezouten roomboter',40,'g'),ing('Oregano',1,'tl',{optional:true})],{outputQty:40,outputUnit:'g'});
+ const r=recipe('a',[ing('Kruidenboter',80,'g',{componentRecipeId:'basis',readyMadeName:'Kruidenboter (kant-en-klaar)'})]);
+ const original=JSON.stringify([base,r]);const make=engine([base,r],{a:entry('a')});
+ assert.equal(get(make.basketItems(),'ongezouten roomboter').qty,80);
+ assert.equal(make.hasOptionalIngredients(r,entry('a')),true);
+ const buyEntry=entry('a',{componentModes:{0:'buy'}}),buy=engine([base,r],{a:buyEntry});
+ assert.equal(buy.basketItems()[0].name,'Kruidenboter (kant-en-klaar)');assert.equal(buy.basketItems()[0].qty,80);
+ assert.equal(buy.hasOptionalIngredients(r,buyEntry),false);assert.equal(JSON.stringify([base,r]),original);
+});
+test('Afgevinkte receptingrediënten, varianten en legacy-afvinksleutels blijven gelijk',()=>{
+ const r=recipe('a',[ing('Rijst',100,'g')],{variants:[{id:'v',ingredients:[ing('Rijst',200,'g'),ing('Paprika',1,'stuk')]}]});
+ const b=engine([r],{a:entry('a',{variantId:'v'})},{'a:v':[0]});const rows=b.basketItems();
+ assert.equal(rows.length,1);assert.equal(rows[0].key,'winkel:paprika');
+ assert.ok(rows[0].legacyKeys.has('paprika|stuks'));assert.equal(rows[0].legacyGroups.get('paprika|eenheid:stuks'),'paprika|stuks');
+ assert.deepEqual(b.alreadyHomeFromRecipes(),[{name:'Rijst',quantity:'200 g',recipe:'a'}]);
+});
+test('Verplicht ingrediënt wint van optioneel bij samenvoeging van meerdere recepten',()=>{
+ const a=recipe('a',[ing('Rijst',100,'g',{optional:true})]),b=recipe('b',[ing('Rijst',200,'g')]);
+ const rows=engine([a,b],{a:entry('a'),b:entry('b')}).basketItems();
+ assert.equal(rows.length,1);assert.equal(rows[0].qty,300);assert.equal(rows[0].optional,false);
+});

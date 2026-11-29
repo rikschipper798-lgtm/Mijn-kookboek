@@ -62,3 +62,15 @@ rendert de geselecteerde recepten. De module is expliciet gepubliceerd en
 opgenomen in de offline cache; bestaande tests gebruiken dezelfde module.
 De zoekrangschikking en bediening blijven gelijk. Volgende mogelijke extractie:
 boodschappenlijst, te beginnen met pure eenheidsconversie en aggregatie.
+
+## Tweede module-extractie: boodschappenlijst
+
+`recipe-basket.js` bevat eenheidsconversies, productaliassen, verpakkingsprofielen,
+hoeveelheidsberekeningen, uitsplitsing van gekoppelde basisrecepten, optionele
+ingrediënten en aggregatie. Ook de weergavehoeveelheid en de afgeleide lijst met
+reeds bij recepten afgevinkte ingrediënten zijn naar deze module verhuisd.
+De pagina levert de actuele recepten, mand en afvinkstatus en houdt rendering,
+opslag, handmatige voorraadoverschrijvingen en eventhandlers in eigen beheer.
+Bestaande product- en legacy-sleutels blijven identiek. De module heeft geen
+DOM-, opslag- of cloudafhankelijkheid en is opgenomen in de publicatie/offlineketen.
+Volgende extractie: kookmodus, beginnend met timer- en voortgangsberekeningen.
