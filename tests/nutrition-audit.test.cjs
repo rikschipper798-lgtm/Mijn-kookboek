@@ -2,7 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const catalog=require('../recepten.json');
-const audits=[require('../docs/voedingswaarden-ronde-2.json'),require('../docs/voedingswaarden-ronde-3.json'),require('../docs/voedingswaarden-pasta-bolognese.json'),require('../docs/voedingswaarden-gnocchi.json')];
+const audits=[require('../docs/voedingswaarden-ronde-2.json'),require('../docs/voedingswaarden-ronde-3.json'),require('../docs/voedingswaarden-pasta-bolognese.json'),require('../docs/voedingswaarden-gnocchi.json'),require('../docs/voedingswaarden-ronde-4c-5.json')];
 const keys=['kcal','proteinG','carbsG','fatG','fiberG'];
 function recipeView(id){
  const [baseId,variantId]=id.split('::');const base=catalog.find(x=>x.id===baseId);
@@ -20,7 +20,7 @@ for(const audit of audits)for(const [id,entry] of Object.entries(audit.recipes))
   for(const row of entry.rows){
    const source=audit.sources[row.source];
    assert.ok(source&&source.grams>0&&row.grams>0&&row.assumption);
-   assert.match(source.url,/^https:\/\/www\.(?:voedingscentrum\.nl|ah\.nl|ah\.be|granditalia\.nl)\//);
+   assert.match(source.url,/^https:\/\/www\.(?:voedingscentrum\.nl|ah\.nl|ah\.be|granditalia\.nl|rewe\.de)\//);
    for(const k of keys)assert.ok(Number.isFinite(source.values[k])&&source.values[k]>=0);
   }
   for(const row of entry.excluded)assert.ok(row.reason);
@@ -53,4 +53,13 @@ test('Dagboek halve gnocchiportie en optionele kookroom',()=>{
  assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
  assert.ok(entry.excluded.some(x=>x.indices.includes(16)));assert.ok(!entry.rows.some(x=>x.indices.includes(16)));
  const cream=audit.optionalCream,source=audit.sources[cream.source];assert.equal(cream.gramsPerPortion/source.grams*source.values.kcal,cream.extraKcal);
+});
+
+for(const [id,entry] of Object.entries(audits[4].recipes))test('Dagboek halve portie gecombineerde audit: '+id,()=>{
+ const r=recipeView(id),e=N.fromRecipe({id:r.id,variant:'klassiek',title:r.title,version:r.version,baseVersion:r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
+ assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
+ for(const row of entry.rows)assert.ok(['direct','eerdere-audit','gedeeltelijk','schatting'].includes(audits[4].sources[row.source].status));
+});
+test('Losse schnitzel en traybake hanteren dezelfde berekening voor kip en paneerlaag',()=>{
+ const a=audits[4].recipes;assert.deepEqual(a.traybake.rows.filter(row=>row.indices[0]<15).map(({source,grams,indices})=>({source,grams,indices})),a['gekruide-kipschnitzel'].rows.map(({source,grams,indices})=>({source,grams,indices})));
 });

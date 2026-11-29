@@ -118,3 +118,25 @@ Volledige berekening en bronwaarden: [voedingswaarden-gnocchi.json](voedingswaar
 | fiberG | 9.3 | 7.9 |
 
 Optionele kookroom: 25 g per persoon, circa 52,5 kcal, 0,5 g eiwit, 1,25 g koolhydraten, 5 g vet extra. Niet opgenomen in de standaardregistratie. AH-aardappelgnocchi is een productreferentie, geen vastgesteld merk in het recept. Andere soorten gnocchi kunnen aanzienlijk afwijken. Historische registraties en bereiding blijven ongewijzigd.
+
+## Ronde 4c en 5 – dertien Italiaanse en vleesgerechten
+
+Volledige rekenregistratie: [voedingswaarden-ronde-4c-5.json](voedingswaarden-ronde-4c-5.json). Reken per ingrediënt en portie; alle vijf waarden uit dezelfde bronregistratie. Direct = waarden zichtbaar bij deze ronde; eerdere-audit = overgenomen rekenreferenties (niet opnieuw volledig geverifieerd); gedeeltelijk/schatting = onvolledig toegankelijk etiket of expliciete benadering. Productreferenties zijn geen vastgestelde merken. Rauwe vleesgewichten en droge pasta/rijst. Stuksgewicht: paprika 135 g, courgette 250 g, ui 100 g, tomaat 70 g (grote tomaat 120), komkommer 350 g, teen knoflook 2 g, rode peper 15 g (paprika als proxy), sjalot 25 g (ui als proxy). Sla/mengsla via ijsbergsla; citroenrasp via citroensap als kleine benadering. Bloem 10 g/el, tomatenpuree 25 g/el, olie 13,5 g/el of 4,5 g/tl, mayo 15 g/el, pesto 15 g/el, honing 7 g/tl, overige volumes ca. 1 g/ml, melk 1,03 g/ml. Generieke kruiden 2 g/tl; peper naar smaak 0,25 g per recept. Voor gepaneerde kip: 38% opgegeven bakolie, 70% bloem/ei en 80% paneermeel/panko meegerekend; geen meting van daadwerkelijke restanten. Overige olie en vleesvet volledig gerekend, tenzij expliciet anders; optionele ingrediënten, zout, water en verwijderd laurier uitgesloten. Pastakookwater is reeds inbegrepen in droge pasta (geen dubbel tellen). Bier volledig meegeteld als bovengrens. Energie afgerond op 5 kcal; overige waarden op 0,1 g.
+
+| Recept | Oude kcal | Nieuwe kcal | Eiwit (g) | KH (g) | Vet (g) | Vezels (g) |
+|---|---:|---:|---:|---:|---:|---:|
+| Broodje crispy kipschnitzel met sriracha-mayo | 955 | 900 | 55.4 | 70.2 | 42.8 | 5.6 |
+| Krokante, kruidige kipschnitzel | 490 | 445 | 47.7 | 26.4 | 15.9 | 1.9 |
+| Flatbread met gyros en frisse groenten | 930 | 970 | 36.9 | 79.6 | 54.1 | 6.8 |
+| Rundergoulash met rijst | 755 | 730 | 46.2 | 73.5 | 26.2 | 5.6 |
+| Arayes met kruidig rundergehakt en groenten | 930 | 955 | 48.1 | 94.1 | 40.9 | 7.9 |
+| Zelfgemaakte kipschnitzel met rösti en ovengroenten | 925 | 865 | 53.8 | 78.8 | 34.9 | 11.4 |
+| Varkenshaas met champignon-pepersaus | 805 | 810 | 54.6 | 63.5 | 33.2 | 14.8 |
+| Vlaams stoofvlees met La Trappe Dubbel | 1350 | 1315 | 67.3 | 93.6 | 64.7 | 14.7 |
+| Italiaanse pesto-salamipizza op Perzisch flatbread | 635 | 565 | 21.8 | 40 | 33.8 | 3.2 |
+| Klassieke krokante kip cordon bleu | 605 | 555 | 58.6 | 25.9 | 23.7 | 2.1 |
+| Kruidige runderkofta met flatbread en knoflook-yoghurtsaus | 830 | 910 | 43.4 | 61.8 | 52.3 | 6.3 |
+| Hutspot met rookworst, krokant spek en gebakken ui | 845 | 890 | 33.2 | 71 | 49.6 | 14.5 |
+| Romige pasta met zalm, spinazie en zongedroogde tomaat | 850 | 895 | 44.1 | 73 | 46.2 | 8.2 |
+
+Deze ronde omvat 13 hoofdrecepten. Bronstatus is afzonderlijk vastgelegd; geen claim van volledige herverificatie van alle eerdere bronwaarden. Vooral grote pita's, flatbreadgewichten, gyros, frituur-/bakvet, kaas en alcoholretentie blijven onzeker. Historische dagboekregels, ingrediënten en bereiding blijven ongewijzigd.

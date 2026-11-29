@@ -60,7 +60,8 @@ test('Bij stokbrood worden de waarden per stokbrood getoond',()=>{
 });
 
 test('De toelichting maakt de onzekerheid en optionele ingrediënten duidelijk',()=>{
- const out=show(recipes[0],2);
+ const r=recipes[0];const {basis,...nutrition}=r.nutrition;
+ const out=show({...r,nutrition},2);
  assert.match(out,/standaardingrediënten/);
  assert.match(out,/optionele ingrediënten/);
  assert.match(out,/bakolie/);

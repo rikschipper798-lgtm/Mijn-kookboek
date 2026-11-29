@@ -13,12 +13,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 955,
-      "proteinG": 58,
-      "carbsG": 85,
-      "fatG": 43,
-      "fiberG": 6.3,
-      "estimated": true
+      "kcal": 900,
+      "proteinG": 55.4,
+      "carbsG": 70.2,
+      "fatG": 42.8,
+      "fiberG": 5.6,
+      "estimated": true,
+      "portionLabel": "1 belegd briochebroodje met schnitzel",
+      "basis": "175 g kipfilet, 75 g brioche, 22,5 g mayo per portie; 38% van de bakolie en 70% bloem/ei, 80% panko aangenomen als gegeten. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; enkele onvolledig geverifieerde referenties. gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
     },
     "heat": "Gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -427,8 +429,8 @@
     "tips": "Panko is hier de standaard: de grotere kruimels geven een luchtiger, krokanter korstje. Marineer de rode ui tijdens het voorbereiden en laat hem goed uitlekken. Beperk komkommer en tomaat om een zompig broodje te voorkomen. Met brioche is extra honing in de saus niet nodig; bij minder zoete broodjes is ½ tl honing optioneel. Laat de kipschnitzel op een rooster uitlekken en beleg pas vlak voor het eten. Werk hygiënisch met rauwe kip en gebruik schone materialen bij het beleggen.",
     "image": "images/broodje-crispy-kipschnitzel-sriracha-mayo.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor het broodje crispy kipschnitzel met rode ui",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -444,6 +446,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -462,12 +469,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 490,
-      "proteinG": 49,
-      "carbsG": 34,
-      "fatG": 17,
-      "fiberG": 2.2,
-      "estimated": true
+      "kcal": 445,
+      "proteinG": 47.7,
+      "carbsG": 26.4,
+      "fatG": 15.9,
+      "fiberG": 1.9,
+      "estimated": true,
+      "portionLabel": "1 schnitzel, zonder bijgerechten",
+      "basis": "175 g kipfilet per schnitzel; 38% van de bakolie en 70% bloem/ei, 80% panko aangenomen als gegeten. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
     },
     "heat": "Mild tot gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -722,8 +731,8 @@
     "tips": "Gebruik panko in plaats van gewoon paneermeel voor een luchtiger, krokanter korstje. De ½ tl gedroogde peterselie gaat in de panko; de overige kruiden worden verdeeld over de kip en de panko. Houd de pan op middelhoog vuur, zodat het korstje goudbruin wordt voordat de kip gaar is. Controleer de kerntemperatuur (74 °C). Laat uitlekken op een rooster in plaats van keukenpapier. Serveer met 1 tl citroensap voor een frisse afwerking en combineer eventueel met aardappeltjes en groenten voor een complete maaltijd.",
     "image": "images/gekruide-kipschnitzel.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor de krokante, kruidige kipschnitzel met aardappeltjes en salade",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -739,6 +748,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "onderdeel"
@@ -2443,12 +2457,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 930,
-      "proteinG": 49,
-      "carbsG": 96,
-      "fatG": 38,
-      "fiberG": 7.8,
-      "estimated": true
+      "kcal": 970,
+      "proteinG": 36.9,
+      "carbsG": 79.6,
+      "fatG": 54.1,
+      "fiberG": 6.8,
+      "estimated": true,
+      "portionLabel": "2 gevulde flatbreads (½ basisrecept)",
+      "basis": "175 g kant-en-klare kipgyros (AH scharrel kipgyros België als referentie), twee flatbreads van 70 g en 60 g volle Griekse yoghurt per persoon. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
     },
     "heat": "Mild pittig",
     "difficulty": "Makkelijk",
@@ -2656,8 +2672,8 @@
     "tips": "Door een kwart komkommer te raspen en goed uit te knijpen krijg je een dikkere, frisse saus met dille en knoflook; gebruik de andere kwart in plakjes op het flatbread. Een halve rode ui, een halve paprika en 150 g tomaat zijn voldoende voor vier goedgevulde flatbreads. Gebruik kant-en-klaar gekruide kipgyros zonder extra kruiden toe te voegen. Bak de kip op middelhoog tot hoog vuur in 1 el olijfolie en volg bij voorgegaarde gyros de verpakking. Voeg de koude toppings pas bij het serveren toe.",
     "image": "images/gyros.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -2673,6 +2689,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -2691,12 +2712,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 755,
-      "proteinG": 47,
-      "carbsG": 76,
-      "fatG": 27,
-      "fiberG": 5.5,
-      "estimated": true
+      "kcal": 730,
+      "proteinG": 46.2,
+      "carbsG": 73.5,
+      "fatG": 26.2,
+      "fiberG": 5.6,
+      "estimated": true,
+      "portionLabel": "¼ basisrecept, inclusief rijst",
+      "basis": "187,5 g rauw stoofvlees (riblap als referentie), 75 g droge rijst en een kwart van saus/groenten/olie. Laurier verwijderd. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; enkele onvolledig geverifieerde referenties. gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
     },
     "heat": "Mild pittig",
     "difficulty": "Gemiddeld",
@@ -3030,8 +3053,8 @@
     "tips": "Braad het vlees in porties voor diepe smaak en laat de uien 8–10 minuten rustig kleuren. Verlaag het vuur vóór je paprikapoeder toevoegt en blus na 20–30 seconden af: verbrand paprikapoeder wordt bitter. Start met 450 ml bouillon; controleer tijdens het stoven geregeld en vul zo nodig met heet water aan. Voeg de tweede rode paprika pas circa 30 minuten vóór het einde toe voor wat beet. De totale tijd is een richtlijn (ongeveer 3 uur en 45 minuten); het soort stoofvlees bepaalt of het na 2½ uur al mals is of langer nodig heeft. Bij minder zacht vlees langer stoven, niet hoger verhitten.",
     "image": "images/goulash.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor rundergoulash met rijst",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -3047,6 +3070,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -3065,12 +3093,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 930,
-      "proteinG": 43,
-      "carbsG": 85,
-      "fatG": 44,
-      "fiberG": 7,
-      "estimated": true
+      "kcal": 955,
+      "proteinG": 48.1,
+      "carbsG": 94.1,
+      "fatG": 40.9,
+      "fiberG": 7.9,
+      "estimated": true,
+      "portionLabel": "2 grote gevulde pita's inclusief yoghurtsaus",
+      "basis": "150 g rauw gehakt, twee grote pita's van geschat 90 g per stuk en circa 83 g volle Griekse yoghurt per persoon. Werkelijke pita en vetpercentage kunnen sterk afwijken. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
     },
     "heat": "Gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -3425,8 +3455,8 @@
     "optionalWaitMinMinutes": 15,
     "optionalWaitMaxMinutes": 15,
     "optionalWaitType": "rusten",
-    "version": 5,
-    "updatedAt": "2026-11-21",
+    "version": 6,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -3447,6 +3477,11 @@
         "version": 5,
         "date": "2026-11-21",
         "description": "Arayes vernieuwd met ui, paprika, courgette en tomaat; gedroogde in plaats van verse peterselie; zonder koriander; aangepaste kruiding, bereiding, tijds- en voedingsinschatting."
+      },
+      {
+        "version": 6,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -4668,12 +4703,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 925,
-      "proteinG": 57,
-      "carbsG": 93,
-      "fatG": 36,
-      "fiberG": 11.3,
-      "estimated": true
+      "kcal": 865,
+      "proteinG": 53.8,
+      "carbsG": 78.8,
+      "fatG": 34.9,
+      "fiberG": 11.4,
+      "estimated": true,
+      "portionLabel": "1 schnitzel met rösti en ovengroenten",
+      "basis": "Zelfde schnitzelberekening als het losse recept: 38% bakolie, 70% bloem/ei, 80% panko; plus 162,5 g Aviko-rösti en groenten met dressing per persoon. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
     },
     "heat": "Gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -5144,8 +5181,8 @@
     "tips": "De kipschnitzel is volledig gebaseerd op het aparte recept ‘Krokante, kruidige kipschnitzel’, inclusief dezelfde kruidenhoeveelheden en 60 g panko. Bak de rösti op een aparte bakplaat en volg daarvoor de verpakking. Wortel krijgt het langste oventijd; paprika en ui gaan later erbij, courgette nog later en tomaat alleen de laatste 8 minuten. Verdeel de dressing uitsluitend over de groenten. Voor het bakken van de schnitzels wordt dezelfde 4 el zonnebloemolie gebruikt als in het basisrecept; de 1 el olijfolie is alleen voor de groenten. Gebruik twee ovenniveaus en wissel de bakplaten zo nodig halverwege. Controleer kip op 74 °C en serveer zodra alles klaar is.",
     "image": "images/traybake.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor zelfgemaakte kipschnitzel met rösti en ovengroenten",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -5161,6 +5198,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -5179,12 +5221,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 805,
-      "proteinG": 55,
-      "carbsG": 66,
-      "fatG": 35,
-      "fiberG": 13.9,
-      "estimated": true
+      "kcal": 810,
+      "proteinG": 54.6,
+      "carbsG": 63.5,
+      "fatG": 33.2,
+      "fiberG": 14.8,
+      "estimated": true,
+      "portionLabel": "½ basisrecept, inclusief saus en bijgerechten",
+      "basis": "187,5 g rauwe varkenshaas, 237,5 g rauwe krieltjes, 62,5 ml kookroom (ca. 20% vet), groenten en bakvet per persoon. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; enkele onvolledig geverifieerde referenties. gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
     },
     "heat": "Mild pittig",
     "difficulty": "Makkelijk",
@@ -5569,8 +5613,8 @@
     "tips": "Kook de krieltjes 7–8 minuten voor, laat ze goed droogstomen en schud de pan zodat ze ruwe randjes krijgen. Verdeel de 1½ el olijfolie in 1 el voor de krieltjes en ½ el voor de wortels; voeg de 1 tl honing pas in de laatste 10 ovenminuten toe. Bak de champignons 5–7 minuten stevig bruin voordat je sjalot en knoflook toevoegt; laat de bouillon inkoken vóór de room erbij gaat. De balsamico is optioneel en gaat pas na het proeven in de saus. Gaar de varkenshaas tot 63–65 °C kerntemperatuur en laat minimaal 5 minuten rusten. Bereid vlees, saus en sperziebonen terwijl de krieltjes in de oven staan om binnen circa 60 minuten te blijven.",
     "image": "images/varkenshaas.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor varkenshaas met champignon-pepersaus, krieltjes, honingwortels en sperziebonen",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -5586,6 +5630,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -5604,12 +5653,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 1350,
-      "proteinG": 68,
-      "carbsG": 98,
-      "fatG": 66,
-      "fiberG": 12.6,
-      "estimated": true
+      "kcal": 1315,
+      "proteinG": 67.3,
+      "carbsG": 93.6,
+      "fatG": 64.7,
+      "fiberG": 14.7,
+      "estimated": true,
+      "portionLabel": "½ basisrecept, inclusief krulfriet en salade",
+      "basis": "275 g rauwe riblap, 237,5 g krulfriet, saus en salade per persoon. Alle energie van 150 ml bier meegerekend als bovengrens; bij lang stoven verdampt een deel van de alcohol. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; enkele onvolledig geverifieerde referenties. gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
     },
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
@@ -6015,8 +6066,8 @@
     "tips": "Braad de 550 g runderriblappen in twee porties goed bruin en bak de 250 g ui 20–25 minuten rustig goudbruin voor een diepe smaak. Gebruik eerst 50 ml van de 75 ml bouillon; houd 25 ml achter de hand en voeg tijdens het stoven zo nodig extra heet water toe. Laat de saus aan het einde zonder deksel inkoken wanneer het vlees al mals is. Balsamico en appelstroop zijn optioneel: proef eerst de balans tussen de bitterheid van het donkere bier, de zoetheid van de uien en de mosterd. Laat stoofvlees niet hard koken. Reken circa 4 uur en 15 minuten totaal, maar langer stoven kan nodig zijn. De friet en salade maak je pas tegen het einde.",
     "image": "images/vlaams-stoofvlees.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -6032,6 +6083,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -8311,12 +8367,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 635,
-      "proteinG": 26,
-      "carbsG": 63,
-      "fatG": 32,
-      "fiberG": 5.6,
-      "estimated": true
+      "kcal": 565,
+      "proteinG": 21.8,
+      "carbsG": 40,
+      "fatG": 33.8,
+      "fiberG": 3.2,
+      "estimated": true,
+      "portionLabel": "½ belegde flatbreadpizza (kleine portie)",
+      "basis": "Eén AH Perzisch flatbread van 150 g als basis voor twee kleine porties. De hele pizza is twee voedingsporties. 22,5 g pesto, 45 g salami en 75 g kaas per hele pizza. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
     },
     "heat": "Mild tot gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -8553,8 +8611,8 @@
     "tips": "Deze hoeveelheden zijn bedoeld voor één groot Perzisch flatbread: één royale lunch of twee kleine porties. Bak het brood eerst kort voor voor een krokante bodem. Verwijder natte tomatenzaadlijsten en snijd champignons dun; door de kleine hoeveelheid van 35 g hoef je de champignons niet vooraf te bakken. Gebruik pesto met mate om een vette of zompige bodem te voorkomen. Kaas in twee lagen helpt het beleg bijeenhouden. Voeg geen extra zout toe: pesto, salami en kaas zijn al zout. Voeg verse basilicum pas na het bakken toe. Voor een mildere variant kun je circa 20 g salami vervangen door 25 g ham. Serveer bij gebruik als hoofdgerecht eventueel met een salade.",
     "image": "images/italiaanse-pesto-salamipizza-flatbread.webp",
     "image_source": "AI-gegenereerde afbeelding speciaal gemaakt voor deze pesto-salamipizza met champignons en verse basilicum",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -8570,6 +8628,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -9331,12 +9394,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 605,
-      "proteinG": 62,
-      "carbsG": 35,
-      "fatG": 24,
-      "fiberG": 2,
-      "estimated": true
+      "kcal": 555,
+      "proteinG": 58.6,
+      "carbsG": 25.9,
+      "fatG": 23.7,
+      "fiberG": 2.1,
+      "estimated": true,
+      "portionLabel": "1 cordon bleu, zonder bijgerechten",
+      "basis": "175 g kipfilet, 25 g ham en 30 g kaas per stuk; 38% bakolie, 70% bloem/ei en 80% paneermeel/panko aangenomen als gegeten; geen optionele boter. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
     },
     "heat": "Mild kruidig",
     "difficulty": "Gemiddeld",
@@ -9607,8 +9672,8 @@
     "tips": "Vouw de kaas zorgvuldig in de achterham, laat minimaal 1 cm ruimte tot de kipranden en sluit de kip goed om lekkage te beperken. Een mengsel van fijn paneermeel en panko geeft tegelijk een egale en luchtig krokante korst. Bak niet te heet: de korst mag niet verbranden voordat de kip gaar is. Bereid eventueel enkele uren vooraf voor en bewaar de ongegaarde, gepaneerde kip afgedekt in de koelkast. Gaar bereide restjes maximaal 2 dagen afgesloten gekoeld bewaren; opnieuw verwarmen in de oven op 170 °C boven- en onderwarmte tot door en door heet. Serveer bijvoorbeeld met geroosterde rozemarijnaardappeltjes en sperziebonen met wortel; bijgerechten vallen buiten de 45 minuten.",
     "image": "images/klassieke-krokante-kip-cordon-bleu.webp",
     "image_source": "AI-gegenereerde foto speciaal gemaakt voor klassieke krokante kip cordon bleu met ham, gesmolten kaas, aardappelpartjes, sperziebonen en wortel",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -9624,6 +9689,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -9787,12 +9857,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 830,
-      "proteinG": 42,
-      "carbsG": 59,
-      "fatG": 46,
-      "fiberG": 5.5,
-      "estimated": true
+      "kcal": 910,
+      "proteinG": 43.4,
+      "carbsG": 61.8,
+      "fatG": 52.3,
+      "fiberG": 6.3,
+      "estimated": true,
+      "portionLabel": "1 gevuld flatbread met 3 kofta's en saus",
+      "basis": "150 g rauw rundergehakt, 1 groot flatbread van geschat 100 g, 75 g volle Griekse yoghurt en groenten per persoon. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
     },
     "heat": "Gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -10204,8 +10276,8 @@
     "tips": "Gebruik niet te mager rundergehakt (circa 15% vet) voor sappige kofta's. Knijp geraspte ui goed uit en kneed het vlees slechts kort. Bak eerst bruin, daarna op middelhoog vuur volledig gaar tot 71 °C in de kern. Breng komkommer en tomaat pas vlak voor het serveren op smaak om het flatbread droog te houden. Als alternatief voor 1 tl gemalen komijn kun je 1¼ tl komijnzaad kort roosteren en fijnstampen. De gemalen koriander is optioneel. De voedingswaarden zijn grove schattingen op basis van gemiddeld rundergehakt, volle Griekse yoghurt en twee grote flatbreads; merk en broodformaat maken verschil. De kofta's kunnen maximaal één dag van tevoren afgedekt in de koelkast worden gevormd.",
     "image": "images/runderkofta-flatbread.webp",
     "image_source": "AI-gegenereerde fotorealistische afbeelding van runderkofta met flatbread, groenten en knoflook-yoghurtsaus.",
-    "version": 3,
-    "updatedAt": "2026-11-11",
+    "version": 4,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -10216,6 +10288,11 @@
         "version": 3,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 4,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -10525,8 +10602,8 @@
       }
     ],
     "tips": "Twee royale porties. Benodigd: kookpan, koekenpan, aardappelstamper en eventueel een aparte pan voor de rookworst. Reken op 40–45 minuten totaal; kook de groenten, bak de ui en verwarm de rookworst gelijktijdig. Voeg geen bouillon toe: spek, rookworst en mosterd geven al veel hartigheid en zout. De hoeveelheid benodigde melk hangt af van de aardappelen en hoeveel vocht na het afgieten achterblijft. Houd het spek apart tot het serveren zodat het knapperig blijft. Bij meer porties kan een grotere of tweede koekenpan nodig zijn om de ui goed te laten kleuren. Voedingswaarden zijn een schatting per persoon (de helft van het recept), met gewone varkensrookworst en halfvolle melk, zonder optionele extra melk, olie of mosterd. Alle vetten uit de ingrediënten zijn meegerekend; weggegooid spekvet kan de werkelijke hoeveelheid vet en calorieën verlagen. Merken en het type rookworst kunnen de waarden beïnvloeden.",
-    "version": 5,
-    "updatedAt": "2026-11-16",
+    "version": 6,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 1,
@@ -10552,18 +10629,25 @@
         "version": 5,
         "date": "2026-11-16",
         "description": "Na het koken door Rik: tijm weggelaten omdat de smaak niet beviel."
+      },
+      {
+        "version": 6,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "image": "images/hutspot-rookworst-spek.webp",
     "image_source": "AI-gegenereerde foto van hutspot met rookworst, krokant spek en goudbruin gebakken ui",
     "nutrition": {
       "per": "portie",
-      "kcal": 845,
-      "proteinG": 33,
-      "carbsG": 67,
-      "fatG": 48,
-      "fiberG": 12.4,
-      "estimated": true
+      "kcal": 890,
+      "proteinG": 33.2,
+      "carbsG": 71,
+      "fatG": 49.6,
+      "fiberG": 14.5,
+      "estimated": true,
+      "portionLabel": "½ basisrecept, inclusief rookworst en spek",
+      "basis": "250 g geschilde aardappelen, 200 g wortel, 125 g ui, 125 g gewone varkensrookworst en 37,5 g spek per persoon. Halfvolle melk; alle spekvet meegerekend als bovengrens. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; enkele onvolledig geverifieerde referenties. gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
     }
   },
   {
@@ -12770,12 +12854,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 850,
-      "proteinG": 44,
-      "carbsG": 76,
-      "fatG": 38,
-      "fiberG": 9,
-      "estimated": true
+      "kcal": 895,
+      "proteinG": 44.1,
+      "carbsG": 73,
+      "fatG": 46.2,
+      "fiberG": 8.2,
+      "estimated": true,
+      "portionLabel": "½ basisrecept (voor 1 persoon)",
+      "basis": "90 g droge pasta, 125 g rauwe zalm, 150 g spinazie, 45 g volle roomkaas en 30 g uitgelekte zongedroogde tomaten per persoon; olie uit pot volledig meegerekend. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
     },
     "heat": "Mild tot gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -13102,13 +13188,18 @@
     ],
     "image": "images/romige-pasta-zalm-spinazie-zongedroogde-tomaat.avif",
     "image_source": "AI-gegenereerde foodfoto van deze romige pasta met zalm, spinazie en zongedroogde tomaat, 19 november 2026.",
-    "version": 2,
-    "updatedAt": "2026-11-19",
+    "version": 3,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
         "date": "2026-11-19",
         "description": "AI-gegenereerde foto van het gerecht toegevoegd; afbeelding geoptimaliseerd voor het online kookboek."
+      },
+      {
+        "version": 3,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
