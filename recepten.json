@@ -4541,7 +4541,8 @@
         "ingredientIndices": [
           12,
           10,
-          17
+          17,
+          18
         ],
         "quantityRefs": [
           {
@@ -4567,8 +4568,8 @@
     "tips": "Bak de gekruide kip op voldoende hoog vuur en schep haar eerst uit de wok, zodat de groenten kunnen kleuren zonder te stoven. Verwijder de natste zaadlijsten van de tomaten en laat het vocht verdampen voordat de soja en ketjap erbij gaan. De 1 el tomatenpuree ondersteunt nu de ketjap-sojasaus in plaats van te overheersen. De oregano is bewust weggelaten voor een duidelijke, kruidige ketjapsmaak. Voeg 1 tl citroensap pas na het bakken toe voor frisheid. Proef vóór je zout toevoegt; sojasaus is al zout.",
     "image": "images/kiprijst.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor kruidige kip met rijst en groenten",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -4584,6 +4585,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Zout gekoppeld aan de proef- en bijstuurstap, zodat alle ingrediënten in de kookmodus zijn opgenomen."
       }
     ],
     "recipeType": "maaltijd"
@@ -12102,7 +12108,8 @@
         "name": "Geraffineerde zonnebloemolie om te frituren (niet volledig opgenomen)",
         "qty": 1200,
         "unit": "ml",
-        "group": "Friet"
+        "group": "Friet",
+        "scaleFixed": true
       },
       {
         "name": "Fijn zeezout",
@@ -12278,9 +12285,13 @@
             "ingredientIndex": 9
           },
           {
-            "text": "1 tl van de 2 tl citroensap",
+            "text": "1 tl van de",
             "ingredientIndex": 10,
             "factor": 0.5
+          },
+          {
+            "text": "2 tl citroensap",
+            "ingredientIndex": 10
           },
           {
             "text": "150 ml zonnebloemolie",
@@ -12332,9 +12343,15 @@
       }
     ],
     "tips": "Gebruik bij voorkeur Bintje- of Agria-aardappelen en snijd de frieten circa 12 mm dik. Benodigd: hoge stevige pan met dikke bodem, frituurthermometer, schuimspaan, rooster, garde en kom. Houd de olie op 145–150 °C bij het voorbakken en op 175 °C bij het afbakken; kleine porties geven de beste structuur. Vul de pan nooit verder dan een derde met olie en blijf bij het frituren. Houd een passend deksel paraat; blus een oliebrand nooit met water. Het kruidenzout hoort pas na de tweede bakronde op de frieten. De mayonaise wordt gemaakt met gepasteuriseerde eidooier en citroensap, zonder wittewijnazijn; bewaar afgedekt bij maximaal 4 °C en gebruik bij voorkeur binnen 24 uur. Aanvullende boodschappen: Bintje- of Agria-aardappelen, gepasteuriseerde eidooier en Dijonmosterd; controleer of er voldoende zonnebloemolie is. De 1200 ml frituurolie is een vulhoeveelheid en geen geconsumeerde hoeveelheid. Voedingswaarden zijn een zeer grove schatting per persoon op basis van 400 g rauwe aardappelen, circa 30 g opgenomen frituurvet en 30 g mayonaise. De werkelijk opgenomen olie varieert flink; niet alle gemaakte mayonaise wordt meegeteld.",
-    "version": 1,
-    "updatedAt": null,
-    "changeLog": [],
+    "version": 2,
+    "updatedAt": "2026-11-29",
+    "changeLog": [
+      {
+        "version": 2,
+        "date": "2026-11-29",
+        "description": "Vulhoeveelheid frituurolie blijft vast bij andere porties; beide citroensaphoeveelheden in de mayonaisestap schalen correct mee."
+      }
+    ],
     "image": "images/vlaamse-friet-kruidenzout.webp",
     "image_source": "AI-gegenereerde afbeelding speciaal gemaakt voor dit Vlaamse-frietrecept"
   },
