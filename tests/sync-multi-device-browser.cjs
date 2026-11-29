@@ -3,6 +3,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {spawn}=require('node:child_process');
 const {chromium}=require('playwright');
+const poesta=require('../recepten.json').find(r=>r.id==='klassieke-saucijzenbroodjes').variants.find(v=>v.id==='poesta');
+const poestaKcal=poesta.nutrition.kcal;
 const PORT=8770,BASE='http://127.0.0.1:'+PORT,ART='sync-testresultaten';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const copy=o=>JSON.parse(JSON.stringify(o));
@@ -270,7 +272,8 @@ async function goReady(){
     await a.page.locator('#recipeQty').fill('0.5');await a.page.locator('#addRecipe').click();
     await awaitRemote(account,r=>r.diary.days[date].some(e=>e.recipe?.variantId==='poesta'),'nieuwe receptregistratie');
     const original=copy(store.get(account).diary.days[date].find(e=>e.recipe?.variantId==='poesta'));
-    assert.equal(original.nutrition.kcal,355);assert.equal(original.portion.quantity,0.5);
+    assert.equal(original.nutrition.kcal,Math.round(poestaKcal*0.5*10)/10);assert.equal(original.portion.quantity,0.5);
+    assert.equal(original.portion.nutrition.kcal,poestaKcal);
     b=await newDevice(account,'recept-b',{mobile:true});
     const row=b.page.locator('details[data-entry-id="'+original.id+'"]');
     await row.locator('summary').click();await row.locator('[data-edit]').click();
@@ -278,13 +281,16 @@ async function goReady(){
     await b.page.locator('#editEntryDate').fill('2026-11-09');await b.page.locator('#editEntrySave').click();
     await awaitRemote(account,r=>r.diary.days['2026-11-09']?.some(e=>e.id===original.id),'verplaatste receptregistratie');
     const saved=store.get(account).diary.days['2026-11-09'].find(e=>e.id===original.id);
-    assert.equal(saved.nutrition.kcal,1065);assert.equal(saved.portion.quantity,1.5);
+    const expectedKcal=Math.round(poestaKcal*1.5*10)/10;
+    assert.equal(saved.nutrition.kcal,expectedKcal);assert.equal(saved.portion.quantity,1.5);
     assert.deepEqual(saved.recipe,original.recipe);assert.deepEqual(saved.portion.nutrition,original.portion.nutrition);
     assert.equal(store.get(account).diary.days[date].some(e=>e.id===original.id),false);
     await a.page.reload({waitUntil:'domcontentloaded'});await a.page.locator('#diaryContent').waitFor({state:'visible'});
     await a.page.locator('#selectedDate').fill('2026-11-09');
-    assert.match(await a.page.locator('details[data-entry-id="'+original.id+'"] .entry-kcal').innerText(),/1[.\s]?065 kcal/);
-    return {sameId:true,recipeSnapshotPreserved:true,quantity:1.5,calories:1065};
+    const displayed=await a.page.locator('details[data-entry-id="'+original.id+'"] .entry-kcal').innerText();
+    const displayedKcal=Number(displayed.replace(/\s*kcal\s*$/,'').replace(/[.\s]/g,'').replace(',','.'));
+    assert.equal(displayedKcal,Math.round(expectedKcal));
+    return {sameId:true,recipeSnapshotPreserved:true,quantity:1.5,calories:expectedKcal};
    }finally{await a.close();if(b)await b.close();}
   });
  }catch(e){console.log('INFRASTRUCTUURFOUT '+e.stack);process.exitCode=2;}
