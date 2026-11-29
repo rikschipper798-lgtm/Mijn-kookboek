@@ -11357,8 +11357,8 @@
     "heat": "Mild kruidig",
     "difficulty": "Gemiddeld (OFYR voor 18 personen; grotendeels ingekocht en voorbereid)",
     "date": "2026-11-11",
-    "updatedAt": "2026-11-12",
-    "version": 4,
+    "updatedAt": "2026-11-29",
+    "version": 5,
     "recipeType": "maaltijd",
     "featured": false,
     "tags": [
@@ -11969,8 +11969,8 @@
       }
     ],
     "tips": "Definitief driegangen-kerstmenu op zaterdag 19 december 2026 voor 18 personen. Carpaccio en beide sauzen worden kant-en-klaar ingekocht: 18 complete carpaccioporties, 1 liter rodewijnjus/-saus en circa 950 ml champignonroomsaus. Controleer de actuele allergeneninformatie van ALLE verpakte onderdelen, inclusief carpacciotoppings en sauzen. Een product dat geschikt is voor coeliakie is niet automatisch geschikt bij tarweallergie. Voorkom kruiscontact op de OFYR, borden, pannen en serveerbestek. Rauwe carpaccio is niet geschikt voor onder meer zwangeren, jonge kinderen en personen met een verminderde weerstand; bied zo nodig een alternatief. De 6 kg vlees (3 kg bavette en 3 kg varkenshaas) is bewust royaal voor grotere vleeseters. Stuur garing op kerntemperatuur; voor kwetsbare gasten aparte volledig doorbakken porties voorzien. De ruime, eerder beproefde pan boven het OFYR-vuur is voor de krieltjes, maar zorg dat 3,2 kg krieltjes niet gaan stomen; bak eventueel in twee rondes met de oven als korte warmhoudmogelijkheid. Vrijdag 18 december: maak mousse, kook aardappelen voor en blancheer wortelen; koel snel in ondiepe bakken en bewaar bij maximaal 4 °C. Bewaar carpaccio en gekochte sauzen zoals op de verpakking aangegeven. Zaterdag 19 december: 18.00 OFYR aan; ca. 18.45 carpaccioborden voorbereiden; 19.00 voorgerecht; 19.10–19.15 aardappelen en varkenshaas; circa 19.30 bavette; 19.25 kant-en-klare sauzen opwarmen; 19.45–19.55 wortelen en vlees afmaken; circa 20.00 hoofdgerecht; 21.00 dessert. Zorg voor minimaal twee mensen bij de OFYR (vlees en aardappelen) plus één keukenhulp. Voedingswaarden niet berekend vanwege merkafhankelijke kant-en-klare producten en individuele vleesporties.",
-    "image": null,
-    "image_source": "",
+    "image": "images/kerstmenu-18-personen-ofyr-bavette-varkenshaas.webp",
+    "image_source": "AI-afbeelding speciaal gemaakt voor het kerstmenu met carpaccio, bavette, varkenshaas, bijgerechten en chocolademousse.",
     "changeLog": [
       {
         "version": 1,
@@ -11991,9 +11991,13 @@
         "version": 4,
         "date": "2026-11-12",
         "description": "Technische receptgegevens hersteld: vaste verpakkingsmaat, schaalbare dessertglaasjes en zoutnotatie; ontbrekende foto en niet berekende voedingswaarden expliciet toegelicht."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Passende AI-receptafbeelding toegevoegd; afbeelding geoptimaliseerd als WebP."
       }
     ],
-    "imageNote": "Nog geen afbeelding van dit complete driegangenmenu beschikbaar.",
     "nutrition": null,
     "nutritionNote": "Niet berekend vanwege merkafhankelijke kant-en-klare producten en individuele vleesporties."
   },
@@ -13623,17 +13627,22 @@
       "Voedingswaarden zijn grof geschat per persoon en afhankelijk van de exacte AH-rösti en hoeveel bakvet achterblijft.",
       "Aanvullende boodschappen: naturel pangasius, sperziebonen, AH-rösti, verse knoflook en ongezouten roomboter indien niet aanwezig. Bloem, kruiden, zonnebloemolie en citroensap komen uit de standaardvoorraad."
     ],
-    "version": 2,
+    "version": 3,
     "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
         "date": "2026-11-29",
         "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
+      },
+      {
+        "version": 3,
+        "date": "2026-11-29",
+        "description": "Passende AI-receptafbeelding toegevoegd; afbeelding geoptimaliseerd als WebP."
       }
     ],
     "recipeType": "maaltijd",
-    "image": null,
-    "imageNote": "Nog geen passende foto van dit specifieke gerecht toegevoegd."
+    "image": "images/pangasius-tuinkruiden-sperziebonen-citroen-rosti.webp",
+    "image_source": "AI-afbeelding speciaal gemaakt voor de pangasius met tuinkruiden, sperziebonen en rösti."
   }
 ]
