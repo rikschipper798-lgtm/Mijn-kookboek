@@ -11,10 +11,9 @@ const workerSource=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'recepten.json'),'utf8'));
 const baseUrl='https://example.test/Mijn-kookboek/';
 
-function createWorker(recipes=catalog){
+function createWorker(recipes=catalog,{cacheMap=new Map(),source=workerSource}={}){
  const handlers={};
- const state={data:recipes,online:true,failImages:new Set(),requests:[]};
- const cacheMap=new Map();
+ const state={data:recipes,online:true,failImages:new Set(),imageBodies:new Map(),requests:[]};
  const keyFor=input=>new URL(typeof input==='string'?input:(input.url||String(input)),baseUrl).href;
  const networkFetch=async input=>{
   const uri=keyFor(input),relative=new URL(uri).pathname.replace('/Mijn-kookboek/','');
@@ -25,7 +24,7 @@ function createWorker(recipes=catalog){
   }
   if(relative.startsWith('images/')){
    if(state.failImages.has(relative))return new Response('Niet gevonden',{status:404});
-   return new Response('foto:'+relative,{status:200});
+   return new Response(state.imageBodies.get(relative)||'foto:'+relative,{status:200});
   }
   return new Response('bestand:'+relative,{status:200});
  };
@@ -60,7 +59,7 @@ function createWorker(recipes=catalog){
   clients:{async claim(){}},
   skipWaiting(){}
  };
- vm.runInNewContext(workerSource,{
+ vm.runInNewContext(source,{
   self:scope,caches,Request,Response,URL,fetch:networkFetch,console
  },{filename:'sw.js'});
  const dispatch=async(name,request)=>{
@@ -78,7 +77,7 @@ function createWorker(recipes=catalog){
   return response;
  };
  return {
-  state,caches,dispatch,
+  state,caches,dispatch,cacheMap,
   async install(){await dispatch('install');},
   async activate(){await dispatch('activate');},
   async fetchRecipe(){return dispatch('fetch',new Request(baseUrl+'recepten.json'));},
@@ -274,11 +273,39 @@ test('Elke lokale script- en linkafhankelijkheid van een offline pagina is gepub
   assert.ok(PUBLIC_FILES.includes(asset)||asset.startsWith('icons/'),'offline bestand niet gepubliceerd: '+asset);
  }
 });
-test('Alle drie cloudclientladers en de serviceworker gebruiken dezelfde vastgepinde SDK',()=>{
- const urls=['cloud-client.js','voeding-cloud.js','personal-cloud.js','sw.js'].map(file=>{
+test('Eén cloudclientlader en de serviceworker gebruiken dezelfde vastgepinde SDK',()=>{
+ const urls=['cloud-client.js','sw.js'].map(file=>{
   const source=fs.readFileSync(path.join(root,file),'utf8');
   const match=source.match(/https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@\d+\.\d+\.\d+/);
   assert.ok(match,file+': SDK-versie ontbreekt');return match[0];
  });
  assert.equal(new Set(urls).size,1);
+});
+
+test('Een gewone app-update hergebruikt de v26-fotocache en laadt alleen nieuwe afbeeldingen',async()=>{
+ const oldSource=workerSource.replace(/const CACHE_VERSION='[^']+';/,"const CACHE_VERSION='2026-11-29-voedingsdagboek-v26';");
+ const first=createWorker([catalog[0]],{source:oldSource});await first.install();await first.activate();
+ const added={...catalog[0],id:'nieuw',image:'images/nieuw.webp'};
+ const next=createWorker([catalog[0],added],{cacheMap:first.cacheMap});await next.install();await next.activate();
+ assert.equal(next.state.requests.filter(x=>x.startsWith('images/')).length,1);
+ assert.ok(next.state.requests.includes(added.image));
+ assert.ok(!(await next.caches.keys()).includes('mijn-kookboek-pwa-core-2026-11-29-voedingsdagboek-v26'));
+ const photos=await next.cacheFor('images');assert.equal(photos.items.size,2);
+ next.state.online=false;
+ assert.equal(await (await next.fetchImage(catalog[0].image)).text(),'foto:'+catalog[0].image);
+ assert.equal(await (await next.fetchImage(added.image)).text(),'foto:'+added.image);
+});
+test('Een bestaande foto met dezelfde naam wordt bij online bekijken vernieuwd',async()=>{
+ const pwa=createWorker([catalog[0]]);await pwa.install();
+ const image=catalog[0].image;pwa.state.imageBodies.set(image,'gewijzigde foto');
+ assert.equal(await (await pwa.fetchImage(image)).text(),'foto:'+image);
+ pwa.state.online=false;
+ assert.equal(await (await pwa.fetchImage(image)).text(),'gewijzigde foto');
+});
+test('Voorraadmodule wordt online vernieuwd en blijft offline beschikbaar',async()=>{
+ const pwa=createWorker([catalog[0]]);await pwa.install();pwa.state.requests.length=0;
+ const request=new Request(baseUrl+'pantry.js');
+ assert.equal((await pwa.dispatch('fetch',request)).status,200);
+ assert.ok(pwa.state.requests.includes('pantry.js'));
+ pwa.state.online=false;assert.equal((await pwa.dispatch('fetch',request)).status,200);
 });

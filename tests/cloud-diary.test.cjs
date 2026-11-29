@@ -124,6 +124,7 @@ function harness(db,account,storage,{local=null,search=''}={}){
   addEventListener(name,fn){listeners[name]=fn;}
  };
  const document={getElementById:el,addEventListener(name,fn){listeners[name]=fn;}};
+ vm.runInNewContext(fs.readFileSync(path.join(root,'cloud-client.js'),'utf8'),{window:win,document,Promise,Error});
  vm.runInNewContext(script,{window:win,document,
   location:{origin:'https://example.org',pathname:'/voeding.html',search},
   setTimeout:(fn,ms)=>setTimeout(fn,Math.min(ms,3)),clearTimeout,

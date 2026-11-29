@@ -396,17 +396,6 @@
    return 'saved';
   }catch(error){return 'error';}
  }
- function loadSdk(){
-  if(window.supabase&&typeof window.supabase.createClient==='function')return Promise.resolve(window.supabase);
-  return new Promise((resolve,reject)=>{
-   const script=document.createElement('script');
-   script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0';
-   script.async=true;
-   script.onload=()=>window.supabase?.createClient?resolve(window.supabase):reject(Error('Supabase is niet geladen.'));
-   script.onerror=()=>reject(Error('De inlogdienst kon niet worden geladen.'));
-   document.head.appendChild(script);
-  });
- }
  async function start(callbacks){
   hooks=callbacks;
   if(!enabled)return;
@@ -514,8 +503,8 @@
   };
   el('cloudRefresh').onclick=()=>{if(draft&&!conflict)void flush();else void refresh(Boolean(conflict));};
   try{
-   if(window.CookbookClient)client=await window.CookbookClient.get();
-   else{const sdk=await loadSdk();client=sdk.createClient(config.url.replace(/\/$/,''),config.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}
+   if(!window.CookbookClient)throw Error('De gedeelde inlogdienst is niet beschikbaar. Herlaad de pagina.');
+   client=await window.CookbookClient.get();
    client.auth.onAuthStateChange((event,session)=>{
     setTimeout(()=>{
      if(event==='SIGNED_OUT'){reset();notify('Uitgelogd. Log in om je dagboek te bekijken.');}

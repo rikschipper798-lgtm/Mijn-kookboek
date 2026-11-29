@@ -96,3 +96,32 @@ van invoerformulieren, bevestigingen, de rollback rond opslag en synchronisatie.
 Automatische werkdagmaaltijden ontvangen de bestaande staat, datum en ID-functie;
 de module schrijft niet zelf naar opslag. De opslagkeys, validatielimieten,
 accountcontracten en structuur van dagregistraties veranderen niet.
+
+## Laatste stap: dubbele code en cacheprestaties
+
+De beide cloudmodules gebruiken uitsluitend `cloud-client.js`; de oude
+compatibiliteitsladers zijn verwijderd. De gedeelde client bewaart één promise,
+laadt de vastgepinde SDK eenmaal en maakt na een laadfout een nieuwe poging
+mogelijk. De bestaande authopties, accountbinding, synchronisatiejournalen en
+databasecontracten blijven gelijk. De unit-testharnassen laden nu ook de
+werkelijke gedeelde client. De serviceworker deelt zijn cache-first implementatie
+met de publieke SDK-route; opaque responses zijn uitsluitend voor die route
+expliciet toegestaan.
+
+De fotocache behoudt onafhankelijk van de codecache zijn v26-naam. Bij
+code-updates blijven reeds gecachte foto's beschikbaar en worden alleen
+ontbrekende foto's geprefetcht. Een gewijzigde foto onder dezelfde naam wordt
+zoals voorheen bij online bekijken vernieuwd (stale-while-revalidate). Een
+expliciete volledige foto-invalidering vereist een nieuwe IMAGE_CACHE_VERSION.
+Oudere apparaten zonder v26-cache laden de foto's eenmalig opnieuw. De
+voorraadmodule wordt online bijgewerkt, net als de andere applicatiemodules.
+
+Meting vóór deze wijziging: 36 unieke gerefereerde foto's, samen 4.976.070 bytes
+in de repository (circa 4,98 MB); dat is de maximale bestandsomvang van de
+volledige foto-prefetch die bij een code-update niet opnieuw nodig is als alle
+foto's al gecachet zijn. Dit is geen gemeten netwerkwinst: HTTP-cache,
+compressie, nieuwe foto's en het hernieuwen bij bekijken beïnvloeden verkeer.
+De twee HTML-hoofdbestanden zijn door de eerdere extracties samen van 281.704
+naar 261.684 bytes gegaan (-20.020 bytes). De totale JavaScript-grootte is niet
+noodzakelijk gedaald; modulariteit en afzonderlijke tests zijn de primaire winst.
+Geen afbeeldingen verwijderd en geen echte laadtijdbenchmark uitgevoerd.
