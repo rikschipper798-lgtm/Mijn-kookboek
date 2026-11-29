@@ -43,7 +43,7 @@ async function ready() {
       await page.locator('#cards .card').last().waitFor();
       // Terugkeren uit een recept herstelt de positie én de focus op de kaart.
       const lastCard=page.locator('#cards .card[data-recipe]').last();
-      await lastCard.scrollIntoViewIfNeeded();
+      await lastCard.locator('a.btn').scrollIntoViewIfNeeded();
       const beforeScroll=await page.evaluate(()=>window.scrollY);
       assert.ok(beforeScroll>100);
       const lastId=await lastCard.getAttribute('data-recipe');
@@ -98,7 +98,7 @@ async function ready() {
       assert.equal(await page.locator('#entries .entry-kcal').innerText(), `${calories} kcal`);
       assert.match(await page.locator('#calories').innerText(), new RegExp(`^${calories} `));
       // Filteren in het dagboek behoudt de variant-ID en registreert niets vanzelf.
-      await page.locator('#addMealButton').click();
+      if(!await page.locator('#recipeSearch').isVisible())await page.locator('#addMealButton').click();
       await page.locator('#recipeSearch').fill('bestaat nergens 123');
       assert.equal(await page.locator('#recipeSelect').inputValue(),'');
       assert.equal(await page.locator('#addRecipe').isDisabled(),true);
