@@ -1,0 +1,2417 @@
+{
+  "date": "2026-11-29",
+  "method": "Per ingrediënt wordt de effectief gegeten hoeveelheid per portie vermenigvuldigd met de referentiewaarden; energie afgerond op 5 kcal, overige waarden op 0,1 g. Bronstatus direct = deze ronde uit bron of volledige zoekindex; eerdere-audit = niet opnieuw volledig extern gecontroleerd; afgeleid = ongeronde componentberekening. Gewicht rauw tenzij expliciet anders. Olie 0,9 g/ml, 13,5 g/el of 4,5 g/tl; melk 1,03 g/ml; ei 50 g eetbaar per stuk (gekookt ei als proxy), specerijen 2 g/tl en 0,25 g naar smaak, citroensap 5 g/tl, knoflook 2 g/teen, honing 7 g/tl, mosterd 5 g/tl. Rode peper als paprika-proxy. Vanille- en poedersuiker als gewone suiker. Volumes wijn/Aperol rechtstreeks in ml (historische veldnaam grams betekent in die regels ml). Optionele ingrediënten, water, ijs en zout uitgesloten. Alle olie meegerekend tenzij vermeld; paneer- en bestrijkresten expliciet. De opgegeven stuksgewichten en productkeuzes zijn aannames, geen meting. Alcoholenergie is inbegrepen in de kcal, ook als niet zichtbaar in macro's. Bronwaarden blijven schattingen en merkafhankelijk.",
+  "sources": {
+    "butter": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/boter-ongezouten.aspx",
+      "grams": 15,
+      "values": {
+        "kcal": 111,
+        "proteinG": 0.1,
+        "carbsG": 0.2,
+        "fatG": 12.2,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "flour": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/bloem.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 34,
+        "proteinG": 1,
+        "carbsG": 7.1,
+        "fatG": 0.1,
+        "fiberG": 0.4
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "cocoa": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/cacaopoeder.aspx",
+      "grams": 7,
+      "values": {
+        "kcal": 27,
+        "proteinG": 1.3,
+        "carbsG": 0.7,
+        "fatG": 1.5,
+        "fiberG": 2.4
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "sugar": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/suiker.aspx",
+      "grams": 13,
+      "values": {
+        "kcal": 52,
+        "proteinG": 0,
+        "carbsG": 13,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "garlic": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/knoflook.aspx",
+      "grams": 2,
+      "values": {
+        "kcal": 3,
+        "proteinG": 0.1,
+        "carbsG": 0.6,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "lemon": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/citroensap.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 5,
+        "proteinG": 0,
+        "carbsG": 0.8,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "spices": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gedroogde-kruiden-en-specerijen.aspx",
+      "grams": 1,
+      "values": {
+        "kcal": 4,
+        "proteinG": 0.1,
+        "carbsG": 0.5,
+        "fatG": 0.1,
+        "fiberG": 0.2
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "wholeMilk": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/volle-melk.aspx",
+      "grams": 250,
+      "values": {
+        "kcal": 152,
+        "proteinG": 8.2,
+        "carbsG": 11.2,
+        "fatG": 8.5,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "tomato": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/tomaat.aspx",
+      "grams": 70,
+      "values": {
+        "kcal": 18,
+        "proteinG": 0.6,
+        "carbsG": 2.4,
+        "fatG": 0.4,
+        "fiberG": 1.1
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "courgette": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/courgette.aspx",
+      "grams": 50,
+      "values": {
+        "kcal": 9,
+        "proteinG": 0.6,
+        "carbsG": 1.2,
+        "fatG": 0.1,
+        "fiberG": 0.5
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "pepper": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/paprika-rauw.aspx",
+      "grams": 135,
+      "values": {
+        "kcal": 34,
+        "proteinG": 1.1,
+        "carbsG": 5.7,
+        "fatG": 0.1,
+        "fiberG": 2.6
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "redpepper": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/paprika-rode-rauw.aspx",
+      "grams": 135,
+      "values": {
+        "kcal": 34,
+        "proteinG": 1.1,
+        "carbsG": 5.8,
+        "fatG": 0.1,
+        "fiberG": 2.4
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "onion": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/ui-rauw.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 37,
+        "proteinG": 1.3,
+        "carbsG": 6.3,
+        "fatG": 0.2,
+        "fiberG": 2.7
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "carrot": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/wortels-rauw.aspx",
+      "grams": 70,
+      "values": {
+        "kcal": 22,
+        "proteinG": 0.6,
+        "carbsG": 3.7,
+        "fatG": 0.2,
+        "fiberG": 2
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "paste": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/tomatenpuree.aspx",
+      "grams": 25,
+      "values": {
+        "kcal": 22,
+        "proteinG": 1.1,
+        "carbsG": 3.9,
+        "fatG": 0,
+        "fiberG": 0.9
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "olive": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/olijfolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "sunflower": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/zonnebloemolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "honey": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/honing.aspx",
+      "grams": 20,
+      "values": {
+        "kcal": 64,
+        "proteinG": 0.1,
+        "carbsG": 16,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "egg": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/hard-gekookt-ei.aspx",
+      "grams": 50,
+      "values": {
+        "kcal": 64,
+        "proteinG": 6.2,
+        "carbsG": 0,
+        "fatG": 4.4,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-4c-5.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "salmon": {
+      "url": "https://www.ah.nl/producten/product/wi121453/zalmfilet",
+      "grams": 100,
+      "values": {
+        "kcal": 220,
+        "proteinG": 19,
+        "carbsG": 0,
+        "fatG": 16,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-4c-5.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "beans": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/sperziebonen-rauw.aspx",
+      "grams": 50,
+      "values": {
+        "kcal": 12,
+        "proteinG": 1.2,
+        "carbsG": 0.9,
+        "fatG": 0.1,
+        "fiberG": 1.8
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-4c-5.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "basil": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/basilicum-vers.aspx",
+      "grams": 3,
+      "values": {
+        "kcal": 1,
+        "proteinG": 0.1,
+        "carbsG": 0.2,
+        "fatG": 0,
+        "fiberG": 0.1
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-4c-5.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "cheese": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/kaas-48-plus-jong-belegen.aspx",
+      "grams": 30,
+      "values": {
+        "kcal": 111,
+        "proteinG": 6.8,
+        "carbsG": 0,
+        "fatG": 9,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-4c-5.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "breadcrumbs": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/paneermeel.aspx",
+      "grams": 5,
+      "values": {
+        "kcal": 18,
+        "proteinG": 0.6,
+        "carbsG": 3.5,
+        "fatG": 0.1,
+        "fiberG": 0.4
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-4c-5.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "mustard": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/mosterd.aspx",
+      "grams": 5,
+      "values": {
+        "kcal": 6,
+        "proteinG": 0.3,
+        "carbsG": 0.3,
+        "fatG": 0.4,
+        "fiberG": 0.2
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-4c-5.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "halfMilk": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/halfvolle-melk.aspx",
+      "grams": 250,
+      "values": {
+        "kcal": 112,
+        "proteinG": 8.5,
+        "carbsG": 11.8,
+        "fatG": 3.5,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-4c-5.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "bread": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/wit-stokbrood.aspx",
+      "grams": 300,
+      "values": {
+        "kcal": 810,
+        "proteinG": 29.1,
+        "carbsG": 160.8,
+        "fatG": 3.6,
+        "fiberG": 8.4
+      },
+      "status": "direct"
+    },
+    "parbaked": {
+      "url": "https://www.ah.nl/producten/product/wi417083/ah-robuust-stokbrood-wit",
+      "grams": 100,
+      "values": {
+        "kcal": 250,
+        "proteinG": 7.6,
+        "carbsG": 52,
+        "fatG": 0.7,
+        "fiberG": 2.8
+      },
+      "status": "direct",
+      "note": "Historisch etiket van afbakstokbrood 250 g als referentie; product uit assortiment."
+    },
+    "rustic": {
+      "url": "https://www.ah.nl/producten/product/wi474126/lambweston-rustic-fries",
+      "grams": 100,
+      "values": {
+        "kcal": 138,
+        "proteinG": 2.6,
+        "carbsG": 20,
+        "fatG": 4.7,
+        "fiberG": 2.8
+      },
+      "status": "direct"
+    },
+    "pangasius": {
+      "url": "https://www.ah.nl/producten/product/wi140671/ah-pangasiusfilet",
+      "grams": 100,
+      "values": {
+        "kcal": 80,
+        "proteinG": 16,
+        "carbsG": 0,
+        "fatG": 1.8,
+        "fiberG": 0
+      },
+      "status": "direct",
+      "note": "95% pangasius, naturel met water en zout; als referentie voor ontdooid gewicht."
+    },
+    "rosti": {
+      "url": "https://www.ah.nl/producten/product/wi143764/ah-rosti-rondjes",
+      "grams": 100,
+      "values": {
+        "kcal": 151,
+        "proteinG": 1.9,
+        "carbsG": 22,
+        "fatG": 5.6,
+        "fiberG": 2.3
+      },
+      "status": "direct",
+      "note": "Volledige voedingswaarden in zoekindex opgehaald."
+    },
+    "puff": {
+      "url": "https://www.ah.nl/producten/product/wi449579/ah-bladerdeeg-roomboter",
+      "grams": 100,
+      "values": {
+        "kcal": 374,
+        "proteinG": 5.8,
+        "carbsG": 37,
+        "fatG": 22,
+        "fiberG": 2.2
+      },
+      "status": "direct"
+    },
+    "mince": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/half-om-half-100-procent-gehakt.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 233,
+        "proteinG": 19.2,
+        "carbsG": 0.3,
+        "fatG": 17.2,
+        "fiberG": 0.3
+      },
+      "status": "direct",
+      "note": "Gemiddeld half-om-halfgehakt; werkelijk vetpercentage verschilt."
+    },
+    "dark": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/pure-chocolade.aspx",
+      "grams": 7,
+      "values": {
+        "kcal": 37,
+        "proteinG": 0.5,
+        "carbsG": 3.3,
+        "fatG": 2.4,
+        "fiberG": 0.5
+      },
+      "status": "direct",
+      "note": "Generieke pure chocolade als proxy voor 65–70% cacao; cacaopercentage niet gespecificeerd in bron."
+    },
+    "milkChocolate": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/melkchocolade.aspx",
+      "grams": 7,
+      "values": {
+        "kcal": 38,
+        "proteinG": 0.5,
+        "carbsG": 3.6,
+        "fatG": 2.4,
+        "fiberG": 0.2
+      },
+      "status": "direct"
+    },
+    "apple": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/appelmoes-in-blik-glas.aspx",
+      "grams": 205,
+      "values": {
+        "kcal": 156,
+        "proteinG": 0.4,
+        "carbsG": 36.1,
+        "fatG": 0.2,
+        "fiberG": 3.9
+      },
+      "status": "direct"
+    },
+    "orange": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/sinaasappel.aspx",
+      "grams": 170,
+      "values": {
+        "kcal": 82,
+        "proteinG": 1.4,
+        "carbsG": 13.4,
+        "fatG": 1.7,
+        "fiberG": 3.4
+      },
+      "status": "direct",
+      "note": "Eetbaar vruchtvlees; 15 g per schijf aangenomen, schil niet gegeten."
+    },
+    "aperol": {
+      "url": "https://www.camparigroup.info/usa/aperol/aperol-6/",
+      "grams": 44.36,
+      "values": {
+        "kcal": 74,
+        "proteinG": 0,
+        "carbsG": 11.6,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "direct",
+      "note": "1,5 US fl oz = 44,36 ml; bron vermeldt geen vezels, 0 aangenomen voor gefilterde drank. Eenheid hier ml (geen dichtheidsconversie)."
+    },
+    "prosecco": {
+      "url": "https://www.tenutezanella.it/etichette-nutrizionali-prosecco-doc-spumante-brut/",
+      "grams": 100,
+      "values": {
+        "kcal": 69,
+        "proteinG": 0,
+        "carbsG": 1.9,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "direct",
+      "note": "Per 100 ml, Brut als voorbeeld; vezels niet vermeld, 0 aangenomen. Eenheid hier ml."
+    },
+    "herbButter": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/boter-ongezouten.aspx",
+      "grams": 40,
+      "values": {
+        "kcal": 299.7916666666667,
+        "proteinG": 0.4083333333333333,
+        "carbsG": 1.0583333333333331,
+        "fatG": 32.55833333333333,
+        "fiberG": 0.11666666666666667
+      },
+      "status": "afgeleid",
+      "note": "Volledige basisberekening kruidenboter uit docs/voedingswaarden-ronde-2.json (nominale opbrengst 40 g), ongerond. De bronlink betreft de hoofdingrediëntreferentie; de volledige berekening staat in dat auditbestand."
+    }
+  },
+  "recipes": {
+    "bruschetta": {
+      "servings": 20,
+      "ingredients": [
+        {
+          "name": "Stokbrood",
+          "qty": 3,
+          "unit": "stuks"
+        },
+        {
+          "name": "Rijpe tomaten",
+          "qty": 1100,
+          "unit": "g"
+        },
+        {
+          "name": "Verse basilicum",
+          "qty": 1,
+          "unit": "plantje"
+        },
+        {
+          "name": "Extra vierge olijfolie",
+          "qty": 65,
+          "unit": "ml"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 4,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Zout",
+          "qty": null,
+          "unit": "naar smaak"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": null,
+          "unit": "naar smaak"
+        }
+      ],
+      "rows": [
+        {
+          "source": "bread",
+          "grams": 45,
+          "indices": [
+            0
+          ],
+          "assumption": "Stokbrood: 900 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "tomato",
+          "grams": 55,
+          "indices": [
+            1
+          ],
+          "assumption": "Rijpe tomaten: 1100 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "basil",
+          "grams": 1,
+          "indices": [
+            2
+          ],
+          "assumption": "Verse basilicum: 20 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "olive",
+          "grams": 2.925,
+          "indices": [
+            3
+          ],
+          "assumption": "Extra vierge olijfolie: 58.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "garlic",
+          "grams": 0.1,
+          "indices": [
+            4
+          ],
+          "assumption": "Knoflook: 2 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.0125,
+          "indices": [
+            6
+          ],
+          "assumption": "Zwarte peper: 0.25 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            5
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        }
+      ],
+      "previous": {
+        "kcal": 145,
+        "proteinG": 4,
+        "carbsG": 23,
+        "fatG": 4,
+        "fiberG": 2.1
+      },
+      "values": {
+        "kcal": 165,
+        "proteinG": 4.9,
+        "carbsG": 26.1,
+        "fatG": 3.8,
+        "fiberG": 2.2
+      }
+    },
+    "zalm": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Zalmfilets",
+          "qty": 330,
+          "unit": "g"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Dille",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Wortels",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "name": "Boter",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Honing",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Tijm",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Peper en zout",
+          "qty": null,
+          "unit": "naar smaak"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Lamb Weston Rustic Fries",
+          "qty": 400,
+          "unit": "g"
+        }
+      ],
+      "rows": [
+        {
+          "source": "salmon",
+          "grams": 165,
+          "indices": [
+            0
+          ],
+          "assumption": "Zalmfilets: 330 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "olive",
+          "grams": 4.5,
+          "indices": [
+            1
+          ],
+          "assumption": "Olijfolie: 9 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 1,
+          "indices": [
+            2
+          ],
+          "assumption": "Dille: 2 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            3
+          ],
+          "assumption": "Knoflookpoeder: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            4
+          ],
+          "assumption": "Zwarte peper: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "lemon",
+          "grams": 5,
+          "indices": [
+            6
+          ],
+          "assumption": "Citroensap: 10 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "carrot",
+          "grams": 200,
+          "indices": [
+            7
+          ],
+          "assumption": "Wortels: 400 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "butter",
+          "grams": 5,
+          "indices": [
+            8
+          ],
+          "assumption": "Boter: 10 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "honey",
+          "grams": 3.5,
+          "indices": [
+            9
+          ],
+          "assumption": "Honing: 7 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            10
+          ],
+          "assumption": "Tijm: 1 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            11
+          ],
+          "assumption": "Knoflookpoeder: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            12
+          ],
+          "assumption": "Peper en zout: 0.25 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "lemon",
+          "grams": 2.5,
+          "indices": [
+            13
+          ],
+          "assumption": "Citroensap: 5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "rustic",
+          "grams": 200,
+          "indices": [
+            14
+          ],
+          "assumption": "Lamb Weston Rustic Fries: 400 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            5
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        }
+      ],
+      "previous": {
+        "kcal": 855,
+        "proteinG": 41,
+        "carbsG": 73,
+        "fatG": 42,
+        "fiberG": 12
+      },
+      "values": {
+        "kcal": 805,
+        "proteinG": 38.6,
+        "carbsG": 55.2,
+        "fatG": 45.2,
+        "fiberG": 11.8
+      }
+    },
+    "aperol-spritz": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Prosecco (bij voorkeur Brut)",
+          "qty": 180,
+          "unit": "ml"
+        },
+        {
+          "name": "Aperol",
+          "qty": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "Bruiswater",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "Sinaasappel",
+          "qty": 2,
+          "unit": "schijfjes"
+        },
+        {
+          "name": "IJsblokjes",
+          "qty": 200,
+          "unit": "g"
+        }
+      ],
+      "rows": [
+        {
+          "source": "prosecco",
+          "grams": 90,
+          "indices": [
+            0
+          ],
+          "assumption": "Prosecco (bij voorkeur Brut): 180 ml gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "aperol",
+          "grams": 60,
+          "indices": [
+            1
+          ],
+          "assumption": "Aperol: 120 ml gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "orange",
+          "grams": 15,
+          "indices": [
+            3
+          ],
+          "assumption": "Sinaasappel: 30 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            2
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            4
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        }
+      ],
+      "previous": {
+        "kcal": 220,
+        "proteinG": 0,
+        "carbsG": 17,
+        "fatG": 0,
+        "fiberG": 0.3
+      },
+      "values": {
+        "kcal": 170,
+        "proteinG": 0.1,
+        "carbsG": 18.6,
+        "fatG": 0.2,
+        "fiberG": 0.3
+      }
+    },
+    "chocolade-lavacake-pure-chocolade": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Pure chocolade (65–70% cacao)",
+          "qty": 70,
+          "unit": "g"
+        },
+        {
+          "name": "Ongezouten roomboter",
+          "qty": 55,
+          "unit": "g"
+        },
+        {
+          "name": "Eieren",
+          "qty": 2,
+          "unit": "stuks"
+        },
+        {
+          "name": "Suiker",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Bloem",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Ongezoet cacaopoeder",
+          "qty": 5,
+          "unit": "g"
+        },
+        {
+          "name": "Zout",
+          "qty": 1,
+          "unit": "klein snufje"
+        },
+        {
+          "name": "Ongezouten roomboter om in te vetten",
+          "qty": 5,
+          "unit": "g"
+        },
+        {
+          "name": "Ongezoet cacaopoeder voor de vormpjes",
+          "qty": 2,
+          "unit": "g"
+        },
+        {
+          "name": "Oploskoffie",
+          "qty": 0.25,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Vanille-ijs",
+          "qty": 2,
+          "unit": "bolletjes",
+          "optional": true
+        },
+        {
+          "name": "Frambozen",
+          "qty": 50,
+          "unit": "g",
+          "optional": true
+        }
+      ],
+      "rows": [
+        {
+          "source": "dark",
+          "grams": 35,
+          "indices": [
+            0
+          ],
+          "assumption": "Pure chocolade (65–70% cacao): 70 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "butter",
+          "grams": 27.5,
+          "indices": [
+            1
+          ],
+          "assumption": "Ongezouten roomboter: 55 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "egg",
+          "grams": 50,
+          "indices": [
+            2
+          ],
+          "assumption": "Eieren: 100 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "sugar",
+          "grams": 15,
+          "indices": [
+            3
+          ],
+          "assumption": "Suiker: 30 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "flour",
+          "grams": 7.5,
+          "indices": [
+            4
+          ],
+          "assumption": "Bloem: 15 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "cocoa",
+          "grams": 2.5,
+          "indices": [
+            5
+          ],
+          "assumption": "Ongezoet cacaopoeder: 5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "butter",
+          "grams": 2.5,
+          "indices": [
+            7
+          ],
+          "assumption": "Ongezouten roomboter om in te vetten: 5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "cocoa",
+          "grams": 1,
+          "indices": [
+            8
+          ],
+          "assumption": "Ongezoet cacaopoeder voor de vormpjes: 2 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            6
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            9
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            10
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            11
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        }
+      ],
+      "previous": {
+        "kcal": 600,
+        "proteinG": 11,
+        "carbsG": 34,
+        "fatG": 47,
+        "fiberG": 4.6
+      },
+      "values": {
+        "kcal": 570,
+        "proteinG": 10.3,
+        "carbsG": 37.6,
+        "fatG": 41.6,
+        "fiberG": 4
+      }
+    },
+    "chocolade-lavacake-pure-chocolade::melkchocolade": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Melkchocolade",
+          "qty": 70,
+          "unit": "g"
+        },
+        {
+          "name": "Ongezouten roomboter",
+          "qty": 55,
+          "unit": "g"
+        },
+        {
+          "name": "Eieren",
+          "qty": 2,
+          "unit": "stuks"
+        },
+        {
+          "name": "Suiker",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Bloem",
+          "qty": 12,
+          "unit": "g"
+        },
+        {
+          "name": "Ongezoet cacaopoeder",
+          "qty": 8,
+          "unit": "g"
+        },
+        {
+          "name": "Zout",
+          "qty": 1,
+          "unit": "klein snufje"
+        },
+        {
+          "name": "Ongezouten roomboter om in te vetten",
+          "qty": 5,
+          "unit": "g"
+        },
+        {
+          "name": "Ongezoet cacaopoeder voor de vormpjes",
+          "qty": 2,
+          "unit": "g"
+        },
+        {
+          "name": "Oploskoffie",
+          "qty": 0.25,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Vanille-ijs",
+          "qty": 2,
+          "unit": "bolletjes",
+          "optional": true
+        },
+        {
+          "name": "Frambozen",
+          "qty": 50,
+          "unit": "g",
+          "optional": true
+        }
+      ],
+      "rows": [
+        {
+          "source": "milkChocolate",
+          "grams": 35,
+          "indices": [
+            0
+          ],
+          "assumption": "Melkchocolade: 70 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "butter",
+          "grams": 27.5,
+          "indices": [
+            1
+          ],
+          "assumption": "Ongezouten roomboter: 55 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "egg",
+          "grams": 50,
+          "indices": [
+            2
+          ],
+          "assumption": "Eieren: 100 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "sugar",
+          "grams": 5,
+          "indices": [
+            3
+          ],
+          "assumption": "Suiker: 10 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "flour",
+          "grams": 6,
+          "indices": [
+            4
+          ],
+          "assumption": "Bloem: 12 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "cocoa",
+          "grams": 4,
+          "indices": [
+            5
+          ],
+          "assumption": "Ongezoet cacaopoeder: 8 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "butter",
+          "grams": 2.5,
+          "indices": [
+            7
+          ],
+          "assumption": "Ongezouten roomboter om in te vetten: 5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "cocoa",
+          "grams": 1,
+          "indices": [
+            8
+          ],
+          "assumption": "Ongezoet cacaopoeder voor de vormpjes: 2 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            6
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            9
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            10
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            11
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        }
+      ],
+      "previous": {
+        "kcal": 550,
+        "proteinG": 11,
+        "carbsG": 30,
+        "fatG": 43,
+        "fiberG": 2.5
+      },
+      "values": {
+        "kcal": 535,
+        "proteinG": 10.4,
+        "carbsG": 28.2,
+        "fatG": 41.9,
+        "fiberG": 3
+      }
+    },
+    "gevuld-kruidenboterstokbrood-kaas-oregano": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Afbakstokbrood",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Knoflook-kruidenboter (zelfgemaakt of kant-en-klaar)",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Geraspte jong belegen kaas",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Gedroogde oregano",
+          "qty": 0.5,
+          "unit": "tl"
+        }
+      ],
+      "rows": [
+        {
+          "source": "parbaked",
+          "grams": 125,
+          "indices": [
+            0
+          ],
+          "assumption": "Afbakstokbrood: 250 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "herbButter",
+          "grams": 20,
+          "indices": [
+            1
+          ],
+          "assumption": "Knoflook-kruidenboter (zelfgemaakt of kant-en-klaar): 40 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "cheese",
+          "grams": 15,
+          "indices": [
+            2
+          ],
+          "assumption": "Geraspte jong belegen kaas: 30 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            3
+          ],
+          "assumption": "Gedroogde oregano: 1 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        }
+      ],
+      "excluded": [],
+      "previous": {
+        "kcal": 540,
+        "proteinG": 15,
+        "carbsG": 68,
+        "fatG": 23,
+        "fiberG": 3.8
+      },
+      "values": {
+        "kcal": 520,
+        "proteinG": 13.2,
+        "carbsG": 65.8,
+        "fatG": 21.7,
+        "fiberG": 3.7
+      }
+    },
+    "klassieke-saucijzenbroodjes": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Roomboterbladerdeeg (diepvries, circa 10 × 10 cm)",
+          "qty": 4,
+          "unit": "plakjes"
+        },
+        {
+          "name": "Half-om-halfgehakt",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "name": "Paneermeel",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Melk",
+          "qty": 25,
+          "unit": "ml"
+        },
+        {
+          "name": "Middelfijne mosterd",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Uienpoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.3333333333333333,
+          "unit": "tl"
+        },
+        {
+          "name": "Nootmuskaat",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Fijn zout",
+          "qty": 2,
+          "unit": "g"
+        },
+        {
+          "name": "Ei (om te bestrijken; ongeveer de helft nodig)",
+          "qty": 1,
+          "unit": "stuk"
+        }
+      ],
+      "rows": [
+        {
+          "source": "puff",
+          "grams": 90,
+          "indices": [
+            0
+          ],
+          "assumption": "Roomboterbladerdeeg (diepvries, circa 10 × 10 cm): 180 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "mince",
+          "grams": 125,
+          "indices": [
+            1
+          ],
+          "assumption": "Half-om-halfgehakt: 250 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "breadcrumbs",
+          "grams": 10,
+          "indices": [
+            2
+          ],
+          "assumption": "Paneermeel: 20 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "halfMilk",
+          "grams": 12.875,
+          "indices": [
+            3
+          ],
+          "assumption": "Melk: 25.75 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "mustard",
+          "grams": 5,
+          "indices": [
+            4
+          ],
+          "assumption": "Middelfijne mosterd: 10 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            5
+          ],
+          "assumption": "Uienpoeder: 1 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            6
+          ],
+          "assumption": "Knoflookpoeder: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.3333333333333333,
+          "indices": [
+            7
+          ],
+          "assumption": "Zwarte peper: 0.6666666666666666 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            8
+          ],
+          "assumption": "Nootmuskaat: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "egg",
+          "grams": 12.5,
+          "indices": [
+            10
+          ],
+          "assumption": "Ei (om te bestrijken; ongeveer de helft nodig): 25 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            9
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        }
+      ],
+      "previous": {
+        "kcal": 745,
+        "proteinG": 32,
+        "carbsG": 43,
+        "fatG": 49,
+        "fiberG": 2.2
+      },
+      "values": {
+        "kcal": 695,
+        "proteinG": 32.8,
+        "carbsG": 42.2,
+        "fatG": 43.3,
+        "fiberG": 3.6
+      }
+    },
+    "klassieke-saucijzenbroodjes::poesta": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Roomboterbladerdeeg (diepvries, circa 10 × 10 cm)",
+          "qty": 4,
+          "unit": "plakjes"
+        },
+        {
+          "name": "Half-om-halfgehakt",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "name": "Ui (gepeld)",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Rode paprika (schoongemaakt)",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Zonnebloemolie",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Tomatenpuree",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Paneermeel",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Melk",
+          "qty": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Zoet paprikapoeder",
+          "qty": 1.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Gemalen komijn",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilipoeder",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Extra chilipoeder",
+          "qty": 0.125,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Fijn zout",
+          "qty": 2,
+          "unit": "g"
+        },
+        {
+          "name": "Ei (om te bestrijken; ongeveer de helft nodig)",
+          "qty": 1,
+          "unit": "stuk"
+        }
+      ],
+      "rows": [
+        {
+          "source": "puff",
+          "grams": 90,
+          "indices": [
+            0
+          ],
+          "assumption": "Roomboterbladerdeeg (diepvries, circa 10 × 10 cm): 180 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "mince",
+          "grams": 100,
+          "indices": [
+            1
+          ],
+          "assumption": "Half-om-halfgehakt: 200 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "onion",
+          "grams": 20,
+          "indices": [
+            2
+          ],
+          "assumption": "Ui (gepeld): 40 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "redpepper",
+          "grams": 25,
+          "indices": [
+            3
+          ],
+          "assumption": "Rode paprika (schoongemaakt): 50 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "sunflower",
+          "grams": 2.25,
+          "indices": [
+            4
+          ],
+          "assumption": "Zonnebloemolie: 4.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "paste",
+          "grams": 5,
+          "indices": [
+            5
+          ],
+          "assumption": "Tomatenpuree: 10 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "breadcrumbs",
+          "grams": 7.5,
+          "indices": [
+            6
+          ],
+          "assumption": "Paneermeel: 15 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "halfMilk",
+          "grams": 7.725,
+          "indices": [
+            7
+          ],
+          "assumption": "Melk: 15.45 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 1.5,
+          "indices": [
+            8
+          ],
+          "assumption": "Zoet paprikapoeder: 3 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            9
+          ],
+          "assumption": "Knoflookpoeder: 1 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            10
+          ],
+          "assumption": "Gemalen komijn: 0.25 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            11
+          ],
+          "assumption": "Chilipoeder: 0.25 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            13
+          ],
+          "assumption": "Zwarte peper: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "egg",
+          "grams": 12.5,
+          "indices": [
+            15
+          ],
+          "assumption": "Ei (om te bestrijken; ongeveer de helft nodig): 25 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            12
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            14
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        }
+      ],
+      "previous": {
+        "kcal": 710,
+        "proteinG": 27,
+        "carbsG": 44,
+        "fatG": 46,
+        "fiberG": 3.5
+      },
+      "values": {
+        "kcal": 665,
+        "proteinG": 28.1,
+        "carbsG": 43.6,
+        "fatG": 40.9,
+        "fiberG": 4.5
+      }
+    },
+    "kaiserschmarrn-klassiek-koekenpan": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Bloem",
+          "qty": 105,
+          "unit": "g"
+        },
+        {
+          "name": "Eieren",
+          "qty": 3,
+          "unit": "stuks"
+        },
+        {
+          "name": "Volle melk",
+          "qty": 180,
+          "unit": "ml"
+        },
+        {
+          "name": "Suiker voor het eiwit",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Vanillesuiker",
+          "qty": 8,
+          "unit": "g"
+        },
+        {
+          "name": "Zout",
+          "qty": 1,
+          "unit": "klein snufje"
+        },
+        {
+          "name": "Ongezouten roomboter",
+          "qty": 35,
+          "unit": "g"
+        },
+        {
+          "name": "Suiker voor het karamelliseren",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Poedersuiker",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Appelmoes (of pruimencompote)",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Rozijnen",
+          "qty": 25,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "name": "Donkere rum om rozijnen in te weken",
+          "qty": 15,
+          "unit": "ml",
+          "optional": true
+        },
+        {
+          "name": "Kaneel voor de appelmoes",
+          "qty": 0.25,
+          "unit": "tl",
+          "optional": true
+        }
+      ],
+      "rows": [
+        {
+          "source": "flour",
+          "grams": 52.5,
+          "indices": [
+            0
+          ],
+          "assumption": "Bloem: 105 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "egg",
+          "grams": 75,
+          "indices": [
+            1
+          ],
+          "assumption": "Eieren: 150 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "wholeMilk",
+          "grams": 92.7,
+          "indices": [
+            2
+          ],
+          "assumption": "Volle melk: 185.4 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "sugar",
+          "grams": 10,
+          "indices": [
+            3
+          ],
+          "assumption": "Suiker voor het eiwit: 20 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "sugar",
+          "grams": 4,
+          "indices": [
+            4
+          ],
+          "assumption": "Vanillesuiker: 8 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "butter",
+          "grams": 17.5,
+          "indices": [
+            6
+          ],
+          "assumption": "Ongezouten roomboter: 35 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "sugar",
+          "grams": 7.5,
+          "indices": [
+            7
+          ],
+          "assumption": "Suiker voor het karamelliseren: 15 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "sugar",
+          "grams": 5,
+          "indices": [
+            8
+          ],
+          "assumption": "Poedersuiker: 10 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "apple",
+          "grams": 75,
+          "indices": [
+            9
+          ],
+          "assumption": "Appelmoes (of pruimencompote): 150 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            5
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            10
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            11
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        },
+        {
+          "indices": [
+            12
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        }
+      ],
+      "previous": {
+        "kcal": 620,
+        "proteinG": 17,
+        "carbsG": 81,
+        "fatG": 25,
+        "fiberG": 2.5
+      },
+      "values": {
+        "kcal": 625,
+        "proteinG": 17.9,
+        "carbsG": 81.4,
+        "fatG": 24.6,
+        "fiberG": 3.5
+      }
+    },
+    "kruidige-groentetraybake-courgette-paprika-wortel": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Courgette",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "name": "Paprika",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Gele ui",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Wortel",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Rode peper",
+          "qty": 7,
+          "unit": "g"
+        },
+        {
+          "name": "Verse knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 2,
+          "unit": "el"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Oregano",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Komijnpoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Honing",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Feta",
+          "qty": 50,
+          "unit": "g",
+          "optional": true
+        }
+      ],
+      "rows": [
+        {
+          "source": "courgette",
+          "grams": 100,
+          "indices": [
+            0
+          ],
+          "assumption": "Courgette: 200 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "pepper",
+          "grams": 75,
+          "indices": [
+            1
+          ],
+          "assumption": "Paprika: 150 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "onion",
+          "grams": 50,
+          "indices": [
+            2
+          ],
+          "assumption": "Gele ui: 100 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "carrot",
+          "grams": 75,
+          "indices": [
+            3
+          ],
+          "assumption": "Wortel: 150 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "redpepper",
+          "grams": 3.5,
+          "indices": [
+            4
+          ],
+          "assumption": "Rode peper: 7 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "garlic",
+          "grams": 2,
+          "indices": [
+            5
+          ],
+          "assumption": "Verse knoflook: 4 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "olive",
+          "grams": 13.5,
+          "indices": [
+            6
+          ],
+          "assumption": "Olijfolie: 27 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 1,
+          "indices": [
+            7
+          ],
+          "assumption": "Gerookt paprikapoeder: 2 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            8
+          ],
+          "assumption": "Oregano: 1 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            9
+          ],
+          "assumption": "Komijnpoeder: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            11
+          ],
+          "assumption": "Zwarte peper: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "honey",
+          "grams": 3.5,
+          "indices": [
+            12
+          ],
+          "assumption": "Honing: 7 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "lemon",
+          "grams": 5,
+          "indices": [
+            13
+          ],
+          "assumption": "Citroensap: 10 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            10
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            14
+          ],
+          "reason": "Optioneel; buiten standaardportie."
+        }
+      ],
+      "previous": {
+        "kcal": 230,
+        "proteinG": 3.5,
+        "carbsG": 24,
+        "fatG": 14,
+        "fiberG": 5.5
+      },
+      "values": {
+        "kcal": 225,
+        "proteinG": 3.4,
+        "carbsG": 17.6,
+        "fatG": 14.3,
+        "fiberG": 6.4
+      }
+    },
+    "pangasius-tuinkruiden-sperziebonen-citroen-rosti": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Pangasiusfilets (naturel, ontdooid)",
+          "qty": 320,
+          "unit": "g"
+        },
+        {
+          "name": "Bloem",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Gedroogde peterselie",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Gedroogde dille",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Gedroogde basilicum",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Uienpoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zonnebloemolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Ongezouten roomboter",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Sperziebonen",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "name": "Ongezouten roomboter",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Verse knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Gedroogde peterselie",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "AH rösti (kant-en-klaar, bijvoorbeeld rösti-rondjes)",
+          "qty": 325,
+          "unit": "g"
+        }
+      ],
+      "rows": [
+        {
+          "source": "pangasius",
+          "grams": 160,
+          "indices": [
+            0
+          ],
+          "assumption": "Pangasiusfilets (naturel, ontdooid): 320 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "flour",
+          "grams": 5.25,
+          "indices": [
+            1
+          ],
+          "assumption": "Bloem: 10.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 1,
+          "indices": [
+            2
+          ],
+          "assumption": "Gedroogde peterselie: 2 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.5,
+          "indices": [
+            3
+          ],
+          "assumption": "Gedroogde dille: 1 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            4
+          ],
+          "assumption": "Gedroogde basilicum: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            5
+          ],
+          "assumption": "Knoflookpoeder: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            6
+          ],
+          "assumption": "Uienpoeder: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            7
+          ],
+          "assumption": "Zwarte peper: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "sunflower",
+          "grams": 6.75,
+          "indices": [
+            9
+          ],
+          "assumption": "Zonnebloemolie: 13.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "butter",
+          "grams": 5,
+          "indices": [
+            10
+          ],
+          "assumption": "Ongezouten roomboter: 10 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "beans",
+          "grams": 200,
+          "indices": [
+            11
+          ],
+          "assumption": "Sperziebonen: 400 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "butter",
+          "grams": 10,
+          "indices": [
+            12
+          ],
+          "assumption": "Ongezouten roomboter: 20 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "garlic",
+          "grams": 2,
+          "indices": [
+            13
+          ],
+          "assumption": "Verse knoflook: 4 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 1,
+          "indices": [
+            14
+          ],
+          "assumption": "Gedroogde peterselie: 2 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "lemon",
+          "grams": 2.5,
+          "indices": [
+            15
+          ],
+          "assumption": "Citroensap: 5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "spices",
+          "grams": 0.25,
+          "indices": [
+            16
+          ],
+          "assumption": "Zwarte peper: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "rosti",
+          "grams": 162.5,
+          "indices": [
+            18
+          ],
+          "assumption": "AH rösti (kant-en-klaar, bijvoorbeeld rösti-rondjes): 325 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            8
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        },
+        {
+          "indices": [
+            17
+          ],
+          "reason": "Geen energie of getoonde macronutriënten."
+        }
+      ],
+      "previous": {
+        "kcal": 680,
+        "proteinG": 33,
+        "carbsG": 53,
+        "fatG": 37,
+        "fiberG": 8
+      },
+      "values": {
+        "kcal": 630,
+        "proteinG": 34.6,
+        "carbsG": 46,
+        "fatG": 31.8,
+        "fiberG": 11.9
+      }
+    }
+  }
+}

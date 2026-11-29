@@ -10,6 +10,7 @@ const OUT=path.join(root,'dagboek-aanpassen-testresultaten'),KEY='mijn-kookboek-
 const DATE='2026-11-15',OTHER='2026-11-14';
 const recipes=JSON.parse(fs.readFileSync(path.join(root,'recepten.json'),'utf8'));
 const recipe=recipes.find(r=>r.id==='klassieke-saucijzenbroodjes');
+const poestaKcal=recipe.variants.find(v=>v.id==='poesta').nutrition.kcal;
 const results=[];fs.mkdirSync(OUT,{recursive:true});
 const server=spawn('python3',['-m','http.server',String(PORT),'--bind','127.0.0.1'],{cwd:root,stdio:'ignore'});
 let browser,page;
@@ -72,7 +73,7 @@ async function context(width,data){
     await p.locator('#recipePortion').filter({hasText:'2 poestabroodjes'}).waitFor();
     await p.locator('#recipeQty').fill('0.5');await p.locator('#addRecipe').click();
     data=await stored(p);const registered=data.days[DATE].find(e=>e.recipe?.variantId==='poesta');
-    assert.equal(registered.nutrition.kcal,355);assert.equal(registered.recipe.version,recipe.variants.find(v=>v.id==='poesta').version);
+    assert.equal(registered.nutrition.kcal,poestaKcal/2);assert.equal(registered.recipe.version,recipe.variants.find(v=>v.id==='poesta').version);
     assert.equal(registered.recipe.baseVersion,recipe.version);assert.equal(registered.portion.label,'2 poestabroodjes');
 
     // Verander het huidige kookboek: de eerdere registratie gebruikt haar eigen waarden.
@@ -83,7 +84,7 @@ async function context(width,data){
     assert.match(await p.locator('#editEntryPortion').innerText(),/2 poestabroodjes/);
     assert.equal(await p.locator('#editEntryName').inputValue(),registered.recipe.title);
     assert.equal(await p.locator('#editEntryKcal').getAttribute('readonly'),'');
-    await p.locator('#editEntryQty').fill('1');assert.equal(await p.locator('#editEntryKcal').inputValue(),'710');
+    await p.locator('#editEntryQty').fill('1');assert.equal(await p.locator('#editEntryKcal').inputValue(),String(poestaKcal));
     await p.locator('#editEntryDate').fill(OTHER);
     await p.addScriptTag({content:axe.source});
     const violations=await p.evaluate(async()=>(await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})));
@@ -91,10 +92,10 @@ async function context(width,data){
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Horizontale overloop');
     await p.locator('#editEntryPanel').screenshot({path:path.join(OUT,'aanpassen-'+width+'.png')});
     await save(p);data=await stored(p);const edited=data.days[OTHER].find(e=>e.id===registered.id);
-    assert.equal(edited.nutrition.kcal,710);assert.deepEqual(edited.recipe,registered.recipe);
+    assert.equal(edited.nutrition.kcal,poestaKcal);assert.deepEqual(edited.recipe,registered.recipe);
     assert.equal(data.days[DATE].some(e=>e.id===registered.id),false);
     await p.reload();await p.locator('#selectedDate').fill(OTHER);
-    assert.equal((await stored(p)).days[OTHER].find(e=>e.id===registered.id).nutrition.kcal,710);
+    assert.equal((await stored(p)).days[OTHER].find(e=>e.id===registered.id).nutrition.kcal,poestaKcal);
 
     // Export en import behouden ook de nieuwe portie- en herkomstgegevens.
     await p.locator('#settingsMenu > summary').click();

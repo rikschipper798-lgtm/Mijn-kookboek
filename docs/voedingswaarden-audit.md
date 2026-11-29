@@ -140,3 +140,23 @@ Volledige rekenregistratie: [voedingswaarden-ronde-4c-5.json](voedingswaarden-ro
 | Romige pasta met zalm, spinazie en zongedroogde tomaat | 850 | 895 | 44.1 | 73 | 46.2 | 8.2 |
 
 Deze ronde omvat 13 hoofdrecepten. Bronstatus is afzonderlijk vastgelegd; geen claim van volledige herverificatie van alle eerdere bronwaarden. Vooral grote pita's, flatbreadgewichten, gyros, frituur-/bakvet, kaas en alcoholretentie blijven onzeker. Historische dagboekregels, ingrediënten en bereiding blijven ongewijzigd.
+
+## Ronde 6 en 7 – laatste elf recepten en varianten
+
+Volledige rekenregistratie: [voedingswaarden-ronde-6-7.json](voedingswaarden-ronde-6-7.json). Per ingrediënt wordt de effectief gegeten hoeveelheid per portie vermenigvuldigd met de referentiewaarden; energie afgerond op 5 kcal, overige waarden op 0,1 g. Bronstatus direct = deze ronde uit bron of volledige zoekindex; eerdere-audit = niet opnieuw volledig extern gecontroleerd; afgeleid = ongeronde componentberekening. Gewicht rauw tenzij expliciet anders. Olie 0,9 g/ml, 13,5 g/el of 4,5 g/tl; melk 1,03 g/ml; ei 50 g eetbaar per stuk (gekookt ei als proxy), specerijen 2 g/tl en 0,25 g naar smaak, citroensap 5 g/tl, knoflook 2 g/teen, honing 7 g/tl, mosterd 5 g/tl. Rode peper als paprika-proxy. Vanille- en poedersuiker als gewone suiker. Volumes wijn/Aperol rechtstreeks in ml (historische veldnaam grams betekent in die regels ml). Optionele ingrediënten, water, ijs en zout uitgesloten. Alle olie meegerekend tenzij vermeld; paneer- en bestrijkresten expliciet. De opgegeven stuksgewichten en productkeuzes zijn aannames, geen meting. Alcoholenergie is inbegrepen in de kcal, ook als niet zichtbaar in macro's. Bronwaarden blijven schattingen en merkafhankelijk.
+
+| Recept | Oude kcal | Nieuwe kcal | Eiwit (g) | KH (g) | Vet (g) | Vezels (g) |
+|---|---:|---:|---:|---:|---:|---:|
+| Bruschetta met tomaat en basilicum | 145 | 165 | 4.9 | 26.1 | 3.8 | 2.2 |
+| Ovenzalm met citroen en dille | 855 | 805 | 38.6 | 55.2 | 45.2 | 11.8 |
+| Aperol Spritz | 220 | 170 | 0.1 | 18.6 | 0.2 | 0.3 |
+| Chocolade lavacake | 600 | 570 | 10.3 | 37.6 | 41.6 | 4 |
+| Melkchocolade | 550 | 535 | 10.4 | 28.2 | 41.9 | 3 |
+| Gevuld kruidenboterstokbrood met kaas en oregano | 540 | 520 | 13.2 | 65.8 | 21.7 | 3.7 |
+| Saucijzenbroodjes | 745 | 695 | 32.8 | 42.2 | 43.3 | 3.6 |
+| Kruidige poestabroodjes | 710 | 665 | 28.1 | 43.6 | 40.9 | 4.5 |
+| Kaiserschmarrn uit de koekenpan | 620 | 625 | 17.9 | 81.4 | 24.6 | 3.5 |
+| Kruidige groentetraybake met courgette, paprika en wortel | 230 | 225 | 3.4 | 17.6 | 14.3 | 6.4 |
+| Pangasius met tuinkruiden, sperziebonen en rösti | 680 | 630 | 34.6 | 46 | 31.8 | 11.9 |
+
+Alle 38 beschikbare schattingen zijn nu herberekend en voorzien van een specifieke rekenbasis. Eén kerstmenu blijft bewust zonder voedingswaarden. Bronkwaliteit verschilt: oudere referenties en aannames zijn geen onafhankelijk opnieuw gecontroleerde etiketten. Dit is afronding van de rekenronde, geen garantie op exacte voedingswaarden. Historische dagboekregels, ingrediënten en bereiding blijven ongewijzigd. De Vlaamse friet heeft de oorspronkelijke gedocumenteerde berekening in dit auditdocument; de overige 37 schattingen hebben JSON-rekenregistraties.

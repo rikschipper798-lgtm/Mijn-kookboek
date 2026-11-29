@@ -2245,13 +2245,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 145,
-      "proteinG": 4,
-      "carbsG": 23,
-      "fatG": 4,
-      "fiberG": 2.1,
+      "kcal": 165,
+      "proteinG": 4.9,
+      "carbsG": 26.1,
+      "fatG": 3.8,
+      "fiberG": 2.2,
       "estimated": true,
-      "portionLabel": "1/20 van het basisrecept (circa 2–3 belegde broodplakjes)"
+      "portionLabel": "1/20 van het basisrecept (circa 2–3 belegde broodplakjes)",
+      "basis": "Drie stokbroden van aangenomen 300 g, 1.100 g tomaat (gewicht vóór uitlekken), 20 g basilicumblaadjes en 65 ml olie voor 20 personen. Circa 2 g knoflook daadwerkelijk overgebracht bij inwrijven; niet alle vier tenen worden gegeten. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
     },
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
@@ -2417,7 +2418,7 @@
     "image": "images/bruschetta.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
     "timeNote": "De totale tijd bevat circa 5 minuten speling voor voorverwarmen, het beleggen en het uitserveren van de bruschetta. Tomaten uitlekken en oven voorverwarmen kunnen tegelijk.",
-    "version": 5,
+    "version": 6,
     "updatedAt": "2026-11-29",
     "changeLog": [
       {
@@ -2439,6 +2440,11 @@
         "version": 5,
         "date": "2026-11-29",
         "description": "Voedingsportie voor het borrelhapje verduidelijkt; bestaande voedingswaardeschatting ongewijzigd."
+      },
+      {
+        "version": 6,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "overig"
@@ -6106,12 +6112,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 855,
-      "proteinG": 41,
-      "carbsG": 73,
-      "fatG": 42,
-      "fiberG": 12,
-      "estimated": true
+      "kcal": 805,
+      "proteinG": 38.6,
+      "carbsG": 55.2,
+      "fatG": 45.2,
+      "fiberG": 11.8,
+      "estimated": true,
+      "portionLabel": "½ basisrecept, inclusief wortelen en Rustic Fries",
+      "basis": "165 g zalmfilet, 200 g wortelen, 200 g Lamb Weston Rustic Fries (138 kcal per 100 g), boter en olie per persoon. Friet uit oven/airfryer zonder extra olie. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
     },
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
@@ -6367,8 +6375,8 @@
     "tips": "Dep de zalm droog en gebruik slechts 2 tl olijfolie; de vis bevat van zichzelf al vet. Gebruik 1 tl gedroogde dille voor een duidelijke kruidensmaak. Controleer de gaarheid vanaf ongeveer 12 minuten, afhankelijk van de dikte, en houd voor een voedselveilige bereiding 63 °C kerntemperatuur aan. Voeg de 2 tl citroensap pas ná het bakken aan de zalm toe. Kook de wortels 6–8 minuten voor, laat uitlekken en glaceer ze kort in 10 g boter met 1 tl honing; de extra 1 tl citroensap hoort bij de wortels. Plan zalm en friet gelijktijdig en maak de wortels als laatste af.",
     "image": "images/zalm.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor ovenzalm met citroen en dille, rustieke friet en geglaceerde wortels",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -6384,6 +6392,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "maaltijd"
@@ -8651,13 +8664,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 220,
-      "proteinG": 0,
-      "carbsG": 17,
-      "fatG": 0,
+      "kcal": 170,
+      "proteinG": 0.1,
+      "carbsG": 18.6,
+      "fatG": 0.2,
       "fiberG": 0.3,
       "estimated": true,
-      "portionLabel": "1 glas (½ basisrecept)"
+      "portionLabel": "1 glas (½ basisrecept)",
+      "basis": "90 ml Brut-prosecco en 60 ml Aperol 11% per glas; fabrikantwaarden inclusief alcoholenergie. 15 g sinaasappelvruchtvlees als gegeten aangenomen; water en ijs energieloos. Niet opgegeten garnering verlaagt de waarde. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
     },
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
@@ -8812,7 +8826,7 @@
     "tips": "De klassieke 3-2-1-verhouding geeft een goede balans tussen frisheid, bitterheid en zoetheid. Kies droge prosecco (Brut) om het drankje niet te zoet te maken. Gebruik royaal ijs om de cocktail koud te houden en verdunning te beperken. Voor een iets minder bittere variant gebruik je per glas 100 ml prosecco, 50 ml Aperol en 30 ml bruiswater. Sodawater kan het bruiswater vervangen; tonic geeft een duidelijk bitterdere smaak.",
     "image": "images/aperol-spritz.webp",
     "image_source": "AI-gegenereerde afbeelding speciaal gemaakt voor Aperol Spritz met twee glazen, sinaasappel en ijsblokjes",
-    "version": 5,
+    "version": 6,
     "updatedAt": "2026-11-29",
     "changeLog": [
       {
@@ -8834,6 +8848,11 @@
         "version": 5,
         "date": "2026-11-29",
         "description": "Voedingsportie verduidelijkt; bestaande voedingswaardeschatting ongewijzigd."
+      },
+      {
+        "version": 6,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "overig"
@@ -8852,12 +8871,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 600,
-      "proteinG": 11,
-      "carbsG": 34,
-      "fatG": 47,
-      "fiberG": 4.6,
-      "estimated": true
+      "kcal": 570,
+      "proteinG": 10.3,
+      "carbsG": 37.6,
+      "fatG": 41.6,
+      "fiberG": 4,
+      "estimated": true,
+      "portionLabel": "1 lavacakeje (½ basisrecept)",
+      "basis": "35 g pure chocolade, 30 g boter (inclusief invetten), één ei van 50 g zonder schaal en de helft van de overige ingrediënten per cake. Alle invetboter en cacao meegerekend; exclusief ijs, koffie en frambozen. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
     },
     "heat": "Niet pittig",
     "difficulty": "Gemiddeld",
@@ -9103,12 +9124,14 @@
         "label": "Melkchocolade",
         "nutrition": {
           "per": "portie",
-          "kcal": 550,
-          "proteinG": 11,
-          "carbsG": 30,
-          "fatG": 43,
-          "fiberG": 2.5,
-          "estimated": true
+          "kcal": 535,
+          "proteinG": 10.4,
+          "carbsG": 28.2,
+          "fatG": 41.9,
+          "fiberG": 3,
+          "estimated": true,
+          "portionLabel": "1 lavacakeje (½ basisrecept)",
+          "basis": "35 g melkchocolade, 30 g boter (inclusief invetten), één ei van 50 g zonder schaal en de helft van de overige ingrediënten per cake. Alle invetboter en cacao meegerekend; exclusief ijs, koffie en frambozen. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
         },
         "subtitle": "Een romig chocoladecakeje met een warme, vloeibare melkchocoladekern; extra ongezoete cacao en minder suiker houden de smaak in balans.",
         "minutes": 28,
@@ -9335,8 +9358,8 @@
           }
         ],
         "tips": "Omdat melkchocolade zoeter is, bevat deze variant slechts 10 g toegevoegde suiker en 8 g ongezoet cacaopoeder. Gebruik liever melkchocolade met een redelijk hoog cacaopercentage voor een vollere smaak. De baktijd is cruciaal: de randen stevig, het midden nog zacht. Verander de baktijd na de eerste proef met stappen van 1 minuut. Beslag kan afgedekt tot 24 uur in de koelkast worden bewaard; koud beslag heeft vaak 1–3 minuten extra oventijd nodig. De zachte kern is deels ongaar en bevat ei: gebruik bij voorkeur gepasteuriseerde eieren en serveer dit niet aan mensen die ongegaarde eieren moeten vermijden. Frambozen of vanille-ijs zijn optioneel.",
-        "version": 4,
-        "updatedAt": "2026-11-11",
+        "version": 5,
+        "updatedAt": "2026-11-29",
         "changeLog": [
           {
             "version": 2,
@@ -9352,6 +9375,11 @@
             "version": 4,
             "date": "2026-11-11",
             "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+          },
+          {
+            "version": 5,
+            "date": "2026-11-29",
+            "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
           }
         ]
       }
@@ -9359,8 +9387,8 @@
     "variantPrompt": "Kies je chocoladesoort",
     "image": "images/chocolade-lavacake.avif",
     "image_source": "AI-afbeelding speciaal gegenereerd voor de chocolade lavacake met vloeibare chocoladekern",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -9376,6 +9404,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "overig"
@@ -9712,12 +9745,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 540,
-      "proteinG": 15,
-      "carbsG": 68,
-      "fatG": 23,
-      "fiberG": 3.8,
-      "estimated": true
+      "kcal": 520,
+      "proteinG": 13.2,
+      "carbsG": 65.8,
+      "fatG": 21.7,
+      "fiberG": 3.7,
+      "estimated": true,
+      "portionLabel": "½ gevuld stokbrood",
+      "basis": "125 g afbakstokbrood (250 g per heel brood), de helft van het eigen basisrecept voor 40 g kruidenboter, 15 g jong belegen kaas en oregano per persoon. Kant-en-klare kruidenboter kan afwijken. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
     },
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
@@ -9822,8 +9857,8 @@
     "tips": "Gebruik het bestaande basisrecept ‘Zelfgemaakte knoflook-kruidenboter (40 g)’ voor de vulling, of gebruik kant-en-klare kruidenboter. Met 30 g kaas blijft de kruidenboter de belangrijkste smaakmaker en ontstaat toch een licht krokant kaaskorstje. Laat de onderkant van het stokbrood heel zodat het gemakkelijk te delen is. Dit brood is direct uit de oven het lekkerst. Bewaar restjes maximaal 2 dagen afgedekt in de koelkast en warm ongeveer 5 minuten op bij 180 °C boven- en onderwarmte.",
     "image": "images/gevuld-kruidenboterstokbrood-kaas-oregano.avif",
     "image_source": "AI-afbeelding speciaal gemaakt voor het gevulde kruidenboterstokbrood met kaas en oregano",
-    "version": 4,
-    "updatedAt": "2026-11-11",
+    "version": 5,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
@@ -9839,6 +9874,11 @@
         "version": 4,
         "date": "2026-11-11",
         "description": "Hoeveelheden in bereidingsstappen expliciet gekoppeld aan ingrediënten en porties; vaste maten behouden."
+      },
+      {
+        "version": 5,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "overig"
@@ -10887,8 +10927,8 @@
       }
     ],
     "tips": "De basishoeveelheid levert 4 saucijzenbroodjes op voor 2 personen als lunch. Totale tijd: 45–50 minuten, inclusief 5 minuten rusten; eventueel 10 minuten extra koeltijd als het bladerdeeg slap wordt. Benodigd: metalen bakplaat, bakpapier en bij voorkeur een keukenkwastje en kernthermometer. Half-om-halfgehakt houdt de vulling sappig; een ei door de vulling is bij deze verhouding niet nodig. Aanvullende boodschappen ten opzichte van de standaardvoorraad: bladerdeeg, half-om-halfgehakt, melk, mosterd en ei. Als lunch past een frisse salade van tomaat en komkommer erbij. Opwarmen: circa 10–12 minuten op 170 °C hetelucht, tot de vulling goed heet is. De magnetron maakt het bladerdeeg zacht. Voedingswaarden zijn grove schattingen per portie van 2 broodjes (de basishoeveelheid levert 4 broodjes). Berekend met 4 plakjes roomboterbladerdeeg van elk 45 g, half-om-halfgehakt met circa 20% vet, halfvolle melk en een half ei van circa 25 g voor het bestrijken. Alle vulling en het bakvet zijn meegerekend; eventuele vetverliezen tijdens het bakken niet. Exclusief bijgerechten en optionele extra chili. Merk, plakjesgewicht en vetgehalte kunnen de waarden veranderen.",
-    "version": 6,
-    "updatedAt": "2026-11-15",
+    "version": 7,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 1,
@@ -10919,6 +10959,11 @@
         "version": 6,
         "date": "2026-11-15",
         "description": "Expliciet vastgelegd dat één voedingsportie uit twee broodjes bestaat; voedingswaarden ongewijzigd."
+      },
+      {
+        "version": 7,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "defaultVariantLabel": "Klassiek",
@@ -11234,8 +11279,8 @@
           }
         ],
         "tips": "De basishoeveelheid levert 4 royale broodjes voor 2 personen als lunch. Reken op 60–70 minuten totaal: circa 20 minuten voorbereiding, 10–15 minuten afkoelen, 25–30 minuten bakken en 5 minuten rusten; eventueel 10 minuten extra koelen als het deeg slap wordt. Benodigd: koekenpan, metalen bakplaat, bakpapier, rooster en bij voorkeur een keukenkwastje en kernthermometer. Aanvullende boodschappen: bladerdeeg, gehakt, ui, paprika, melk, ei en zoet paprikapoeder. Komijnzaad uit de voorraad kun je fijnstampen; meet daarvan ⅛ tl af. Gebruik zoet paprikapoeder als basis: gerookt paprikapoeder geeft een duidelijk andere smaak. Voeg geen extra paneermeel toe zolang dat niet nodig is; goed drooggebakken groenten houden de vulling stevig en te veel paneermeel maakt haar broodachtig. Opwarmen: circa 10–12 minuten op 170 °C hetelucht, tot de vulling goed heet is. Vermijd de magnetron als je het bladerdeeg krokant wilt houden. Voedingswaarden zijn grove schattingen per portie van 2 broodjes (de basishoeveelheid levert 4 broodjes). Berekend met 4 plakjes roomboterbladerdeeg van elk 45 g, half-om-halfgehakt met circa 20% vet, halfvolle melk en een half ei van circa 25 g voor het bestrijken. Alle vulling en het bakvet zijn meegerekend; eventuele vetverliezen tijdens het bakken niet. Exclusief bijgerechten en optionele extra chili. Merk, plakjesgewicht en vetgehalte kunnen de waarden veranderen.",
-        "version": 5,
-        "updatedAt": "2026-11-15",
+        "version": 6,
+        "updatedAt": "2026-11-29",
         "changeLog": [
           {
             "version": 1,
@@ -11261,19 +11306,25 @@
             "version": 5,
             "date": "2026-11-15",
             "description": "Expliciet vastgelegd dat één voedingsportie uit twee broodjes bestaat; voedingswaarden ongewijzigd."
+          },
+          {
+            "version": 6,
+            "date": "2026-11-29",
+            "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
           }
         ],
         "image": "images/kruidige-poestabroodjes.webp",
         "image_source": "AI-gegenereerde afbeelding speciaal gemaakt voor de kruidige poestabroodjes met paprika en ui",
         "nutrition": {
           "per": "portie",
-          "kcal": 710,
-          "proteinG": 27,
-          "carbsG": 44,
-          "fatG": 46,
-          "fiberG": 3.5,
+          "kcal": 665,
+          "proteinG": 28.1,
+          "carbsG": 43.6,
+          "fatG": 40.9,
+          "fiberG": 4.5,
           "estimated": true,
-          "portionLabel": "2 poestabroodjes"
+          "portionLabel": "2 poestabroodjes",
+          "basis": "Twee van vier broodjes per portie: 90 g roomboterbladerdeeg (45 g/plak), 100 g half-om-halfgehakt en de helft van de groentevulling; 25 g ei per basisrecept voor bestrijken. Alle olie en vet meegerekend. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
         }
       }
     ],
@@ -11281,13 +11332,14 @@
     "image_source": "AI-gegenereerde afbeelding speciaal gemaakt voor de klassieke saucijzenbroodjes",
     "nutrition": {
       "per": "portie",
-      "kcal": 745,
-      "proteinG": 32,
-      "carbsG": 43,
-      "fatG": 49,
-      "fiberG": 2.2,
+      "kcal": 695,
+      "proteinG": 32.8,
+      "carbsG": 42.2,
+      "fatG": 43.3,
+      "fiberG": 3.6,
       "estimated": true,
-      "portionLabel": "2 saucijzenbroodjes"
+      "portionLabel": "2 saucijzenbroodjes",
+      "basis": "Twee van vier broodjes per portie: 90 g roomboterbladerdeeg (45 g/plak), 125 g half-om-halfgehakt en de helft van de vulling; 25 g ei per basisrecept voor bestrijken. Al het vet meegerekend, behalve niet gebruikte helft van ei. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
     }
   },
   {
@@ -11959,12 +12011,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 620,
-      "proteinG": 17,
-      "carbsG": 81,
-      "fatG": 25,
-      "fiberG": 2.5,
-      "estimated": true
+      "kcal": 625,
+      "proteinG": 17.9,
+      "carbsG": 81.4,
+      "fatG": 24.6,
+      "fiberG": 3.5,
+      "estimated": true,
+      "portionLabel": "½ basisrecept, inclusief 75 g appelmoes",
+      "basis": "52,5 g bloem, anderhalf ei (75 g), 90 ml volle melk, 17,5 g boter en 75 g appelmoes per persoon. Alle toegevoegde suiker inclusief vanille- en poedersuiker meegerekend; exclusief rozijnen, rum en kaneel. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
     },
     "heat": "Niet pittig",
     "difficulty": "Gemiddeld",
@@ -12238,8 +12292,8 @@
       }
     ],
     "tips": "Gebruik bij voorkeur een koekenpan met antiaanbaklaag van 26–28 cm en een passend deksel. Een pan van 24 cm geeft een dikkere Kaiserschmarrn; bak dan op lager vuur en houd rekening met enkele minuten extra, of bak het beslag in twee porties. Klop het eiwit tot stevige pieken en spatel voorzichtig zodat het beslag luchtig blijft. Laat de eerste zijde langzaam garen om verbranden te voorkomen; controleer vooral het midden voordat je karamelliseert. Karamelliseer pas op het einde: zo blijft de binnenkant zacht en krijgen de stukjes een licht krokant randje. Rozijnen en rum zijn optioneel; zonder rozijnen is het recept ook klassiek. Appelmoes is de toegankelijke keuze, Oostenrijkse pruimencompote een traditioneel alternatief. Serveer direct; opgewarmde restjes verliezen wat luchtigheid en krokantheid. Als de bovenkant na 7 minuten nog te nat is om te keren, laat de pannenkoek dan op laag vuur 1–2 minuten langer garen, in plaats van het vuur hoger te zetten.",
-    "version": 3,
-    "updatedAt": "2026-11-15",
+    "version": 4,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 1,
@@ -12255,6 +12309,11 @@
         "version": 3,
         "date": "2026-11-15",
         "description": "AI-receptfoto van goudbruin gekaramelliseerde Kaiserschmarrn met appelmoes toegevoegd."
+      },
+      {
+        "version": 4,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "image": "images/kaiserschmarrn-koekenpan.avif",
@@ -12578,12 +12637,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 230,
-      "proteinG": 3.5,
-      "carbsG": 24,
-      "fatG": 14,
-      "fiberG": 5.5,
-      "estimated": true
+      "kcal": 225,
+      "proteinG": 3.4,
+      "carbsG": 17.6,
+      "fatG": 14.3,
+      "fiberG": 6.4,
+      "estimated": true,
+      "portionLabel": "½ basisrecept, zonder feta",
+      "basis": "303,5 g groenten, 13,5 g olijfolie en de helft van de kruiden, honing en citroensap per persoon. Alle olie meegerekend; rode peper benaderd met paprika en optionele feta uitgesloten. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
     },
     "heat": "Gemiddeld pittig",
     "difficulty": "Makkelijk",
@@ -12828,13 +12889,18 @@
     ],
     "tips": "Snijd wortel dunner dan courgette: deze krijgt eerst 10 minuten oventijd. Rooster de groenten ruim uitgespreid zodat ze kleuren in plaats van stomen. Gebruik 5 g rode peper voor milder of maximaal 10 g voor pittiger; de basis gebruikt 7 g. De honing-citroenafwerking gaat pas na het roosteren erbij. Optioneel: 50 g feta voor een zoute, romige tegenhanger; deze is niet meegerekend in de voedingswaarden. Aanvullende boodschappen: courgette, paprika, gele ui, wortel, rode peper en verse knoflook; eventueel feta. De overige smaakmakers komen uit de standaardvoorraad. Voedingswaarden zijn schattingen per persoon, exclusief feta. Bewaar restjes afgedekt maximaal 2 dagen gekoeld en warm ze 8–10 minuten op in een hete oven.",
     "image": "images/kruidige-groentetraybake-courgette-paprika-wortel.avif",
-    "version": 2,
-    "updatedAt": "2026-11-16",
+    "version": 3,
+    "updatedAt": "2026-11-29",
     "changeLog": [
       {
         "version": 2,
         "date": "2026-11-16",
         "description": "Eigen AI-gegenereerde receptafbeelding toegevoegd, geoptimaliseerd als AVIF."
+      },
+      {
+        "version": 3,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
       }
     ],
     "recipeType": "onderdeel",
@@ -13218,12 +13284,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 680,
-      "proteinG": 33,
-      "carbsG": 53,
-      "fatG": 37,
-      "fiberG": 8,
-      "estimated": true
+      "kcal": 630,
+      "proteinG": 34.6,
+      "carbsG": 46,
+      "fatG": 31.8,
+      "fiberG": 11.9,
+      "estimated": true,
+      "portionLabel": "½ basisrecept, inclusief sperziebonen en rösti",
+      "basis": "160 g naturel pangasius, 200 g sperziebonen, 162,5 g AH-rösti en 15 g boter per persoon. 70% bloem en alle bakolie aangenomen als gegeten; rösti uit oven/airfryer zonder extra olie. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
     },
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
@@ -13555,9 +13623,15 @@
       "Voedingswaarden zijn grof geschat per persoon en afhankelijk van de exacte AH-rösti en hoeveel bakvet achterblijft.",
       "Aanvullende boodschappen: naturel pangasius, sperziebonen, AH-rösti, verse knoflook en ongezouten roomboter indien niet aanwezig. Bloem, kruiden, zonnebloemolie en citroensap komen uit de standaardvoorraad."
     ],
-    "version": 1,
-    "updatedAt": null,
-    "changeLog": [],
+    "version": 2,
+    "updatedAt": "2026-11-29",
+    "changeLog": [
+      {
+        "version": 2,
+        "date": "2026-11-29",
+        "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
+      }
+    ],
     "recipeType": "maaltijd",
     "image": null,
     "imageNote": "Nog geen passende foto van dit specifieke gerecht toegevoegd."
