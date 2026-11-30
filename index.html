@@ -788,6 +788,11 @@ footer{color:#526454}
 #composer fieldset label{display:flex;gap:.65rem;align-items:center;min-height:44px}
 #composer fieldset small{display:block;color:#506653}
 #composer .btn:disabled{opacity:.55}
+.compose-actions{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding:.75rem 0}
+@media(max-width:650px){
+ .compose-actions{position:sticky;bottom:0;z-index:5;background:#fffdf9;border-top:1px solid #d4e0d0;padding:.65rem .5rem max(.65rem,env(safe-area-inset-bottom))}
+ #composeChoices input{scroll-margin-bottom:6rem}
+}
 </style>
 <link rel="stylesheet" href="./account.css">
 </head>
@@ -847,7 +852,7 @@ footer{color:#526454}
   <label for="composeServings">Aantal personen</label>
   <input id="composeServings" type="number" min="1" max="1000" value="2" required>
   <div id="composeChoices"></div>
-  <button class="btn" id="composeSubmit" disabled>Bekijk maaltijd</button>
+  <div class="compose-actions"><span id="composeSummary" role="status"></span><button class="btn" id="composeSubmit" disabled>Bekijk maaltijd</button></div>
  </form>
  <div id="composeSaved"></div>
 </section>
@@ -1382,20 +1387,39 @@ function renderComposer(){
   const skip=main?'<label><input type="radio" name="composeMain"'+(choices.some(part=>previous.includes(part.key))?'':' checked')+'>Geen vlees of vis</label>':'';
   return '<fieldset><legend>'+label+'</legend>'+skip+choices.map(part=>'<label><input '+control+' data-part="'+type+'" value="'+part.key+'"'+(previous.includes(part.key)?' checked':'')+'><span>'+safe(part.label)+'<small>'+safe(part.info)+'</small></span></label>').join('')+'</fieldset>';
  }).join('');
- form.onchange=()=>{el('composeSubmit').disabled=!selected().length;};
- el('composeSubmit').disabled=!selected().length;
+ function updateSummary(){
+  const count=selected().length,input=el('composeServings');
+  el('composeSummary').textContent=count+' '+(count===1?'onderdeel':'onderdelen')+
+   (input.validity.valid?' · '+input.value+' '+(input.valueAsNumber===1?'persoon':'personen'):'');
+  el('composeSubmit').disabled=!count||!input.validity.valid;
+ }
+ form.oninput=updateSummary;
+ updateSummary();
  form.onsubmit=event=>{
   event.preventDefault();
   if(selected().length)location.hash='#recept/'+window.CookbookMeals.combinationId(selected())+'?porties='+el('composeServings').value;
  };
  const saved=savedMeals();
- el('composeSaved').innerHTML=saved.length?'<h3>Bewaarde combinaties</h3><ul>'+saved.map(r=>'<li><a href="#recept/'+r.id+'">'+safe(r.title)+'</a></li>').join('')+'</ul>':'';
+ el('composeSaved').innerHTML=saved.length?'<h3>Bewaarde combinaties</h3><ul>'+saved.map(r=>'<li><a href="#recept/'+r.id+'">'+safe(r.title)+' · '+safe(portionsLabel(r,savedPortions(r)))+'</a></li>').join('')+'</ul>':'';
 }
 function basketCount(){el('basketCount').textContent=Object.keys(basket).length}
-function toggleFav(id){
+function savedPortions(recipe){
+  const value=noteRecord(listKey(recipe.id,'klassiek')).savedServings;
+  return recipe.composed&&favorites.has(recipe.id)&&Number.isSafeInteger(value)&&value>0?value:portions(recipe);
+}
+function rememberPortions(id,n){
+ const key=listKey(id,'klassiek');
+ personalNotes[key]={...noteRecord(key),savedServings:n};
+ save(STORAGE.notes,personalNotes);
+}
+function toggleFav(id,servings){
  const focusCard=document.activeElement?.dataset?.fav===id;
  const focusDetail=document.activeElement?.id==='favorite';
- if(favorites.has(id))favorites.delete(id);else favorites.add(id);
+ if(favorites.has(id))favorites.delete(id);
+ else{
+  favorites.add(id);
+  if(id.startsWith('combi-'))rememberPortions(id,servings||2);
+ }
  save(STORAGE.fav,[...favorites]);renderCards();
  if(!el('detail').hidden)renderDetail();
  if(focusCard){
@@ -1432,7 +1456,7 @@ function renderCards(){
   '<div class="card" data-recipe="'+safe(r.id)+'">'+
   (r.image?'<div class="card-art with-photo"><img loading="lazy" decoding="async" src="'+safe(r.image)+'" alt="'+safe(title(r))+'">'+imageLabel(r)+'</div>':'<div class="card-art" aria-hidden="true">'+emoji(r)+'</div>')+
   '<div class="card-body"><div class="eyebrow">'+safe(r.category||'Recept')+' · '+safe(recipeTypeLabel(r))+'</div><h2>'+safe(title(r))+'</h2>'+
-  '<p>'+safe(description(r))+'</p><div class="meta"><span class="tag">'+safe(portionsLabel(r,portions(r)))+'</span>'+
+  '<p>'+safe(description(r))+'</p><div class="meta"><span class="tag">'+safe(portionsLabel(r,savedPortions(r)))+'</span>'+
   (r.composed?'':'<span class="tag">'+(timeInfo(r).estimated?'ca. ':'')+niceTime(timeInfo(r).total)+'</span>')+
   (r.nutrition?'<span class="tag">ca. '+safe(r.nutrition.kcal)+' kcal / portie</span>':'')+
   (r.cuisine?'<span class="tag card-cuisine">'+safe(r.cuisine)+'</span>':'')+
@@ -2003,7 +2027,7 @@ function openCookMode(recipe,view,variantId,servings){
  const steps=cookSteps(view,servings/portions(view));
  if(!steps.length)return;
  const key=listKey(recipe.id,variantId),state=cookProgress[key]||{};
- activeCook={key,view,servings,steps,index:window.CookbookMode.resumeIndex(steps.length,state),showIngredients:false,timerDraft:''};
+ activeCook={key,view,servings,steps,index:window.CookbookMode.resumeIndex(steps.length,view.composed&&state.mealOrder!==1?{}:state),showIngredients:false,timerDraft:''};
  activeCook.timerDraft=cookStepTimerMinutes(steps[activeCook.index])??'';
  cookStopTools();
  el('cookOverlay').hidden=false;
@@ -2014,6 +2038,7 @@ function openCookMode(recipe,view,variantId,servings){
 function persistCookStep(done){
  if(!activeCook)return;
  cookProgress[activeCook.key]=window.CookbookMode.progress(activeCook.index,done);
+ if(activeCook.view.composed)cookProgress[activeCook.key].mealOrder=1;
  save(STORAGE.cook,cookProgress);
 }
 function closeCookMode(restoreFocus=true){
@@ -2249,7 +2274,7 @@ function renderDetail(){
  const requestedVariant=sameRoute?el('detail').dataset.variantId:(link.variant||baseVariant);
  const variantId=requestedVariant==='klassiek'||(r.variants||[]).some(v=>v.id===requestedVariant)?requestedVariant:baseVariant;
  const view=viewFor(r,variantId),original=portions(view),prior=number(el('detail').dataset.currentServings);
- const current=sameRoute&&prior?prior:(link.servings||original);
+ const current=sameRoute&&prior?prior:(link.servings||savedPortions(view));
  el('detail').dataset.recipeId=r.id;el('detail').dataset.routeId=location.hash;el('detail').dataset.variantId=variantId;el('detail').dataset.currentServings=current;
  el('overview').hidden=true;el('basket').hidden=true;el('detail').hidden=false;
  const mult=current/original,items=allIngredients(view),key=listKey(r.id,variantId);
@@ -2318,7 +2343,7 @@ function renderDetail(){
  '<section class="experience-overview" id="experienceOverview" aria-label="Mijn kookervaring">'+personalDetailSummary(key)+'</section>'+
  notesPanel(key);
  el('back').onclick=()=>location.hash=r.composed?'#samenstellen':'';
- el('favorite').onclick=()=>toggleFav(r.id);
+ el('favorite').onclick=()=>toggleFav(r.id,current);
  el('startCooking').onclick=()=>openCookMode(r,view,variantId,current);
   updateExperienceOverview(key);
  for(const field of ['noteText','feedbackText','recipeRating']){
@@ -2364,8 +2389,13 @@ function renderDetail(){
  };
  el('goBasket').onclick=()=>location.hash='#boodschappenlijst';
  if(canScale){
-  el('minus').onclick=()=>{el('detail').dataset.currentServings=Math.max(1,current-1);renderDetail()};
-  el('plus').onclick=()=>{el('detail').dataset.currentServings=current+1;renderDetail()};
+  function changeServings(n){
+   el('detail').dataset.currentServings=n;
+   if(r.composed&&favorites.has(r.id))rememberPortions(r.id,n);
+   renderDetail();
+  }
+  el('minus').onclick=()=>changeServings(Math.max(1,current-1));
+  el('plus').onclick=()=>changeServings(current+1);
  }
  document.title='Mijn Kookboek | '+title(view);
 }

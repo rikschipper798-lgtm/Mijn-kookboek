@@ -118,6 +118,27 @@ async function ready() {
       await page.screenshot({ path: path.join(output, `dagboek-${width}.png`), fullPage: true });
       results.push({ width, passed: true, journey: 'Zoeken → porties → boodschappen → kookervaring → halve portie registreren' });
       console.log(`GESLAAGD ${width}px: volledige gebruikersroute met opgeslagen boodschappen, kookervaring en maaltijd.`);
+      await page.goto(url+'#samenstellen');
+      for(const key of ['zalm','wortels','friet'])await page.locator('[data-part][value="'+key+'"]').check();
+      await page.locator('#composeServings').fill('4');
+      assert.equal(await page.locator('#composeSummary').innerText(),'3 onderdelen · 4 personen');
+      if(width===390){
+        await page.locator('#composeServings').scrollIntoViewIfNeeded();
+        const box=await page.locator('#composeSubmit').boundingBox();
+        assert.ok(box.y>=0&&box.y+box.height<=901,'Mobiele knop moet binnen het scherm blijven');
+      }
+      await page.locator('#composeSubmit').click();
+      await page.locator('#favorite').click();
+      await page.goto(url+'#samenstellen');
+      await page.reload();
+      await page.locator('#composeSaved a').click();
+      assert.equal(await page.locator('.servings strong').innerText(),'4');
+      assert.match(await page.locator('#recipeSteps').innerText(),/800 g wortels/);
+      await page.locator('#plus').click();
+      await page.goto(url+'#samenstellen');
+      await page.locator('#composeSaved a').click();
+      assert.equal(await page.locator('.servings strong').innerText(),'5');
+      assert.deepEqual(errors,[]);
       await context.close();
       page = null;
     }
