@@ -40,7 +40,7 @@ const SHOP_PACKS={
 };
 const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',pakje:'pakjes',pak:'pakken',bekertje:'bekertjes',zakje:'zakjes',bol:'bollen',bosje:'bosjes',plantje:'plantjes',krop:'kroppen',brood:'broden'};
 
-function create({aliases,recipes,basket,checked,allIngredients,viewFor,portions,listKey,scaledIngredientQty,fmtQty,amount,title,number}){
+function create({aliases,recipes,findRecipe=id=>recipes.find(r=>r.id===id),basket,checked,allIngredients,viewFor,portions,listKey,scaledIngredientQty,fmtQty,amount,title,number}){
  const SHOP_ALIASES=aliases;
 function basketProfile(item){
  const raw=basketName(item.name),name=SHOP_ALIASES[raw]||raw;
@@ -144,7 +144,7 @@ function basketItems(){
  const combined=new Map();
  for(const entry of Object.values(basket)){
   if(!entry||!entry.id)continue;
-  const recipe=recipes.find(r=>r.id===entry.id);
+  const recipe=findRecipe(entry.id);
   if(!recipe)continue;
   const view=viewFor(recipe,entry.variantId);
   for(const {item,mult} of basketIngredients(entry,view,recipe.id)){
@@ -201,7 +201,7 @@ function alreadyHomeFromRecipes(){
  const result=[];
  for(const entry of Object.values(basket)){
   if(!entry||!entry.id)continue;
-  const recipe=recipes.find(r=>r.id===entry.id);
+  const recipe=findRecipe(entry.id);
   if(!recipe)continue;
   const view=viewFor(recipe,entry.variantId),items=allIngredients(view);
   const selected=checked[listKey(recipe.id,entry.variantId)];
