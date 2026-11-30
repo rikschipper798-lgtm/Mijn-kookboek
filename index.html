@@ -1404,12 +1404,24 @@ function findRecipe(id){
 function savedMeals(){
  return [...favorites].filter(id=>id.startsWith('combi-')).map(findRecipe).filter(Boolean);
 }
-function renderComposer(){
+function onComposerPage(){
+ return location.hash==='#samenstellen'||location.hash.startsWith('#samenstellen/');
+}
+function renderComposer(opening=false){
  el('overview').hidden=true;el('detail').hidden=true;el('basket').hidden=true;el('composer').hidden=false;
  document.title='Stel je maaltijd samen | Mijn Kookboek';
  const form=el('composeForm'),parts=window.CookbookMeals.parts;
  const selected=()=>Array.from(form.querySelectorAll('[data-part]:checked'),input=>input.value);
- const previous=selected(),wasDivided=el('composeDivideVeg')?.checked===true;
+ let previous=selected(),wasDivided=el('composeDivideVeg')?.checked===true;
+ if(opening){
+  const link=parseRecipeLink(location.hash,'#samenstellen/');
+  const source=link&&findRecipe(link.id);
+  if(location.hash!=='#samenstellen'&&!source?.composed){location.hash='#samenstellen';return;}
+  previous=source?.partKeys||[];
+  wasDivided=Boolean(source?.divideVegetables);
+  el('composeServings').value=source?(link.servings||savedPortions(source)):2;
+  el('composeToggle').setAttribute('aria-expanded','false');
+ }
  el('composeChoices').innerHTML=[['main','Vlees of vis'],['veg','Groente'],['side','Aardappelen, rijst, pasta of brood'],['extra','Sauzen en extra’s']].map(([type,label])=>{
   const choices=parts.filter(part=>part.type===type&&recipes.some(recipe=>recipe.id===part.source));
   const main=type==='main',control=main?'type="radio" name="composeMain"':'type="checkbox"';
@@ -1557,9 +1569,9 @@ async function copyText(text,button){
  catch(e){window.prompt('Kopieer de tekst',text)}
 }
 // Publieke receptlinks bevatten alleen de receptkeuze, variant en porties.
-function parseRecipeLink(hash){
- if(!hash.startsWith('#recept/'))return null;
- const raw=hash.slice(8),split=raw.indexOf('?');
+function parseRecipeLink(hash,prefix='#recept/'){
+ if(!hash.startsWith(prefix))return null;
+ const raw=hash.slice(prefix.length),split=raw.indexOf('?');
  try{
   const id=decodeURIComponent(split<0?raw:raw.slice(0,split));
   if(!id)return null;
@@ -2352,9 +2364,11 @@ function renderDetail(){
  const remarks=[...tips,...(view.portions_note?[view.portions_note]:[])];
  const scaleNote=current!==original?'<p class="scale-note">Ingrediënten en gekoppelde hoeveelheden in de bereidingsstappen zijn omgerekend naar '+safe(portionsLabel(view,current))+'. Temperaturen, tijden en afmetingen blijven gelijk. Bij grotere porties kan een grotere pan of bereiding in meerdere batches nodig zijn. Vaste hoeveelheden per stuk, zoals garnering per glas, blijven gelijk.'+(view.servingUnit==='stokbroden'?' Gebruik bij stokbrood circa 150 ml stoomwater per ovenronde; bak extra broden zo nodig in een tweede ronde.':'')+'</p>':'';
  const jumpNav='<nav class="recipe-jumps" aria-label="Direct naar receptonderdelen"><span>Ga naar</span><button type="button" id="jumpIngredients">Ingrediënten</button><button type="button" id="jumpSteps">Bereiding</button></nav>';
+ const editMealUrl=r.composed?'#samenstellen/'+encodeURIComponent(r.id)+'?porties='+current:'';
  const actions='<div class="recipe-primary-actions" aria-label="Belangrijkste acties">'+
  '<button type="button" class="btn cook-start-button" id="startCooking">Start met koken</button>'+
- '<button type="button" class="btn alt" id="addBasket">Voeg toe aan boodschappenlijst</button></div>'+
+ '<button type="button" class="btn alt" id="addBasket">Voeg toe aan boodschappenlijst</button>'+
+ (r.composed?'<a class="btn alt" id="editMeal" href="'+safe(editMealUrl)+'">Pas maaltijd aan</a>':'')+'</div>'+
  '<div class="recipe-sharing">'+
  '<button type="button" class="btn alt" id="shareRecipe" aria-expanded="false" aria-controls="recipeSharePanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>Deel recept</button>'+
  '<section id="recipeSharePanel" class="recipe-share-panel" aria-label="Recept delen" hidden>'+
@@ -2366,7 +2380,7 @@ function renderDetail(){
  '<p id="recipeShareStatus" class="recipe-share-status" role="status" aria-live="polite"></p></section></div>'+
  '<div class="recipe-minor-actions" aria-label="Overige receptacties">'+
  '<button type="button" class="recipe-inline-action" id="goBasket">Bekijk boodschappenlijst</button>'+
- '<button type="button" class="recipe-inline-action" id="favorite">'+(favorites.has(r.id)?'♥ Favoriet':(r.composed?'♡ Bewaar combinatie':'♡ Bewaar favoriet'))+'</button>'+
+ '<button type="button" class="recipe-inline-action" id="favorite">'+(favorites.has(r.id)?'♥ Favoriet':(r.composed?'♡ Bewaar als nieuwe combinatie':'♡ Bewaar favoriet'))+'</button>'+
  (view.nutrition?'<a class="recipe-inline-action" href="./voeding.html?recept='+encodeURIComponent(r.id)+'&variant='+encodeURIComponent(variantId)+'">Registreer maaltijd</a>':'')+
  '<details class="recipe-more-actions"><summary>Meer acties</summary><div class="recipe-secondary-actions">'+
  '<button type="button" class="btn alt" id="copy">Kopieer recept</button>'+
@@ -2398,7 +2412,7 @@ function renderDetail(){
  extraDetails+
  '<section class="experience-overview" id="experienceOverview" aria-label="Mijn kookervaring">'+personalDetailSummary(key)+'</section>'+
  notesPanel(key);
- el('back').onclick=()=>location.hash=r.composed?'#samenstellen':'';
+ el('back').onclick=()=>location.hash=editMealUrl;
  el('favorite').onclick=()=>toggleFav(r.id,current);
  el('startCooking').onclick=()=>openCookMode(r,view,variantId,current);
   updateExperienceOverview(key);
@@ -2458,7 +2472,7 @@ function renderDetail(){
 function route(){
  closeCookMode(false);
  const onBasket=location.hash==='#boodschappenlijst';
- const composing=location.hash==='#samenstellen';
+ const composing=onComposerPage();
  el('composer').hidden=!composing;
  const page=composing?'composer':onBasket?'basket':location.hash.startsWith('#recept/')?'detail':'overview';
  const returning=page==='overview'&&previousPage!==null&&previousPage!=='overview';
@@ -2468,7 +2482,7 @@ function route(){
  el('shoppingNav').removeAttribute('aria-current');
  el(onBasket?'shoppingNav':'recipesNav').setAttribute('aria-current','page');
  document.querySelector('.top').classList.toggle('is-subpage',composing||location.hash.startsWith('#recept/')||location.hash==='#boodschappenlijst');
- if(location.hash==='#samenstellen')renderComposer();
+ if(composing)renderComposer(true);
  else if(location.hash==='#boodschappenlijst')renderBasket();
  else if(location.hash.startsWith('#recept/'))renderDetail();
  else{el('detail').hidden=true;el('basket').hidden=true;el('detail').dataset.recipeId='';el('detail').dataset.routeId='';el('overview').hidden=false;document.title='Mijn Kookboek';renderCards()}
@@ -2743,7 +2757,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){
 window.addEventListener('hashchange',()=>{
  const returned=route();
  if(returned){returned.focus({preventScroll:true});return;}
- const target=location.hash==='#samenstellen'?el('composer').querySelector('h2'):location.hash==='#boodschappenlijst'?
+ const target=onComposerPage()?el('composer').querySelector('h2'):location.hash==='#boodschappenlijst'?
   el('basket').querySelector('.basket-page-heading h2'):
   location.hash.startsWith('#recept/')?
    el('detail').querySelector('.recipe-intro-main h2'):
@@ -2775,7 +2789,7 @@ function refreshCategoryOptions(data){
  select.value=categories.includes(current)?current:'';
 }
 function renderCurrentRecipes(){
- if(location.hash==='#samenstellen')renderComposer();
+ if(onComposerPage())renderComposer();
  else if(location.hash==='#boodschappenlijst')renderBasket();
  else if(location.hash.startsWith('#recept/'))renderDetail();
  else renderCards();
