@@ -45,3 +45,17 @@ test('Runderburger met salade, pasta en yoghurtsaus levert alleen de gekozen ber
  assert.match(renderStep(meal,pasta,2),/360 g pasta/);
  assert.doesNotMatch(pasta.body+pasta.duration,/zalm|saus|pastakookwater/i);
 });
+
+test('De volledige zalmmaaltijd volgt het bronrecept en schaalt de oorspronkelijke stappen',()=>{
+ const meal=resolve('combi-zalm-wortels-friet',catalog);
+ const source=catalog.find(r=>r.id==='zalm');
+ assert.deepEqual(meal.steps.map(s=>renderStep(meal,s,2)),source.steps.map(s=>renderStep(source,s,2)));
+ assert.deepEqual(meal.steps.map(s=>s.title),source.steps.map(s=>s.title));
+ for(const step of meal.steps)assert.deepEqual(validateStep(meal,step),[]);
+});
+test('Bij gyros met flatbread staan de koude bereidingen eerst en het opwarmen van brood als laatste',()=>{
+ const meal=resolve(combinationId(['gyros','flatbread','salade','yoghurtsaus']),catalog);
+ assert.deepEqual(meal.steps.map(s=>s.title.split(' · ')[0]),[
+  'Knoflook-yoghurtsaus met dille','Frisse salade met tomaat, komkommer en rode ui','Krokante kipgyros','Warm flatbread'
+ ]);
+});

@@ -48,11 +48,22 @@
   if(part.key==='bonen'&&index===7)body=body.split(' Verdeel de vis')[0];
   return {...step,title,body,duration};
  }
+ // Lagere waarden beginnen eerder. Binnen elk onderdeel blijft de receptvolgorde intact.
+ const cookingOrder={
+  kruidenboter:[0,1,2,3],traybake:[4,5,6,20,27,94],zalm:[4,31,62,99],
+  yoghurtsaus:[9],salade:[12],burger:[14,15,16,59,67],cordonbleu:[14,15,16,17,53,98],
+  rosti:[22],bonen:[28,83,95],wortels:[28,82,94],rijst:[38],pasta:[51],friet:[48],
+  schnitzel:[30,31,32,33,66,98],pangasius:[31,61,67,96],gyros:[70],flatbread:[92]
+ };
  function resolve(id,recipes){
   if(typeof id!=='string'||!id.startsWith('combi-'))return null;
   const keys=id.slice(6).split('-'),chosen=parts.filter(p=>keys.includes(p.key));
   if(!chosen.length||id!==combinationId(keys)||chosen.filter(p=>p.type==='main').length>1)return null;
-  const ingredients=[],groups=[];
+  const ingredients=[],planned=[],sourceIndices=new Map();
+  const completeSource={
+   'combi-zalm-wortels-friet':'zalm',
+   'combi-pangasius-bonen-rosti':fishRecipe
+  }[id];
   for(const part of chosen){
    const source=recipes.find(r=>r.id===part.source);
    if(!source||source.servings!==2)return null;
@@ -62,24 +73,33 @@
     if(part.groups&&!part.groups.includes(item.group))return;
     if(part.names&&!part.names.includes(item.name))return;
     indices.set(i,ingredients.length);
+    if(completeSource)sourceIndices.set(i,ingredients.length);
     ingredients.push({...item,group:part.label});
    });
-   const steps=[];
+   let position=0;
    for(const index of part.steps||source.steps.keys()){
     if(!source.steps[index])return null;
     const step=independentStep(part,index,source.steps[index]);
     const refs=(step.quantityRefs||[]).filter(ref=>step.body.includes(ref.text));
     if(!indices.size||refs.some(ref=>'ingredientIndex' in ref&&!indices.has(ref.ingredientIndex)))return null;
-    steps.push({...step,title:part.label+' · '+step.title,
+    const mapped={...step,title:part.label+' · '+step.title,
      ingredientIndices:step.ingredientIndices.filter(i=>indices.has(i)).map(i=>indices.get(i)),
-     quantityRefs:refs.map(ref=>'ingredientIndex' in ref?{...ref,ingredientIndex:indices.get(ref.ingredientIndex)}:ref)});
+     quantityRefs:refs.map(ref=>'ingredientIndex' in ref?{...ref,ingredientIndex:indices.get(ref.ingredientIndex)}:ref)};
+    planned.push({order:cookingOrder[part.key][position++]??99,step:mapped});
    }
-   groups.push(steps);
+
   }
-  let steps=groups.flat(),subtitle='Bereiding per onderdeel. '+chosen.map(p=>p.label+' ('+p.info+')').join(' · ')+'.';
+  let steps=planned.sort((a,b)=>a.order-b.order).map(entry=>entry.step);
+  let subtitle=chosen.map(p=>p.label+' ('+p.info+')').join(' · ')+'.';
+  if(completeSource){
+   const source=recipes.find(r=>r.id===completeSource);
+   steps=source.steps.map(step=>({...step,
+    ingredientIndices:step.ingredientIndices.map(i=>sourceIndices.get(i)),
+    quantityRefs:step.quantityRefs.map(ref=>'ingredientIndex' in ref?{...ref,ingredientIndex:sourceIndices.get(ref.ingredientIndex)}:ref)
+   }));
+   subtitle=source.subtitle;
+  }
   if(id==='combi-schnitzel-bonen-rosti'){
-   const [kip,bonen,rosti]=groups;
-   steps=[...rosti,bonen[0],...kip.slice(0,-2),kip.at(-2),...bonen.slice(1),kip.at(-1)];
    subtitle='Gebruik de oven of airfryer voor de rösti, een kookpan voor de bonen en een koekenpan voor de schnitzels. Paneer de kip terwijl de bonen koken. Begin ongeveer 10–12 minuten voordat de rösti klaar is met het bakken van de kip en werk intussen de bonen af.';
   }
   return {id,title:chosen.map(p=>p.label).join(' + '),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
