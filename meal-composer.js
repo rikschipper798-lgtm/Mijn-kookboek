@@ -113,7 +113,7 @@
   if(id==='combi-schnitzel-bonen-rosti'){
    subtitle='Gebruik de oven of airfryer voor de rösti, een kookpan voor de bonen en een koekenpan voor de schnitzels. Paneer de kip terwijl de bonen koken. Begin ongeveer 10–12 minuten voordat de rösti klaar is met het bakken van de kip en werk intussen de bonen af.';
   }
-  return {id,title:chosen.map(p=>p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
+  return {id,partKeys:chosen.map(part=>part.key),divideVegetables:split,title:chosen.map(p=>p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
  }
  const api={parts,combinationId,resolve};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.CookbookMeals=api;

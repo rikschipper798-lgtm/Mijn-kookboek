@@ -181,6 +181,34 @@ async function ready() {
       await page.locator('#composeSaved a[href*="groenteverdeeld"]').click();
       assert.match(await page.locator('#recipeSteps').innerText(),/200 g sperziebonen/);
       assert.deepEqual(errors,[]);
+      // Een gedeelde portiekeuze kan afwijken van de bewaarde favoriet.
+      const sharedFour=new URL(shared);
+      sharedFour.hash=sharedFour.hash.replace('porties=2','porties=4');
+      await page.goto(sharedFour.href);
+      await page.reload();
+      await page.getByRole('link',{name:'Pas maaltijd aan'}).click();
+      await page.reload();
+      assert.equal(await page.locator('#composeServings').inputValue(),'4');
+      assert.equal(await page.locator('#composeDivideVeg').isChecked(),true);
+      for(const key of ['schnitzel','bonen','wortels','rosti'])assert.ok(await page.locator('[value="'+key+'"]').isChecked());
+      await page.locator('[value="rosti"]').uncheck();
+      await page.locator('[value="rijst"]').check();
+      await page.locator('#composeSubmit').click();
+      await page.getByRole('button',{name:/Bewaar als nieuwe combinatie/}).click();
+      assert.equal(await page.locator('.servings strong').innerText(),'4');
+      assert.match(await page.locator('#recipeSteps').innerText(),/400 g sperziebonen/);
+      const modifiedId='combi-schnitzel-bonen-wortels-rijst-groenteverdeeld';
+      assert.ok(page.url().includes(modifiedId));
+      await page.goto(url+'#samenstellen');
+      assert.equal(await page.locator('[data-part]:checked').count(),0);
+      assert.equal(await page.locator('#composeServings').inputValue(),'2');
+      assert.match(await page.locator('#composeSaved a[href$="'+modifiedId+'"]').innerText(),/4 personen/);
+      assert.match(await page.locator('#composeSaved a[href$="'+dividedId+'"]').innerText(),/2 personen/);
+      await page.locator('#composeSaved a[href$="'+dividedId+'"]').click();
+      await page.locator('#detail[data-recipe-id="'+dividedId+'"]').waitFor();
+      assert.equal(await page.locator('.servings strong').innerText(),'2');
+      assert.match(await page.locator('#recipeSteps').innerText(),/rösti/i);
+      assert.deepEqual(errors,[]);
       await context.close();
       page = null;
     }
