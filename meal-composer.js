@@ -5,15 +5,15 @@
  const parts=[
   {key:'schnitzel',label:'Gekruide kipschnitzel',type:'main',source:'gekruide-kipschnitzel',info:'30 min · koekenpan'},
   {key:'pangasius',label:'Pangasius met tuinkruiden',type:'main',source:fishRecipe,group:'Pangasius met tuinkruiden',steps:[2,3,4,6],info:'ca. 15 min · koekenpan'},
-  {key:'bonen',label:'Sperziebonen met citroen-knoflookboter',type:'veg',source:fishRecipe,group:'Sperziebonen met citroen-knoflookboter',steps:[1,5,7],info:'ca. 15 min · kookpan'},
-  {key:'traybake',label:'Kruidige groentetraybake',type:'veg',source:'kruidige-groentetraybake-courgette-paprika-wortel',info:'40 min · oven'},
+  {key:'bonen',vegetables:['Sperziebonen'],label:'Sperziebonen met citroen-knoflookboter',type:'veg',source:fishRecipe,group:'Sperziebonen met citroen-knoflookboter',steps:[1,5,7],info:'ca. 15 min · kookpan'},
+  {key:'traybake',vegetables:['Courgette', 'Paprika', 'Gele ui', 'Wortel', 'Rode peper'],label:'Kruidige groentetraybake',type:'veg',source:'kruidige-groentetraybake-courgette-paprika-wortel',info:'40 min · oven'},
   {key:'rosti',label:'Rösti',type:'side',source:fishRecipe,group:'Rösti',steps:[0],info:'tijd op verpakking · oven of airfryer'},
   {key:'zalm',label:'Ovenzalm met dille en citroen',type:'main',source:'zalm',group:'Zalm',steps:[0,2,4,7],info:'ca. 25 min · oven'},
   {key:'burger',label:'Gekruide runderburger',type:'main',source:'hamburgers',groups:['Basis','Kruiden','Bereiding'],steps:[0,1,2,3,4],info:'ca. 25 min · koekenpan of grillpan'},
   {key:'gyros',label:'Krokante kipgyros',type:'main',source:'gyros',names:['Kipgyros','Olijfolie'],steps:[2],info:'ca. 10 min · koekenpan'},
   {key:'cordonbleu',label:'Kip cordon bleu',type:'main',source:'klassieke-krokante-kip-cordon-bleu',info:'45 min · koekenpan'},
-  {key:'wortels',label:'Honingwortels met citroen',type:'veg',source:'zalm',group:'Wortels',steps:[1,5,6],info:'ca. 20 min · kookpan en koekenpan'},
-  {key:'salade',label:'Frisse salade met tomaat, komkommer en rode ui',type:'veg',source:'shawarma',group:'Groenten',steps:[2],info:'10 min · snijplank'},
+  {key:'wortels',vegetables:['Wortels'],label:'Honingwortels met citroen',type:'veg',source:'zalm',group:'Wortels',steps:[1,5,6],info:'ca. 20 min · kookpan en koekenpan'},
+  {key:'salade',vegetables:['Rode ui', 'Tomaten', 'Komkommer', 'IJsbergsla'],label:'Frisse salade met tomaat, komkommer en rode ui',type:'veg',source:'shawarma',group:'Groenten',steps:[2],info:'10 min · snijplank'},
   {key:'rijst',label:'Gekookte rijst',type:'side',source:'kiprijst',names:['Rijst'],steps:[1],info:'tijd op verpakking · kookpan'},
   {key:'pasta',label:'Pasta al dente',type:'side',source:'romige-pasta-zalm-spinazie-zongedroogde-tomaat',names:['Pasta (rigatoni of penne)','Zout'],steps:[1],info:'tijd op verpakking · kookpan'},
   {key:'friet',label:'Krokante airfryerfriet',type:'side',source:'zalm',group:'Friet',steps:[3],info:'ca. 15 min · airfryer'},
@@ -21,8 +21,11 @@
   {key:'yoghurtsaus',label:'Knoflook-yoghurtsaus met dille',type:'extra',source:'runderkofta-flatbread-knoflook-yoghurtsaus',group:'Knoflook-yoghurtsaus',steps:[1],info:'5 min · mengkom'},
   {key:'kruidenboter',label:'Zelfgemaakte kruidenboter',type:'extra',source:'kruidenboter',info:'5 min met zachte boter · eventueel 30 min rust'}
  ];
- function combinationId(keys){
-  return 'combi-'+parts.filter(p=>keys.includes(p.key)).map(p=>p.key).join('-');
+ const vegetableSuffix='-groenteverdeeld';
+ function combinationId(keys,divideVegetables=false){
+  const chosen=parts.filter(p=>keys.includes(p.key));
+  const split=divideVegetables&&chosen.filter(p=>p.type==='veg').length>1;
+  return 'combi-'+chosen.map(p=>p.key).join('-')+(split?vegetableSuffix:'');
  }
  function independentStep(part,index,step){
   let body=step.body,duration=step.duration,title=step.title;
@@ -57,8 +60,11 @@
  };
  function resolve(id,recipes){
   if(typeof id!=='string'||!id.startsWith('combi-'))return null;
-  const keys=id.slice(6).split('-'),chosen=parts.filter(p=>keys.includes(p.key));
-  if(!chosen.length||id!==combinationId(keys)||chosen.filter(p=>p.type==='main').length>1)return null;
+  const split=id.endsWith(vegetableSuffix);
+  const baseId=split?id.slice(0,-vegetableSuffix.length):id;
+  const keys=baseId.slice(6).split('-'),chosen=parts.filter(p=>keys.includes(p.key));
+  if(!chosen.length||id!==combinationId(keys,split)||chosen.filter(p=>p.type==='main').length>1)return null;
+  const vegetableCount=chosen.filter(p=>p.type==='veg').length;
   const ingredients=[],planned=[],sourceIndices=new Map();
   const completeSource={
    'combi-zalm-wortels-friet':'zalm',
@@ -67,6 +73,7 @@
   for(const part of chosen){
    const source=recipes.find(r=>r.id===part.source);
    if(!source||source.servings!==2)return null;
+   const divisor=split&&part.type==='veg'?vegetableCount:1;
    const indices=new Map();
    source.ingredients.forEach((item,i)=>{
     if(part.group&&part.group!==item.group)return;
@@ -74,7 +81,7 @@
     if(part.names&&!part.names.includes(item.name))return;
     indices.set(i,ingredients.length);
     if(completeSource)sourceIndices.set(i,ingredients.length);
-    ingredients.push({...item,group:part.label});
+    ingredients.push({...item,qty:typeof item.qty==='number'?item.qty/divisor:item.qty,group:part.label});
    });
    let position=0;
    for(const index of part.steps||source.steps.keys()){
@@ -85,6 +92,10 @@
     const mapped={...step,title:part.label+' · '+step.title,
      ingredientIndices:step.ingredientIndices.filter(i=>indices.has(i)).map(i=>indices.get(i)),
      quantityRefs:refs.map(ref=>'ingredientIndex' in ref?{...ref,ingredientIndex:indices.get(ref.ingredientIndex)}:ref)};
+    if(divisor>1){
+     mapped.dividedPortion=true;
+     mapped.quantityRefs=mapped.quantityRefs.map(ref=>'perServing' in ref?{...ref,perServing:ref.perServing/divisor}:ref);
+    }
     planned.push({order:cookingOrder[part.key][position++]??99,step:mapped});
    }
 
@@ -102,7 +113,7 @@
   if(id==='combi-schnitzel-bonen-rosti'){
    subtitle='Gebruik de oven of airfryer voor de rösti, een kookpan voor de bonen en een koekenpan voor de schnitzels. Paneer de kip terwijl de bonen koken. Begin ongeveer 10–12 minuten voordat de rösti klaar is met het bakken van de kip en werk intussen de bonen af.';
   }
-  return {id,title:chosen.map(p=>p.label).join(' + '),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
+  return {id,title:chosen.map(p=>p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
  }
  const api={parts,combinationId,resolve};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.CookbookMeals=api;

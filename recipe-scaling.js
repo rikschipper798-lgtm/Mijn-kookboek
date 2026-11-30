@@ -73,7 +73,7 @@
  }
  function renderStep(view,step,mult,format=formatQty){
   const body=step.body||'';
-  if(mult===1)return body;
+  if(mult===1&&!step.dividedPortion)return body;
   if(!Number.isFinite(mult)||mult<=0)throw Error('Ongeldige portiefactor');
   const edits=[];
   for(const ref of step.quantityRefs||[]){

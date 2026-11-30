@@ -59,3 +59,28 @@ test('Bij gyros met flatbread staan de koude bereidingen eerst en het opwarmen v
   'Knoflook-yoghurtsaus met dille','Frisse salade met tomaat, komkommer en rode ui','Krokante kipgyros','Warm flatbread'
  ]);
 });
+
+test('Verdelen schaalt alleen de gekozen groenten en houdt oude combinaties intact',()=>{
+ const keys=['schnitzel','bonen','wortels','rosti'];
+ const whole=resolve(combinationId(keys),catalog);
+ const split=resolve(combinationId(keys,true),catalog);
+ assert.notEqual(whole.id,split.id);
+ assert.equal(combinationId(['bonen'],true),'combi-bonen');
+ assert.equal(resolve('combi-bonen-groenteverdeeld',catalog),null);
+ for(const [index,item] of split.ingredients.entries()){
+  const original=whole.ingredients[index];
+  const vegetable=['Sperziebonen met citroen-knoflookboter','Honingwortels met citroen'].includes(item.group);
+  assert.equal(item.qty,vegetable&&typeof original.qty==='number'?original.qty/2:original.qty);
+ }
+ const steps=mult=>split.steps.map(s=>renderStep(split,s,mult)).join(' ');
+ assert.match(steps(1),/200 g sperziebonen/);
+ assert.match(steps(1),/200 g wortels/);
+ assert.match(steps(1),/5 g boter/);
+ assert.match(steps(2),/400 g wortels/);
+ for(const n of [2,3,4]){
+  const veggies=parts.filter(p=>p.type==='veg').slice(0,n);
+  const meal=resolve(combinationId(veggies.map(p=>p.key),true),catalog);
+  for(const step of meal.steps)for(const mult of [.5,1,2])assert.ok(renderStep(meal,step,mult));
+  assert.equal(meal.ingredients.find(i=>i.name==='Sperziebonen').qty,400/n);
+ }
+});

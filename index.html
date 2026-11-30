@@ -797,6 +797,8 @@ footer{color:#526454}
 #composeSummary{display:block;color:#48604d;font-size:.9rem;margin:.25rem 0}
 #composeToggle{display:none}
 #composeList{list-style:none;padding:0;margin:.5rem 0;max-height:40vh;overflow:auto}
+.compose-quantity{display:block;color:#48604d;margin-top:.2rem}
+#divideVegRow{margin-top:.5rem;border-top:1px solid #d4e0d0}
 #composeList li+li{border-top:1px solid #e0e8df}
 #composeList button{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:44px;padding:.45rem .2rem;border:0;background:transparent;text-align:left;font:inherit;color:#294932;cursor:pointer}
 #composeList button::after{content:"›";font-size:1.2rem}
@@ -1407,18 +1409,31 @@ function renderComposer(){
  document.title='Stel je maaltijd samen | Mijn Kookboek';
  const form=el('composeForm'),parts=window.CookbookMeals.parts;
  const selected=()=>Array.from(form.querySelectorAll('[data-part]:checked'),input=>input.value);
- const previous=selected();
+ const previous=selected(),wasDivided=el('composeDivideVeg')?.checked===true;
  el('composeChoices').innerHTML=[['main','Vlees of vis'],['veg','Groente'],['side','Aardappelen, rijst, pasta of brood'],['extra','Sauzen en extra’s']].map(([type,label])=>{
   const choices=parts.filter(part=>part.type===type&&recipes.some(recipe=>recipe.id===part.source));
   const main=type==='main',control=main?'type="radio" name="composeMain"':'type="checkbox"';
   const skip=main?'<label><input type="radio" name="composeMain"'+(choices.some(part=>previous.includes(part.key))?'':' checked')+'>Geen vlees of vis</label>':'';
-  return '<fieldset><legend>'+label+'</legend>'+skip+choices.map(part=>'<label><input '+control+' data-part="'+type+'" value="'+part.key+'"'+(previous.includes(part.key)?' checked':'')+'><span>'+safe(part.label)+'<small>'+safe(part.info)+'</small></span></label>').join('')+'</fieldset>';
+  return '<fieldset><legend>'+label+'</legend>'+skip+choices.map(part=>'<label><input '+control+' data-part="'+type+'" value="'+part.key+'"'+(previous.includes(part.key)?' checked':'')+'><span>'+safe(part.label)+'<small>'+safe(part.info)+'</small></span></label>').join('')+
+   (type==='veg'?'<label id="divideVegRow" hidden><input id="composeDivideVeg" type="checkbox"'+(wasDivided?' checked':'')+'><span>Verdeel de groenteportie gelijk over de gekozen groenten</span></label>':'')+'</fieldset>';
  }).join('');
  function updateSummary(){
   const keys=selected(),count=keys.length,input=el('composeServings');
+  const vegetableCount=form.querySelectorAll('[data-part="veg"]:checked').length;
+  const divide=el('composeDivideVeg');
+  el('divideVegRow').hidden=vegetableCount<2;
+  if(vegetableCount<2)divide.checked=false;
+  const meal=window.CookbookMeals.resolve(window.CookbookMeals.combinationId(keys,divide.checked),recipes);
   el('composeList').innerHTML=keys.map(key=>{
    const part=parts.find(item=>item.key===key);
-   return '<li><button type="button" data-edit-part="'+key+'" aria-label="'+safe(part.label+' wijzigen')+'">'+safe(part.label)+'</button></li>';
+   let quantity='';
+   if(part.type==='veg'&&meal&&input.validity.valid){
+    const names=part.vegetables;
+    const amounts=meal.ingredients.filter(i=>i.group===part.label&&names.includes(i.name))
+     .map(i=>amount(i,input.valueAsNumber/meal.servings)+(names.length>1?' '+i.name.toLowerCase():''));
+    quantity='<small class="compose-quantity">'+safe(amounts.join(' · '))+'</small>';
+   }
+   return '<li><button type="button" data-edit-part="'+key+'" aria-label="'+safe(part.label+' wijzigen')+'"><span>'+safe(part.label)+quantity+'</span></button></li>';
   }).join('');
   el('composeSummary').textContent=count+' '+(count===1?'onderdeel':'onderdelen')+
    (input.validity.valid?' · '+input.value+' '+(input.valueAsNumber===1?'persoon':'personen'):'');
@@ -1438,7 +1453,7 @@ function renderComposer(){
  updateSummary();
  form.onsubmit=event=>{
   event.preventDefault();
-  if(selected().length)location.hash='#recept/'+window.CookbookMeals.combinationId(selected())+'?porties='+el('composeServings').value;
+  if(selected().length)location.hash='#recept/'+window.CookbookMeals.combinationId(selected(),el('composeDivideVeg').checked)+'?porties='+el('composeServings').value;
  };
  const saved=savedMeals();
  el('composeSaved').innerHTML=saved.length?'<h3>Bewaarde combinaties</h3><ul>'+saved.map(r=>'<li><a href="#recept/'+r.id+'">'+safe(r.title)+' · '+safe(portionsLabel(r,savedPortions(r)))+'</a></li>').join('')+'</ul>':'';
