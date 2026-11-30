@@ -788,10 +788,30 @@ footer{color:#526454}
 #composer fieldset label{display:flex;gap:.65rem;align-items:center;min-height:44px}
 #composer fieldset small{display:block;color:#506653}
 #composer .btn:disabled{opacity:.55}
-.compose-actions{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding:.75rem 0}
+#composeForm{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,.65fr);align-items:start;gap:clamp(16px,3vw,40px)}
+#composer fieldset label{padding:5px 10px;border:1px solid transparent;border-radius:9px}
+#composer fieldset label:has(input[data-part]:checked){background:#edf5eb;border-color:#a7c3a6}
+#composer fieldset label:focus-within{outline:2px solid #42674a;outline-offset:1px}
+.compose-actions{position:sticky;top:5rem;border:1px solid #d4e0d0;border-radius:14px;background:#fffdf9;padding:1rem}
+.compose-actions h3{margin:0;font-size:1.25rem}
+#composeSummary{display:block;color:#48604d;font-size:.9rem;margin:.25rem 0}
+#composeToggle{display:none}
+#composeList{list-style:none;padding:0;margin:.5rem 0;max-height:40vh;overflow:auto}
+#composeList li+li{border-top:1px solid #e0e8df}
+#composeList button{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:44px;padding:.45rem .2rem;border:0;background:transparent;text-align:left;font:inherit;color:#294932;cursor:pointer}
+#composeList button::after{content:"›";font-size:1.2rem}
 @media(max-width:650px){
- .compose-actions{position:sticky;bottom:0;z-index:5;background:#fffdf9;border-top:1px solid #d4e0d0;padding:.65rem .5rem max(.65rem,env(safe-area-inset-bottom))}
- #composeChoices input{scroll-margin-bottom:6rem}
+ #composeForm{display:block}
+ .compose-actions{top:auto;bottom:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:.5rem .6rem max(.5rem,env(safe-area-inset-bottom));box-shadow:0 -3px 12px #243a2510}
+ .compose-actions h3{display:none}
+ #composeToggle{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;background:none;border:0;color:#294932;font:inherit;font-weight:700;padding:0;cursor:pointer}
+ #composeToggle::after{content:"▴"}
+ #composeToggle[aria-expanded="true"]::after{content:"▾"}
+ #composeSummary{margin:-.25rem 0 .25rem}
+ #composeList{grid-column:1/-1;grid-row:2;max-height:32vh;margin:.25rem 0}
+ .compose-actions:has(#composeToggle[aria-expanded="false"]) #composeList{display:none}
+ #composeSubmit{grid-column:2;grid-row:1}
+ #composeChoices input{scroll-margin:6rem 0}
 }
 </style>
 <link rel="stylesheet" href="./account.css">
@@ -849,10 +869,17 @@ footer{color:#526454}
  <a class="back" href="#overview">← Alle recepten</a>
  <h2>Stel je maaltijd samen</h2>
  <form id="composeForm">
+  <div>
   <label for="composeServings">Aantal personen</label>
   <input id="composeServings" type="number" min="1" max="1000" value="2" required>
   <div id="composeChoices"></div>
-  <div class="compose-actions"><span id="composeSummary" role="status"></span><button class="btn" id="composeSubmit" disabled>Bekijk maaltijd</button></div>
+  </div>
+  <aside class="compose-actions" aria-label="Jouw maaltijd">
+   <div><h3>Jouw maaltijd</h3><button type="button" id="composeToggle" aria-controls="composeList" aria-expanded="false">Jouw maaltijd</button>
+   <span id="composeSummary" role="status"></span></div>
+   <ul id="composeList"></ul>
+   <button class="btn" id="composeSubmit" disabled>Bekijk maaltijd</button>
+  </aside>
  </form>
  <div id="composeSaved"></div>
 </section>
@@ -1388,11 +1415,25 @@ function renderComposer(){
   return '<fieldset><legend>'+label+'</legend>'+skip+choices.map(part=>'<label><input '+control+' data-part="'+type+'" value="'+part.key+'"'+(previous.includes(part.key)?' checked':'')+'><span>'+safe(part.label)+'<small>'+safe(part.info)+'</small></span></label>').join('')+'</fieldset>';
  }).join('');
  function updateSummary(){
-  const count=selected().length,input=el('composeServings');
+  const keys=selected(),count=keys.length,input=el('composeServings');
+  el('composeList').innerHTML=keys.map(key=>{
+   const part=parts.find(item=>item.key===key);
+   return '<li><button type="button" data-edit-part="'+key+'" aria-label="'+safe(part.label+' wijzigen')+'">'+safe(part.label)+'</button></li>';
+  }).join('');
   el('composeSummary').textContent=count+' '+(count===1?'onderdeel':'onderdelen')+
    (input.validity.valid?' · '+input.value+' '+(input.valueAsNumber===1?'persoon':'personen'):'');
   el('composeSubmit').disabled=!count||!input.validity.valid;
  }
+ const toggle=el('composeToggle');
+ toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+ el('composeList').onclick=event=>{
+  const button=event.target.closest('[data-edit-part]');
+  if(!button)return;
+  toggle.setAttribute('aria-expanded','false');
+  const choice=form.querySelector('[data-part][value="'+button.dataset.editPart+'"]');
+  choice.focus({preventScroll:true});
+  choice.scrollIntoView({block:'center'});
+ };
  form.oninput=updateSummary;
  updateSummary();
  form.onsubmit=event=>{

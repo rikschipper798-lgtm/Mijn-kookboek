@@ -127,6 +127,21 @@ async function ready() {
         const box=await page.locator('#composeSubmit').boundingBox();
         assert.ok(box.y>=0&&box.y+box.height<=901,'Mobiele knop moet binnen het scherm blijven');
       }
+      if(width===390){
+        assert.equal(await page.locator('#composeList').isVisible(),false);
+        await page.locator('#composeToggle').click();
+      }else{
+        const choices=await page.locator('#composeChoices').boundingBox();
+        const summary=await page.locator('.compose-actions').boundingBox();
+        assert.ok(summary.x>=choices.x+choices.width);
+      }
+      const edit=page.locator('[data-edit-part="wortels"]');
+      await edit.click();
+      assert.equal(await page.locator('[value="wortels"]').evaluate(input=>input===document.activeElement),true);
+      await page.locator('[value="wortels"]').uncheck();
+      assert.equal(await page.locator('#composeSummary').innerText(),'2 onderdelen · 4 personen');
+      assert.equal(await page.locator('[value="zalm"]').isChecked(),true);
+      await page.locator('[value="wortels"]').check();
       await page.locator('#composeSubmit').click();
       await page.locator('#favorite').click();
       await page.goto(url+'#samenstellen');

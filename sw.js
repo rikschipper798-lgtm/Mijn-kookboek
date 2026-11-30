@@ -1,7 +1,7 @@
 'use strict';
 // Bestandsversie: verhoog deze waarde bij wijzigingen aan offline infrastructuur.
 // index.html en recepten.json worden online altijd opnieuw opgehaald.
-const CACHE_VERSION='2026-11-29-maaltijden-v31';
+const CACHE_VERSION='2026-11-29-maaltijden-v32';
 const CORE_CACHE='mijn-kookboek-pwa-core-'+CACHE_VERSION;
 // Foto's hebben een eigen cacheversie. Behoud v26 zodat gewone code-updates
 // niet alle bestaande foto's opnieuw downloaden. Verhoog alleen bij een
