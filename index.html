@@ -1376,7 +1376,7 @@ function renderComposer(){
  const form=el('composeForm'),parts=window.CookbookMeals.parts;
  const selected=()=>Array.from(form.querySelectorAll('[data-part]:checked'),input=>input.value);
  const previous=selected();
- el('composeChoices').innerHTML=[['main','Vlees of vis'],['veg','Groente'],['side','Aardappelen, rijst of pasta']].map(([type,label])=>{
+ el('composeChoices').innerHTML=[['main','Vlees of vis'],['veg','Groente'],['side','Aardappelen, rijst, pasta of brood'],['extra','Sauzen en extra’s']].map(([type,label])=>{
   const choices=parts.filter(part=>part.type===type&&recipes.some(recipe=>recipe.id===part.source));
   const main=type==='main',control=main?'type="radio" name="composeMain"':'type="checkbox"';
   const skip=main?'<label><input type="radio" name="composeMain"'+(choices.some(part=>previous.includes(part.key))?'':' checked')+'>Geen vlees of vis</label>':'';
