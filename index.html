@@ -783,6 +783,9 @@ body.cook-active{overflow:hidden}
 .basket-heading-count{color:#516653}
 footer{color:#526454}
 #composer fieldset{border:0;padding:0;margin:1.25rem 0}
+#composeCategories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:1rem 0}
+#composeCategories button{min-height:44px;text-align:left;border:1px solid #c7d8c7;background:#f5f8f2;color:#294932;border-radius:8px;padding:.45rem .7rem;font:inherit;font-weight:650;cursor:pointer}
+#composeChoices fieldset{scroll-margin-top:5rem}
 #composer legend,#composer label[for]{font-weight:700}
 #composeServings{display:block;width:6em;margin:.4rem 0;padding:.65rem}
 #composer fieldset label{display:flex;gap:.65rem;align-items:center;min-height:44px}
@@ -874,6 +877,7 @@ footer{color:#526454}
   <div>
   <label for="composeServings">Aantal personen</label>
   <input id="composeServings" type="number" min="1" max="1000" value="2" required>
+  <div id="composeCategories" role="group" aria-label="Ga naar een maaltijdcategorie"></div>
   <div id="composeChoices"></div>
   </div>
   <aside class="compose-actions" aria-label="Jouw maaltijd">
@@ -1422,11 +1426,23 @@ function renderComposer(opening=false){
   el('composeServings').value=source?(link.servings||savedPortions(source)):2;
   el('composeToggle').setAttribute('aria-expanded','false');
  }
- el('composeChoices').innerHTML=[['main','Vlees of vis'],['veg','Groente'],['side','Aardappelen, rijst, pasta of brood'],['extra','Sauzen en extra’s']].map(([type,label])=>{
+ const categories=[['main','Vlees of vis'],['veg','Groente'],['side','Bijgerecht'],['extra','Sauzen en extra’s']];
+ function goToCategory(type){
+  el('composeToggle').setAttribute('aria-expanded','false');
+  const group=el('composeGroup-'+type);
+  group.focus({preventScroll:true});
+  group.scrollIntoView({block:'start'});
+ }
+ el('composeCategories').innerHTML=categories.map(([type,label])=>'<button type="button" data-category-jump="'+type+'">'+label+'</button>').join('');
+ el('composeCategories').onclick=event=>{
+  const button=event.target.closest('[data-category-jump]');
+  if(button)goToCategory(button.dataset.categoryJump);
+ };
+ el('composeChoices').innerHTML=categories.map(([type,label])=>{
   const choices=parts.filter(part=>part.type===type&&recipes.some(recipe=>recipe.id===part.source));
   const main=type==='main',control=main?'type="radio" name="composeMain"':'type="checkbox"';
   const skip=main?'<label><input type="radio" name="composeMain"'+(choices.some(part=>previous.includes(part.key))?'':' checked')+'>Geen vlees of vis</label>':'';
-  return '<fieldset><legend>'+label+'</legend>'+skip+choices.map(part=>'<label><input '+control+' data-part="'+type+'" value="'+part.key+'"'+(previous.includes(part.key)?' checked':'')+'><span>'+safe(part.label)+'<small>'+safe(part.info)+'</small></span></label>').join('')+
+  return '<fieldset tabindex="-1" id="composeGroup-'+type+'"><legend>'+(type==='side'?'Bijgerecht · aardappelen, rijst, pasta of brood':label)+'</legend>'+skip+choices.map(part=>'<label><input '+control+' data-part="'+type+'" value="'+part.key+'"'+(previous.includes(part.key)?' checked':'')+'><span>'+safe(part.label)+'<small>'+safe(part.info)+'</small></span></label>').join('')+
    (type==='veg'?'<label id="divideVegRow" hidden><input id="composeDivideVeg" type="checkbox"'+(wasDivided?' checked':'')+'><span>Verdeel de groenteportie gelijk over de gekozen groenten</span></label>':'')+'</fieldset>';
  }).join('');
  function updateSummary(){
@@ -1436,8 +1452,12 @@ function renderComposer(opening=false){
   el('divideVegRow').hidden=vegetableCount<2;
   if(vegetableCount<2)divide.checked=false;
   const meal=window.CookbookMeals.resolve(window.CookbookMeals.combinationId(keys,divide.checked),recipes);
-  el('composeList').innerHTML=keys.map(key=>{
-   const part=parts.find(item=>item.key===key);
+  const addLabels={main:'Vlees of vis kiezen',veg:'Groente toevoegen',side:'Bijgerecht toevoegen',extra:'Saus of extra toevoegen'};
+  el('composeList').innerHTML=categories.map(([type])=>{
+   const chosen=parts.filter(part=>part.type===type&&keys.includes(part.key));
+   if(!chosen.length)return '<li><button type="button" data-add-category="'+type+'">'+addLabels[type]+'</button></li>';
+   return chosen.map(part=>{
+   const key=part.key;
    let quantity='';
    if(part.type==='veg'&&meal&&input.validity.valid){
     const names=part.vegetables;
@@ -1446,14 +1466,17 @@ function renderComposer(opening=false){
     quantity='<small class="compose-quantity">'+safe(amounts.join(' · '))+'</small>';
    }
    return '<li><button type="button" data-edit-part="'+key+'" aria-label="'+safe(part.label+' wijzigen')+'"><span>'+safe(part.label)+quantity+'</span></button></li>';
+   }).join('');
   }).join('');
-  el('composeSummary').textContent=count+' '+(count===1?'onderdeel':'onderdelen')+
+  el('composeSummary').textContent=count+' '+(count===1?'onderdeel gekozen':'onderdelen gekozen')+
    (input.validity.valid?' · '+input.value+' '+(input.valueAsNumber===1?'persoon':'personen'):'');
   el('composeSubmit').disabled=!count||!input.validity.valid;
  }
  const toggle=el('composeToggle');
  toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
  el('composeList').onclick=event=>{
+  const add=event.target.closest('[data-add-category]');
+  if(add){goToCategory(add.dataset.addCategory);return;}
   const button=event.target.closest('[data-edit-part]');
   if(!button)return;
   toggle.setAttribute('aria-expanded','false');
