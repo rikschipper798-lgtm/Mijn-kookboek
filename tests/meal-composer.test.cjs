@@ -5,9 +5,15 @@ const {resolve,combinationId,parts}=require('../meal-composer');
 const {renderStep,validateStep}=require('../recipe-scaling');
 const catalog=require('../recepten.json');
 
-test('Elke geldige combinatie kan zelfstandig worden geopend en geschaald',()=>{
- for(let mask=1;mask<2**parts.length;mask++){
-  const chosen=parts.filter((part,i)=>mask&(1<<i));
+test('Bestaande combinaties en alle paren van onderdelen openen en schalen',()=>{
+ const original=parts.slice(0,5);
+ const selections=[];
+ for(let mask=1;mask<2**original.length;mask++)selections.push(original.filter((part,i)=>mask&(1<<i)));
+ for(const [i,part] of parts.entries()){
+  selections.push([part]);
+  for(const other of parts.slice(i+1))selections.push([part,other]);
+ }
+ for(const chosen of selections){
   const id=combinationId(chosen.map(part=>part.key));
   const meal=resolve(id,catalog);
   if(chosen.filter(part=>part.type==='main').length>1){assert.equal(meal,null);continue;}
@@ -28,4 +34,14 @@ test('Kipschnitzel, bonen en rösti combineren zonder vis en met de juiste porti
  assert.doesNotMatch(steps,/pangasius|\bvis\b/i);
  assert.ok(!meal.ingredients.some(item=>item.name.includes('Pangasius')));
  for(const id of ['combi-','combi-bonen-bonen','combi-onbekend','combi-rosti-bonen'])assert.equal(resolve(id,catalog),null);
+});
+
+test('Runderburger met salade, pasta en yoghurtsaus levert alleen de gekozen bereidingen',()=>{
+ const meal=resolve(combinationId(['burger','salade','pasta','yoghurtsaus']),catalog);
+ const names=meal.ingredients.map(i=>i.name);
+ assert.ok(names.includes('Rundergehakt')&&names.includes('IJsbergsla')&&names.includes('Griekse yoghurt (naturel)'));
+ assert.ok(!names.includes('Hamburgerbroodjes')&&!names.includes('Cheddar'));
+ const pasta=meal.steps.find(s=>s.title.startsWith('Pasta al dente'));
+ assert.match(renderStep(meal,pasta,2),/360 g pasta/);
+ assert.doesNotMatch(pasta.body+pasta.duration,/zalm|saus|pastakookwater/i);
 });

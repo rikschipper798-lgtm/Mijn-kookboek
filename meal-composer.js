@@ -7,13 +7,38 @@
   {key:'pangasius',label:'Pangasius met tuinkruiden',type:'main',source:fishRecipe,group:'Pangasius met tuinkruiden',steps:[2,3,4,6],info:'ca. 15 min · koekenpan'},
   {key:'bonen',label:'Sperziebonen met citroen-knoflookboter',type:'veg',source:fishRecipe,group:'Sperziebonen met citroen-knoflookboter',steps:[1,5,7],info:'ca. 15 min · kookpan'},
   {key:'traybake',label:'Kruidige groentetraybake',type:'veg',source:'kruidige-groentetraybake-courgette-paprika-wortel',info:'40 min · oven'},
-  {key:'rosti',label:'Rösti',type:'side',source:fishRecipe,group:'Rösti',steps:[0],info:'tijd op verpakking · oven of airfryer'}
+  {key:'rosti',label:'Rösti',type:'side',source:fishRecipe,group:'Rösti',steps:[0],info:'tijd op verpakking · oven of airfryer'},
+  {key:'zalm',label:'Ovenzalm met dille en citroen',type:'main',source:'zalm',group:'Zalm',steps:[0,2,4,7],info:'ca. 25 min · oven'},
+  {key:'burger',label:'Gekruide runderburger',type:'main',source:'hamburgers',groups:['Basis','Kruiden','Bereiding'],steps:[0,1,2,3,4],info:'ca. 25 min · koekenpan of grillpan'},
+  {key:'gyros',label:'Krokante kipgyros',type:'main',source:'gyros',names:['Kipgyros','Olijfolie'],steps:[2],info:'ca. 10 min · koekenpan'},
+  {key:'cordonbleu',label:'Kip cordon bleu',type:'main',source:'klassieke-krokante-kip-cordon-bleu',info:'45 min · koekenpan'},
+  {key:'wortels',label:'Honingwortels met citroen',type:'veg',source:'zalm',group:'Wortels',steps:[1,5,6],info:'ca. 20 min · kookpan en koekenpan'},
+  {key:'salade',label:'Frisse salade met tomaat, komkommer en rode ui',type:'veg',source:'shawarma',group:'Groenten',steps:[2],info:'10 min · snijplank'},
+  {key:'rijst',label:'Gekookte rijst',type:'side',source:'kiprijst',names:['Rijst'],steps:[1],info:'tijd op verpakking · kookpan'},
+  {key:'pasta',label:'Pasta al dente',type:'side',source:'romige-pasta-zalm-spinazie-zongedroogde-tomaat',names:['Pasta (rigatoni of penne)','Zout'],steps:[1],info:'tijd op verpakking · kookpan'},
+  {key:'friet',label:'Krokante airfryerfriet',type:'side',source:'zalm',group:'Friet',steps:[3],info:'ca. 15 min · airfryer'},
+  {key:'flatbread',label:'Warm flatbread',type:'side',source:'gyros',names:['Flatbread'],steps:[3],info:'ca. 5 min · droge koekenpan'},
+  {key:'yoghurtsaus',label:'Knoflook-yoghurtsaus met dille',type:'extra',source:'runderkofta-flatbread-knoflook-yoghurtsaus',group:'Knoflook-yoghurtsaus',steps:[1],info:'5 min · mengkom'},
+  {key:'kruidenboter',label:'Zelfgemaakte kruidenboter',type:'extra',source:'kruidenboter',info:'5 min met zachte boter · eventueel 30 min rust'}
  ];
  function combinationId(keys){
   return 'combi-'+parts.filter(p=>keys.includes(p.key)).map(p=>p.key).join('-');
  }
  function independentStep(part,index,step){
-  let body=step.body,duration=step.duration;
+  let body=step.body,duration=step.duration,title=step.title;
+  if(part.key==='zalm'){
+   if(index===0){title='Oven voorverwarmen';body=body.split(' Zet een ovenschaal')[0]+' Zet een ovenschaal klaar.';}
+   if(index===4)body=body.replace(' ongeveer tegelijkertijd met de friet','');
+   if(index===7)body=body.split(' Serveer direct met')[0]+' Serveer direct.';
+  }
+  if(part.key==='wortels')body=body.replace(' tijdens de laatste circa 5 minuten van de oventijd','');
+  if(part.key==='rijst')body=body.split(' Bereid ondertussen')[0];
+  if(part.key==='flatbread')body=body.replace(' ondertussen','');
+  if(part.key==='salade')body+=' Schep de sla, komkommer en tomaat met de gemarineerde ui om.';
+  if(part.key==='pasta'){
+   duration='volgens verpakking';
+   body='Breng een ruime pan water met een beetje zout aan de kook. Kook 180 g pasta volgens de aanwijzingen op de verpakking. Proef tegen het einde en giet af zodra de pasta beetgaar is.';
+  }
   if(part.key==='rosti')body=body.split(' Plan de bereiding')[0];
   if(part.key==='pangasius'&&index===4)body=body.replace(/^Begin circa 9 minuten voordat de rösti klaar is\. /,'');
   if(part.key==='bonen'&&index===5){
@@ -21,7 +46,7 @@
    duration='3 minuten';
   }
   if(part.key==='bonen'&&index===7)body=body.split(' Verdeel de vis')[0];
-  return {...step,body,duration};
+  return {...step,title,body,duration};
  }
  function resolve(id,recipes){
   if(typeof id!=='string'||!id.startsWith('combi-'))return null;
@@ -34,6 +59,8 @@
    const indices=new Map();
    source.ingredients.forEach((item,i)=>{
     if(part.group&&part.group!==item.group)return;
+    if(part.groups&&!part.groups.includes(item.group))return;
+    if(part.names&&!part.names.includes(item.name))return;
     indices.set(i,ingredients.length);
     ingredients.push({...item,group:part.label});
    });
