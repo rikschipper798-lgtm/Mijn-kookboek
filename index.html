@@ -802,6 +802,10 @@ footer{color:#526454}
 #composeList{list-style:none;padding:0;margin:.5rem 0;max-height:40vh;overflow:auto}
 .compose-quantity{display:block;color:#48604d;margin-top:.2rem}
 #divideVegRow{margin-top:.5rem;border-top:1px solid #d4e0d0}
+#equipmentNotice{grid-column:1/-1;background:#fff3dc;border-radius:8px;padding:.6rem .75rem;margin:.5rem 0;font-size:.94rem}
+#equipmentNotice p{margin:.35rem 0}
+#equipmentActions button{margin:.2rem .3rem .1rem 0;min-height:44px}
+@media(max-width:650px){#equipmentNotice{grid-row:3;max-height:24vh;overflow:auto}}
 #composeList li+li{border-top:1px solid #e0e8df}
 #composeList button{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:44px;padding:.45rem .2rem;border:0;background:transparent;text-align:left;font:inherit;color:#294932;cursor:pointer}
 #composeList button::after{content:"›";font-size:1.2rem}
@@ -883,6 +887,7 @@ footer{color:#526454}
   <aside class="compose-actions" aria-label="Jouw maaltijd">
    <div><h3>Jouw maaltijd</h3><button type="button" id="composeToggle" aria-controls="composeList" aria-expanded="false">Jouw maaltijd</button>
    <span id="composeSummary" role="status"></span></div>
+   <div id="equipmentNotice" hidden><strong>Apparatuurplanning</strong><div id="equipmentMessages" role="status"></div><div id="equipmentActions"></div></div>
    <ul id="composeList"></ul>
    <button class="btn" id="composeSubmit" disabled>Bekijk maaltijd</button>
   </aside>
@@ -1416,11 +1421,13 @@ function renderComposer(opening=false){
  document.title='Stel je maaltijd samen | Mijn Kookboek';
  const form=el('composeForm'),parts=window.CookbookMeals.parts;
  const selected=()=>Array.from(form.querySelectorAll('[data-part]:checked'),input=>input.value);
+ let method=el('composeRostiMethod')?.value||'auto';
  let previous=selected(),wasDivided=el('composeDivideVeg')?.checked===true;
  if(opening){
   const link=parseRecipeLink(location.hash,'#samenstellen/');
   const source=link&&findRecipe(link.id);
   if(location.hash!=='#samenstellen'&&!source?.composed){location.hash='#samenstellen';return;}
+  method=source?.rostiMethod||'auto';
   previous=source?.partKeys||[];
   wasDivided=Boolean(source?.divideVegetables);
   el('composeServings').value=source?(link.servings||savedPortions(source)):2;
@@ -1443,15 +1450,48 @@ function renderComposer(opening=false){
   const main=type==='main',control=main?'type="radio" name="composeMain"':'type="checkbox"';
   const skip=main?'<label><input type="radio" name="composeMain"'+(choices.some(part=>previous.includes(part.key))?'':' checked')+'>Geen vlees of vis</label>':'';
   return '<fieldset tabindex="-1" id="composeGroup-'+type+'"><legend>'+(type==='side'?'Bijgerecht · aardappelen, rijst, pasta of brood':label)+'</legend>'+skip+choices.map(part=>'<label><input '+control+' data-part="'+type+'" value="'+part.key+'"'+(previous.includes(part.key)?' checked':'')+'><span>'+safe(part.label)+'<small>'+safe(part.info)+'</small></span></label>').join('')+
+   (type==='side'?'<div id="rostiMethodRow" hidden><label for="composeRostiMethod">Bereiding rösti</label><select id="composeRostiMethod"><option value="auto">Automatisch</option><option value="oven">Oven</option><option value="airfryer">Airfryer</option></select></div>':'')+
    (type==='veg'?'<label id="divideVegRow" hidden><input id="composeDivideVeg" type="checkbox"'+(wasDivided?' checked':'')+'><span>Verdeel de groenteportie gelijk over de gekozen groenten</span></label>':'')+'</fieldset>';
  }).join('');
+ const methodSelect=el('composeRostiMethod');
+ methodSelect.value=method;
+ function updateEquipment(keys,meal){
+  const hasRosti=keys.includes('rosti');
+  el('rostiMethodRow').hidden=!hasRosti;
+  if(!hasRosti)methodSelect.value='auto';
+  const plan=meal?.equipment;
+  if(hasRosti)methodSelect.options[0].textContent='Automatisch ('+window.CookbookMeals.equipmentPlan(keys).rosti+')';
+  el('equipmentNotice').hidden=!plan?.messages.length;
+  if(!plan?.messages.length)return;
+  el('equipmentMessages').innerHTML=plan.messages.map(text=>'<p>'+safe(text)+'</p>').join('');
+  const actions=[];
+  if(keys.includes('traybake')&&keys.includes('zalm'))actions.push('<button type="button" class="btn alt" data-plan-action="wortels">Vervang traybake door honingwortels</button>');
+  if(hasRosti)actions.push('<button type="button" class="btn alt" data-plan-action="method">Rösti in de '+(plan.rosti==='oven'?'airfryer':'oven')+'</button>');
+  el('equipmentActions').innerHTML=actions.join('');
+ }
+ el('equipmentActions').onclick=event=>{
+  const action=event.target.closest('[data-plan-action]')?.dataset.planAction;
+  if(!action)return;
+  let focusTarget=methodSelect;
+  if(action==='wortels'){
+   form.querySelector('[value="traybake"]').checked=false;
+   focusTarget=form.querySelector('[value="wortels"]');
+   focusTarget.checked=true;
+  }else{
+   const plan=window.CookbookMeals.equipmentPlan(selected(),methodSelect.value);
+   methodSelect.value=plan.rosti==='oven'?'airfryer':'oven';
+  }
+  updateSummary();
+  focusTarget.focus();
+ };
  function updateSummary(){
   const keys=selected(),count=keys.length,input=el('composeServings');
   const vegetableCount=form.querySelectorAll('[data-part="veg"]:checked').length;
   const divide=el('composeDivideVeg');
   el('divideVegRow').hidden=vegetableCount<2;
   if(vegetableCount<2)divide.checked=false;
-  const meal=window.CookbookMeals.resolve(window.CookbookMeals.combinationId(keys,divide.checked),recipes);
+  const meal=window.CookbookMeals.resolve(window.CookbookMeals.combinationId(keys,divide.checked,methodSelect.value),recipes);
+  updateEquipment(keys,meal);
   const addLabels={main:'Vlees of vis kiezen',veg:'Groente toevoegen',side:'Bijgerecht toevoegen',extra:'Saus of extra toevoegen'};
   el('composeList').innerHTML=categories.map(([type])=>{
    const chosen=parts.filter(part=>part.type===type&&keys.includes(part.key));
@@ -1488,7 +1528,7 @@ function renderComposer(opening=false){
  updateSummary();
  form.onsubmit=event=>{
   event.preventDefault();
-  if(selected().length)location.hash='#recept/'+window.CookbookMeals.combinationId(selected(),el('composeDivideVeg').checked)+'?porties='+el('composeServings').value;
+  if(selected().length)location.hash='#recept/'+window.CookbookMeals.combinationId(selected(),el('composeDivideVeg').checked,methodSelect.value)+'?porties='+el('composeServings').value;
  };
  const saved=savedMeals();
  el('composeSaved').innerHTML=saved.length?'<h3>Bewaarde combinaties</h3><ul>'+saved.map(r=>'<li><a href="#recept/'+r.id+'">'+safe(r.title)+' · '+safe(portionsLabel(r,savedPortions(r)))+'</a></li>').join('')+'</ul>':'';
@@ -2417,7 +2457,7 @@ function renderDetail(){
  '<section class="recipe-intro" aria-label="Recept in het kort"><div class="recipe-intro-main">'+
  '<div class="eyebrow">'+safe(view.category||'Recept')+' · '+safe(recipeTypeLabel(view))+'</div>'+
  '<h2>'+safe(title(view))+'</h2><p class="description">'+safe(description(view))+'</p>'+
- '<div class="meta recipe-key-facts"><span class="tag">'+safe(portionsLabel(view,current))+'</span>'+(r.composed?'':timeBadges(view))+
+ '<div class="meta recipe-key-facts"><span class="tag">'+safe(portionsLabel(view,current))+'</span>'+(r.composed?(r.plannedMinutes?'<span class="tag">ca. '+r.plannedMinutes+' min totaal</span>':''):timeBadges(view))+
  (view.difficulty?'<span class="tag">'+safe(view.difficulty)+'</span>':'')+
  (view.heat?'<span class="tag">'+safe(view.heat)+'</span>':'')+
  (view.kind?'<span class="tag">'+safe(view.kind)+'</span>':'')+'</div>'+
@@ -2425,6 +2465,7 @@ function renderDetail(){
  (canScale?'<div class="servings"><span>Aantal '+safe(unitLabel(view,current))+'</span><button id="minus" type="button" aria-label="Minder"'+(current<=1?' disabled':'')+'>−</button><strong aria-live="polite">'+current+'</strong><button id="plus" type="button" aria-label="Meer">+</button></div>':'')+
  scaleNote+
  (view.recipeType==='onderdeel'?'<p class="recipe-type-hint">Dit is een basisrecept of gerechtsonderdeel. Combineer het eventueel met andere gerechten voor een complete maaltijd.</p>':'')+
+ (r.equipment?.messages.length?'<div class="note"><strong>Apparatuurplanning</strong>'+r.equipment.messages.map(text=>'<p>'+safe(text)+'</p>').join('')+'</div>':'')+
  (view.timeNote?'<p class="ingredient-helper recipe-time-note">'+safe(view.timeNote)+'</p>':'')+
  actions+'</div>'+
  (view.image?'<div class="recipe-intro-image"><div class="recipe-image-wrap"><img class="hero-photo" src="'+safe(view.image)+'" alt="'+safe(title(view))+'" decoding="async">'+imageLabel(view)+'</div></div>':'')+

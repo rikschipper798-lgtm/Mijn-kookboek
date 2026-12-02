@@ -230,6 +230,21 @@ async function ready() {
       await page.reload();
       const combinationEntry=page.locator('#entries > li').filter({hasText:'groenteportie verdeeld'});
       assert.match(await combinationEntry.innerText(),/810 kcal/);
+      await page.goto(url+'#samenstellen');
+      for(const key of ['zalm','traybake','friet'])await page.locator('[value="'+key+'"]').check();
+      assert.match(await page.locator('#equipmentNotice').innerText(),/210 °C.*190 °C/);
+      await page.locator('[data-plan-action="wortels"]').click();
+      assert.equal(await page.locator('#equipmentNotice').isVisible(),false);
+      assert.equal(await page.locator('[value="wortels"]').isChecked(),true);
+      await page.locator('[value="rosti"]').check();
+      await page.locator('#composeRostiMethod').selectOption('airfryer');
+      assert.match(await page.locator('#equipmentNotice').innerText(),/dezelfde airfryer/);
+      await page.locator('#composeSubmit').click();
+      await page.reload();
+      assert.match(await page.locator('#recipeSteps').innerText(),/Verwarm de airfryer/);
+      await page.getByRole('link',{name:'Pas maaltijd aan'}).click();
+      assert.equal(await page.locator('#composeRostiMethod').inputValue(),'airfryer');
+      assert.deepEqual(errors,[]);
       await context.close();
       page = null;
     }

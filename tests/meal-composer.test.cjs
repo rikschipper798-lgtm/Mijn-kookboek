@@ -108,3 +108,28 @@ test('Voedingswaarden per onderdeel komen uit de bijbehorende ingredientregels v
   }
  }
 });
+
+test('Ovenconflict wordt gepland en verdwijnt na wisselen van groente',()=>{
+ const meal=resolve(combinationId(['zalm','traybake','friet']),catalog);
+ assert.match(meal.equipment.messages.join(' '),/210 °C.*190 °C.*friet/);
+ const finish=meal.steps.findIndex(s=>s.title.includes('Fris afwerken'));
+ assert.ok(finish>=0&&finish<meal.steps.findIndex(s=>s.body.includes('Verlaag de oven naar 190')));
+ assert.equal(meal.plannedMinutes,null);
+ const swapped=resolve(combinationId(['zalm','wortels','friet']),catalog);
+ assert.deepEqual(swapped.equipment.messages,[]);
+ assert.equal(swapped.plannedMinutes,35);
+});
+test('Rösti onthoudt de apparaatkeuze en combineert met verdeelde groente en bestaande links',()=>{
+ const keys=['rosti','bonen','traybake'];
+ const automatic=resolve(combinationId(keys,true),catalog);
+ assert.equal(automatic.equipment.rosti,'airfryer');
+ assert.deepEqual(automatic.equipment.messages,[]);
+ const oven=resolve(combinationId(keys,true,'oven'),catalog);
+ assert.ok(oven.divideVegetables);
+ assert.match(oven.equipment.messages[0],/verpakking/);
+ assert.match(oven.steps.find(s=>s.title.startsWith('Rösti')).body,/Verwarm de oven/);
+ const crowded=resolve(combinationId(['rosti','friet'],false,'airfryer'),catalog);
+ assert.match(crowded.equipment.messages[0],/twee rondes/);
+ assert.deepEqual(resolve(combinationId(['rosti','friet']),catalog).equipment.messages,[]);
+ assert.equal(resolve('combi-zalm-oven',catalog),null);
+});
