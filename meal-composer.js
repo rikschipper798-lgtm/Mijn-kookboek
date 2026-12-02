@@ -55,10 +55,28 @@
   return result;
  }
  const vegetableSuffix='-groenteverdeeld';
- function combinationId(keys,divideVegetables=false){
+ function equipmentPlan(keys,method='auto'){
+  const has=key=>keys.includes(key);
+  const usesOven=has('traybake')||has('zalm');
+  const rosti=has('rosti')?(method==='auto'?(usesOven&&!has('friet')?'airfryer':'oven'):method):null;
+  const messages=[];
+  if(has('traybake')&&has('zalm')){
+   messages.push('De traybake vraagt 210 °C hetelucht en de zalm 190 °C hetelucht. Rooster eerst de groenten en verlaag daarna de temperatuur voor de zalm.'+
+    (has('friet')?' De friet kan intussen in de airfryer.':''));
+  }
+  if(rosti==='airfryer'&&has('friet')){
+   messages.push('De rösti en friet gebruiken dezelfde airfryer. Bak in twee rondes of kies de oven voor de rösti.');
+  }
+  if(rosti==='oven'&&usesOven){
+   const setting=has('traybake')?'210 °C hetelucht':'190 °C hetelucht';
+   messages.push('Controleer de oventemperatuur op de röstiverpakking. Bij '+setting+' en voldoende ruimte kan de rösti bij de '+(has('traybake')?'traybake':'zalm')+'. Kies anders een aparte ronde of de airfryer.');
+  }
+  return {rosti,messages};
+ }
+ function combinationId(keys,divideVegetables=false,method='auto'){
   const chosen=parts.filter(p=>keys.includes(p.key));
   const split=divideVegetables&&chosen.filter(p=>p.type==='veg').length>1;
-  return 'combi-'+chosen.map(p=>p.key).join('-')+(split?vegetableSuffix:'');
+  return 'combi-'+chosen.map(p=>p.key).join('-')+(split?vegetableSuffix:'')+(keys.includes('rosti')&&['oven','airfryer'].includes(method)?'-'+method:'');
  }
  function independentStep(part,index,step){
   let body=step.body,duration=step.duration,title=step.title;
@@ -93,16 +111,18 @@
  };
  function resolve(id,recipes){
   if(typeof id!=='string'||!id.startsWith('combi-'))return null;
-  const split=id.endsWith(vegetableSuffix);
-  const baseId=split?id.slice(0,-vegetableSuffix.length):id;
+  const method=id.match(/-(oven|airfryer)$/)?.[1]||'auto';
+  const selection=method==='auto'?id:id.slice(0,-method.length-1);
+  const split=selection.endsWith(vegetableSuffix);
+  const baseId=split?selection.slice(0,-vegetableSuffix.length):selection;
   const keys=baseId.slice(6).split('-'),chosen=parts.filter(p=>keys.includes(p.key));
-  if(!chosen.length||id!==combinationId(keys,split)||chosen.filter(p=>p.type==='main').length>1)return null;
+  if(!chosen.length||id!==combinationId(keys,split,method)||chosen.filter(p=>p.type==='main').length>1)return null;
   const vegetableCount=chosen.filter(p=>p.type==='veg').length;
   const ingredients=[],planned=[],sourceIndices=new Map();
   const completeSource={
    'combi-zalm-wortels-friet':'zalm',
    'combi-pangasius-bonen-rosti':fishRecipe
-  }[id];
+  }[selection];
   for(const part of chosen){
    const source=recipes.find(r=>r.id===part.source);
    if(!source||source.servings!==2)return null;
@@ -129,7 +149,16 @@
      mapped.dividedPortion=true;
      mapped.quantityRefs=mapped.quantityRefs.map(ref=>'perServing' in ref?{...ref,perServing:ref.perServing/divisor}:ref);
     }
-    planned.push({order:cookingOrder[part.key][position++]??99,step:mapped});
+    let order=cookingOrder[part.key][position++]??99;
+    if(keys.includes('traybake')&&keys.includes('zalm')){
+     // Rond de ovenstappen van de traybake af voordat de zalm de oven nodig heeft.
+     if(part.key==='traybake')order=position;
+     if(part.key==='zalm'&&index===0){
+      order=8;
+      mapped.body='Haal de groenten uit de oven en houd ze afgedekt warm. Verlaag de oven naar 190 °C hetelucht. Zet een ovenschaal klaar.';
+     }
+    }
+    planned.push({order,step:mapped});
    }
 
   }
@@ -143,11 +172,24 @@
    }));
    subtitle=source.subtitle;
   }
-  if(id==='combi-schnitzel-bonen-rosti'){
+  if(selection==='combi-schnitzel-bonen-rosti'){
    subtitle='Gebruik de oven of airfryer voor de rösti, een kookpan voor de bonen en een koekenpan voor de schnitzels. Paneer de kip terwijl de bonen koken. Begin ongeveer 10–12 minuten voordat de rösti klaar is met het bakken van de kip en werk intussen de bonen af.';
   }
-  return {id,nutrition:mealNutrition(chosen,split,vegetableCount),partKeys:chosen.map(part=>part.key),divideVegetables:split,title:chosen.map(p=>p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
+  const equipment=equipmentPlan(keys,method);
+  if(equipment.rosti){
+   const rostiStep=steps.find(s=>s.body.includes('oven of airfryer'));
+   if(rostiStep)rostiStep.body=rostiStep.body.replace('oven of airfryer','de '+equipment.rosti);
+   subtitle=subtitle.replace('de oven of airfryer','de '+equipment.rosti).replace('oven of airfryer',equipment.rosti);
+   if(rostiStep&&equipment.rosti==='oven'&&(keys.includes('zalm')||keys.includes('traybake')))
+    rostiStep.body+=' Controleer of de verpakking dezelfde temperatuur voorschrijft als je andere ovengerecht. Gebruik anders een aparte ovenronde.';
+   if(equipment.rosti==='airfryer'&&keys.includes('friet')){
+    const fryStep=steps.find(s=>s.title.startsWith('Krokante airfryerfriet'));
+    if(fryStep)fryStep.body='Haal eerst de gare rösti uit de airfryer. '+fryStep.body;
+   }
+  }
+  const total=completeSource?recipes.find(r=>r.id===completeSource).minutes:null;
+  return {id,rostiMethod:method,equipment,plannedMinutes:total,nutrition:mealNutrition(chosen,split,vegetableCount),partKeys:chosen.map(part=>part.key),divideVegetables:split,title:chosen.map(p=>p.key==='rosti'&&method!=='auto'?p.label+' ('+method+')':p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
  }
- const api={parts,combinationId,resolve};
+ const api={parts,combinationId,resolve,equipmentPlan};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.CookbookMeals=api;
 })(globalThis);
