@@ -244,6 +244,49 @@ async function ready() {
       assert.match(await page.locator('#recipeSteps').innerText(),/Verwarm de airfryer/);
       await page.getByRole('link',{name:'Pas maaltijd aan'}).click();
       assert.equal(await page.locator('#composeRostiMethod').inputValue(),'airfryer');
+      // De oorspronkelijke combinatie staat al voor twee personen op de lijst.
+      // Een los tweede gerecht gebruikt ook rösti en moet behouden blijven.
+      const otherId='combi-rosti';
+      await page.goto(url+'#recept/'+otherId);
+      await page.locator('#detail[data-recipe-id="'+otherId+'"] #addBasket').click();
+      async function changeSide(){
+        await page.goto(url+'#recept/'+dividedId+'?porties=2');
+        await page.locator('#detail[data-recipe-id="'+dividedId+'"] #editMeal').click();
+        await page.locator('[value="rosti"]').uncheck();
+        await page.locator('[value="rijst"]').check();
+        await page.locator('#composeSubmit').click();
+        await page.reload();
+        await page.locator('#addBasket').click();
+        await page.locator('#mealBasketChoice').waitFor();
+      }
+      const stored=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mijn-kookboek-boodschappen')));
+      const baseKey=dividedId+':klassiek',newKey=modifiedId+':klassiek';
+      const before=await stored();
+      await changeSide();
+      await page.locator('#cancelBasketMeal').click();
+      assert.deepEqual(await stored(),before);
+      await page.locator('#addBasket').click();
+      await page.locator('#replaceBasketMeal').click();
+      await page.locator('#goBasket').click();
+      await page.reload();
+      await page.locator("#basketProgress").waitFor();
+      const replaced=await stored();
+      assert.equal(replaced[baseKey],undefined);
+      assert.equal(replaced[newKey].servings,2);
+      assert.deepEqual(replaced[otherId+':klassiek'],before[otherId+':klassiek']);
+      const quantities=await page.evaluate(()=>basketItems().map(i=>[i.name.toLowerCase(),i.qty]));
+      assert.equal(new Map(quantities).get('sperziebonen'),200);
+      assert.equal(new Map(quantities).get('kipfilet'),350);
+      assert.equal(quantities.find(([name])=>name.includes('rösti'))[1],325);
+      assert.ok(quantities.some(([name])=>name.includes('rijst')));
+      await page.goto(url+'#recept/'+dividedId+'?porties=2');
+      await page.locator('#detail[data-recipe-id="'+dividedId+'"] #addBasket').click();
+      await changeSide();
+      await page.locator('#extraBasketMeal').click();
+      const extra=await stored();
+      assert.equal(extra[baseKey].servings,2);
+      assert.equal(extra[newKey].servings,4);
+      assert.ok(await page.evaluate(id=>JSON.parse(localStorage.getItem('mijn-kookboek-favorieten')).includes(id),dividedId));
       assert.deepEqual(errors,[]);
       await context.close();
       page = null;
