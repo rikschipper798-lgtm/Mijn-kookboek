@@ -221,6 +221,15 @@ async function ready() {
       assert.equal(await page.locator('.servings strong').innerText(),'2');
       assert.match(await page.locator('#recipeSteps').innerText(),/rösti/i);
       assert.deepEqual(errors,[]);
+      await page.goto(sharedFour.href);
+      await page.getByRole('link',{name:'Registreer maaltijd'}).click();
+      await page.locator('#recipeSelect option:checked').filter({hasText:'groenteportie verdeeld'}).waitFor({state:'attached'});
+      assert.equal(await page.locator('#recipeQty').inputValue(),'1');
+      assert.match(await page.locator('#recipePreview').innerText(),/810 kcal/);
+      await page.locator('#addRecipe').click();
+      await page.reload();
+      const combinationEntry=page.locator('#entries > li').filter({hasText:'groenteportie verdeeld'});
+      assert.match(await combinationEntry.innerText(),/810 kcal/);
       await context.close();
       page = null;
     }

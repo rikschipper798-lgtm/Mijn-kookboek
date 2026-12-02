@@ -574,6 +574,7 @@ footer,footer a{color:#516153}
 <script src="./voeding-backup.js"></script>
 <script src="./nutrition-entries.js"></script>
 <script src="./nutrition-diary.js"></script>
+<script src="./meal-composer.js"></script>
 <script src="./pantry.js"></script>
 <script src="./account-data.js"></script>
 <script src="./conflict-review.js"></script>
@@ -636,6 +637,7 @@ footer,footer a{color:#516153}
  });
 
  if(cloudMode)el('privacyDescription').textContent='Als je bent ingelogd, staan je persoonlijke voedingsdoelen, vaste maaltijden en dagregistraties in de beveiligde clouddatabase van de gekoppelde inlogdienst. Ze worden niet in GitHub gepubliceerd. Gegevens worden per account gescheiden via databasebeveiliging. Houd rekening met een internetverbinding om wijzigingen te synchroniseren.';
+ let recipeCatalog=[];
  let state=newState(),recipeOptions=[],selectedDay=today(),presetLinkHandled=false;
  let editingEntryId=null,editingEntryDay=null,editingOriginal=null,editingPortion=null;
  const EDIT_FIELDS=[['kcal','editEntryKcal'],['proteinG','editEntryProtein'],['carbsG','editEntryCarbs'],['fatG','editEntryFat'],['fiberG','editEntryFiber']];
@@ -959,6 +961,11 @@ footer,footer a{color:#516153}
  }
  // Na inloggen via e-mail blijft de eerder gekozen maaltijd beschikbaar,
  // ook wanneer de inloglink in een nieuw tabblad op hetzelfde apparaat opent.
+ function addMealOption(id){
+  if(typeof id!=='string'||!id.startsWith('combi-')||recipeOptions.some(option=>option.id===id))return;
+  const meal=window.CookbookMeals.resolve(id,recipeCatalog);
+  if(meal)recipeOptions.push(...Diary.buildRecipeOptions([meal]));
+ }
  function restoreLoginRecipe(){
   if(!cloudMode||!cloudReady||!recipeOptions.length)return;
   const key='mijn-kookboek-inlogselectie-v1';
@@ -973,6 +980,7 @@ footer,footer a{color:#516153}
    localStorage.removeItem(key);
    if(!choice||typeof choice.recept!=='string'||typeof choice.variant!=='string'||
       !Number.isFinite(choice.expiresAt)||choice.expiresAt<Date.now())return;
+   addMealOption(choice.recept);
    const index=recipeOptions.findIndex(r=>r.id===choice.recept&&r.variant===choice.variant);
    if(index<0)return;
    el('recipeSearch').value='';
@@ -989,8 +997,14 @@ footer,footer a{color:#516153}
    if(!response.ok)throw Error('Recepten niet beschikbaar.');
    const recipes=await response.json();
    if(!Array.isArray(recipes))throw Error('Ongeldige receptenlijst.');
+   recipeCatalog=recipes;
    recipeOptions=Diary.buildRecipeOptions(recipes);
    const params=new URLSearchParams(location.search);
+   addMealOption(params.get('recept'));
+   try{
+    const favorites=JSON.parse(localStorage.getItem('mijn-kookboek-favorieten')||'[]');
+    if(Array.isArray(favorites))favorites.forEach(addMealOption);
+   }catch(error){/* Het dagboek werkt ook zonder toegang tot lokale favorieten. */}
    const selected=recipeOptions.findIndex(r=>r.id===params.get('recept')&&r.variant===(params.get('variant')||'klassiek'));
    if(selected>=0)el('recipeSearch').value='';
    renderRecipeChoices(selected>=0?String(selected):'');

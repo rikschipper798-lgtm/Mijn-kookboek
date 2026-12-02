@@ -21,6 +21,39 @@
   {key:'yoghurtsaus',label:'Knoflook-yoghurtsaus met dille',type:'extra',source:'runderkofta-flatbread-knoflook-yoghurtsaus',group:'Knoflook-yoghurtsaus',steps:[1],info:'5 min · mengkom'},
   {key:'kruidenboter',label:'Zelfgemaakte kruidenboter',type:'extra',source:'kruidenboter',info:'5 min met zachte boter · eventueel 30 min rust'}
  ];
+ // Geschatte bijdrage voor één persoon, uit de ingrediëntregels van de voedingswaardenaudits.
+ const perPart={
+  schnitzel:{kcal:443.21,proteinG:47.67,carbsG:26.445,fatG:15.907,fiberG:1.936},
+  pangasius:{kcal:253.6,proteinG:26.40833,carbsG:5.04417,fatG:13.99917,fiberG:0.71},
+  bonen:{kcal:131.25,proteinG:5.09167,carbsG:5.15833,fatG:8.65833,fiberG:7.45},
+  traybake:{kcal:226.0418,proteinG:3.44999,carbsG:17.63132,fatG:14.27243,fiberG:6.39952},
+  rosti:{kcal:245.375,proteinG:3.0875,carbsG:35.75,fatG:9.1,fiberG:3.7375},
+  zalm:{kcal:412,proteinG:31.5,carbsG:1.15,fatG:31.05,fiberG:0.3},
+  burger:{kcal:409.5,proteinG:28.575,carbsG:1.425,fatG:31.975,fiberG:0.9},
+  gyros:{kcal:417.75,proteinG:19.25,carbsG:2.625,fatG:36.5,fiberG:1.225},
+  cordonbleu:{kcal:555.46955,proteinG:58.60045,carbsG:25.93182,fatG:23.66827,fiberG:2.138},
+  wortels:{kcal:115.80714,proteinG:1.85262,carbsG:14.0756,fatG:4.7256,fiberG:5.88929},
+  salade:{kcal:45.4,proteinG:1.945,carbsG:5.865,fatG:0.8,fiberG:2.78},
+  rijst:{kcal:299.2,proteinG:5.95,carbsG:66.3,fatG:0.85,fiberG:1.275},
+  pasta:{kcal:320.4,proteinG:11.07,carbsG:64.8,fatG:1.35,fiberG:2.7},
+  friet:{kcal:276,proteinG:5.2,carbsG:40,fatG:9.4,fiberG:5.6},
+  flatbread:{kcal:422.8,proteinG:13.3,carbsG:67.2,fatG:10.64,fiberG:2.38},
+  yoghurtsaus:{kcal:118.25,proteinG:2.9625,carbsG:3.8625,fatG:9.8125,fiberG:0.125},
+  kruidenboter:{kcal:149.89583,proteinG:0.20417,carbsG:0.52917,fatG:16.27917,fiberG:0.05833},
+ };
+ function mealNutrition(chosen,divideVegetables,vegetableCount){
+  const result={per:'portie',portionLabel:'één bord voor één persoon',
+   basis:'Schatting voor de gekozen onderdelen en groenteverdeling, inclusief de bijbehorende smaakmakers. Optionele ingrediënten zijn uitgesloten.'};
+  for(const key of ['kcal','proteinG','carbsG','fatG','fiberG']){
+   let total=0;
+   for(const part of chosen){
+    const divisor=divideVegetables&&part.type==='veg'?vegetableCount:1;
+    total+=perPart[part.key][key]/divisor;
+   }
+   result[key]=key==='kcal'?Math.round(total/5)*5:Math.round(total*10)/10;
+  }
+  return result;
+ }
  const vegetableSuffix='-groenteverdeeld';
  function combinationId(keys,divideVegetables=false){
   const chosen=parts.filter(p=>keys.includes(p.key));
@@ -113,7 +146,7 @@
   if(id==='combi-schnitzel-bonen-rosti'){
    subtitle='Gebruik de oven of airfryer voor de rösti, een kookpan voor de bonen en een koekenpan voor de schnitzels. Paneer de kip terwijl de bonen koken. Begin ongeveer 10–12 minuten voordat de rösti klaar is met het bakken van de kip en werk intussen de bonen af.';
   }
-  return {id,partKeys:chosen.map(part=>part.key),divideVegetables:split,title:chosen.map(p=>p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
+  return {id,nutrition:mealNutrition(chosen,split,vegetableCount),partKeys:chosen.map(part=>part.key),divideVegetables:split,title:chosen.map(p=>p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
  }
  const api={parts,combinationId,resolve};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.CookbookMeals=api;
