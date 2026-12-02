@@ -2409,7 +2409,7 @@ function renderDetail(){
  '<button type="button" class="btn alt" id="copy">Kopieer recept</button>'+
  '<button type="button" class="btn alt" id="print">Print</button>'+
  '</div></details></div>';
- const extraDetails=r.composed?'':'<details class="recipe-extra-details">'+
+ const extraDetails=r.composed?nutritionPanel(view,current):'<details class="recipe-extra-details">'+
  '<summary><span><strong>Voedingswaarden en extra informatie</strong><small>Tijdsverdeling en receptgeschiedenis</small></span></summary>'+
  '<div class="recipe-extra-body">'+timeBreakdown(view)+nutritionPanel(view,current)+
  '<div class="recipe-extra-revisions"><div class="meta">'+recipeRevisionMeta(view)+'</div>'+revisionHistory(view)+'</div></div></details>';

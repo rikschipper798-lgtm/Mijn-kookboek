@@ -84,3 +84,27 @@ test('Verdelen schaalt alleen de gekozen groenten en houdt oude combinaties inta
   assert.equal(meal.ingredients.find(i=>i.name==='Sperziebonen').qty,400/n);
  }
 });
+
+test('Voedingswaarden per onderdeel komen uit de bijbehorende ingredientregels van de audit',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const dir=path.join(__dirname,'../docs');
+ const audits=fs.readdirSync(dir).filter(name=>name.startsWith('voedingswaarden-')&&name.endsWith('.json')).map(name=>require(path.join(dir,name)));
+ const keys=['kcal','proteinG','carbsG','fatG','fiberG'];
+ for(const part of parts){
+  const audit=audits.find(a=>a.recipes[part.source]);
+  const source=catalog.find(r=>r.id===part.source);
+  const meal=resolve(combinationId([part.key]),catalog);
+  const selected=new Set(meal.ingredients.map(i=>i.name));
+  const indices=source.ingredients.map(i=>selected.has(i.name)&&(!part.group||i.group===part.group)&&(!part.groups||part.groups.includes(i.group)));
+  for(const key of keys){
+   let total=0;
+   for(const row of audit.recipes[part.source].rows){
+    if(!row.indices.some(i=>indices[i]))continue;
+    assert.ok(row.indices.every(i=>indices[i]));
+    const ref=audit.sources[row.source];
+    total+=ref.values[key]*row.grams/ref.grams;
+   }
+   assert.equal(meal.nutrition[key],key==='kcal'?Math.round(total/5)*5:Math.round(total*10)/10,part.key+' '+key);
+  }
+ }
+});
