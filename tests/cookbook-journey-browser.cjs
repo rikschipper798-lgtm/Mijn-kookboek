@@ -149,8 +149,11 @@ async function ready() {
       }
       const edit=page.locator('[data-edit-part="wortels"]');
       await edit.click();
-      assert.equal(await page.locator('[value="wortels"]').evaluate(input=>input===document.activeElement),true);
-      await page.locator('[value="wortels"]').uncheck();
+      assert.match(await page.locator('#swapTitle').innerText(),/Vervang Honingwortels/);
+      await page.keyboard.press('Escape');
+      assert.ok(await page.locator('[value="wortels"]').isChecked());
+      await edit.click();
+      await page.locator('#removePart').click();
       assert.equal(await page.locator('#composeSummary').innerText(),'2 onderdelen gekozen · 4 personen');
       assert.equal(await page.locator('[value="zalm"]').isChecked(),true);
       await page.locator('[value="wortels"]').check();
@@ -287,6 +290,23 @@ async function ready() {
       assert.equal(extra[baseKey].servings,2);
       assert.equal(extra[newKey].servings,4);
       assert.ok(await page.evaluate(id=>JSON.parse(localStorage.getItem('mijn-kookboek-favorieten')).includes(id),dividedId));
+      assert.deepEqual(errors,[]);
+      await page.goto(url+'#samenstellen');
+      await page.reload();
+      for(const key of ['schnitzel','bonen','wortels','rosti'])await page.locator('[value="'+key+'"]').check();
+      await page.locator('#composeServings').fill('4');
+      await page.locator('#composeDivideVeg').check();
+      if(width===390)await page.locator('#composeToggle').click();
+      await page.locator('[data-edit-part="rosti"]').click();
+      assert.match(await page.locator('#swapTitle').innerText(),/Vervang Rösti/);
+      await page.locator('[data-swap="rijst"]').click();
+      assert.deepEqual(await page.locator('[data-part="side"]:checked').evaluateAll(nodes=>nodes.map(n=>n.value)),['rijst']);
+      assert.ok(await page.locator('#composeDivideVeg').isChecked());
+      assert.equal(await page.locator('#composeSummary').innerText(),'4 onderdelen gekozen · 4 personen');
+      await page.locator('[data-category-jump="side"]').click();
+      await page.locator('[value="rosti"]').check();
+      assert.ok(await page.locator('[value="rijst"]').isChecked());
+      assert.equal(await page.locator('[data-part="side"]:checked').count(),2);
       assert.deepEqual(errors,[]);
       await context.close();
       page = null;
