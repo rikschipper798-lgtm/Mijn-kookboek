@@ -829,6 +829,12 @@ footer{color:#526454}
  #composeSubmit{grid-column:2;grid-row:1}
  #composeChoices input{scroll-margin:6rem 0}
 }
+#chatHelp{width:min(30rem,92vw);max-height:85dvh;border:1px solid #c7d8c7;border-radius:16px;padding:1.2rem;color:#294932}
+#chatHelp::backdrop{background:#16281eb3}
+#chatHelp h2{margin-top:0}
+#chatHelp textarea{display:block;width:100%;margin:.5rem 0 1rem;font:inherit}
+#chatHelp textarea[hidden]{display:none}
+#chatHelp .recipe-primary-actions{flex-wrap:wrap}
 </style>
 <link rel="stylesheet" href="./account.css">
 </head>
@@ -906,6 +912,19 @@ footer{color:#526454}
  </dialog>
  <div id="composeSaved"></div>
 </section>
+<dialog id="chatHelp" aria-labelledby="chatHelpTitle">
+ <h2 id="chatHelpTitle">Vraag in ChatGPT</h2>
+ <p>Kopieer je vraag met het recept. Open daarna ChatGPT en plak de tekst in je project Koken.</p>
+ <label for="chatQuestion">Wat wil je weten?</label>
+ <textarea id="chatQuestion" rows="3" placeholder="Waardoor kan ik een ingrediënt vervangen?" autofocus></textarea>
+ <div class="recipe-primary-actions">
+  <button type="button" class="btn" id="chatCopy">Kopieer vraag en recept</button>
+  <a class="btn alt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a>
+  <button type="button" class="btn alt" id="chatClose">Sluiten</button>
+ </div>
+ <p role="status" id="chatStatus"></p>
+ <textarea id="chatManual" rows="5" aria-label="Tekst om zelf te kopiëren" readonly hidden></textarea>
+</dialog>
 <article id="detail" class="details" hidden></article>
 <section id="basket" class="details" hidden></section>
 <section id="offlineFeatures" class="offline-feature" aria-labelledby="offlineFeaturesTitle">
@@ -1672,6 +1691,38 @@ function recipeText(r,mult){
    (r.updatedAt?' · bijgewerkt '+revisionDateLabel(r.updatedAt):'')+
    '\n\nIngrediënten:\n'+allIngredients(r).map(i=>'- '+amount(i,mult)+' '+i.name+(i.optional?' (optioneel)':'')).join('\n')+'\n\nBereiding:\n'+(r.steps||[]).map((s,i)=>(i+1)+'. '+(typeof s==='string'?scaledStepBody(r,s,mult):(s.title||'')+': '+scaledStepBody(r,s,mult))).join('\n\n');
 }
+function openChatHelp(view,mult,step){
+ const dialog=el('chatHelp'),question=el('chatQuestion'),manual=el('chatManual'),status=el('chatStatus');
+ function resetFeedback(){
+  manual.hidden=true;
+  manual.value='';
+  status.textContent='';
+ }
+ question.value='';
+ resetFeedback();
+ question.oninput=resetFeedback;
+ el('chatClose').onclick=()=>dialog.close();
+ el('chatCopy').onclick=async()=>{
+  if(!question.value.trim()){
+   status.textContent='Vul eerst je vraag in.';
+   question.focus();
+   return;
+  }
+  const context=step?'Huidige kookstap '+(step.index+1)+': '+step.title+(step.duration?' ('+step.duration+')':'')+'\n\n':'';
+  const prompt=question.value.trim()+'\n\n'+context+recipeText(view,mult);
+  try{
+   await navigator.clipboard.writeText(prompt);
+   status.textContent='Gekopieerd. Open ChatGPT en plak je vraag.';
+  }catch{
+   manual.value=prompt;
+   manual.hidden=false;
+   manual.focus();
+   manual.select();
+   status.textContent='Kopieer de geselecteerde tekst en plak die in ChatGPT.';
+  }
+ };
+ dialog.showModal();
+}
 async function copyText(text,button){
  try{await navigator.clipboard.writeText(text);if(button)button.textContent='Gekopieerd'}
  catch(e){window.prompt('Kopieer de tekst',text)}
@@ -2372,6 +2423,7 @@ function renderCookMode(focusTarget='cookNext'){
  '<h3>'+safe(step.title)+'</h3>'+
  (step.duration?'<div class="cook-step-time">'+safe(step.duration)+'</div>':'')+
  '<p class="cook-step-body">'+safe(step.body)+'</p>'+
+ '<button type="button" class="btn alt" id="cookChatHelp">Vraag in ChatGPT</button>'+
  '<div class="cook-wake-panel" role="group" aria-label="Scherm aanhouden">'+
  '<div class="cook-wake-row"><button type="button" id="cookStayAwake" aria-pressed="false">Scherm aanhouden: uit</button>'+
  '<span id="cookWakeStatus" class="cook-wake-status"></span></div></div>'+
@@ -2397,6 +2449,7 @@ function renderCookMode(focusTarget='cookNext'){
  '</div>';
  const overlay=el('cookOverlay');
  el('cookClose').onclick=()=>closeCookMode();
+ el('cookChatHelp').onclick=()=>openChatHelp(c.view,c.servings/portions(c.view),step);
  el('cookPrev').onclick=()=>{if(c.index>0){c.index--;c.showIngredients=false;persistCookStep(false);if(!cookTimer.durationSec)c.timerDraft=cookStepTimerMinutes(c.steps[c.index])??'';renderCookMode()}};
  el('cookNext').onclick=()=>{
   if(isLast){
@@ -2430,7 +2483,7 @@ function renderCookMode(focusTarget='cookNext'){
  if(next&&typeof next.focus==='function')next.focus();
 }
 document.addEventListener('keydown',event=>{
- if(!activeCook)return;
+ if(!activeCook||el('chatHelp').open)return;
  if(event.key==='Escape'){event.preventDefault();if(activeCook.phase==='finish')finishWithoutSaving();else closeCookMode();return}
  // Houd tabfocus binnen het kookvenster voor toetsenbordgebruik.
  if(event.key==='Tab'){
@@ -2491,6 +2544,7 @@ function renderDetail(){
  '<button type="button" class="btn alt" id="cancelBasketMeal">Annuleren</button></div></section>':'')+
  '<div class="recipe-sharing">'+
  '<button type="button" class="btn alt" id="shareRecipe" aria-expanded="false" aria-controls="recipeSharePanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>Deel recept</button>'+
+ '<button type="button" class="btn alt" id="recipeChatHelp">Vraag in ChatGPT</button>'+
  '<section id="recipeSharePanel" class="recipe-share-panel" aria-label="Recept delen" hidden>'+
  '<p>Deel dit recept voor '+safe(portionsLabel(view,current))+'. De ontvanger kan het zonder account openen.</p>'+
  '<div class="recipe-share-buttons"><a class="btn" id="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>'+
@@ -2570,6 +2624,7 @@ function renderDetail(){
  }
  el('jumpIngredients').onclick=()=>jumpTo('recipeIngredients');
  el('jumpSteps').onclick=()=>jumpTo('recipeSteps');
+ el('recipeChatHelp').onclick=()=>openChatHelp(view,mult);
  el('copy').onclick=()=>copyText(recipeText(view,mult),el('copy'));
  setupRecipeSharing(r,view,variantId,current);
  el('print').onclick=()=>window.print();
@@ -2626,6 +2681,7 @@ function renderDetail(){
  document.title='Mijn Kookboek | '+title(view);
 }
 function route(){
+ if(el('chatHelp').open)el('chatHelp').close();
  if(el('swapDialog')?.open)el('swapDialog').close();
  closeCookMode(false);
  const onBasket=location.hash==='#boodschappenlijst';
