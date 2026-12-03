@@ -798,7 +798,7 @@ footer{color:#526454}
 .compose-actions{position:sticky;top:5rem;border:1px solid #d4e0d0;border-radius:14px;background:#fffdf9;padding:1rem}
 .compose-actions h3{margin:0;font-size:1.25rem}
 #composeSummary{display:block;color:#48604d;font-size:.9rem;margin:.25rem 0}
-#composeToggle{display:none}
+#composeToggle,#composePreview{display:none}
 #composeList{list-style:none;padding:0;margin:.5rem 0;max-height:40vh;overflow:auto}
 .compose-quantity{display:block;color:#48604d;margin-top:.2rem}
 #divideVegRow{margin-top:.5rem;border-top:1px solid #d4e0d0}
@@ -822,7 +822,8 @@ footer{color:#526454}
  #composeToggle{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;background:none;border:0;color:#294932;font:inherit;font-weight:700;padding:0;cursor:pointer}
  #composeToggle::after{content:"▴"}
  #composeToggle[aria-expanded="true"]::after{content:"▾"}
- #composeSummary{margin:-.25rem 0 .25rem}
+ #composeSummary{display:none}
+ #composePreview{display:block;color:#48604d;font-size:.9rem;overflow-wrap:anywhere}
  #composeList{grid-column:1/-1;grid-row:2;max-height:32vh;margin:.25rem 0}
  .compose-actions:has(#composeToggle[aria-expanded="false"]) #composeList{display:none}
  #composeSubmit{grid-column:2;grid-row:1}
@@ -892,7 +893,7 @@ footer{color:#526454}
   </div>
   <aside class="compose-actions" aria-label="Jouw maaltijd">
    <div><h3>Jouw maaltijd</h3><button type="button" id="composeToggle" aria-controls="composeList" aria-expanded="false">Jouw maaltijd</button>
-   <span id="composeSummary" role="status"></span></div>
+   <span id="composeSummary" role="status"></span><span id="composePreview" role="status"></span></div>
    <div id="equipmentNotice" hidden><strong>Apparatuurplanning</strong><div id="equipmentMessages" role="status"></div><div id="equipmentActions"></div></div>
    <ul id="composeList"></ul>
    <button class="btn" id="composeSubmit" disabled>Bekijk maaltijd</button>
@@ -1444,7 +1445,7 @@ function renderComposer(opening=false){
   el('composeServings').value=source?(link.servings||savedPortions(source)):2;
   el('composeToggle').setAttribute('aria-expanded','false');
  }
- const categories=[['main','Vlees of vis'],['veg','Groente'],['side','Bijgerecht'],['extra','Sauzen en extra’s']];
+ const categories=[['main','Vlees of vis'],['veg','Groente'],['side','Aardappel, rijst, pasta &amp; brood'],['extra','Sauzen en extra’s']];
  function goToCategory(type){
   el('composeToggle').setAttribute('aria-expanded','false');
   const group=el('composeGroup-'+type);
@@ -1460,7 +1461,7 @@ function renderComposer(opening=false){
   const choices=parts.filter(part=>part.type===type&&recipes.some(recipe=>recipe.id===part.source));
   const main=type==='main',control=main?'type="radio" name="composeMain"':'type="checkbox"';
   const skip=main?'<label><input type="radio" name="composeMain"'+(choices.some(part=>previous.includes(part.key))?'':' checked')+'>Geen vlees of vis</label>':'';
-  return '<fieldset tabindex="-1" id="composeGroup-'+type+'"><legend>'+(type==='side'?'Bijgerecht · aardappelen, rijst, pasta of brood':label)+'</legend>'+skip+choices.map(part=>'<label><input '+control+' data-part="'+type+'" value="'+part.key+'"'+(previous.includes(part.key)?' checked':'')+'><span>'+safe(part.label)+'<small>'+safe(part.info)+'</small></span></label>').join('')+
+  return '<fieldset tabindex="-1" id="composeGroup-'+type+'"><legend>'+label+(type==='veg'?' · Kies één of meer':'')+'</legend>'+skip+choices.map(part=>'<label><input '+control+' data-part="'+type+'" value="'+part.key+'"'+(previous.includes(part.key)?' checked':'')+'><span>'+safe(part.label)+'<small>'+safe(part.info)+'</small></span></label>').join('')+
    (type==='side'?'<div id="rostiMethodRow" hidden><label for="composeRostiMethod">Bereiding rösti</label><select id="composeRostiMethod"><option value="auto">Automatisch</option><option value="oven">Oven</option><option value="airfryer">Airfryer</option></select></div>':'')+
    (type==='veg'?'<label id="divideVegRow" hidden><input id="composeDivideVeg" type="checkbox"'+(wasDivided?' checked':'')+'><span>Verdeel de groenteportie gelijk over de gekozen groenten</span></label>':'')+'</fieldset>';
  }).join('');
@@ -1519,8 +1520,15 @@ function renderComposer(opening=false){
    return '<li><button type="button" data-edit-part="'+key+'" aria-label="'+safe(part.label+' vervangen')+'"><span>'+safe(part.label)+quantity+'</span></button></li>';
    }).join('');
   }).join('');
+  const servings=input.validity.valid?input.value+' '+(input.valueAsNumber===1?'persoon':'personen'):'';
+  const names=keys.slice(0,3).map(key=>{
+   const part=parts.find(item=>item.key===key);
+   return part.shortLabel||part.label;
+  });
+  const preview=names.join(' · ')+(count>3?' +'+(count-3):'');
+  el('composePreview').textContent=[preview||'Nog niets gekozen',servings].filter(Boolean).join(' · ');
   el('composeSummary').textContent=count+' '+(count===1?'onderdeel gekozen':'onderdelen gekozen')+
-   (input.validity.valid?' · '+input.value+' '+(input.valueAsNumber===1?'persoon':'personen'):'');
+   (servings?' · '+servings:'');
   el('composeSubmit').disabled=!count||!input.validity.valid;
  }
  const toggle=el('composeToggle');
