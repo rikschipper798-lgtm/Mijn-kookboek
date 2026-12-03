@@ -119,13 +119,15 @@ async function ready() {
       results.push({ width, passed: true, journey: 'Zoeken → porties → boodschappen → kookervaring → halve portie registreren' });
       console.log(`GESLAAGD ${width}px: volledige gebruikersroute met opgeslagen boodschappen, kookervaring en maaltijd.`);
       await page.goto(url+'#samenstellen');
+      await page.getByRole('button',{name:'Aardappel, rijst, pasta & brood',exact:true}).waitFor();
       assert.equal(await page.locator('#composeCategories button').count(),4);
+      assert.equal(await page.locator('#composeGroup-veg legend').innerText(),'Groente · Kies één of meer');
       if(width===390){
         const button=await page.locator('[data-category-jump="extra"]').boundingBox();
         assert.ok(button.y>=0&&button.y+button.height<=900);
       }
       await page.locator('[value="zalm"]').check();
-      assert.equal(await page.locator('#composeSummary').innerText(),'1 onderdeel gekozen · 2 personen');
+      assert.equal(await page.locator(width===390?'#composePreview':'#composeSummary').innerText(),width===390?'Zalm · 2 personen':'1 onderdeel gekozen · 2 personen');
       if(width===390)await page.locator('#composeToggle').click();
       await page.locator('[data-add-category="veg"]').click();
       assert.equal(await page.evaluate(()=>document.activeElement.id),'composeGroup-veg');
@@ -133,7 +135,7 @@ async function ready() {
       await page.locator('[data-category-jump="side"]').click();
       await page.locator('[value="friet"]').check();
       await page.locator('#composeServings').fill('4');
-      assert.equal(await page.locator('#composeSummary').innerText(),'3 onderdelen gekozen · 4 personen');
+      assert.equal(await page.locator(width===390?'#composePreview':'#composeSummary').innerText(),width===390?'Zalm · Honingwortels · Friet · 4 personen':'3 onderdelen gekozen · 4 personen');
       if(width===390){
         await page.locator('#composeServings').scrollIntoViewIfNeeded();
         const box=await page.locator('#composeSubmit').boundingBox();
@@ -149,9 +151,12 @@ async function ready() {
       }
       const edit=page.locator('[data-edit-part="wortels"]');
       await edit.click();
-      assert.equal(await page.locator('[value="wortels"]').evaluate(input=>input===document.activeElement),true);
-      await page.locator('[value="wortels"]').uncheck();
-      assert.equal(await page.locator('#composeSummary').innerText(),'2 onderdelen gekozen · 4 personen');
+      assert.match(await page.locator('#swapTitle').innerText(),/Vervang Honingwortels/);
+      await page.keyboard.press('Escape');
+      assert.ok(await page.locator('[value="wortels"]').isChecked());
+      await edit.click();
+      await page.locator('#removePart').click();
+      assert.equal(await page.locator(width===390?'#composePreview':'#composeSummary').innerText(),width===390?'Zalm · Friet · 4 personen':'2 onderdelen gekozen · 4 personen');
       assert.equal(await page.locator('[value="zalm"]').isChecked(),true);
       await page.locator('[value="wortels"]').check();
       await page.locator('#composeSubmit').click();
@@ -287,6 +292,23 @@ async function ready() {
       assert.equal(extra[baseKey].servings,2);
       assert.equal(extra[newKey].servings,4);
       assert.ok(await page.evaluate(id=>JSON.parse(localStorage.getItem('mijn-kookboek-favorieten')).includes(id),dividedId));
+      assert.deepEqual(errors,[]);
+      await page.goto(url+'#samenstellen');
+      await page.reload();
+      for(const key of ['schnitzel','bonen','wortels','rosti'])await page.locator('[value="'+key+'"]').check();
+      await page.locator('#composeServings').fill('4');
+      await page.locator('#composeDivideVeg').check();
+      if(width===390)await page.locator('#composeToggle').click();
+      await page.locator('[data-edit-part="rosti"]').click();
+      assert.match(await page.locator('#swapTitle').innerText(),/Vervang Rösti/);
+      await page.locator('[data-swap="rijst"]').click();
+      assert.deepEqual(await page.locator('[data-part="side"]:checked').evaluateAll(nodes=>nodes.map(n=>n.value)),['rijst']);
+      assert.ok(await page.locator('#composeDivideVeg').isChecked());
+      assert.equal(await page.locator(width===390?'#composePreview':'#composeSummary').innerText(),width===390?'Kipschnitzel · Sperziebonen · Honingwortels +1 · 4 personen':'4 onderdelen gekozen · 4 personen');
+      await page.locator('[data-category-jump="side"]').click();
+      await page.locator('[value="rosti"]').check();
+      assert.ok(await page.locator('[value="rijst"]').isChecked());
+      assert.equal(await page.locator('[data-part="side"]:checked').count(),2);
       assert.deepEqual(errors,[]);
       await context.close();
       page = null;

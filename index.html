@@ -798,7 +798,7 @@ footer{color:#526454}
 .compose-actions{position:sticky;top:5rem;border:1px solid #d4e0d0;border-radius:14px;background:#fffdf9;padding:1rem}
 .compose-actions h3{margin:0;font-size:1.25rem}
 #composeSummary{display:block;color:#48604d;font-size:.9rem;margin:.25rem 0}
-#composeToggle{display:none}
+#composeToggle,#composePreview{display:none}
 #composeList{list-style:none;padding:0;margin:.5rem 0;max-height:40vh;overflow:auto}
 .compose-quantity{display:block;color:#48604d;margin-top:.2rem}
 #divideVegRow{margin-top:.5rem;border-top:1px solid #d4e0d0}
@@ -806,6 +806,12 @@ footer{color:#526454}
 #equipmentNotice p{margin:.35rem 0}
 #equipmentActions button{margin:.2rem .3rem .1rem 0;min-height:44px}
 @media(max-width:650px){#equipmentNotice{grid-row:3;max-height:24vh;overflow:auto}}
+#swapDialog{width:min(26rem,92vw);max-height:80vh;border:1px solid #c7d8c7;border-radius:16px;padding:1.2rem;color:#294932}
+#swapDialog::backdrop{background:#16281eb3}
+#swapDialog h3{margin:0 0 .75rem}
+#swapOptions button{display:block;width:100%;text-align:left;margin-bottom:.35rem;min-height:44px}
+#swapOptions small{display:block;font-weight:400}
+#swapDialog footer{display:flex;justify-content:space-between;gap:.5rem;padding:.75rem 0 0;background:none}
 #composeList li+li{border-top:1px solid #e0e8df}
 #composeList button{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:44px;padding:.45rem .2rem;border:0;background:transparent;text-align:left;font:inherit;color:#294932;cursor:pointer}
 #composeList button::after{content:"›";font-size:1.2rem}
@@ -816,7 +822,8 @@ footer{color:#526454}
  #composeToggle{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;background:none;border:0;color:#294932;font:inherit;font-weight:700;padding:0;cursor:pointer}
  #composeToggle::after{content:"▴"}
  #composeToggle[aria-expanded="true"]::after{content:"▾"}
- #composeSummary{margin:-.25rem 0 .25rem}
+ #composeSummary{display:none}
+ #composePreview{display:block;color:#48604d;font-size:.9rem;overflow-wrap:anywhere}
  #composeList{grid-column:1/-1;grid-row:2;max-height:32vh;margin:.25rem 0}
  .compose-actions:has(#composeToggle[aria-expanded="false"]) #composeList{display:none}
  #composeSubmit{grid-column:2;grid-row:1}
@@ -886,12 +893,17 @@ footer{color:#526454}
   </div>
   <aside class="compose-actions" aria-label="Jouw maaltijd">
    <div><h3>Jouw maaltijd</h3><button type="button" id="composeToggle" aria-controls="composeList" aria-expanded="false">Jouw maaltijd</button>
-   <span id="composeSummary" role="status"></span></div>
+   <span id="composeSummary" role="status"></span><span id="composePreview" role="status"></span></div>
    <div id="equipmentNotice" hidden><strong>Apparatuurplanning</strong><div id="equipmentMessages" role="status"></div><div id="equipmentActions"></div></div>
    <ul id="composeList"></ul>
    <button class="btn" id="composeSubmit" disabled>Bekijk maaltijd</button>
   </aside>
  </form>
+ <dialog id="swapDialog" aria-labelledby="swapTitle">
+  <h3 id="swapTitle"></h3><div id="swapOptions"></div>
+  <footer><button type="button" class="btn alt" id="removePart">Onderdeel weglaten</button>
+  <button type="button" class="btn alt" id="cancelSwap">Annuleren</button></footer>
+ </dialog>
  <div id="composeSaved"></div>
 </section>
 <article id="detail" class="details" hidden></article>
@@ -1433,7 +1445,7 @@ function renderComposer(opening=false){
   el('composeServings').value=source?(link.servings||savedPortions(source)):2;
   el('composeToggle').setAttribute('aria-expanded','false');
  }
- const categories=[['main','Vlees of vis'],['veg','Groente'],['side','Bijgerecht'],['extra','Sauzen en extra’s']];
+ const categories=[['main','Vlees of vis'],['veg','Groente'],['side','Aardappel, rijst, pasta &amp; brood'],['extra','Sauzen en extra’s']];
  function goToCategory(type){
   el('composeToggle').setAttribute('aria-expanded','false');
   const group=el('composeGroup-'+type);
@@ -1449,7 +1461,7 @@ function renderComposer(opening=false){
   const choices=parts.filter(part=>part.type===type&&recipes.some(recipe=>recipe.id===part.source));
   const main=type==='main',control=main?'type="radio" name="composeMain"':'type="checkbox"';
   const skip=main?'<label><input type="radio" name="composeMain"'+(choices.some(part=>previous.includes(part.key))?'':' checked')+'>Geen vlees of vis</label>':'';
-  return '<fieldset tabindex="-1" id="composeGroup-'+type+'"><legend>'+(type==='side'?'Bijgerecht · aardappelen, rijst, pasta of brood':label)+'</legend>'+skip+choices.map(part=>'<label><input '+control+' data-part="'+type+'" value="'+part.key+'"'+(previous.includes(part.key)?' checked':'')+'><span>'+safe(part.label)+'<small>'+safe(part.info)+'</small></span></label>').join('')+
+  return '<fieldset tabindex="-1" id="composeGroup-'+type+'"><legend>'+label+(type==='veg'?' · Kies één of meer':'')+'</legend>'+skip+choices.map(part=>'<label><input '+control+' data-part="'+type+'" value="'+part.key+'"'+(previous.includes(part.key)?' checked':'')+'><span>'+safe(part.label)+'<small>'+safe(part.info)+'</small></span></label>').join('')+
    (type==='side'?'<div id="rostiMethodRow" hidden><label for="composeRostiMethod">Bereiding rösti</label><select id="composeRostiMethod"><option value="auto">Automatisch</option><option value="oven">Oven</option><option value="airfryer">Airfryer</option></select></div>':'')+
    (type==='veg'?'<label id="divideVegRow" hidden><input id="composeDivideVeg" type="checkbox"'+(wasDivided?' checked':'')+'><span>Verdeel de groenteportie gelijk over de gekozen groenten</span></label>':'')+'</fieldset>';
  }).join('');
@@ -1505,11 +1517,18 @@ function renderComposer(opening=false){
      .map(i=>amount(i,input.valueAsNumber/meal.servings)+(names.length>1?' '+i.name.toLowerCase():''));
     quantity='<small class="compose-quantity">'+safe(amounts.join(' · '))+'</small>';
    }
-   return '<li><button type="button" data-edit-part="'+key+'" aria-label="'+safe(part.label+' wijzigen')+'"><span>'+safe(part.label)+quantity+'</span></button></li>';
+   return '<li><button type="button" data-edit-part="'+key+'" aria-label="'+safe(part.label+' vervangen')+'"><span>'+safe(part.label)+quantity+'</span></button></li>';
    }).join('');
   }).join('');
+  const servings=input.validity.valid?input.value+' '+(input.valueAsNumber===1?'persoon':'personen'):'';
+  const names=keys.slice(0,3).map(key=>{
+   const part=parts.find(item=>item.key===key);
+   return part.shortLabel||part.label;
+  });
+  const preview=names.join(' · ')+(count>3?' +'+(count-3):'');
+  el('composePreview').textContent=[preview||'Nog niets gekozen',servings].filter(Boolean).join(' · ');
   el('composeSummary').textContent=count+' '+(count===1?'onderdeel gekozen':'onderdelen gekozen')+
-   (input.validity.valid?' · '+input.value+' '+(input.valueAsNumber===1?'persoon':'personen'):'');
+   (servings?' · '+servings:'');
   el('composeSubmit').disabled=!count||!input.validity.valid;
  }
  const toggle=el('composeToggle');
@@ -1519,10 +1538,30 @@ function renderComposer(opening=false){
   if(add){goToCategory(add.dataset.addCategory);return;}
   const button=event.target.closest('[data-edit-part]');
   if(!button)return;
-  toggle.setAttribute('aria-expanded','false');
-  const choice=form.querySelector('[data-part][value="'+button.dataset.editPart+'"]');
-  choice.focus({preventScroll:true});
-  choice.scrollIntoView({block:'center'});
+  const current=form.querySelector('[data-part][value="'+button.dataset.editPart+'"]');
+  const dialog=el('swapDialog');
+  const part=parts.find(item=>item.key===current.value);
+  const alternatives=parts.filter(item=>item.type===part.type&&form.querySelector('[data-part][value="'+item.key+'"]:not(:checked)'));
+  el('swapTitle').textContent='Vervang '+part.label+' door…';
+  el('swapOptions').innerHTML=alternatives.map(item=>'<button type="button" class="btn alt" data-swap="'+item.key+'">'+safe(item.label)+'<small>'+safe(item.info)+'</small></button>').join('')||
+   '<p>Alle andere onderdelen in deze categorie zijn al gekozen.</p>';
+  function applySwap(key){
+   const replacement=key&&form.querySelector('[data-part][value="'+key+'"]');
+   current.checked=false;
+   if(replacement)replacement.checked=true;
+   else if(part.type==='main')form.querySelector('[name="composeMain"]:not([data-part])').checked=true;
+   dialog.close();
+   updateSummary();
+   const focus=form.querySelector('[data-edit-part="'+key+'"]')||form.querySelector('[data-add-category="'+part.type+'"]')||form.querySelector('[data-category-jump="'+part.type+'"]');
+   focus.focus();
+  }
+  el('swapOptions').onclick=event=>{
+   const option=event.target.closest('[data-swap]');
+   if(option)applySwap(option.dataset.swap);
+  };
+  el('removePart').onclick=()=>applySwap('');
+  el('cancelSwap').onclick=()=>dialog.close();
+  dialog.showModal();
  };
  form.oninput=updateSummary;
  updateSummary();
@@ -2587,6 +2626,7 @@ function renderDetail(){
  document.title='Mijn Kookboek | '+title(view);
 }
 function route(){
+ if(el('swapDialog')?.open)el('swapDialog').close();
  closeCookMode(false);
  const onBasket=location.hash==='#boodschappenlijst';
  const composing=onComposerPage();
