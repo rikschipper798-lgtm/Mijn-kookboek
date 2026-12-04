@@ -22,9 +22,9 @@ test('Alle recepten hebben één expliciet en geldig recepttype',()=>{
  assert.equal(new Set(recipes.map(x=>x.id)).size,recipes.length);
 });
 test('Basisrecepten, losse kipschnitzel en maaltijden zijn terecht onderscheiden',()=>{
- for(const id of ['kruidenboter','stokbrood','gekruide-kipschnitzel'])
+ for(const id of ['kruidenboter','stokbrood','gekruide-kipschnitzel','hamburgers','klassieke-krokante-kip-cordon-bleu'])
   assert.equal(recipes.find(x=>x.id===id).recipeType,'onderdeel',id);
- for(const id of ['zalm','hamburgers','piripiri','italiaanse-pesto-salamipizza-flatbread'])
+ for(const id of ['zalm','piripiri','italiaanse-pesto-salamipizza-flatbread'])
   assert.equal(recipes.find(x=>x.id===id).recipeType,'maaltijd',id);
  for(const id of ['chocolademelk','aperol-spritz','bruschetta','chocolade-lavacake-pure-chocolade'])
   assert.equal(recipes.find(x=>x.id===id).recipeType,'overig',id);
@@ -60,13 +60,14 @@ test('Ingrediënten mogen alleen naar een gemarkeerd basisrecept verwijzen',()=>
  data.find(x=>x.id==='kruidenboter').recipeType='maaltijd';
  assert.match(check(data).errors.join('\n'),/gekoppeld recept moet een basisrecept of onderdeel zijn/);
 });
-function browser(){
+function browser(savedFavorites=[]){
  const elements=new Map(),storage=new Map(),buttons=new Map(),counters=new Map();
+ storage.set('mijn-kookboek-favorieten',JSON.stringify(savedFavorites));
  function element(id){
   if(elements.has(id))return elements.get(id);
   const e={id,value:'',textContent:'',hidden:false,open:false,checked:false,dataset:{},innerHTML:'',style:{},
    classList:{add(){},remove(){},toggle(){}},add(){},querySelectorAll(){return []},
-   contains(x){return x===this},setAttribute(name,value){this['attr_'+name]=value},removeAttribute(name){delete this['attr_'+name]},
+   contains(x){return x===this},getAttribute(name){return this['attr_'+name]},setAttribute(name,value){this['attr_'+name]=value},removeAttribute(name){delete this['attr_'+name]},
    addEventListener(type,listener){this['on'+type]=listener},focus(){},scrollIntoView(){}};
   elements.set(id,e);return e;
  }
@@ -88,7 +89,7 @@ function browser(){
   createElement:()=>({click(){},remove(){}})
  };
  const location={hash:'',href:''},navigator={onLine:true};
- const window={CookbookData:require('../account-data.js'),CookbookNutrition:require('../nutrition-entries.js'),CookbookScaling:require('../recipe-scaling.js'),CookbookSearch:require('../recipe-search.js'),CookbookBasket:require('../recipe-basket.js'),CookbookMode:require('../recipe-cook-mode.js'),location,navigator,CookbookPantry,isSecureContext:false,
+ const window={CookbookMeals:require('../meal-composer.js'),CookbookData:require('../account-data.js'),CookbookNutrition:require('../nutrition-entries.js'),CookbookScaling:require('../recipe-scaling.js'),CookbookSearch:require('../recipe-search.js'),CookbookBasket:require('../recipe-basket.js'),CookbookMode:require('../recipe-cook-mode.js'),location,navigator,CookbookPantry,isSecureContext:false,
   addEventListener(){},matchMedia:()=>({matches:false}),scrollTo(){},confirm:()=>true,print(){}};
  const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
  const app=new Function('document','window','navigator','localStorage','location','fetch','Option',
@@ -134,10 +135,10 @@ test('Recepttype combineert met bestaande categorie en tekstzoeker',async()=>{
  b.select('onderdeel');
  b.element('category').value='Kip';
  b.app.renderCards();
- assert.deepEqual(b.ids(),['gekruide-kipschnitzel']);
+ assert.deepEqual(b.ids(),['gekruide-kipschnitzel','klassieke-krokante-kip-cordon-bleu']);
  b.element('search').value='krokant';
  b.app.renderCards();
- assert.deepEqual(b.ids(),['gekruide-kipschnitzel']);
+ assert.deepEqual(b.ids(),['gekruide-kipschnitzel','klassieke-krokante-kip-cordon-bleu']);
  b.element('search').value='stokbrood';
  b.app.renderCards();
  assert.equal(b.ids().length,0);
@@ -189,3 +190,32 @@ test('Nieuw gerecht runderkofta is een maaltijd voor twee en heeft volledige ber
  assert.ok(kofta.nutrition.estimated);
 });
 
+
+test('Vanavond binnen 30 minuten kiest complete maaltijden en kan worden verfijnd en gewist',async()=>{
+ const b=browser();await b.ready();
+ b.element('search').value='stoofvlees';
+ b.element('tonight').onclick();
+ assert.deepEqual(b.ids(),recipes.filter(r=>r.recipeType==='maaltijd'&&r.minutes<=30).map(r=>r.id));
+ assert.ok(b.ids().includes('gyros'));
+ assert.ok(!b.ids().includes('hamburgers'));
+ assert.equal(b.element('tonight').getAttribute('aria-pressed'),'true');
+ b.element('search').value='gyros';b.app.renderCards();
+ assert.deepEqual(b.ids(),['gyros']);
+ b.element('tonight').onclick();
+ assert.equal(b.element('search').value,'');
+ b.element('tonight').onclick();
+ assert.equal(b.ids().length,recipes.length);
+});
+
+test('Bewaarde combinaties met bekende tijd vallen in het juiste tijdvak',async()=>{
+ const known='combi-zalm-wortels-friet',unknown='combi-schnitzel-bonen-rosti';
+ const b=browser([known,unknown]);await b.ready();
+ assert.ok(b.ids().includes(unknown));
+ b.element('timeFilter').value='40';b.app.renderCards();
+ assert.ok(b.ids().includes(known));
+ assert.ok(!b.ids().includes(unknown));
+ b.element('tonight').onclick();
+ assert.ok(!b.ids().includes(known));
+ b.element('timeFilter').value='long';b.app.renderCards();
+ assert.ok(!b.ids().includes(unknown));
+});
