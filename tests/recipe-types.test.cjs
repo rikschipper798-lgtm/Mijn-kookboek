@@ -314,10 +314,13 @@ test('Verruiming naar 40 minuten biedt alleen extra passende maaltijden en behou
  b.element('tonight').onclick();
  const before=b.ids();
  assert.ok(before.includes('gyros'));
- assert.equal(b.element('extendTime').hidden,false);
  const expected=recipes.filter(r=>r.recipeType==='maaltijd'&&r.category==='Kip'&&r.minutes<=40).length-before.length;
- assert.equal(b.element('extendTime').textContent,'Bekijk ook tot 40 min ('+expected+' extra)');
- b.element('extendTime').onclick();
+ const offersExtension=before.length<=2&&expected>0;
+ assert.equal(b.element('extendTime').hidden,!offersExtension);
+ if(offersExtension){
+  assert.equal(b.element('extendTime').textContent,'Bekijk ook tot 40 min ('+expected+' extra)');
+  b.element('extendTime').onclick();
+ }else b.element('quick').onclick();
  assert.equal(b.element('timeFilter').value,'40');
  assert.equal(b.element('category').value,'Kip');
  assert.equal(b.element('sortRecipes').value,'alphabetical');

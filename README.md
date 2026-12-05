@@ -23,7 +23,7 @@ vastgelegd met respectievelijk `image: null` + `imageNote` en `nutrition: null` 
 `nutritionNote`. Zonder een niet-lege toelichting blijven ontbrekende gegevens
 een validatiefout. De app toont de voedingswaardentoelichting en biedt voor zo'n
 recept geen registratie met verzonnen calorieën aan. Dit is toegepast op het
-kerstmenu, waarvoor nog geen voedingswaardenschatting beschikbaar is. Alle huidige recepten en varianten hebben inmiddels een afbeelding.
+kerstmenu, waarvoor nog geen voedingswaardenschatting beschikbaar is. Een nieuw recept mag tijdelijk zonder foto worden opgenomen, mits de ontbrekende foto expliciet is toegelicht. De kaart gebruikt dan de bestaande fallback.
 
 Als automatisch kopiëren niet beschikbaar is, blijft de link zichtbaar en wordt
 hij geselecteerd om handmatig te kopiëren. **Kopieer recept** onder **Meer acties**

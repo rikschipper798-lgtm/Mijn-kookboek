@@ -46,7 +46,13 @@ test('Automatische maaltijden alleen op werkdagen vanaf startdatum, niet in de t
  assert.equal(s.days['2026-11-27'],undefined);
 });
 test('Receptopties behouden varianten, portielabel en historische versie voor nieuwe registraties',()=>{
- const options=D.buildRecipeOptions(catalog);assert.equal(options.length,38);
+ const options=D.buildRecipeOptions(catalog);
+ const expected=catalog.flatMap(r=>[
+  ...(r.nutrition?[r.id+':klassiek']:[]),
+  ...(r.variants||[]).filter(v=>v.nutrition).map(v=>r.id+':'+v.id)
+ ]).sort();
+ assert.deepEqual(options.map(x=>x.id+':'+x.variant).sort(),expected,
+  'Elke catalogusvariant met voedingswaarden komt precies eenmaal voor in het voedingsdagboek');
  const classic=options.find(x=>x.id==='klassieke-saucijzenbroodjes'&&x.variant==='klassiek');
  const poesta=options.find(x=>x.id==='klassieke-saucijzenbroodjes'&&x.variant==='poesta');
  assert.ok(classic&&poesta);assert.equal(classic.portionLabel,'2 saucijzenbroodjes');
