@@ -367,6 +367,11 @@ body.cook-active{overflow:hidden}
 .cook-progress span{height:100%;display:block;background:#5e835f;transition:width .2s}
 .cook-dialog-body{padding:28px 30px 35px;overflow-y:auto;flex:1}
 .cook-step-number{font-weight:800;font-size:13px;color:#547359;margin-bottom:12px}
+.cook-plan{margin:0 0 16px;padding:0 12px;border:1px solid #c8d6c9;border-radius:10px}
+.cook-plan summary{padding:12px 0;color:#284933;font-weight:700;cursor:pointer}
+.cook-plan ol{margin:0 0 14px;padding-left:22px}
+.cook-plan li+li{margin-top:10px}
+.cook-plan li strong{display:block}
 .cook-dialog-body h3{font-family:Georgia,serif;font-size:clamp(28px,4vw,39px);font-weight:500;color:#284933;margin:0 0 15px}
 .cook-step-time{font-size:13px;background:#f2eee3;color:#805b39;border-radius:20px;display:inline-block;padding:6px 12px;margin-bottom:14px}
 .cook-step-body{font-size:clamp(17px,2.5vw,20px);line-height:1.75;color:#304335;white-space:pre-line;max-width:660px;margin:0 0 26px;overflow-wrap:anywhere}
@@ -2419,6 +2424,9 @@ function renderCookMode(focusTarget='cookNext'){
  '<button class="cook-close" type="button" id="cookClose" aria-label="Sluit kookmodus">✕</button></div>'+
  '<div class="cook-progress" role="progressbar" aria-label="Kookvoortgang" aria-valuemin="0" aria-valuemax="'+count+'" aria-valuenow="'+(c.index+1)+'"><span style="width:'+((c.index+1)/count*100)+'%"></span></div>'+
  '<div class="cook-dialog-body">'+
+ (c.view.cookPlan?.length?'<details class="cook-plan"><summary>Kookoverzicht</summary><ol>'+
+  c.view.cookPlan.map(phase=>'<li><strong>'+safe(phase.when)+'</strong>'+safe(phase.action)+'</li>').join('')+
+  '</ol></details>':'')+
  '<div class="cook-step-number">Stap '+(c.index+1)+' van '+count+'</div>'+
  '<h3>'+safe(step.title)+'</h3>'+
  (step.duration?'<div class="cook-step-time">'+safe(step.duration)+'</div>':'')+
@@ -2488,7 +2496,7 @@ document.addEventListener('keydown',event=>{
  // Houd tabfocus binnen het kookvenster voor toetsenbordgebruik.
  if(event.key==='Tab'){
   const targets=[...el('cookOverlay').querySelectorAll(
-   'button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),a[href]'
+   'button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),a[href],summary'
   )].filter(node=>node.getClientRects().length&&!node.closest('[hidden]'));
   if(!targets.length)return;
   const index=targets.indexOf(document.activeElement);

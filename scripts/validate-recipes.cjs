@@ -115,6 +115,14 @@ function validateRecipes(data,{rootDir=path.resolve(__dirname,'..'),existsFile=(
  }
  function contents(r,p){
   const ingredients=r.ingredients,steps=r.steps,used=new Set(),names=new Set();
+  if(r.cookPlan!==undefined){
+   if(!Array.isArray(r.cookPlan)||!r.cookPlan.length)fail(p+'.cookPlan','minimaal één kookfase vereist');
+   else r.cookPlan.forEach((phase,index)=>{
+    const loc=p+'.cookPlan['+index+']';
+    if(!phase||typeof phase!=='object')fail(loc,'ongeldige kookfase');
+    else{required(phase,'when',loc);required(phase,'action',loc);}
+   });
+  }
   if(!Array.isArray(ingredients)||!ingredients.length)fail(p+'.ingredients','minimaal één ingrediënt vereist');
   if(!Array.isArray(steps)||!steps.length)fail(p+'.steps','minimaal één bereidingsstap vereist');
   if(Array.isArray(ingredients))ingredients.forEach((i,j)=>{
