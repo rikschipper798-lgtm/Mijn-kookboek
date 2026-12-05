@@ -36,6 +36,7 @@ function searchScore(r,terms){
   if(recipeTypeFilter&&recipe.recipeType!==recipeTypeFilter)return false;
   if(favoriteOnly&&!favorites.has(recipe.id))return false;
    if(cookedOnly&&!personalLastCooked(recipe))return false;
+  if(time&&!Number.isFinite(minutes))return false;
   if(time==='long'&&minutes<=60)return false;
   if(time!==''&&time!=='long'&&minutes>Number(time))return false;
   if(terms.length){const haystack=searchable(recipe);if(!terms.every(term=>haystack.includes(term)))return false;}

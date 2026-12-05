@@ -108,3 +108,23 @@ rejects('Ontbrekende revisie in v1-geschiedenis wordt afgekeurd',data=>{
  r.changeLog.splice(1,1);
 },/precies één wijzigingsregel/);
 
+
+
+test('Kookkenmerk is optioneel en één korte concrete tekstregel',()=>{
+ const data=clone();
+ delete data[0].cookingCue;
+ assert.deepEqual(check(data).errors,[]);
+ data[0].cookingCue='Kip zelf paneren';
+ assert.deepEqual(check(data).errors,[]);
+ const r=data.find(x=>x.variants?.length);
+ r.variants[0].cookingCue='Saus laten inkoken';
+ assert.deepEqual(check(data).errors,[]);
+});
+test('Ongeldige kookkenmerken worden op hoofdrecept en variant afgekeurd',()=>{
+ for(const cue of [null,42,[],{},'', '   ','kort','x'.repeat(61),' Kip zelf paneren','Kip zelf paneren ','Kip\npaneren','<b>Paneren</b>','Kip\tpaneren']){
+  const data=clone();data[0].cookingCue=cue;
+  assert.match(check(data).errors.join('\n'),/recepten\[0\]\.cookingCue/);
+  const variantData=clone();variantData.find(x=>x.variants?.length).variants[0].cookingCue=cue;
+  assert.match(check(variantData).errors.join('\n'),/variants\[0\]\.cookingCue/);
+ }
+});

@@ -133,3 +133,29 @@ test('Rösti onthoudt de apparaatkeuze en combineert met verdeelde groente en be
  assert.deepEqual(resolve(combinationId(['rosti','friet']),catalog).equipment.messages,[]);
  assert.equal(resolve('combi-zalm-oven',catalog),null);
 });
+
+
+test('Tijdsindicatie vereist dezelfde complete combinatie, apparatuur en twee porties',()=>{
+ const {timeEstimate}=require('../meal-composer');
+ const salmon=resolve('combi-zalm-wortels-friet',catalog);
+ assert.deepEqual(timeEstimate(salmon,2),{minutes:35,reason:'bronrecept'});
+ for(const n of [1,3,4,10])assert.deepEqual(timeEstimate(salmon,n),{minutes:null,reason:'porties'});
+ const fish='combi-pangasius-bonen-rosti';
+ for(const id of [fish,fish+'-oven']){
+  const meal=resolve(id,catalog);
+  assert.equal(meal.equipment.rosti,'oven');
+  assert.deepEqual(timeEstimate(meal,2),{minutes:35,reason:'bronrecept'});
+ }
+ const alternate=resolve(fish+'-airfryer',catalog);
+ assert.equal(alternate.plannedMinutes,null);
+ assert.deepEqual(timeEstimate(alternate,2),{minutes:null,reason:'apparatuur'});
+ for(const keys of [['schnitzel','bonen','rosti'],['zalm','traybake','friet'],['zalm','wortels','friet','yoghurtsaus']]){
+  const id=combinationId(keys);
+  const meal=resolve(id,catalog);
+  assert.ok(meal,'geldige combinatie moet openen: '+id);
+  assert.equal(meal.plannedMinutes,null,id);
+  assert.deepEqual(timeEstimate(meal,2),{minutes:null,reason:'combinatie'});
+ }
+ const noTime=catalog.map(r=>r.id==='zalm'?{...r,minutes:null}:r);
+ assert.equal(resolve(salmon.id,noTime).plannedMinutes,null);
+});

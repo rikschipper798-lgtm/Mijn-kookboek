@@ -187,9 +187,22 @@
     if(fryStep)fryStep.body='Haal eerst de gare rösti uit de airfryer. '+fryStep.body;
    }
   }
-  const total=completeSource?recipes.find(r=>r.id===completeSource).minutes:null;
-  return {id,rostiMethod:method,equipment,plannedMinutes:total,nutrition:mealNutrition(chosen,split,vegetableCount),partKeys:chosen.map(part=>part.key),divideVegetables:split,title:chosen.map(p=>p.key==='rosti'&&method!=='auto'?p.label+' ('+method+')':p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
+  // Alleen de ongewijzigde bronmaaltijd met dezelfde effectieve apparatuur
+  // heeft een onderbouwde richttijd. Een afwijkend apparaat krijgt geen gok.
+  const source=completeSource&&recipes.find(r=>r.id===completeSource);
+  const sameEquipment=equipment.rosti===equipmentPlan(keys).rosti&&!equipment.messages.length;
+  const total=source&&sameEquipment&&Number.isFinite(source.minutes)&&source.minutes>0?source.minutes:null;
+  const timeReason=total!==null?'bronrecept':source&&!sameEquipment?'apparatuur':'combinatie';
+  return {id,rostiMethod:method,equipment,plannedMinutes:total,timeReason,nutrition:mealNutrition(chosen,split,vegetableCount),partKeys:chosen.map(part=>part.key),divideVegetables:split,title:chosen.map(p=>p.key==='rosti'&&method!=='auto'?p.label+' ('+method+')':p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
  }
- const api={parts,combinationId,resolve,equipmentPlan};
+ // Eén tijdsbeslissing voor samensteller, receptdetails, favorieten en filters.
+ function timeEstimate(meal,servings=meal?.servings){
+  if(!meal)return {minutes:null,reason:'combinatie'};
+  if(!Number.isFinite(meal.plannedMinutes)||meal.plannedMinutes<=0)
+   return {minutes:null,reason:meal.timeReason==='apparatuur'?'apparatuur':'combinatie'};
+  if(servings!==meal.servings)return {minutes:null,reason:'porties'};
+  return {minutes:meal.plannedMinutes,reason:'bronrecept'};
+ }
+ const api={parts,combinationId,resolve,equipmentPlan,timeEstimate};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.CookbookMeals=api;
 })(globalThis);

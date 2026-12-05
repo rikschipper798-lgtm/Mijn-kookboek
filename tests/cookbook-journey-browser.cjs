@@ -9,8 +9,8 @@ const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const url = 'http://127.0.0.1:8781/_site/';
 const output = path.join(root, 'gebruikersroute-testresultaten');
-const recipe = JSON.parse(fs.readFileSync(path.join(root, '_site/recepten.json'), 'utf8'))
-  .find(item => item.id === 'klassieke-saucijzenbroodjes');
+const catalog = JSON.parse(fs.readFileSync(path.join(root, '_site/recepten.json'), 'utf8'));
+const recipe = catalog.find(item => item.id === 'klassieke-saucijzenbroodjes');
 const server = spawn('python3', ['-m', 'http.server', '8781', '--bind', '127.0.0.1'], { cwd: root, stdio: 'ignore' });
 fs.mkdirSync(output, { recursive: true });
 let browser, page;
@@ -22,6 +22,188 @@ async function ready() {
     await new Promise(resolve => setTimeout(resolve, 100));
   }
   throw new Error('Het publicatiepakket is niet bereikbaar.');
+}
+
+// Verify the combined quick-choice and cooking-cue experience in a real browser.
+async function testBrowseJourney(page, width) {
+  const cards = page.locator('#cards .card[data-recipe]');
+  const ids = () => cards.evaluateAll(nodes => nodes.map(node => node.dataset.recipe));
+  const card = id => cards.locator('xpath=self::*[@data-recipe="'+id+'"]');
+  const pressed = selector => page.locator(selector).getAttribute('aria-pressed');
+  const expected = (max, category = '') => catalog.filter(r => r.recipeType === 'maaltijd' &&
+    r.minutes <= max && (!category || r.category === category)).map(r => r.id).sort();
+  const reset = async () => {
+    await page.locator('#resetFilters').click();
+    assert.equal(await page.locator('#search').inputValue(), '');
+    assert.equal(await page.locator('#timeFilter').inputValue(), '');
+    assert.equal(await page.locator('#category').inputValue(), '');
+    assert.equal(await page.locator('#sortRecipes').inputValue(), 'recommended');
+    assert.equal(await pressed('#favorites'), 'false');
+    assert.equal(await pressed('#cookedOnly'), 'false');
+    assert.equal(await pressed('[data-recipe-type=""]'), 'true');
+    assert.equal(await page.locator('#browseTimeGuidance').isVisible(), false);
+  };
+  assert.equal(await page.locator('#browseTimeGuidance').isVisible(), false);
+  // PR #60: every curated cue survives in the actual rendered catalog.
+  for (const r of catalog) {
+    const cue = card(r.id).locator('.card-cooking-cue');
+    assert.equal(await cue.count(), r.cookingCue?1:0, r.id);
+    if(r.cookingCue){
+      assert.equal(await cue.locator('span').innerText(),r.cookingCue,r.id);
+      assert.equal(await cue.locator('strong').innerText(),'Kookwerk:',r.id);
+    }
+    assert.ok(!(await card(r.id).locator('.meta .tag').allTextContents()).some(t => t.startsWith('Bijgewerkt ')), r.id);
+  }
+  assert.equal(await page.locator('#tonight').isVisible(), true);
+  await page.locator('#tonight').press('Enter');
+  assert.equal(await pressed('#tonight'), 'true');
+  assert.equal(await pressed('[data-recipe-type="maaltijd"]'), 'true');
+  assert.equal(await page.locator('#timeFilter').inputValue(), '30');
+  assert.deepEqual((await ids()).sort(), expected(30));
+  assert.match(await page.locator('#browseTimeNote').innerText(), /richttijd.*maximaal 30 minuten/);
+  const gyros = card('gyros'), pizza = card('italiaanse-pesto-salamipizza-flatbread');
+  for (const r of [gyros, pizza]) {
+    assert.ok((await r.locator('.meta .tag').allTextContents()).includes('ca. 30 min'));
+    assert.equal(await r.locator('.card-time-note').isVisible(), true);
+  }
+  assert.match(await gyros.locator('.card-time-note').innerText(), /tweede pan/);
+  assert.match(await pizza.locator('.card-time-note').innerText(), /koude oven en bakplaat/);
+  assert.equal(await card('hamburgers').count(), 0);
+  assert.equal(await card('klassieke-krokante-kip-cordon-bleu').count(), 0);
+  assert.match(await page.locator('#extendTime').innerText(), new RegExp('\\('+(expected(40).length-expected(30).length)+' extra\\)'));
+  if (width === 390) {
+    for (const selector of ['#tonight', '#extendTime', '#browseTimeGuidance', '#cards .card-cooking-cue', '#cards .card-time-note']) {
+      const item = page.locator(selector).first();
+      await item.scrollIntoViewIfNeeded();
+      const bounds = await item.boundingBox();
+      assert.ok(bounds && bounds.x >= -1 && bounds.x + bounds.width <= width + 1, selector+' past op mobiel');
+      assert.ok(await item.evaluate(n => n.scrollWidth <= n.clientWidth + 1), selector+' heeft geen horizontale overflow');
+    }
+    for(const note of await page.locator('#cards .card-time-note').all())
+      assert.ok(await note.evaluate(n=>n.scrollHeight<=n.clientHeight+1),'Tijdsaanname mag niet worden afgekapt');
+    const bounds = await page.locator('#extendTime').boundingBox();
+    assert.ok(bounds.height >= 44, 'Verruimingsknop is groot genoeg voor aanraking');
+  }
+  await page.screenshot({path: path.join(output, 'snelkeuze-'+width+'.png'), fullPage:true});
+
+  // Combineer persoonlijke en handmatige filters, wissel tijd, open en keer terug.
+  await page.locator('#search').fill('gyros');
+  await page.locator('#category').selectOption('Kip');
+  await page.locator('#sortRecipes').selectOption('alphabetical');
+  assert.deepEqual(await ids(), ['gyros']);
+  await gyros.locator('[data-fav]').click();
+  await page.locator('#favorites').click();
+  assert.equal(await pressed('#favorites'), 'true');
+  assert.equal(await pressed('#tonight'), 'true');
+  assert.equal(await page.locator('#extendTime').isVisible(), false);
+  await page.locator('#cookedOnly').click();
+  assert.equal(await cards.count(), 0);
+  assert.equal(await pressed('#tonight'), 'true');
+  assert.equal(await pressed('#cookedOnly'), 'true');
+  await page.locator('#cookedOnly').click();
+  assert.deepEqual(await ids(), ['gyros']);
+  await page.locator('#quick').click();
+  assert.equal(await pressed('#quick'), 'true');
+  assert.equal(await pressed('#tonight'), 'false');
+  await page.locator('#tonight').click();
+  assert.equal(await pressed('#tonight'), 'true');
+  assert.equal(await pressed('#quick'), 'false');
+  await gyros.locator('a.btn').click();
+  await page.locator('#detail[data-recipe-id="gyros"]').waitFor();
+  assert.match(await page.locator('.recipe-time-note').innerText(), /tweede pan/);
+  await page.locator('#back').click();
+  await page.locator('#overview').waitFor();
+  assert.equal(await page.locator('#search').inputValue(), 'gyros');
+  assert.equal(await page.locator('#category').inputValue(), 'Kip');
+  assert.equal(await page.locator('#sortRecipes').inputValue(), 'alphabetical');
+  assert.equal(await page.locator('#timeFilter').inputValue(), '30');
+  assert.equal(await pressed('#tonight'), 'true');
+  assert.equal(await pressed('#favorites'), 'true');
+  assert.deepEqual(await ids(), ['gyros']);
+  await page.waitForFunction(() => document.activeElement?.closest('[data-recipe]')?.dataset.recipe === 'gyros');
+  await page.locator('#tonight').click();
+  assert.equal(await page.locator('#timeFilter').inputValue(), '');
+  assert.equal(await pressed('[data-recipe-type="maaltijd"]'), 'true');
+  assert.equal(await pressed('#favorites'), 'true');
+  assert.deepEqual(await ids(), ['gyros']);
+  await page.locator('[data-search-term="kip"]').click();
+  assert.equal(await page.locator('#search').inputValue(), 'kip');
+  assert.equal(await page.locator('#category').inputValue(), 'Kip');
+  assert.equal(await page.locator('#sortRecipes').inputValue(), 'alphabetical');
+  assert.equal(await pressed('#favorites'), 'true');
+  await reset();
+
+  // Een lege snelle selectie is niet hetzelfde als een lege catalogus.
+  await page.locator('#category').selectOption('Vis');
+  await page.locator('#sortRecipes').selectOption('alphabetical');
+  await page.locator('#tonight').click();
+  assert.equal(await cards.count(), 0);
+  assert.equal(await page.locator('#extendTime').isVisible(), true);
+  assert.match(await page.locator('#extendTime').innerText(), new RegExp('\\('+expected(40,'Vis').length+' extra\\)'));
+  await page.locator('#search').fill('onvindbaarxyz');
+  assert.equal(await page.locator('#extendTime').isVisible(), false);
+  await page.locator('#search').fill('');
+  await page.locator('#extendTime').click();
+  assert.equal(await page.locator('#timeFilter').inputValue(), '40');
+  assert.equal(await page.locator('#category').inputValue(), 'Vis');
+  assert.equal(await page.locator('#sortRecipes').inputValue(), 'alphabetical');
+  assert.equal(await pressed('[data-recipe-type="maaltijd"]'), 'true');
+  assert.deepEqual((await ids()).sort(), expected(40,'Vis'));
+  assert.equal(await page.locator('#extendTime').isVisible(), false);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'quick');
+  await page.screenshot({path: path.join(output, 'verruimde-snelkeuze-'+width+'.png'), fullPage:true});
+  await reset();
+
+  // Gebruik geïsoleerde combinatiefavorieten, inclusief afwijkende apparatuur.
+  const known = 'combi-zalm-wortels-friet', unknown = 'combi-schnitzel-bonen-rosti', alternate = 'combi-pangasius-bonen-rosti-airfryer';
+  await page.evaluate(favs => localStorage.setItem('mijn-kookboek-favorieten', JSON.stringify(favs)), [known,unknown,alternate]);
+  await page.reload();
+  await card(known).waitFor();
+  assert.equal(await card(unknown).count(), 1);
+  assert.ok((await card(known).locator('.meta .tag').allTextContents()).includes('ca. 35 min'));
+  for(const id of [unknown,alternate])
+    assert.ok((await card(id).locator('.meta .tag').allTextContents()).includes('Bereidingstijd nog niet bekend'));
+  await page.locator('#tonight').click();
+  assert.equal(await card(known).count(), 0);
+  assert.equal(await card(unknown).count(), 0);
+  await page.locator('#quick').click();
+  assert.equal(await card(known).count(), 1);
+  assert.equal(await card(unknown).count(), 0);
+  await page.locator('#timeFilter').selectOption('long');
+  assert.equal(await card(unknown).count(), 0);
+  await reset();
+  assert.equal(await card(unknown).count(), 1);
+  await card(known).locator('a.btn').click();
+  await page.locator('#detail[data-recipe-id="'+known+'"]').waitFor();
+  assert.match(await page.locator('.recipe-key-facts').innerText(),/ca\. 35 min/);
+  await page.locator('#plus').click();
+  assert.match(await page.locator('.recipe-key-facts').innerText(),/Bereidingstijd nog niet bekend/);
+  assert.match(await page.locator('.recipe-time-note').innerText(),/Voor dit aantal porties/);
+  await page.locator('#recipesNav').click();
+  await page.locator('#overview').waitFor();
+  assert.ok((await card(known).locator('.meta .tag').allTextContents()).includes('Bereidingstijd nog niet bekend'));
+  await page.locator('#quick').click();
+  assert.equal(await card(known).count(),0);
+  assert.equal(await card(alternate).count(),0);
+  await reset();
+  await card(known).locator('a.btn').click();
+  await page.locator('#detail[data-recipe-id="'+known+'"]').waitFor();
+  await page.locator('#minus').click();
+  assert.match(await page.locator('.recipe-key-facts').innerText(),/ca\. 35 min/);
+  await page.locator('#editMeal').click();
+  await page.locator('#composeTime').waitFor();
+  assert.match(await page.locator('#composeTime').innerText(),/ca\. 35 min/);
+  await page.locator('#composeServings').fill('4');
+  assert.match(await page.locator('#composeTime').innerText(),/Bereidingstijd nog niet bekend/);
+  // Start de overige bestaande gebruikersroutes zonder testfavorieten.
+  await page.evaluate(() => {
+    localStorage.removeItem('mijn-kookboek-favorieten');
+    localStorage.removeItem('mijn-kookboek-persoonlijke-notities');
+  });
+  await page.goto(url);
+  await page.reload();
+  await cards.last().waitFor();
+  assert.equal(await cards.count(), catalog.length);
 }
 
 (async () => {
@@ -41,6 +223,10 @@ async function ready() {
 
       await page.goto(url);
       await page.locator('#cards .card').last().waitFor();
+      await testBrowseJourney(page, width);
+      assert.deepEqual(errors, []);
+      results.push({width, passed:true, journey:'Snelkeuze → kookkenmerken → filterbehoud → recept en terug → verruimen → bewaarde combinaties'});
+      console.log('GESLAAGD '+width+'px: gecombineerde snelkeuze en kookkenmerken.');
       // Terugkeren uit een recept herstelt de positie én de focus op de kaart.
       const lastCard=page.locator('#cards .card[data-recipe]').last();
       await lastCard.locator('a.btn').scrollIntoViewIfNeeded();
