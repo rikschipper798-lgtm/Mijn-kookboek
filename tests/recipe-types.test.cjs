@@ -343,3 +343,31 @@ test('Bij nul resultaten binnen 30 minuten kan een passende 40-minutenselectie w
  assert.ok(b.ids().every(id=>recipes.find(r=>r.id===id).recipeType==='maaltijd'));
  assert.equal(b.element('category').value,'Vis');
 });
+
+
+test('Kookkenmerken en tijdsaannames blijven samen zichtbaar zonder de receptgeschiedenis te verliezen',async()=>{
+ const b=browser();await b.ready();
+ const getCard=id=>b.element('cards').innerHTML.split('data-recipe="'+id+'"')[1]?.split('data-recipe="')[0]||'';
+ for(const id of ['gyros','italiaanse-pesto-salamipizza-flatbread','stokbrood']){
+  const r=recipes.find(item=>item.id===id);
+  assert.ok(r.cookingCue);
+  assert.ok(getCard(id).includes(r.cookingCue));
+  assert.doesNotMatch(getCard(id),/Bijgewerkt /);
+ }
+ b.element('tonight').onclick();
+ for(const id of ['gyros','italiaanse-pesto-salamipizza-flatbread']){
+  const r=recipes.find(item=>item.id===id);
+  assert.ok(getCard(id).includes(r.cookingCue));
+  assert.match(getCard(id),/ca\. 30 min/);
+  assert.match(getCard(id),/Tijdsaanname:/);
+  b.show(id);
+  const detail=b.element('detail').innerHTML;
+  assert.match(detail,/recipe-time-note/);
+  assert.match(detail,/Receptversies en wijzigingsgeschiedenis/);
+  b.location.hash='';b.app.route();
+  assert.equal(b.element('timeFilter').value,'30');
+  assert.equal(b.element('tonight').getAttribute('aria-pressed'),'true');
+ }
+ assert.ok(!b.ids().includes('hamburgers'));
+ assert.ok(!b.ids().includes('klassieke-krokante-kip-cordon-bleu'));
+});
