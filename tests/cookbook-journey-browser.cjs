@@ -75,7 +75,7 @@ async function testBrowseJourney(page, width) {
   assert.equal(await page.locator('#extendTime').isVisible(),showExtension);
   if(showExtension)assert.match(await page.locator('#extendTime').innerText(), new RegExp('\\('+extraCount+' extra\\)'));
   // De toegevoegde maaltijden verschijnen direct met richttijd en kookkenmerk.
-  for(const id of ['aziatische-rundergehakt-rijstbowl','pasta-tomaat-spinazie-mozzarella','varkenshaas-mosterdroom-krieltjes-sperziebonen']){
+  for(const id of ["aziatische-rundergehakt-rijstbowl","romige-tagliatelle-kip-champignons-spinazie","varkenshaas-mosterdroom-krieltjes-sperziebonen","woknoedels-biefstuk-knapperige-groenten","mexicaanse-quesadillas-kip-kaas-frisse-salade","boerenpannetje-aardappel-spek-ei","thaise-rode-curry-kip-groenten"]){
     assert.equal(await card(id).count(),1,id);
     assert.ok((await card(id).locator('.meta .tag').allTextContents()).some(t=>/^ca\. (25|30) min$/.test(t)),id);
     assert.equal(await card(id).locator('.card-time-note').isVisible(),true,id);
