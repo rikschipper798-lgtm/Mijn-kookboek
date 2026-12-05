@@ -313,6 +313,11 @@ footer{padding-top:0;padding-bottom:38px}
 .browse-shortcuts .pill{min-height:42px;font-size:13px;padding:9px 14px}
 .result-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 17px;min-height:29px}
 .result-summary .count{margin:0}
+.browse-time-guidance{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px}
+.browse-time-guidance .browse-hint{margin:0;flex:1 1 240px}
+.browse-time-guidance .btn{min-height:44px}
+.card .card-time-note{font-size:12px;line-height:1.5;color:#465b45;margin:0 0 12px}
+@media print{.browse-time-guidance{display:none!important}}
 .reset-filters{border:0;background:transparent;color:#2f613c;font-weight:750;font-size:13px;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
 .reset-filters:hover{color:#173b26}
 .card-cuisine{background:#f8f3ec;color:#876543}
@@ -884,13 +889,17 @@ footer{color:#526454}
   <label class="browse-control browse-sort" for="sortRecipes"><span>Sorteer op</span><select id="sortRecipes"><option value="recommended">Relevantie / standaard</option><option value="newest">Recent toegevoegd</option><option value="recently-updated">Recent gewijzigd</option><option value="last-cooked">Laatst gekookt</option><option value="my-rating">Mijn beoordeling</option><option value="fastest">Snelste</option><option value="alphabetical">Naam A–Z</option></select></label>
  </div>
  <div class="browse-shortcuts">
-  <button id="tonight" type="button" class="pill" aria-pressed="false">Vanavond binnen 30 minuten</button>
+  <button id="tonight" type="button" class="pill" aria-pressed="false">Vanavond binnen ca. 30 min</button>
   <button id="quick" type="button" class="pill" aria-pressed="false" title="Toon recepten met een totale tijd van maximaal 40 minuten">Snel klaar ≤ 40 min</button>
   <button id="favorites" type="button" class="pill" aria-pressed="false">♡ Favorieten</button>
    <button id="cookedOnly" type="button" class="pill" aria-pressed="false">✓ Eerder gekookt</button>
  </div>
 </div>
 <div class="result-summary"><p class="count" id="count" role="status" aria-live="polite">Recepten laden…</p><button type="button" id="resetFilters" class="reset-filters" hidden>Wis filters</button></div>
+<div id="browseTimeGuidance" class="browse-time-guidance" hidden>
+ <p id="browseTimeNote" class="browse-hint" role="status"></p>
+ <button id="extendTime" class="btn alt" type="button" hidden>Bekijk ook tot 40 min</button>
+</div>
 <div id="cards" class="cards"></div>
 </section>
 <section id="composer" class="details" hidden>
@@ -1649,9 +1658,17 @@ function renderCards(){
   const role=node.dataset.recipeTypeCount;
   node.textContent=role==='all'?collection.length:counts[role]||0;
  });
- const shown=window.CookbookSearch.create({
+ const searchEngine=window.CookbookSearch.create({
   title,description,allIngredients,recipeTypeLabel,minutesFor:browseMinutes,latestRevisionDate,personalLastCooked,personalCardRating
- }).select(collection,filters);
+ });
+ const shown=searchEngine.select(collection,filters);
+ const expandedCount=time==='30'&&recipeTypeFilter==='maaltijd'&&shown.length<=2
+  ?searchEngine.select(collection,{...filters,time:'40'}).length-shown.length:0;
+ el('browseTimeGuidance').hidden=!time;
+ el('browseTimeNote').textContent=time
+  ?'Bereidingstijden zijn richttijden voor de standaardporties. Je tempo, apparatuur en porties kunnen de werkelijke tijd veranderen. '+(time==='30'?'De selectie gebruikt een richttijd van maximaal 30 minuten.':''):'';
+ el('extendTime').hidden=expandedCount<=0;
+ el('extendTime').textContent=expandedCount>0?'Bekijk ook tot 40 min ('+expandedCount+' extra)':'Bekijk ook tot 40 min';
  el('count').textContent=shown.length+' van '+collection.length+' recepten'+(activeFilters()?' gevonden':'');
  el('resetFilters').hidden=!activeFilters();
  el('tonight').setAttribute('aria-pressed',String(time==='30'&&recipeTypeFilter==='maaltijd'));
@@ -1666,7 +1683,8 @@ function renderCards(){
   (Number.isFinite(browseMinutes(r))?'<span class="tag">'+(r.composed||timeInfo(r).estimated?'ca. ':'')+niceTime(browseMinutes(r))+'</span>':'')+
   (r.nutrition?'<span class="tag">ca. '+safe(r.nutrition.kcal)+' kcal / portie</span>':'')+
   (r.cuisine?'<span class="tag card-cuisine">'+safe(r.cuisine)+'</span>':'')+
-   (r.cookingCue?'<span class="tag">'+safe(r.cookingCue)+'</span>':hasRecordedChanges(r)?'<span class="tag">Bijgewerkt '+safe(revisionDateLabel(latestRevisionDate(r)))+'</span>':'')+'</div>'+personalCardSummary(r)+
+   (r.cookingCue?'<span class="tag">'+safe(r.cookingCue)+'</span>':hasRecordedChanges(r)?'<span class="tag">Bijgewerkt '+safe(revisionDateLabel(latestRevisionDate(r)))+'</span>':'')+'</div>'+
+  ((time==='30'||time==='40')&&!r.composed&&timeInfo(r).estimated&&r.timeNote?'<p class="card-time-note"><strong>Tijdsaanname:</strong> '+safe(r.timeNote)+'</p>':'')+personalCardSummary(r)+
   '<div class="card-actions"><a class="btn" href="#recept/'+encodeURIComponent(r.id)+'" aria-label="Bekijk recept: '+safe(title(r))+'">Bekijk recept</a>'+
   '<button type="button" class="fav '+(favorites.has(r.id)?'active':'')+'" aria-label="Favoriet: '+safe(title(r))+'" aria-pressed="'+favorites.has(r.id)+'" data-fav="'+safe(r.id)+'">'+(favorites.has(r.id)?'♥':'♡')+'</button></div></div></div>'
  ).join('')||
@@ -2747,6 +2765,11 @@ el('favorites').onclick=()=>{favoriteOnly=!favoriteOnly;renderCards()};
 el('cookedOnly').onclick=()=>{cookedOnly=!cookedOnly;renderCards()};
 el('tonight').onclick=()=>setBrowseTime('30',true);
 el('quick').onclick=()=>setBrowseTime('40');
+el('extendTime').onclick=()=>{
+ if(el('timeFilter').value!=='30'||recipeTypeFilter!=='maaltijd')return;
+ setBrowseTime('40');
+ el('quick').focus();
+};
 el('resetFilters').onclick=resetBrowse;
 document.querySelectorAll('[data-search-term]').forEach(button=>button.addEventListener('click',()=>{
  el('search').value=button.dataset.searchTerm;
