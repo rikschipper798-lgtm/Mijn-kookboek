@@ -60,9 +60,10 @@ test('Ingrediënten mogen alleen naar een gemarkeerd basisrecept verwijzen',()=>
  data.find(x=>x.id==='kruidenboter').recipeType='maaltijd';
  assert.match(check(data).errors.join('\n'),/gekoppeld recept moet een basisrecept of onderdeel zijn/);
 });
-function browser(savedFavorites=[]){
+function browser(savedFavorites=[],savedNotes={}){
  const elements=new Map(),storage=new Map(),buttons=new Map(),counters=new Map();
  storage.set('mijn-kookboek-favorieten',JSON.stringify(savedFavorites));
+ storage.set('mijn-kookboek-persoonlijke-notities',JSON.stringify(savedNotes));
  function element(id){
   if(elements.has(id))return elements.get(id);
   const e={id,value:'',textContent:'',hidden:false,open:false,checked:false,dataset:{},innerHTML:'',style:{},
@@ -386,4 +387,36 @@ test('Kookwerk staat op een vaste plek, wijzigingsdatum alleen in de receptdetai
  }
  b.show('chocolademelk');
  assert.match(b.element('detail').innerHTML,/Receptversies en wijzigingsgeschiedenis/);
+});
+
+
+test('Onbekende en afwijkende combinatietijden zijn zichtbaar en uitgesloten van alle tijdsfilters',async()=>{
+ const known='combi-zalm-wortels-friet',fish='combi-pangasius-bonen-rosti',alternate=fish+'-airfryer',unknown='combi-schnitzel-bonen-rosti';
+ const b=browser([known,fish,alternate,unknown],{[known+':klassiek']:{savedServings:4}});await b.ready();
+ const getCard=id=>b.element('cards').innerHTML.split('data-recipe="'+id+'"')[1]?.split('data-recipe="')[0]||'';
+ for(const id of [known,alternate,unknown])assert.match(getCard(id),/Bereidingstijd nog niet bekend/);
+ assert.match(getCard(fish),/ca\. 35 min/);
+ for(const time of ['30','40','60','long']){
+  b.element('timeFilter').value=time;b.app.renderCards();
+  for(const id of [known,alternate,unknown])assert.ok(!b.ids().includes(id),time+' '+id);
+  assert.equal(b.ids().includes(fish),time==='40'||time==='60');
+  assert.match(b.element('browseTimeNote').textContent,/zonder betrouwbare totaaltijd/);
+ }
+ b.app.resetBrowse();
+ b.element('sortRecipes').value='fastest';b.app.renderCards();
+ assert.ok(b.ids().indexOf(fish)<b.ids().indexOf(known));
+ b.show(known);
+ assert.match(b.element('detail').innerHTML,/Bereidingstijd nog niet bekend/);
+ assert.match(b.element('detail').innerHTML,/Voor dit aantal porties/);
+ b.show(alternate);
+ assert.match(b.element('detail').innerHTML,/Voor deze apparatuurkeuze/);
+ b.show(unknown);
+ assert.match(b.element('detail').innerHTML,/tel de afzonderlijke tijden daarom niet zomaar op/);
+ b.show(fish);
+ assert.match(b.element('detail').innerHTML,/ca\. 35 min/);
+ assert.match(b.element('detail').innerHTML,/overeenkomstige bronrecept/);
+ b.element('plus').onclick();
+ assert.match(b.element('detail').innerHTML,/Bereidingstijd nog niet bekend/);
+ b.element('minus').onclick();
+ assert.match(b.element('detail').innerHTML,/ca\. 35 min/);
 });

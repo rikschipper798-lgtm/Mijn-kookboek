@@ -317,7 +317,7 @@ footer{padding-top:0;padding-bottom:38px}
 .browse-time-guidance .browse-hint{margin:0;flex:1 1 240px}
 .browse-time-guidance .btn{min-height:44px}
 .card .card-cooking-cue{font-size:13px;line-height:1.5;color:#465b45;overflow-wrap:anywhere;margin:0 0 4px}
-.card .card-time-note{font-size:12px;line-height:1.5;color:#465b45;margin:0 0 8px;display:block;flex:0;min-height:0;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+.card .card-time-note{font-size:12px;line-height:1.5;color:#465b45;margin:0 0 8px;display:block;flex:none;min-height:0;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere}
 @media print{.browse-time-guidance{display:none!important}}
 .reset-filters{border:0;background:transparent;color:#2f613c;font-weight:750;font-size:13px;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
 .reset-filters:hover{color:#173b26}
@@ -809,6 +809,7 @@ footer{color:#526454}
 .compose-actions{position:sticky;top:5rem;border:1px solid #d4e0d0;border-radius:14px;background:#fffdf9;padding:1rem}
 .compose-actions h3{margin:0;font-size:1.25rem}
 #composeSummary{display:block;color:#48604d;font-size:.9rem;margin:.25rem 0}
+#composeTime{display:block;color:#48604d;font-size:.8rem;line-height:1.4;margin:.25rem 0;overflow-wrap:anywhere}
 #composeToggle,#composePreview{display:none}
 #composeList{list-style:none;padding:0;margin:.5rem 0;max-height:40vh;overflow:auto}
 .compose-quantity{display:block;color:#48604d;margin-top:.2rem}
@@ -915,7 +916,7 @@ footer{color:#526454}
   </div>
   <aside class="compose-actions" aria-label="Jouw maaltijd">
    <div><h3>Jouw maaltijd</h3><button type="button" id="composeToggle" aria-controls="composeList" aria-expanded="false">Jouw maaltijd</button>
-   <span id="composeSummary" role="status"></span><span id="composePreview" role="status"></span></div>
+   <span id="composeSummary" role="status"></span><span id="composePreview" role="status"></span><span id="composeTime" role="status" hidden></span></div>
    <div id="equipmentNotice" hidden><strong>Apparatuurplanning</strong><div id="equipmentMessages" role="status"></div><div id="equipmentActions"></div></div>
    <ul id="composeList"></ul>
    <button class="btn" id="composeSubmit" disabled>Bekijk maaltijd</button>
@@ -1564,6 +1565,8 @@ function renderComposer(opening=false){
   el('composePreview').textContent=[preview||'Nog niets gekozen',servings].filter(Boolean).join(' · ');
   el('composeSummary').textContent=count+' '+(count===1?'onderdeel gekozen':'onderdelen gekozen')+
    (servings?' · '+servings:'');
+  el('composeTime').hidden=!meal||!input.validity.valid;
+  el('composeTime').textContent=meal&&input.validity.valid?mealTimeLabel(meal,input.valueAsNumber):'';
   el('composeSubmit').disabled=!count||!input.validity.valid;
  }
  const toggle=el('composeToggle');
@@ -1611,7 +1614,7 @@ function renderComposer(opening=false){
   location.hash='#recept/'+id+'?'+params;
  };
  const saved=savedMeals();
- el('composeSaved').innerHTML=saved.length?'<h3>Bewaarde combinaties</h3><ul>'+saved.map(r=>'<li><a href="#recept/'+r.id+'">'+safe(r.title)+' · '+safe(portionsLabel(r,savedPortions(r)))+'</a></li>').join('')+'</ul>':'';
+ el('composeSaved').innerHTML=saved.length?'<h3>Bewaarde combinaties</h3><ul>'+saved.map(r=>'<li><a href="#recept/'+r.id+'">'+safe(r.title)+' · '+safe(portionsLabel(r,savedPortions(r)))+' · '+safe(mealTimeLabel(r,savedPortions(r)))+'</a></li>').join('')+'</ul>':'';
 }
 function basketCount(){el('basketCount').textContent=Object.keys(basket).length}
 function savedPortions(recipe){
@@ -1645,8 +1648,19 @@ function browseFilters(){
 function activeFilters(){
  return window.CookbookSearch.hasActiveFilters(browseFilters());
 }
+function mealTimeLabel(recipe,servings){
+ const estimate=window.CookbookMeals.timeEstimate(recipe,servings);
+ return estimate.minutes!==null?'ca. '+niceTime(estimate.minutes):'Bereidingstijd nog niet bekend';
+}
+function mealTimeNote(recipe,servings){
+ const estimate=window.CookbookMeals.timeEstimate(recipe,servings);
+ if(estimate.minutes!==null)return 'Richttijd gebaseerd op het overeenkomstige bronrecept voor '+portionsLabel(recipe,servings)+', met dezelfde apparatuur. Je kooktempo en apparatuur kunnen de tijd veranderen.';
+ if(estimate.reason==='porties')return 'Voor dit aantal porties is nog geen betrouwbare totaaltijd beschikbaar. Grotere hoeveelheden kunnen extra bakrondes vragen.';
+ if(estimate.reason==='apparatuur')return 'Voor deze apparatuurkeuze is nog geen betrouwbare totaaltijd beschikbaar. Volg de bereiding per onderdeel.';
+ return 'Voor deze combinatie is nog geen betrouwbare totaaltijd beschikbaar. De onderdelen kunnen deels tegelijk worden bereid; tel de afzonderlijke tijden daarom niet zomaar op.';
+}
 function browseMinutes(recipe){
- const minutes=recipe.composed?recipe.plannedMinutes:timeInfo(recipe).total;
+ const minutes=recipe.composed?window.CookbookMeals.timeEstimate(recipe,savedPortions(recipe)).minutes:timeInfo(recipe).total;
  return Number.isFinite(minutes)&&minutes>0?minutes:Infinity;
 }
 function renderCards(){
@@ -1667,7 +1681,7 @@ function renderCards(){
   ?searchEngine.select(collection,{...filters,time:'40'}).length-shown.length:0;
  el('browseTimeGuidance').hidden=!time;
  el('browseTimeNote').textContent=time
-  ?'Bereidingstijden zijn richttijden voor de standaardporties. Je tempo, apparatuur en porties kunnen de werkelijke tijd veranderen. '+(time==='30'?'De selectie gebruikt een richttijd van maximaal 30 minuten.':''):'';
+  ?'Bereidingstijden zijn richttijden voor de standaardporties. Je tempo, apparatuur en porties kunnen de werkelijke tijd veranderen. '+(time==='30'?'De selectie gebruikt een richttijd van maximaal 30 minuten. ':'')+'Combinaties zonder betrouwbare totaaltijd worden bij tijdsfilters niet getoond.':'';
  el('extendTime').hidden=expandedCount<=0;
  el('extendTime').textContent=expandedCount>0?'Bekijk ook tot 40 min ('+expandedCount+' extra)':'Bekijk ook tot 40 min';
  el('count').textContent=shown.length+' van '+collection.length+' recepten'+(activeFilters()?' gevonden':'');
@@ -1681,7 +1695,7 @@ function renderCards(){
   (r.image?'<div class="card-art with-photo"><img loading="lazy" decoding="async" src="'+safe(r.image)+'" alt="'+safe(title(r))+'">'+imageLabel(r)+'</div>':'<div class="card-art" aria-hidden="true">'+emoji(r)+'</div>')+
   '<div class="card-body"><div class="eyebrow">'+safe(r.category||'Recept')+' · '+safe(recipeTypeLabel(r))+'</div><h2>'+safe(title(r))+'</h2>'+
   '<p>'+safe(description(r))+'</p><div class="meta"><span class="tag">'+safe(portionsLabel(r,savedPortions(r)))+'</span>'+
-  (Number.isFinite(browseMinutes(r))?'<span class="tag">'+(r.composed||timeInfo(r).estimated?'ca. ':'')+niceTime(browseMinutes(r))+'</span>':'')+
+  (r.composed?'<span class="tag">'+safe(mealTimeLabel(r,savedPortions(r)))+'</span>':Number.isFinite(browseMinutes(r))?'<span class="tag">'+(timeInfo(r).estimated?'ca. ':'')+niceTime(browseMinutes(r))+'</span>':'')+
   (r.nutrition?'<span class="tag">ca. '+safe(r.nutrition.kcal)+' kcal / portie</span>':'')+
   (r.cuisine?'<span class="tag card-cuisine">'+safe(r.cuisine)+'</span>':'')+'</div>'+
   (r.cookingCue?'<div class="card-cooking-cue"><strong>Kookwerk:</strong> <span>'+safe(r.cookingCue)+'</span></div>':'')+
@@ -2609,7 +2623,7 @@ function renderDetail(){
  '<section class="recipe-intro" aria-label="Recept in het kort"><div class="recipe-intro-main">'+
  '<div class="eyebrow">'+safe(view.category||'Recept')+' · '+safe(recipeTypeLabel(view))+'</div>'+
  '<h2>'+safe(title(view))+'</h2><p class="description">'+safe(description(view))+'</p>'+
- '<div class="meta recipe-key-facts"><span class="tag">'+safe(portionsLabel(view,current))+'</span>'+(r.composed?(r.plannedMinutes?'<span class="tag">ca. '+r.plannedMinutes+' min totaal</span>':''):timeBadges(view))+
+ '<div class="meta recipe-key-facts"><span class="tag">'+safe(portionsLabel(view,current))+'</span>'+(r.composed?'<span class="tag">'+safe(mealTimeLabel(r,current))+'</span>':timeBadges(view))+
  (view.difficulty?'<span class="tag">'+safe(view.difficulty)+'</span>':'')+
  (view.heat?'<span class="tag">'+safe(view.heat)+'</span>':'')+
  (view.kind?'<span class="tag">'+safe(view.kind)+'</span>':'')+'</div>'+
@@ -2618,7 +2632,7 @@ function renderDetail(){
  scaleNote+
  (view.recipeType==='onderdeel'?'<p class="recipe-type-hint">Dit is een basisrecept of gerechtsonderdeel. Combineer het eventueel met andere gerechten voor een complete maaltijd.</p>':'')+
  (r.equipment?.messages.length?'<div class="note"><strong>Apparatuurplanning</strong>'+r.equipment.messages.map(text=>'<p>'+safe(text)+'</p>').join('')+'</div>':'')+
- (view.timeNote?'<p class="ingredient-helper recipe-time-note">'+safe(view.timeNote)+'</p>':'')+
+ (r.composed?'<p class="ingredient-helper recipe-time-note">'+safe(mealTimeNote(r,current))+'</p>':view.timeNote?'<p class="ingredient-helper recipe-time-note">'+safe(view.timeNote)+'</p>':'')+
  actions+'</div>'+
  (view.image?'<div class="recipe-intro-image"><div class="recipe-image-wrap"><img class="hero-photo" src="'+safe(view.image)+'" alt="'+safe(title(view))+'" decoding="async">'+imageLabel(view)+'</div></div>':'')+
  '</section>'+jumpNav+

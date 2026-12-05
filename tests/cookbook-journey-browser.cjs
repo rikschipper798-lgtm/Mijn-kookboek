@@ -154,13 +154,15 @@ async function testBrowseJourney(page, width) {
   await page.screenshot({path: path.join(output, 'verruimde-snelkeuze-'+width+'.png'), fullPage:true});
   await reset();
 
-  // Gebruik twee bewaarde combinaties met standaardporties als geïsoleerde testfixture.
-  const known = 'combi-zalm-wortels-friet', unknown = 'combi-schnitzel-bonen-rosti';
-  await page.evaluate(favs => localStorage.setItem('mijn-kookboek-favorieten', JSON.stringify(favs)), [known,unknown]);
+  // Gebruik geïsoleerde combinatiefavorieten, inclusief afwijkende apparatuur.
+  const known = 'combi-zalm-wortels-friet', unknown = 'combi-schnitzel-bonen-rosti', alternate = 'combi-pangasius-bonen-rosti-airfryer';
+  await page.evaluate(favs => localStorage.setItem('mijn-kookboek-favorieten', JSON.stringify(favs)), [known,unknown,alternate]);
   await page.reload();
   await card(known).waitFor();
   assert.equal(await card(unknown).count(), 1);
   assert.ok((await card(known).locator('.meta .tag').allTextContents()).includes('ca. 35 min'));
+  for(const id of [unknown,alternate])
+    assert.ok((await card(id).locator('.meta .tag').allTextContents()).includes('Bereidingstijd nog niet bekend'));
   await page.locator('#tonight').click();
   assert.equal(await card(known).count(), 0);
   assert.equal(await card(unknown).count(), 0);
@@ -171,8 +173,34 @@ async function testBrowseJourney(page, width) {
   assert.equal(await card(unknown).count(), 0);
   await reset();
   assert.equal(await card(unknown).count(), 1);
+  await card(known).locator('a.btn').click();
+  await page.locator('#detail[data-recipe-id="'+known+'"]').waitFor();
+  assert.match(await page.locator('.recipe-key-facts').innerText(),/ca\. 35 min/);
+  await page.locator('#plus').click();
+  assert.match(await page.locator('.recipe-key-facts').innerText(),/Bereidingstijd nog niet bekend/);
+  assert.match(await page.locator('.recipe-time-note').innerText(),/Voor dit aantal porties/);
+  await page.locator('#recipesNav').click();
+  await page.locator('#overview').waitFor();
+  assert.ok((await card(known).locator('.meta .tag').allTextContents()).includes('Bereidingstijd nog niet bekend'));
+  await page.locator('#quick').click();
+  assert.equal(await card(known).count(),0);
+  assert.equal(await card(alternate).count(),0);
+  await reset();
+  await card(known).locator('a.btn').click();
+  await page.locator('#detail[data-recipe-id="'+known+'"]').waitFor();
+  await page.locator('#minus').click();
+  assert.match(await page.locator('.recipe-key-facts').innerText(),/ca\. 35 min/);
+  await page.locator('#editMeal').click();
+  await page.locator('#composeTime').waitFor();
+  assert.match(await page.locator('#composeTime').innerText(),/ca\. 35 min/);
+  await page.locator('#composeServings').fill('4');
+  assert.match(await page.locator('#composeTime').innerText(),/Bereidingstijd nog niet bekend/);
   // Start de overige bestaande gebruikersroutes zonder testfavorieten.
-  await page.evaluate(() => localStorage.removeItem('mijn-kookboek-favorieten'));
+  await page.evaluate(() => {
+    localStorage.removeItem('mijn-kookboek-favorieten');
+    localStorage.removeItem('mijn-kookboek-persoonlijke-notities');
+  });
+  await page.goto(url);
   await page.reload();
   await cards.last().waitFor();
   assert.equal(await cards.count(), catalog.length);
