@@ -13826,5 +13826,246 @@
     "recipeType": "maaltijd",
     "image": "images/pangasius-tuinkruiden-sperziebonen-citroen-rosti.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor de pangasius met tuinkruiden, sperziebonen en rösti."
+  },
+  {
+    "id": "vlaams-stoofvlees-champignons-paprika",
+    "title": "Vlaams stoofvlees met La Trappe Dubbel, kastanjechampignons en rode paprika",
+    "subtitle": "Malse riblap in donker bier met langzaam gebakken ui, mosterdbrood, goudbruine kastanjechampignons en rode paprika.",
+    "category": "Rundvlees",
+    "kind": "Stoofgerecht",
+    "cuisine": "Vlaams",
+    "minutes": 240,
+    "prep": 15,
+    "cook": 225,
+    "servings": 4,
+    "servingUnit": "personen",
+    "heat": "Niet pittig",
+    "difficulty": "Makkelijk",
+    "featured": false,
+    "date": "2026-12-05",
+    "recipeType": "maaltijd",
+    "tags": [
+      "Stoofgerecht",
+      "Rundvlees",
+      "Bier",
+      "Champignons",
+      "Paprika"
+    ],
+    "ingredients": [
+      {
+        "name": "Runderriblappen",
+        "qty": 750,
+        "unit": "g",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Kastanjechampignons",
+        "qty": 500,
+        "unit": "g",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Gele ui",
+        "qty": 400,
+        "unit": "g",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Rode paprika",
+        "qty": 2,
+        "unit": "stuks",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 2,
+        "unit": "teentjes",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "La Trappe Dubbel",
+        "qty": 330,
+        "unit": "ml",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Warme runderbouillon",
+        "qty": 150,
+        "unit": "ml",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Bruin brood",
+        "qty": 35,
+        "unit": "g",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Franse mosterd",
+        "qty": 1,
+        "unit": "el",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Roomboter",
+        "qty": 30,
+        "unit": "g",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Olijfolie",
+        "qty": 2,
+        "unit": "el",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Laurierblad",
+        "qty": 2,
+        "unit": "blaadjes",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Gedroogde tijm",
+        "qty": 0.75,
+        "unit": "tl",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Fijn zout",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Stoofvlees"
+      },
+      {
+        "name": "Balsamico",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Extra balsamico",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Afwerking",
+        "optional": true
+      },
+      {
+        "name": "Extra Franse mosterd",
+        "qty": 0.5,
+        "unit": "el",
+        "group": "Afwerking",
+        "optional": true
+      },
+      {
+        "name": "Gedroogde peterselie",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Afwerking",
+        "optional": true
+      },
+      {
+        "name": "Krulfriet",
+        "qty": 700,
+        "unit": "g",
+        "group": "Voor erbij",
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "title": "Vlees en uien snijden",
+        "body": "Dep de riblap droog en snijd in blokken van 3–4 cm. Kruid met het zout en de peper. Snijd de uien in dunne halve ringen en hak de knoflook fijn.",
+        "ingredientIndices": [
+          0,
+          2,
+          4,
+          13,
+          14
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Vlees bruin bakken",
+        "body": "Verhit de helft van de olie en de helft van de boter in een zware stoofpan op middelhoog tot hoog vuur. Bak het vlees in porties in één laag, circa 4–5 minuten per portie. Keer zodra de onderkant bruin is. Bewaar het vlees en het sap op een bord.",
+        "ingredientIndices": [
+          0,
+          9,
+          10
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Biersaus maken",
+        "body": "Zet het vuur middellaag. Voeg de overige boter en de uien toe en bak 15–18 minuten tot de uien zacht en goudbruin zijn. Bak de knoflook en tijm 30 seconden mee. Schenk het bier erbij en roer de bruine aanbaksels los.",
+        "ingredientIndices": [
+          2,
+          4,
+          5,
+          9,
+          12
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Riblap zachtjes stoven",
+        "body": "Doe het vlees met het sap terug in de pan en voeg de laurier toe. Giet er zoveel warme bouillon bij dat het vlees voor twee derde in het vocht staat. Besmeer het brood met de mosterd en leg het met de besmeerde kant naar beneden op het vlees. Laat afgedekt op laag vuur heel zacht pruttelen. Roer het brood na een uur door de saus en roer daarna af en toe over de bodem. Controleer vanaf 2½ uur een groot stuk vlees. Begin aan de groenten zodra een vork er makkelijk in gaat en je bij het draaien nog wat weerstand voelt.",
+        "ingredientIndices": [
+          0,
+          6,
+          7,
+          8,
+          11
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Champignons en paprika bakken",
+        "body": "Halveer kleine champignons en snijd grote in kwarten. Snijd de paprika in stukken van 2–3 cm. Verdeel de resterende olie over de bakbeurten in een ruime koekenpan op middelhoog tot hoog vuur. Bak de champignons in één laag, circa 6–8 minuten per portie, tot het vocht verdampt is en de snijvlakken goudbruin zijn. Schep ze bij het vlees. Bak de paprika 2–3 minuten in dezelfde koekenpan en voeg ook die toe.",
+        "ingredientIndices": [
+          1,
+          3,
+          10
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Groenten laten meestoven",
+        "body": "Laat de paprika 15–20 minuten meestoven. Voeg de eventuele gedroogde peterselie de laatste 5–10 minuten toe. Bereid de eventuele krulfriet volgens de verpakking. Het vlees is gaar als je het met een vork uit elkaar kunt trekken. Laat een dunne saus nog even zonder deksel inkoken. Verdun een te dikke saus met achtergehouden bouillon of een scheutje warm water.",
+        "ingredientIndices": [
+          0,
+          3,
+          6,
+          18,
+          19
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Afproeven en serveren",
+        "body": "Verwijder de laurier en roer de balsamico door de saus. Proef een lepel met een stukje paprika. Voeg naar smaak de extra balsamico of een beetje extra mosterd toe. Serveer de eventuele friet naast de stoof.",
+        "ingredientIndices": [
+          11,
+          15,
+          16,
+          17,
+          19
+        ],
+        "quantityRefs": []
+      }
+    ],
+    "tips": "Reken in totaal op circa 3¾–4¼ uur. Houd de paprika apart tot het vlees bijna mals is, zodat de stukken hun vorm houden.",
+    "nutrition": null,
+    "nutritionNote": "Voedingswaarden nog niet berekend.",
+    "image": null,
+    "imageNote": "Nog geen afbeelding bij dit recept.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": []
   }
 ]
