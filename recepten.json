@@ -14328,5 +14328,584 @@
     "imageNote": "Er is nog geen receptfoto toegevoegd.",
     "nutritionNote": "Voedingswaarden zijn nog niet berekend.",
     "cookingCue": "Courgette afzonderlijk goudbruin bakken"
+  },
+  {
+    "id": "aziatische-rundergehakt-rijstbowl",
+    "title": "Aziatische rijstbowl met gember-sojagehakt en knapperige groenten",
+    "subtitle": "Goudbruin rundergehakt met gember, knoflook en een glanzende soja-ketjapsaus, warme rijst en frisse komkommer.",
+    "category": "Rundvlees",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Aziatisch geïnspireerd",
+    "minutes": 25,
+    "prep": 10,
+    "cook": 15,
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-05",
+    "tags": [
+      "Rundvlees",
+      "Rijst",
+      "Wok",
+      "Groenten",
+      "Binnen 30 min"
+    ],
+    "ingredients": [
+      {
+        "name": "Witte snelkokende rijst",
+        "qty": 150,
+        "unit": "g",
+        "group": "Rijst"
+      },
+      {
+        "name": "Rundergehakt",
+        "qty": 250,
+        "unit": "g",
+        "group": "Wok"
+      },
+      {
+        "name": "Wortel",
+        "qty": 150,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Komkommer",
+        "qty": 200,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Rode paprika",
+        "qty": 150,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Gele ui",
+        "qty": 60,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 2,
+        "unit": "teentjes",
+        "group": "Saus"
+      },
+      {
+        "name": "Verse gember",
+        "qty": 10,
+        "unit": "g",
+        "group": "Saus"
+      },
+      {
+        "name": "Sojasaus",
+        "qty": 2,
+        "unit": "el",
+        "group": "Saus"
+      },
+      {
+        "name": "Ketjap manis",
+        "qty": 1,
+        "unit": "el",
+        "group": "Saus"
+      },
+      {
+        "name": "Zonnebloemolie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Wok"
+      },
+      {
+        "name": "Citroensap",
+        "qty": 2,
+        "unit": "tl",
+        "group": "Saus"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Saus"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Rijst starten",
+        "body": "Zet meteen een pan water op. Kook 150 g snelkokende rijst volgens de verpakking en laat na het afgieten afgedekt uitdampen. Maak intussen de rest klaar.",
+        "duration": "volgens verpakking",
+        "ingredientIndices": [
+          0
+        ],
+        "quantityRefs": [
+          {
+            "text": "150 g snelkokende rijst",
+            "ingredientIndex": 0
+          }
+        ]
+      },
+      {
+        "title": "Groenten en smaakmakers snijden",
+        "body": "Snijd de wortel in dunne lucifers, paprika in reepjes en ui in dunne halve ringen. Snijd de komkommer in halve maantjes en houd apart. Hak de knoflook en rasp de gember fijn.",
+        "duration": "ca. 8 min",
+        "ingredientIndices": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Gehakt goudbruin bakken",
+        "body": "Verhit 1 el zonnebloemolie in een ruime wok. Bak het gehakt op hoog vuur bruin en rul; laat eerst even liggen zodat het kleurt. Voeg de ui toe zodra het gehakt begint te kleuren.",
+        "duration": "5–6 min",
+        "ingredientIndices": [
+          1,
+          5,
+          10
+        ],
+        "quantityRefs": [
+          {
+            "text": "1 el zonnebloemolie",
+            "ingredientIndex": 10
+          }
+        ]
+      },
+      {
+        "title": "Groenten en saus toevoegen",
+        "body": "Voeg wortel en paprika toe en roerbak tot ze kleuren maar nog knapperig zijn. Bak de gember en knoflook kort mee. Voeg sojasaus en ketjap toe en schep om tot het gehakt glanst en door en door gaar is (71 °C).",
+        "duration": "5–6 min",
+        "ingredientIndices": [
+          1,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "quantityRefs": [
+          {
+            "text": "71 °C",
+            "fixed": true
+          }
+        ]
+      },
+      {
+        "title": "Bowl afmaken",
+        "body": "Haal de wok van het vuur. Voeg citroensap en zwarte peper naar smaak toe; proef eerst omdat de sojasaus al zout is. Verdeel rijst, het gehakt met groenten en de koude komkommer over de borden.",
+        "duration": "2 min",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          8,
+          9,
+          11,
+          12
+        ],
+        "quantityRefs": []
+      }
+    ],
+    "tips": [
+      "Gebruik een ruime wok zodat het gehakt echt bruint. Snijd de wortel dun; dikke stukken zijn niet op tijd gaar. Houd de komkommer koud en voeg hem pas bij het serveren toe."
+    ],
+    "recipeType": "maaltijd",
+    "cookingCue": "Rijst koken terwijl je gehakt en groenten bakt",
+    "totalTimeEstimated": true,
+    "timeNote": "Voor twee personen, met snelkokende rijst van circa 10–12 minuten en een ruime wok. Zet het rijstwater direct op en snijd de groenten tijdens het opwarmen. Reken circa 10 minuten voorbereiding en 15 minuten bakken en afmaken; bij kleinere pannen of langer kokende rijst duurt het langer.",
+    "image": null,
+    "imageNote": "Nog geen eigen receptfoto beschikbaar.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "nutrition": {
+      "per": "portie",
+      "kcal": 710,
+      "proteinG": 32.8,
+      "carbsG": 76.4,
+      "fatG": 29.1,
+      "fiberG": 6.6,
+      "estimated": true,
+      "portionLabel": "½ basisrecept: één compleet bord",
+      "basis": "Schatting uit bestaande Voedingscentrum- en productetiketreferenties in de kookboekaudits. Ruwe ingrediënten, standaardhoeveelheden voor twee personen; olie volledig meegerekend. Merk, gewichten en vetopname kunnen afwijken. Zie docs/voedingswaarden-snelle-maaltijden.json voor de berekening per ingrediënt."
+    }
+  },
+  {
+    "id": "pasta-tomaat-spinazie-mozzarella",
+    "title": "Pasta met gebakken tomaat, spinazie en mozzarella",
+    "subtitle": "Een vegetarische pasta met een snelle knoflook-tomatensaus, veel spinazie, romige mozzarella en verse basilicum.",
+    "category": "Pasta",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Italiaans geïnspireerd",
+    "minutes": 25,
+    "prep": 10,
+    "cook": 15,
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-05",
+    "tags": [
+      "Pasta",
+      "Vegetarisch",
+      "Groenten",
+      "Binnen 30 min"
+    ],
+    "ingredients": [
+      {
+        "name": "Pasta (penne of fusilli)",
+        "qty": 180,
+        "unit": "g",
+        "group": "Pasta"
+      },
+      {
+        "name": "Tomaten",
+        "qty": 300,
+        "unit": "g",
+        "group": "Saus"
+      },
+      {
+        "name": "Verse spinazie",
+        "qty": 200,
+        "unit": "g",
+        "group": "Saus"
+      },
+      {
+        "name": "Mozzarella (met vegetarisch stremsel)",
+        "qty": 125,
+        "unit": "g",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Gele ui",
+        "qty": 60,
+        "unit": "g",
+        "group": "Saus"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 2,
+        "unit": "teentjes",
+        "group": "Saus"
+      },
+      {
+        "name": "Olijfolie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Saus"
+      },
+      {
+        "name": "Verse basilicum",
+        "qty": 5,
+        "unit": "g",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Zout",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Saus"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Saus"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Pasta starten",
+        "body": "Breng direct een ruime pan water met zout aan de kook. Kook 180 g pasta beetgaar volgens de verpakking. Bewaar vóór het afgieten een kopje pastawater.",
+        "duration": "volgens verpakking",
+        "ingredientIndices": [
+          0,
+          8
+        ],
+        "quantityRefs": [
+          {
+            "text": "180 g pasta",
+            "ingredientIndex": 0
+          }
+        ]
+      },
+      {
+        "title": "Groenten voorbereiden",
+        "body": "Snipper de ui en hak de knoflook. Snijd tomaten in kleine blokjes, was en droog de spinazie indien nodig. Laat de mozzarella uitlekken en scheur in stukken.",
+        "duration": "ca. 6 min",
+        "ingredientIndices": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Tomatensaus maken",
+        "body": "Verhit 1 el olijfolie in een ruime koekenpan. Fruit de ui glazig, bak de knoflook kort mee en voeg de tomaten toe. Bak op middelhoog vuur tot ze zacht worden en het vocht grotendeels is ingekookt. Druk een deel met de spatel fijn.",
+        "duration": "8–10 min",
+        "ingredientIndices": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "quantityRefs": [
+          {
+            "text": "1 el olijfolie",
+            "ingredientIndex": 6
+          }
+        ]
+      },
+      {
+        "title": "Spinazie en pasta mengen",
+        "body": "Voeg de spinazie in delen toe en laat telkens slinken. Schep de uitgelekte pasta door de saus. Voeg zo nodig een scheut pastawater toe en laat kort binden. Proef en voeg zout en peper naar smaak toe.",
+        "duration": "3–4 min",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          8,
+          9
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Afwerken",
+        "body": "Zet het vuur uit. Schep de mozzarella en gescheurde basilicum door de warme pasta, zodat de kaas deels smelt. Serveer direct.",
+        "duration": "1 min",
+        "ingredientIndices": [
+          0,
+          3,
+          7
+        ],
+        "quantityRefs": []
+      }
+    ],
+    "tips": [
+      "Laat de tomaten goed inkoken voordat de spinazie erbij gaat; anders wordt de saus waterig. Kies mozzarella met vegetarisch stremsel als je vegetarisch eet. De kaas gaat pas op het einde door de pasta."
+    ],
+    "recipeType": "maaltijd",
+    "cookingCue": "Pasta koken terwijl je de tomatensaus maakt",
+    "totalTimeEstimated": true,
+    "timeNote": "Voor twee personen met pasta die in circa 10–12 minuten kookt. Zet het water meteen op; maak de saus in een ruime koekenpan terwijl de pasta kookt. Circa 10 minuten voorbereiding en 15 minuten koken en afmaken. Gebruik kleine tomaten of snijd grotere in blokjes.",
+    "image": null,
+    "imageNote": "Nog geen eigen receptfoto beschikbaar.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "nutrition": {
+      "per": "portie",
+      "kcal": 620,
+      "proteinG": 28,
+      "carbsG": 74.3,
+      "fatG": 22.3,
+      "fiberG": 8,
+      "estimated": true,
+      "portionLabel": "½ basisrecept: één compleet bord",
+      "basis": "Schatting uit bestaande Voedingscentrum- en productetiketreferenties in de kookboekaudits. Ruwe ingrediënten, standaardhoeveelheden voor twee personen; olie volledig meegerekend. Merk, gewichten en vetopname kunnen afwijken. Zie docs/voedingswaarden-snelle-maaltijden.json voor de berekening per ingrediënt."
+    }
+  },
+  {
+    "id": "varkenshaas-mosterdroom-krieltjes-sperziebonen",
+    "title": "Varkenshaasmedaillons met mosterdroomsaus, krieltjes en sperziebonen",
+    "subtitle": "Malse varkenshaas uit de koekenpan, een snelle mosterdroomsaus en krieltjes met beetgare sperziebonen.",
+    "category": "Varkensvlees",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Nederlands geïnspireerd",
+    "minutes": 30,
+    "prep": 10,
+    "cook": 20,
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-05",
+    "tags": [
+      "Varkensvlees",
+      "Aardappelen",
+      "Groenten",
+      "Binnen 30 min"
+    ],
+    "ingredients": [
+      {
+        "name": "Varkenshaas",
+        "qty": 300,
+        "unit": "g",
+        "group": "Vlees"
+      },
+      {
+        "name": "Gewassen krieltjes",
+        "qty": 450,
+        "unit": "g",
+        "group": "Bijgerecht"
+      },
+      {
+        "name": "Sperziebonen",
+        "qty": 300,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Dijonmosterd",
+        "qty": 2,
+        "unit": "tl",
+        "group": "Saus"
+      },
+      {
+        "name": "Kookroom",
+        "qty": 60,
+        "unit": "ml",
+        "group": "Saus"
+      },
+      {
+        "name": "Roomboter",
+        "qty": 10,
+        "unit": "g",
+        "group": "Bijgerecht"
+      },
+      {
+        "name": "Olijfolie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Vlees"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 1,
+        "unit": "teentje",
+        "group": "Saus"
+      },
+      {
+        "name": "Zout",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Vlees en saus"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Vlees en saus"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Krieltjes opzetten",
+        "body": "Breng direct een ruime pan water aan de kook. Halveer zo nodig de krieltjes tot gelijkmatige kleine stukken en kook ze beetgaar. Maak de sperziebonen schoon en kook ze de laatste 7–8 minuten mee. Giet af en bewaar een beetje kookwater.",
+        "duration": "ca. 12–15 min",
+        "ingredientIndices": [
+          1,
+          2,
+          8
+        ],
+        "quantityRefs": [
+          {
+            "text": "7–8 minuten",
+            "fixed": true
+          }
+        ]
+      },
+      {
+        "title": "Vlees voorbereiden",
+        "body": "Dep de varkenshaas droog, verwijder eventueel vlies en snijd in gelijkmatige medaillons van circa 2 cm dik. Kruid met zout en zwarte peper. Hak de knoflook fijn.",
+        "duration": "ca. 5 min",
+        "ingredientIndices": [
+          0,
+          7,
+          8,
+          9
+        ],
+        "quantityRefs": [
+          {
+            "text": "2 cm",
+            "fixed": true
+          }
+        ]
+      },
+      {
+        "title": "Medaillons bakken",
+        "body": "Verhit 1 el olijfolie in een koekenpan. Bak het vlees op middelhoog tot hoog vuur aan beide kanten goudbruin; verlaag zo nodig het vuur. Controleer met een thermometer of het dikste stuk minimaal 63 °C heeft bereikt. Leg op een bord en laat minstens 3 minuten rusten.",
+        "duration": "ca. 8–10 min, zo nodig langer",
+        "ingredientIndices": [
+          0,
+          6
+        ],
+        "quantityRefs": [
+          {
+            "text": "1 el olijfolie",
+            "ingredientIndex": 6
+          },
+          {
+            "text": "63 °C",
+            "fixed": true
+          },
+          {
+            "text": "3 minuten",
+            "fixed": true
+          }
+        ]
+      },
+      {
+        "title": "Mosterdroomsaus maken",
+        "body": "Verlaag het vuur en bak de knoflook kort in het achtergebleven bakvet. Voeg kookroom en mosterd toe en roer de aanbaksels los. Voeg indien nodig een scheut kookwater toe; laat kort zachtjes binden. Roer het vleessap van het bord erdoor, proef en breng op smaak.",
+        "duration": "2–3 min, tijdens het rusten",
+        "ingredientIndices": [
+          3,
+          4,
+          7,
+          8,
+          9
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Serveren",
+        "body": "Schep de roomboter door de uitgelekte krieltjes en sperziebonen. Verdeel over de borden en serveer met de medaillons en mosterdroomsaus.",
+        "duration": "1 min",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "quantityRefs": []
+      }
+    ],
+    "tips": [
+      "Gebruik een thermometer; de benodigde baktijd hangt af van dikte en pan. Laat het vlees rusten terwijl je de saus maakt. Voeg mosterd niet te vroeg toe en laat de room niet hard koken."
+    ],
+    "recipeType": "maaltijd",
+    "cookingCue": "Krieltjes en bonen koken terwijl je het vlees bakt",
+    "totalTimeEstimated": true,
+    "timeNote": "Voor twee personen: gebruik kleine gewassen krieltjes, halveer grotere, en snijd de varkenshaas in gelijkmatige medaillons. Start het kookwater direct. Kook de bonen de laatste 7–8 minuten bij de krieltjes en bak intussen het vlees. Circa 10 minuten voorbereiding en 20 minuten koken, bakken, rusten en afmaken. Grotere stukken of extra bakrondes vragen meer tijd.",
+    "image": null,
+    "imageNote": "Nog geen eigen receptfoto beschikbaar.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "nutrition": {
+      "per": "portie",
+      "kcal": 565,
+      "proteinG": 42.7,
+      "carbsG": 47.9,
+      "fatG": 20.3,
+      "fiberG": 9.7,
+      "estimated": true,
+      "portionLabel": "½ basisrecept: één compleet bord",
+      "basis": "Schatting uit bestaande Voedingscentrum- en productetiketreferenties in de kookboekaudits. Ruwe ingrediënten, standaardhoeveelheden voor twee personen; olie volledig meegerekend. Merk, gewichten en vetopname kunnen afwijken. Zie docs/voedingswaarden-snelle-maaltijden.json voor de berekening per ingrediënt."
+    }
   }
 ]

@@ -1,0 +1,786 @@
+{
+  "date": "2026-12-05",
+  "description": "Snelle complete maaltijden: berekening per standaardportie uit eerder vastgelegde bronwaarden. Geen nieuwe externe productverificatie.",
+  "sources": {
+    "beef": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/rundergehakt-100-procent.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 225,
+        "proteinG": 18.9,
+        "carbsG": 0.2,
+        "fatG": 16.5,
+        "fiberG": 0.3
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "rice": {
+      "url": "https://www.ah.nl/producten/product/wi421641/witte-rijst",
+      "grams": 100,
+      "values": {
+        "kcal": 352,
+        "proteinG": 7,
+        "carbsG": 78,
+        "fatG": 1,
+        "fiberG": 1.5
+      },
+      "status": "eerdere-audit"
+    },
+    "carrot": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/wortels-rauw.aspx",
+      "grams": 70,
+      "values": {
+        "kcal": 22,
+        "proteinG": 0.6,
+        "carbsG": 3.7,
+        "fatG": 0.2,
+        "fiberG": 2
+      },
+      "status": "eerdere-audit"
+    },
+    "cucumber": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/komkommer.aspx",
+      "grams": 50,
+      "values": {
+        "kcal": 6,
+        "proteinG": 0.4,
+        "carbsG": 0.6,
+        "fatG": 0.2,
+        "fiberG": 0.3
+      },
+      "status": "eerdere-audit"
+    },
+    "paprika": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/paprika-rode-rauw.aspx",
+      "grams": 135,
+      "values": {
+        "kcal": 34,
+        "proteinG": 1.1,
+        "carbsG": 5.8,
+        "fatG": 0.1,
+        "fiberG": 2.4
+      },
+      "status": "eerdere-audit"
+    },
+    "onion": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/ui-rauw.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 37,
+        "proteinG": 1.3,
+        "carbsG": 6.3,
+        "fatG": 0.2,
+        "fiberG": 2.7
+      },
+      "status": "eerdere-audit"
+    },
+    "garlic": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/knoflook.aspx",
+      "grams": 2,
+      "values": {
+        "kcal": 3,
+        "proteinG": 0.1,
+        "carbsG": 0.6,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit"
+    },
+    "ginger": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gemberwortel.aspx",
+      "grams": 15,
+      "values": {
+        "kcal": 12,
+        "proteinG": 0.3,
+        "carbsG": 2.4,
+        "fatG": 0.1,
+        "fiberG": 0.3
+      },
+      "status": "eerdere-audit"
+    },
+    "soy": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/sojasaus.aspx",
+      "grams": 16,
+      "values": {
+        "kcal": 6,
+        "proteinG": 0.9,
+        "carbsG": 0.7,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit"
+    },
+    "ketjap": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/ketjap.aspx",
+      "grams": 16,
+      "values": {
+        "kcal": 37,
+        "proteinG": 0.6,
+        "carbsG": 8.8,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit"
+    },
+    "sunflower": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/zonnebloemolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "lemon": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/citroensap.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 5,
+        "proteinG": 0,
+        "carbsG": 0.8,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit"
+    },
+    "pasta": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/spaghetti.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 356,
+        "proteinG": 12.3,
+        "carbsG": 72,
+        "fatG": 1.5,
+        "fiberG": 3
+      },
+      "status": "eerdere-audit",
+      "note": "Droge witte spaghetti als proxy voor droge penne/rigatoni."
+    },
+    "tomato": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/tomaat.aspx",
+      "grams": 70,
+      "values": {
+        "kcal": 18,
+        "proteinG": 0.6,
+        "carbsG": 2.4,
+        "fatG": 0.4,
+        "fiberG": 1.1
+      },
+      "status": "eerdere-audit"
+    },
+    "spinach": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/spinazie-vers.aspx",
+      "grams": 25,
+      "values": {
+        "kcal": 6,
+        "proteinG": 0.8,
+        "carbsG": 0.2,
+        "fatG": 0.2,
+        "fiberG": 0.5
+      },
+      "status": "eerdere-audit"
+    },
+    "mozzarella": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/mozzarella.aspx",
+      "grams": 25,
+      "values": {
+        "kcal": 63,
+        "proteinG": 4.7,
+        "carbsG": 0.2,
+        "fatG": 4.9,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit"
+    },
+    "olive": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/olijfolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "basil": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/basilicum-vers.aspx",
+      "grams": 3,
+      "values": {
+        "kcal": 1,
+        "proteinG": 0.1,
+        "carbsG": 0.2,
+        "fatG": 0,
+        "fiberG": 0.1
+      },
+      "status": "eerdere-audit"
+    },
+    "pork": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/varkenshaas.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 105,
+        "proteinG": 22.4,
+        "carbsG": 0,
+        "fatG": 1.7,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit"
+    },
+    "potato": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/aardappelen-rauw.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 88,
+        "proteinG": 2,
+        "carbsG": 19,
+        "fatG": 0,
+        "fiberG": 1.8
+      },
+      "status": "eerdere-audit"
+    },
+    "beans": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/sperziebonen-rauw.aspx",
+      "grams": 50,
+      "values": {
+        "kcal": 12,
+        "proteinG": 1.2,
+        "carbsG": 0.9,
+        "fatG": 0.1,
+        "fiberG": 1.8
+      },
+      "status": "eerdere-audit"
+    },
+    "mustard": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/mosterd.aspx",
+      "grams": 5,
+      "values": {
+        "kcal": 6,
+        "proteinG": 0.3,
+        "carbsG": 0.3,
+        "fatG": 0.4,
+        "fiberG": 0.2
+      },
+      "status": "eerdere-audit"
+    },
+    "cream": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/kookroom.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 21,
+        "proteinG": 0.2,
+        "carbsG": 0.5,
+        "fatG": 2,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-pasta-bolognese.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "butter": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/boter-ongezouten.aspx",
+      "grams": 15,
+      "values": {
+        "kcal": 111,
+        "proteinG": 0.1,
+        "carbsG": 0.2,
+        "fatG": 12.2,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "pepper": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/peper.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 332,
+        "proteinG": 11,
+        "carbsG": 52,
+        "fatG": 3,
+        "fiberG": 26.4
+      },
+      "status": "eerdere-audit"
+    }
+  },
+  "recipes": {
+    "aziatische-rundergehakt-rijstbowl": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Witte snelkokende rijst",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Rundergehakt",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "name": "Wortel",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Komkommer",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "name": "Rode paprika",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Gele ui",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Verse gember",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Sojasaus",
+          "qty": 2,
+          "unit": "el"
+        },
+        {
+          "name": "Ketjap manis",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Zonnebloemolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": null,
+          "unit": "naar smaak"
+        }
+      ],
+      "rows": [
+        {
+          "indices": [
+            0
+          ],
+          "source": "rice",
+          "grams": 75,
+          "assumption": "150 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            1
+          ],
+          "source": "beef",
+          "grams": 125,
+          "assumption": "250 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            2
+          ],
+          "source": "carrot",
+          "grams": 75,
+          "assumption": "150 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            3
+          ],
+          "source": "cucumber",
+          "grams": 100,
+          "assumption": "200 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            4
+          ],
+          "source": "paprika",
+          "grams": 75,
+          "assumption": "150 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            5
+          ],
+          "source": "onion",
+          "grams": 30,
+          "assumption": "60 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            6
+          ],
+          "source": "garlic",
+          "grams": 3,
+          "assumption": "Twee tenen à 3 g."
+        },
+        {
+          "indices": [
+            7
+          ],
+          "source": "ginger",
+          "grams": 5,
+          "assumption": "10 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            8
+          ],
+          "source": "soy",
+          "grams": 16,
+          "assumption": "16 g per el."
+        },
+        {
+          "indices": [
+            9
+          ],
+          "source": "ketjap",
+          "grams": 8,
+          "assumption": "16 g per el."
+        },
+        {
+          "indices": [
+            10
+          ],
+          "source": "sunflower",
+          "grams": 7,
+          "assumption": "14 g per el, volledig meegerekend."
+        },
+        {
+          "indices": [
+            11
+          ],
+          "source": "lemon",
+          "grams": 5,
+          "assumption": "5 g per tl."
+        },
+        {
+          "indices": [
+            12
+          ],
+          "source": "pepper",
+          "grams": 0.25,
+          "assumption": "Schatting 0,5 g voor twee personen."
+        }
+      ],
+      "excluded": [],
+      "values": {
+        "kcal": 710,
+        "proteinG": 32.8,
+        "carbsG": 76.4,
+        "fatG": 29.1,
+        "fiberG": 6.6
+      }
+    },
+    "pasta-tomaat-spinazie-mozzarella": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Pasta (penne of fusilli)",
+          "qty": 180,
+          "unit": "g"
+        },
+        {
+          "name": "Tomaten",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Verse spinazie",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "name": "Mozzarella (met vegetarisch stremsel)",
+          "qty": 125,
+          "unit": "g"
+        },
+        {
+          "name": "Gele ui",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Verse basilicum",
+          "qty": 5,
+          "unit": "g"
+        },
+        {
+          "name": "Zout",
+          "qty": null,
+          "unit": "naar smaak"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": null,
+          "unit": "naar smaak"
+        }
+      ],
+      "rows": [
+        {
+          "indices": [
+            0
+          ],
+          "source": "pasta",
+          "grams": 90,
+          "assumption": "180 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            1
+          ],
+          "source": "tomato",
+          "grams": 150,
+          "assumption": "300 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            2
+          ],
+          "source": "spinach",
+          "grams": 100,
+          "assumption": "200 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            3
+          ],
+          "source": "mozzarella",
+          "grams": 62.5,
+          "assumption": "125 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            4
+          ],
+          "source": "onion",
+          "grams": 30,
+          "assumption": "60 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            5
+          ],
+          "source": "garlic",
+          "grams": 3,
+          "assumption": "Twee tenen à 3 g."
+        },
+        {
+          "indices": [
+            6
+          ],
+          "source": "olive",
+          "grams": 7,
+          "assumption": "14 g per el, volledig meegerekend."
+        },
+        {
+          "indices": [
+            7
+          ],
+          "source": "basil",
+          "grams": 2.5,
+          "assumption": "5 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            9
+          ],
+          "source": "pepper",
+          "grams": 0.25,
+          "assumption": "Schatting 0,5 g voor twee personen."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            8
+          ],
+          "reason": "Zout levert geen energie."
+        }
+      ],
+      "values": {
+        "kcal": 620,
+        "proteinG": 28,
+        "carbsG": 74.3,
+        "fatG": 22.3,
+        "fiberG": 8
+      }
+    },
+    "varkenshaas-mosterdroom-krieltjes-sperziebonen": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Varkenshaas",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Gewassen krieltjes",
+          "qty": 450,
+          "unit": "g"
+        },
+        {
+          "name": "Sperziebonen",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Dijonmosterd",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Kookroom",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "Roomboter",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 1,
+          "unit": "teentje"
+        },
+        {
+          "name": "Zout",
+          "qty": null,
+          "unit": "naar smaak"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": null,
+          "unit": "naar smaak"
+        }
+      ],
+      "rows": [
+        {
+          "indices": [
+            0
+          ],
+          "source": "pork",
+          "grams": 150,
+          "assumption": "300 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            1
+          ],
+          "source": "potato",
+          "grams": 225,
+          "assumption": "450 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            2
+          ],
+          "source": "beans",
+          "grams": 150,
+          "assumption": "300 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            3
+          ],
+          "source": "mustard",
+          "grams": 5,
+          "assumption": "5 g per tl."
+        },
+        {
+          "indices": [
+            4
+          ],
+          "source": "cream",
+          "grams": 30,
+          "assumption": "Benadering 1 g per ml; referentie room uit bestaande audit."
+        },
+        {
+          "indices": [
+            5
+          ],
+          "source": "butter",
+          "grams": 5,
+          "assumption": "10 g in het basisrecept voor twee personen, alles meegerekend."
+        },
+        {
+          "indices": [
+            6
+          ],
+          "source": "olive",
+          "grams": 7,
+          "assumption": "14 g per el, volledig meegerekend."
+        },
+        {
+          "indices": [
+            7
+          ],
+          "source": "garlic",
+          "grams": 1.5,
+          "assumption": "Eén teen à 3 g."
+        },
+        {
+          "indices": [
+            9
+          ],
+          "source": "pepper",
+          "grams": 0.25,
+          "assumption": "Schatting 0,5 g voor twee personen."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            8
+          ],
+          "reason": "Zout levert geen energie."
+        }
+      ],
+      "values": {
+        "kcal": 565,
+        "proteinG": 42.7,
+        "carbsG": 47.9,
+        "fatG": 20.3,
+        "fiberG": 9.7
+      }
+    }
+  }
+}

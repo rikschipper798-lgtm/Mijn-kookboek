@@ -70,9 +70,19 @@ async function testBrowseJourney(page, width) {
   assert.match(await pizza.locator('.card-time-note').innerText(), /koude oven en bakplaat/);
   assert.equal(await card('hamburgers').count(), 0);
   assert.equal(await card('klassieke-krokante-kip-cordon-bleu').count(), 0);
-  assert.match(await page.locator('#extendTime').innerText(), new RegExp('\\('+(expected(40).length-expected(30).length)+' extra\\)'));
+  const extraCount=expected(40).length-expected(30).length;
+  const showExtension=expected(30).length<=2&&extraCount>0;
+  assert.equal(await page.locator('#extendTime').isVisible(),showExtension);
+  if(showExtension)assert.match(await page.locator('#extendTime').innerText(), new RegExp('\\('+extraCount+' extra\\)'));
+  // De toegevoegde maaltijden verschijnen direct met richttijd en kookkenmerk.
+  for(const id of ['aziatische-rundergehakt-rijstbowl','pasta-tomaat-spinazie-mozzarella','varkenshaas-mosterdroom-krieltjes-sperziebonen']){
+    assert.equal(await card(id).count(),1,id);
+    assert.ok((await card(id).locator('.meta .tag').allTextContents()).some(t=>/^ca\. (25|30) min$/.test(t)),id);
+    assert.equal(await card(id).locator('.card-time-note').isVisible(),true,id);
+    assert.equal(await card(id).locator('.card-cooking-cue').isVisible(),true,id);
+  }
   if (width === 390) {
-    for (const selector of ['#tonight', '#extendTime', '#browseTimeGuidance', '#cards .card-cooking-cue', '#cards .card-time-note']) {
+    for (const selector of ['#tonight', ...(showExtension?['#extendTime']:[]), '#browseTimeGuidance', '#cards .card-cooking-cue', '#cards .card-time-note']) {
       const item = page.locator(selector).first();
       await item.scrollIntoViewIfNeeded();
       const bounds = await item.boundingBox();
@@ -81,8 +91,10 @@ async function testBrowseJourney(page, width) {
     }
     for(const note of await page.locator('#cards .card-time-note').all())
       assert.ok(await note.evaluate(n=>n.scrollHeight<=n.clientHeight+1),'Tijdsaanname mag niet worden afgekapt');
-    const bounds = await page.locator('#extendTime').boundingBox();
-    assert.ok(bounds.height >= 44, 'Verruimingsknop is groot genoeg voor aanraking');
+    if(showExtension){
+      const bounds = await page.locator('#extendTime').boundingBox();
+      assert.ok(bounds.height >= 44, 'Verruimingsknop is groot genoeg voor aanraking');
+    }
   }
   await page.screenshot({path: path.join(output, 'snelkeuze-'+width+'.png'), fullPage:true});
 
@@ -139,6 +151,10 @@ async function testBrowseJourney(page, width) {
   await page.locator('#tonight').click();
   assert.equal(await cards.count(), 0);
   assert.equal(await page.locator('#extendTime').isVisible(), true);
+  if(width===390){
+    const bounds=await page.locator('#extendTime').boundingBox();
+    assert.ok(bounds&&bounds.height>=44,'Verruimingsknop is groot genoeg voor aanraking');
+  }
   assert.match(await page.locator('#extendTime').innerText(), new RegExp('\\('+expected(40,'Vis').length+' extra\\)'));
   await page.locator('#search').fill('onvindbaarxyz');
   assert.equal(await page.locator('#extendTime').isVisible(), false);
