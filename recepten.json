@@ -14328,5 +14328,1653 @@
     "imageNote": "Er is nog geen receptfoto toegevoegd.",
     "nutritionNote": "Voedingswaarden zijn nog niet berekend.",
     "cookingCue": "Courgette afzonderlijk goudbruin bakken"
+  },
+  {
+    "id": "aziatische-rundergehakt-rijstbowl",
+    "title": "Aziatische rijstbowl met gember-sojagehakt en frisse komkommer",
+    "subtitle": "Goudbruin mager rundergehakt met gember, knoflook, soja en ketjap, warme rijst, knapperige groenten en kort ingelegde komkommer.",
+    "category": "Rundvlees",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Aziatisch geïnspireerd",
+    "minutes": 30,
+    "prep": 12,
+    "cook": 18,
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild pittig",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-05",
+    "tags": [
+      "Rundvlees",
+      "Rijst",
+      "Wok",
+      "Groenten",
+      "Binnen 30 min"
+    ],
+    "ingredients": [
+      {
+        "name": "Basmatirijst",
+        "qty": 150,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Mager rundergehakt (circa 10% vet)",
+        "qty": 250,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Wortel",
+        "qty": 150,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Rode paprika",
+        "qty": 150,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Komkommer",
+        "qty": 200,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Gele ui",
+        "qty": 60,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Bosui",
+        "qty": 30,
+        "unit": "g",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 2,
+        "unit": "teentjes",
+        "group": "Saus"
+      },
+      {
+        "name": "Verse gember",
+        "qty": 10,
+        "unit": "g",
+        "group": "Saus"
+      },
+      {
+        "name": "Sojasaus",
+        "qty": 1.5,
+        "unit": "el",
+        "group": "Saus"
+      },
+      {
+        "name": "Ketjap manis",
+        "qty": 1,
+        "unit": "el",
+        "group": "Saus"
+      },
+      {
+        "name": "Zonnebloemolie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Basis"
+      },
+      {
+        "name": "Sesamolie",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Rijstazijn",
+        "qty": 2,
+        "unit": "tl",
+        "group": "Groenten"
+      },
+      {
+        "name": "Limoensap",
+        "qty": 2,
+        "unit": "tl",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Chilivlokken",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Zout",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Groenten"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Kruiden"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Rijst starten",
+        "body": "Zet meteen een pan water op. Kook de rijst volgens de verpakking en laat na afgieten afgedekt uitdampen. Maak intussen de rest klaar.",
+        "duration": "volgens verpakking",
+        "ingredientIndices": [
+          0
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Komkommer inleggen",
+        "body": "Snijd komkommer in halve maantjes. Meng met rijstazijn en een snufje zout. Zet apart. Snijd wortel in dunne lucifers, paprika in reepjes en ui in halve ringen; hak knoflook, rasp gember en snijd bosui in ringetjes.",
+        "duration": "ca. 10 min",
+        "ingredientIndices": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          16
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Gehakt bruinen",
+        "body": "Verhit zonnebloemolie in een ruime wok. Bak het gehakt eerst in een dunne laag goudbruin en rul. Voeg pas daarna de ui toe.",
+        "duration": "5–6 min",
+        "ingredientIndices": [
+          1,
+          5,
+          11
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Groenten en saus",
+        "body": "Roerbak wortel en paprika beetgaar. Bak knoflook, gember en chilivlokken de laatste minuut mee. Voeg soja en ketjap toe en laat glanzen; controleer dat het gehakt door en door gaar is (71 °C). Voeg zo nodig wat water toe.",
+        "duration": "5–6 min",
+        "ingredientIndices": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          15
+        ],
+        "quantityRefs": [
+          {
+            "text": "71 °C",
+            "fixed": true
+          }
+        ]
+      },
+      {
+        "title": "Serveren",
+        "body": "Zet het vuur uit. Roer sesamolie, limoensap en zwarte peper door het gehakt. Proef vóór extra zout. Verdeel rijst, gehakt en uitgelekte komkommer over de borden. Garneer met bosui.",
+        "duration": "2 min",
+        "ingredientIndices": [
+          0,
+          1,
+          4,
+          6,
+          12,
+          14,
+          17
+        ],
+        "quantityRefs": []
+      }
+    ],
+    "tips": [
+      "Gebruik een ruime hete wok: gehakt moet bruinen, niet stomen. Houd komkommer koud en laat de azijn uitlekken. Ketjap geeft voldoende zoetheid."
+    ],
+    "recipeType": "maaltijd",
+    "cookingCue": "Rijst koken terwijl je gehakt en groenten bakt",
+    "totalTimeEstimated": true,
+    "timeNote": "Voor twee personen, snelkokende basmatirijst (10–12 minuten) en een ruime wok. Start het water direct. Reken circa 25–30 minuten vanaf snijden; bij extra bakrondes duurt het langer.",
+    "cookPlan": [
+      {
+        "when": "0–12 min",
+        "action": "Rijstwater opzetten, komkommer inleggen, groenten snijden en rijst koken."
+      },
+      {
+        "when": "12–25 min",
+        "action": "Gehakt, groenten en saus bakken terwijl rijst gaart."
+      },
+      {
+        "when": "25–30 min",
+        "action": "Afwerken en serveren."
+      }
+    ],
+    "image": null,
+    "imageNote": "Nog geen eigen receptfoto beschikbaar.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "nutrition": {
+      "per": "portie",
+      "kcal": 665,
+      "proteinG": 34.2,
+      "carbsG": 78.1,
+      "fatG": 22.4,
+      "fiberG": 6.6,
+      "estimated": true,
+      "portionLabel": "½ basisrecept: één compleet bord",
+      "basis": "Schatting per persoon uit eerder vastgelegde bronwaarden en actuele productreferenties; olie volledig meegerekend, optionele ingrediënten niet. Kleine smaakmakers en vergelijkbare producten soms benaderd. Zie docs/voedingswaarden-snelle-maaltijden.json voor bronwaarden en hoeveelheden."
+    }
+  },
+  {
+    "id": "romige-tagliatelle-kip-champignons-spinazie",
+    "title": "Romige tagliatelle met kip, champignons en spinazie",
+    "subtitle": "Tagliatelle met goudbruine champignons, sappige kip, sjalot, tijm, Dijonmosterd en een lichte Parmezaanse roomsaus.",
+    "category": "Pasta",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Italiaans geïnspireerd",
+    "minutes": 30,
+    "prep": 12,
+    "cook": 18,
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-05",
+    "tags": [
+      "Pasta",
+      "Kip",
+      "Champignons",
+      "Binnen 30 min"
+    ],
+    "ingredients": [
+      {
+        "name": "Tagliatelle (droog)",
+        "qty": 170,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Kipfilet",
+        "qty": 250,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Kastanjechampignons",
+        "qty": 250,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Verse spinazie",
+        "qty": 150,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Sjalot",
+        "qty": 40,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 2,
+        "unit": "teentjes",
+        "group": "Saus"
+      },
+      {
+        "name": "Kookroom 15% vet",
+        "qty": 100,
+        "unit": "ml",
+        "group": "Saus"
+      },
+      {
+        "name": "Parmezaanse kaas",
+        "qty": 30,
+        "unit": "g",
+        "group": "Saus"
+      },
+      {
+        "name": "Olijfolie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Basis"
+      },
+      {
+        "name": "Roomboter",
+        "qty": 5,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Dijonmosterd",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Saus"
+      },
+      {
+        "name": "Gedroogde tijm",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Knoflookpoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Citroensap",
+        "qty": 2,
+        "unit": "tl",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Zout",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Kruiden"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Pasta opzetten en voorbereiden",
+        "body": "Breng direct water met zout aan de kook. Kook tagliatelle volgens de verpakking; bewaar een kopje pastawater. Snijd champignons in plakjes, snipper sjalot, hak knoflook en snijd kip in dunne reepjes. Kruid kip met knoflookpoeder, peper en weinig zout.",
+        "duration": "ca. 12 min",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          12,
+          14,
+          15
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Champignons bakken",
+        "body": "Verhit de helft van de olijfolie in een ruime koekenpan. Bak champignons goudbruin op hoog vuur; voeg tegen het einde roomboter en tijm toe. Zet apart.",
+        "duration": "5–7 min",
+        "ingredientIndices": [
+          2,
+          8,
+          9,
+          11
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Kip tegelijk bakken",
+        "body": "Verhit in een tweede pan de resterende olie. Bak de kip goudbruin en voeg sjalot toe zodra de kip kleurt. Bak knoflook kort mee. Controleer volledige gaarheid (74 °C).",
+        "duration": "6–8 min, parallel",
+        "ingredientIndices": [
+          1,
+          4,
+          5,
+          8
+        ],
+        "quantityRefs": [
+          {
+            "text": "74 °C",
+            "fixed": true
+          }
+        ]
+      },
+      {
+        "title": "Saus maken",
+        "body": "Doe de champignons bij de kip. Voeg kookroom, Dijonmosterd en een scheut pastawater toe. Laat zachtjes binden; voeg spinazie in delen toe en laat slinken. Schep de pasta erdoor.",
+        "duration": "3–4 min",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          10
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Afwerken",
+        "body": "Zet het vuur uit en roer fijn geraspte Parmezaanse kaas door de saus. Voeg zo nodig pastawater toe en breng op smaak met citroensap en zwarte peper.",
+        "duration": "1–2 min",
+        "ingredientIndices": [
+          0,
+          7,
+          13,
+          15
+        ],
+        "quantityRefs": []
+      }
+    ],
+    "tips": [
+      "Bak champignons ongestoord totdat ze echt kleuren; niet samen met rauwe kip. Laat de kaas buiten het directe vuur smelten. Gebruik twee pannen voor de snelle planning."
+    ],
+    "recipeType": "maaltijd",
+    "cookingCue": "Kip en champignons tegelijk in twee pannen bakken",
+    "totalTimeEstimated": true,
+    "timeNote": "Circa 30 minuten met twee koekenpannen en snelkokende tagliatelle. Met één koekenpan eerder 30–35 minuten. Zet pastawater direct op; bak champignons en kip afzonderlijk.",
+    "cookPlan": [
+      {
+        "when": "0–12 min",
+        "action": "Water opzetten; pasta en ingrediënten voorbereiden."
+      },
+      {
+        "when": "12–23 min",
+        "action": "Champignons en kip tegelijkertijd in aparte pannen bakken."
+      },
+      {
+        "when": "23–30 min",
+        "action": "Saus binden, spinazie laten slinken, pasta en kaas toevoegen."
+      }
+    ],
+    "image": null,
+    "imageNote": "Nog geen eigen receptfoto beschikbaar.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "nutrition": {
+      "per": "portie",
+      "kcal": 725,
+      "proteinG": 52.2,
+      "carbsG": 67.7,
+      "fatG": 25.1,
+      "fiberG": 7.5,
+      "estimated": true,
+      "portionLabel": "½ basisrecept: één compleet bord",
+      "basis": "Schatting per persoon uit eerder vastgelegde bronwaarden en actuele productreferenties; olie volledig meegerekend, optionele ingrediënten niet. Kleine smaakmakers en vergelijkbare producten soms benaderd. Zie docs/voedingswaarden-snelle-maaltijden.json voor bronwaarden en hoeveelheden."
+    }
+  },
+  {
+    "id": "varkenshaas-mosterdroom-krieltjes-sperziebonen",
+    "title": "Varkenshaasmedaillons met mosterdroomsaus, krieltjes en sperziebonen",
+    "subtitle": "Malse varkenshaas met een geconcentreerde saus van bouillon, Dijon en grove mosterd, krieltjes en beetgare sperziebonen.",
+    "category": "Varkensvlees",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Nederlands geïnspireerd",
+    "minutes": 30,
+    "prep": 10,
+    "cook": 20,
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-05",
+    "tags": [
+      "Varkensvlees",
+      "Aardappelen",
+      "Groenten",
+      "Binnen 30 min"
+    ],
+    "ingredients": [
+      {
+        "name": "Varkenshaas",
+        "qty": 300,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Gewassen krieltjes",
+        "qty": 450,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Sperziebonen",
+        "qty": 300,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Sjalot",
+        "qty": 35,
+        "unit": "g",
+        "group": "Saus"
+      },
+      {
+        "name": "Kippenbouillon (bereid)",
+        "qty": 50,
+        "unit": "ml",
+        "group": "Saus"
+      },
+      {
+        "name": "Kookroom 15% vet",
+        "qty": 75,
+        "unit": "ml",
+        "group": "Saus"
+      },
+      {
+        "name": "Dijonmosterd",
+        "qty": 2,
+        "unit": "tl",
+        "group": "Saus"
+      },
+      {
+        "name": "Grove mosterd",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Saus"
+      },
+      {
+        "name": "Roomboter",
+        "qty": 5,
+        "unit": "g",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Olijfolie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Basis"
+      },
+      {
+        "name": "Gedroogde peterselie",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Citroensap",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Saus"
+      },
+      {
+        "name": "Zout",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Kruiden"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Krieltjes opzetten",
+        "body": "Breng direct een ruime pan water aan de kook. Halveer zo nodig krieltjes en kook beetgaar. Maak de sperziebonen schoon en kook ze de laatste tien minuten mee, tot ze volledig gaar zijn. Giet af.",
+        "duration": "12–15 min, parallel",
+        "ingredientIndices": [
+          1,
+          2,
+          12
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Vlees voorbereiden",
+        "body": "Dep de varkenshaas droog, verwijder eventueel vlies en snijd in medaillons van circa 2 cm dik. Kruid met zout en peper; snipper sjalot.",
+        "duration": "5 min",
+        "ingredientIndices": [
+          0,
+          3,
+          12,
+          13
+        ],
+        "quantityRefs": [
+          {
+            "text": "2 cm",
+            "fixed": true
+          }
+        ]
+      },
+      {
+        "title": "Medaillons bakken",
+        "body": "Verhit olijfolie en bak medaillons rondom goudbruin. Verlaag zo nodig het vuur. Controleer minimaal 63 °C in het dikste stuk en laat minstens drie minuten rusten op een bord.",
+        "duration": "8–10 min, zo nodig langer",
+        "ingredientIndices": [
+          0,
+          9
+        ],
+        "quantityRefs": [
+          {
+            "text": "63 °C",
+            "fixed": true
+          }
+        ]
+      },
+      {
+        "title": "Mosterdroomsaus maken",
+        "body": "Fruit sjalot in het bakvet. Blus af met kippenbouillon en roer de aanbaksels los. Laat kort inkoken, voeg kookroom en beide mosterdsoorten toe en laat zachtjes binden. Roer vleessap en citroensap erdoor; proef.",
+        "duration": "3–5 min, tijdens rusten",
+        "ingredientIndices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          11,
+          12,
+          13
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Serveren",
+        "body": "Schep roomboter, peterselie en zwarte peper door de afgegoten krieltjes en bonen. Serveer met de medaillons en saus.",
+        "duration": "1 min",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          8,
+          10,
+          13
+        ],
+        "quantityRefs": []
+      }
+    ],
+    "tips": [
+      "Laat de saus niet hard koken nadat de mosterd erbij is gegaan. Kook aardappelen en bonen in dezelfde pan en laat het vlees rusten terwijl de saus bindt."
+    ],
+    "recipeType": "maaltijd",
+    "cookingCue": "Krieltjes en bonen koken terwijl je het vlees bakt",
+    "totalTimeEstimated": true,
+    "timeNote": "Circa 30 minuten voor twee personen met kleine gewassen krieltjes en schoongemaakte of snel te bereiden sperziebonen. Kook de groenten tegelijk met de vleesbereiding; gebruik gelijkmatige medaillons en een thermometer. Bij extra bakrondes duurt het langer.",
+    "cookPlan": [
+      {
+        "when": "0–10 min",
+        "action": "Krieltjes en bonen voorbereiden; water opzetten, vlees snijden."
+      },
+      {
+        "when": "10–22 min",
+        "action": "Aardappelen en bonen koken, vlees parallel bakken."
+      },
+      {
+        "when": "22–30 min",
+        "action": "Vlees laten rusten, saus maken en serveren."
+      }
+    ],
+    "image": null,
+    "imageNote": "Nog geen eigen receptfoto beschikbaar.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "nutrition": {
+      "per": "portie",
+      "kcal": 555,
+      "proteinG": 43.3,
+      "carbsG": 49.3,
+      "fatG": 18.2,
+      "fiberG": 10.3,
+      "estimated": true,
+      "portionLabel": "½ basisrecept: één compleet bord",
+      "basis": "Schatting per persoon uit eerder vastgelegde bronwaarden en actuele productreferenties; olie volledig meegerekend, optionele ingrediënten niet. Kleine smaakmakers en vergelijkbare producten soms benaderd. Zie docs/voedingswaarden-snelle-maaltijden.json voor bronwaarden en hoeveelheden."
+    }
+  },
+  {
+    "id": "woknoedels-biefstuk-knapperige-groenten",
+    "title": "Woknoedels met biefstukreepjes en knapperige groenten",
+    "subtitle": "Malse biefstuk, eiernoedels, champignons, wortel en paprika met een hartige oester-sojasaus, gember en sesam.",
+    "category": "Rundvlees",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Aziatisch geïnspireerd",
+    "minutes": 30,
+    "prep": 12,
+    "cook": 18,
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-05",
+    "tags": [
+      "Rundvlees",
+      "Noedels",
+      "Wok",
+      "Binnen 30 min"
+    ],
+    "ingredients": [
+      {
+        "name": "Biefstuk",
+        "qty": 250,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Gestoomde eiernoedels",
+        "qty": 250,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Rode paprika",
+        "qty": 150,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Wortel",
+        "qty": 100,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Kastanjechampignons",
+        "qty": 150,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Bosui",
+        "qty": 40,
+        "unit": "g",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 2,
+        "unit": "teentjes",
+        "group": "Saus"
+      },
+      {
+        "name": "Verse gember",
+        "qty": 10,
+        "unit": "g",
+        "group": "Saus"
+      },
+      {
+        "name": "Sojasaus (voor marinade)",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Marinade"
+      },
+      {
+        "name": "Sojasaus (voor woksaus)",
+        "qty": 3.5,
+        "unit": "tl",
+        "group": "Saus"
+      },
+      {
+        "name": "Oestersaus",
+        "qty": 1,
+        "unit": "el",
+        "group": "Saus"
+      },
+      {
+        "name": "Maïzena",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Marinade"
+      },
+      {
+        "name": "Zonnebloemolie (voor marinade)",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Marinade"
+      },
+      {
+        "name": "Zonnebloemolie (voor bakken)",
+        "qty": 2,
+        "unit": "tl",
+        "group": "Basis"
+      },
+      {
+        "name": "Sesamolie",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Rijstazijn",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Saus"
+      },
+      {
+        "name": "Limoensap",
+        "qty": 2,
+        "unit": "tl",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Honing",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Saus",
+        "optional": true
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Kruiden"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Noedels en vlees voorbereiden",
+        "body": "Zet water op voor de noedels. Snijd biefstuk dwars op de draad in dunne reepjes. Meng met de sojasaus, maïzena en olie uit de marinadegroep en laat staan tijdens het snijden.",
+        "duration": "ca. 5 min",
+        "ingredientIndices": [
+          0,
+          8,
+          11,
+          12
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Groenten en saus voorbereiden",
+        "body": "Snijd paprika en wortel dun, champignons in plakjes en bosui in ringetjes. Hak knoflook en rasp gember. Meng de sojasaus uit de sausgroep, oestersaus, rijstazijn en een scheut water. Voeg alleen indien nodig optionele honing toe. Kook noedels volgens verpakking en giet af.",
+        "duration": "ca. 7 min",
+        "ingredientIndices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          15,
+          17
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Biefstuk kort bakken",
+        "body": "Verhit de wok goed met een deel van de bakolie. Bak reepjes in een dunne laag kort rondom bruin, schep op een schoon bord.",
+        "duration": "2–3 min",
+        "ingredientIndices": [
+          0,
+          13
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Champignons en groenten bakken",
+        "body": "Bak champignons in de resterende bakolie eerst goudbruin. Voeg wortel en paprika toe en roerbak beetgaar; bak knoflook en gember kort mee.",
+        "duration": "6–8 min",
+        "ingredientIndices": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          13
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Afmaken",
+        "body": "Voeg noedels en saus toe en schep om tot deze binden. Voeg biefstuk terug toe en verwarm tot veilige gaarheid; voorkom onnodig lang doorbakken. Zet het vuur uit, voeg sesamolie, limoensap, bosui en peper toe.",
+        "duration": "2–3 min",
+        "ingredientIndices": [
+          0,
+          1,
+          5,
+          9,
+          10,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "quantityRefs": []
+      }
+    ],
+    "tips": [
+      "Maïzena geeft een dun laagje en bindt de saus. Bak de biefstuk kort; gebruik bij twijfel over de gaarheid een thermometer. Oestersaus is zout en zoet, proef voordat je honing toevoegt."
+    ],
+    "recipeType": "maaltijd",
+    "cookingCue": "Biefstuk en champignons afzonderlijk bakken",
+    "totalTimeEstimated": true,
+    "timeNote": "25–30 minuten voor twee personen met een ruime wok en snelkokende gestoomde eiernoedels. Snijd groenten dun en bak biefstuk en champignons apart. Bij een kleine pan zijn extra rondes nodig.",
+    "cookPlan": [
+      {
+        "when": "0–12 min",
+        "action": "Water opzetten, vlees en groenten snijden, saus mengen en noedels koken."
+      },
+      {
+        "when": "12–25 min",
+        "action": "Biefstuk, champignons en groenten na elkaar wokken."
+      },
+      {
+        "when": "25–30 min",
+        "action": "Noedels en saus toevoegen, vlees terug in de wok en afwerken."
+      }
+    ],
+    "image": null,
+    "imageNote": "Nog geen eigen receptfoto beschikbaar.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "nutrition": {
+      "per": "portie",
+      "kcal": 670,
+      "proteinG": 49,
+      "carbsG": 75.8,
+      "fatG": 16.6,
+      "fiberG": 7.5,
+      "estimated": true,
+      "portionLabel": "½ basisrecept: één compleet bord",
+      "basis": "Schatting per persoon uit eerder vastgelegde bronwaarden en actuele productreferenties; olie volledig meegerekend, optionele ingrediënten niet. Kleine smaakmakers en vergelijkbare producten soms benaderd. Zie docs/voedingswaarden-snelle-maaltijden.json voor bronwaarden en hoeveelheden."
+    }
+  },
+  {
+    "id": "mexicaanse-quesadillas-kip-kaas-frisse-salade",
+    "title": "Krokante Mexicaanse quesadilla’s met kip, kaas en frisse salade",
+    "subtitle": "Krokante tortilla’s met droge kruidige kipvulling, paprika, mais en gesmolten kaas. Met komkommer-tomatensalade en knoflook-limoendip.",
+    "category": "Kip",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Mexicaans geïnspireerd",
+    "minutes": 30,
+    "prep": 12,
+    "cook": 18,
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild pittig",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-05",
+    "tags": [
+      "Kip",
+      "Tortilla",
+      "Mexicaans",
+      "Binnen 30 min"
+    ],
+    "ingredients": [
+      {
+        "name": "Middelgrote tortilla's",
+        "qty": 4,
+        "unit": "stuks",
+        "group": "Basis"
+      },
+      {
+        "name": "Kipfilet",
+        "qty": 225,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Rode paprika",
+        "qty": 150,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Rode ui",
+        "qty": 80,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Mais (uitgelekt)",
+        "qty": 60,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Geraspte jong belegen kaas",
+        "qty": 80,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Olijfolie",
+        "qty": 2,
+        "unit": "tl",
+        "group": "Basis"
+      },
+      {
+        "name": "Griekse yoghurt 2% vet",
+        "qty": 100,
+        "unit": "g",
+        "group": "Saus"
+      },
+      {
+        "name": "Komkommer",
+        "qty": 150,
+        "unit": "g",
+        "group": "Salade"
+      },
+      {
+        "name": "Tomaat",
+        "qty": 100,
+        "unit": "g",
+        "group": "Salade"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 1,
+        "unit": "teentje",
+        "group": "Saus"
+      },
+      {
+        "name": "Limoensap",
+        "qty": 3,
+        "unit": "tl",
+        "group": "Saus en salade"
+      },
+      {
+        "name": "Tomatenpuree",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Basis"
+      },
+      {
+        "name": "Paprikapoeder",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Gerookt paprikapoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Gemalen komijn",
+        "qty": 0.75,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Knoflookpoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Oregano",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Chilipoeder",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Gemalen korianderzaad",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kruiden",
+        "optional": true
+      },
+      {
+        "name": "Zout",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kruiden"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Kip en groenten voorbereiden",
+        "body": "Snijd kip in kleine blokjes. Meng met alle kruiden uit de kruidenmix, inclusief optioneel korianderzaad. Snijd paprika en rode ui klein en laat mais uitlekken.",
+        "duration": "ca. 7 min",
+        "ingredientIndices": [
+          1,
+          2,
+          3,
+          4,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Dip en salade maken",
+        "body": "Meng yoghurt met fijngeperste knoflook en een derde van het limoensap. Snijd komkommer en tomaat klein; meng met een derde van het limoensap en zet apart.",
+        "duration": "ca. 5 min",
+        "ingredientIndices": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Vulling droog bakken",
+        "body": "Bak kip in olijfolie goudbruin. Voeg paprika en ui toe, bak stevig en voeg mais en tomatenpuree toe. Bak de puree kort mee tot het mengsel droog is. Controleer de kip op volledige gaarheid (74 °C). Haal van het vuur en voeg het laatste derde limoensap toe.",
+        "duration": "9–11 min",
+        "ingredientIndices": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          11,
+          12
+        ],
+        "quantityRefs": [
+          {
+            "text": "74 °C",
+            "fixed": true
+          }
+        ]
+      },
+      {
+        "title": "Quesadilla’s vullen",
+        "body": "Verdeel de helft van de kaas over één helft van elke tortilla. Verdeel de droge vulling dun over de kaas, bestrooi met de rest en vouw dicht.",
+        "duration": "2 min",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Krokant bakken en serveren",
+        "body": "Bak de gevouwen tortilla’s in twee droge koekenpannen op middelhoog vuur tot beide zijden krokant zijn en kaas gesmolten is. Keer voorzichtig. Serveer met dip en salade.",
+        "duration": "ca. 2 min per kant",
+        "ingredientIndices": [
+          0,
+          5,
+          7,
+          8,
+          9
+        ],
+        "quantityRefs": []
+      }
+    ],
+    "tips": [
+      "Tomaat hoort in de salade, niet in de vulling. Kaas onder en boven de vulling houdt de tortilla dicht. Werk zo nodig in extra rondes; reken dan op meer dan 30 minuten."
+    ],
+    "recipeType": "maaltijd",
+    "cookingCue": "Quesadilla’s in twee pannen krokant bakken",
+    "totalTimeEstimated": true,
+    "timeNote": "Circa 30 minuten met twee ruime koekenpannen die samen vier gevouwen middelgrote tortilla’s kunnen bakken. Met één pan of extra rondes eerder 35 minuten. Houd vulling droog en gebruik kleine kipblokjes.",
+    "cookPlan": [
+      {
+        "when": "0–12 min",
+        "action": "Kip kruiden, groenten snijden, dip en salade maken."
+      },
+      {
+        "when": "12–23 min",
+        "action": "Kip en groenten droog bakken."
+      },
+      {
+        "when": "23–30 min",
+        "action": "Vullen en in twee pannen tegelijk krokant bakken."
+      }
+    ],
+    "image": null,
+    "imageNote": "Nog geen eigen receptfoto beschikbaar.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "nutrition": {
+      "per": "portie",
+      "kcal": 695,
+      "proteinG": 49.8,
+      "carbsG": 60.1,
+      "fatG": 26.3,
+      "fiberG": 7.3,
+      "estimated": true,
+      "portionLabel": "½ basisrecept: één compleet bord",
+      "basis": "Schatting per persoon uit eerder vastgelegde bronwaarden en actuele productreferenties; olie volledig meegerekend, optionele ingrediënten niet. Kleine smaakmakers en vergelijkbare producten soms benaderd. Zie docs/voedingswaarden-snelle-maaltijden.json voor bronwaarden en hoeveelheden."
+    }
+  },
+  {
+    "id": "boerenpannetje-aardappel-spek-ei",
+    "title": "Boerenpannetje met krokante aardappelen, spek en ei",
+    "subtitle": "Krokante aardappelschijfjes uit de airfryer, goudbruine champignons, paprika en ui, krokant spek en gebakken eieren met een frisse mosterdtoets.",
+    "category": "Varkensvlees",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Nederlands geïnspireerd",
+    "minutes": 30,
+    "prep": 10,
+    "cook": 20,
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-05",
+    "tags": [
+      "Aardappelen",
+      "Spek",
+      "Ei",
+      "Airfryer",
+      "Binnen 30 min"
+    ],
+    "ingredients": [
+      {
+        "name": "Voorgekookte aardappelschijfjes",
+        "qty": 500,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Gerookte spekreepjes",
+        "qty": 80,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Eieren",
+        "qty": 4,
+        "unit": "stuks",
+        "group": "Basis"
+      },
+      {
+        "name": "Kastanjechampignons",
+        "qty": 250,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Rode paprika",
+        "qty": 150,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Gele ui",
+        "qty": 100,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Zonnebloemolie",
+        "qty": 2,
+        "unit": "tl",
+        "group": "Basis"
+      },
+      {
+        "name": "Grove mosterd",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Appelazijn",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Gerookt paprikapoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Knoflookpoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Gedroogde peterselie",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Kruiden"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Aardappelen starten",
+        "body": "Dep aardappelschijfjes droog, meng met zonnebloemolie en start de airfryer volgens verpakking. Schud halverwege om. Snijd intussen champignons, paprika en ui.",
+        "duration": "ca. 15–20 min, parallel",
+        "ingredientIndices": [
+          0,
+          3,
+          4,
+          5,
+          6
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Spek bakken",
+        "body": "Bak spekreepjes krokant in een ruime koekenpan. Schep uit de pan en laat een dun laagje spekvet achter.",
+        "duration": "4–5 min",
+        "ingredientIndices": [
+          1
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Groenten bruinen",
+        "body": "Bak champignons op hoog vuur goudbruin. Voeg ui en paprika toe en bak beetgaar. Voeg gerookt paprikapoeder, knoflookpoeder en peper toe. Schep spek terug en haal van het vuur; meng met mosterd en appelazijn.",
+        "duration": "7–9 min",
+        "ingredientIndices": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Eieren bakken",
+        "body": "Schep groenten op warme borden. Bak de eieren in de vrijgekomen pan tot het eiwit gestold is; voor kwetsbare personen ook de dooier volledig garen.",
+        "duration": "3–5 min",
+        "ingredientIndices": [
+          2
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Serveren",
+        "body": "Verdeel krokante aardappelen en het groentemengsel over de borden. Leg de eieren erop en strooi peterselie erover. Proef eerst; het spek levert al zout.",
+        "duration": "1 min",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          11
+        ],
+        "quantityRefs": []
+      }
+    ],
+    "tips": [
+      "Laat aardappelen krokant blijven door ze pas op het bord met groenten te combineren. Reken voor de voedingswaarden al het spekvet mee; als je een deel afgiet is het gerecht iets lichter."
+    ],
+    "recipeType": "maaltijd",
+    "cookingCue": "Aardappelen in de airfryer terwijl je groenten bakt",
+    "totalTimeEstimated": true,
+    "timeNote": "25–30 minuten met voorgekookte aardappelschijfjes, een airfryer die 500 g in één ruime ronde aankan en een ruime koekenpan. Volg de verpakking; een kleine airfryer of rauwe aardappelen vraagt extra tijd.",
+    "cookPlan": [
+      {
+        "when": "0–8 min",
+        "action": "Airfryer starten met aardappelen, groenten snijden."
+      },
+      {
+        "when": "8–22 min",
+        "action": "Spek en groenten bakken terwijl aardappelen krokant worden."
+      },
+      {
+        "when": "22–30 min",
+        "action": "Eieren bakken en direct serveren."
+      }
+    ],
+    "image": null,
+    "imageNote": "Nog geen eigen receptfoto beschikbaar.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "nutrition": {
+      "per": "portie",
+      "kcal": 575,
+      "proteinG": 27.9,
+      "carbsG": 54.9,
+      "fatG": 23.4,
+      "fiberG": 10.1,
+      "estimated": true,
+      "portionLabel": "½ basisrecept: één compleet bord",
+      "basis": "Schatting per persoon uit eerder vastgelegde bronwaarden en actuele productreferenties; olie volledig meegerekend, optionele ingrediënten niet. Kleine smaakmakers en vergelijkbare producten soms benaderd. Zie docs/voedingswaarden-snelle-maaltijden.json voor bronwaarden en hoeveelheden."
+    }
+  },
+  {
+    "id": "thaise-rode-curry-kip-groenten",
+    "title": "Thaise rode curry met kipdij, sperziebonen en jasmijnrijst",
+    "subtitle": "Een romige rode curry met sappige kipdijfilet, paprika, wortel, sperziebonen, kokosmelk, limoen en vissaus naar smaak.",
+    "category": "Kip",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Thais geïnspireerd",
+    "minutes": 30,
+    "prep": 10,
+    "cook": 20,
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild tot medium pittig",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-05",
+    "tags": [
+      "Kip",
+      "Curry",
+      "Rijst",
+      "Thais",
+      "Binnen 30 min"
+    ],
+    "ingredients": [
+      {
+        "name": "Jasmijnrijst",
+        "qty": 150,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Kipdijfilet",
+        "qty": 250,
+        "unit": "g",
+        "group": "Basis"
+      },
+      {
+        "name": "Schoongemaakte sperziebonen",
+        "qty": 180,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Rode paprika",
+        "qty": 150,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Wortel",
+        "qty": 100,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Volle kokosmelk",
+        "qty": 200,
+        "unit": "ml",
+        "group": "Saus"
+      },
+      {
+        "name": "Thaise rode currypasta",
+        "qty": 25,
+        "unit": "g",
+        "group": "Saus"
+      },
+      {
+        "name": "Vissaus",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Saus"
+      },
+      {
+        "name": "Zonnebloemolie",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Basis"
+      },
+      {
+        "name": "Limoensap",
+        "qty": 1,
+        "unit": "el",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Water",
+        "qty": 75,
+        "unit": "ml",
+        "group": "Saus"
+      },
+      {
+        "name": "Makrut-limoenblaadjes",
+        "qty": 2,
+        "unit": "stuks",
+        "group": "Saus",
+        "optional": true
+      },
+      {
+        "name": "Bruine suiker",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Saus",
+        "optional": true
+      },
+      {
+        "name": "Thaise basilicum",
+        "qty": 5,
+        "unit": "g",
+        "group": "Afwerking",
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "title": "Rijst en ingrediënten voorbereiden",
+        "body": "Zet direct rijstwater op en kook de rijst volgens verpakking. Snijd kip in kleine blokjes, paprika in reepjes en wortel in dunne halve plakjes; halveer de bonen.",
+        "duration": "ca. 10 min",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Currypasta fruiten",
+        "body": "Verhit olie in een wok of hapjespan. Fruit eerst het grootste deel van de currypasta met een lepel van de kokosmelk tot het geurt. Gebruik het restant alleen als smaak en pittigheid dat vragen.",
+        "duration": "1–2 min",
+        "ingredientIndices": [
+          5,
+          6,
+          8
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Curry zachtjes garen",
+        "body": "Voeg resterende kokosmelk, water en eventueel gekneusde limoenblaadjes toe. Breng zachtjes aan de kook. Voeg kip, wortel en sperziebonen toe en laat rustig garen; voeg paprika halverwege toe.",
+        "duration": "12–15 min",
+        "ingredientIndices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10,
+          11
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Balans en gaarheid controleren",
+        "body": "Controleer dat de kip volledig gaar is (74 °C) en dat de bonen volledig gaar zijn. Laat zo nodig langer koken. Proef eerst, voeg vissaus geleidelijk toe en alleen indien nodig een beetje bruine suiker om scherpte te balanceren.",
+        "duration": "2 min, zo nodig langer",
+        "ingredientIndices": [
+          1,
+          2,
+          6,
+          7,
+          12
+        ],
+        "quantityRefs": [
+          {
+            "text": "74 °C",
+            "fixed": true
+          }
+        ]
+      },
+      {
+        "title": "Afwerken en serveren",
+        "body": "Verwijder limoenblaadjes, zet het vuur uit en voeg limoensap en eventueel Thaise basilicum toe. Serveer met rijst.",
+        "duration": "1 min",
+        "ingredientIndices": [
+          0,
+          9,
+          11,
+          13
+        ],
+        "quantityRefs": []
+      }
+    ],
+    "tips": [
+      "Currypasta verschilt sterk in scherpte en zout; doseer naar smaak. Voeg vissaus pas na het proeven toe. De kokosmelk levert relatief veel verzadigd vet; 200 ml voor twee personen houdt de saus romig zonder een heel groot blik te gebruiken."
+    ],
+    "recipeType": "maaltijd",
+    "cookingCue": "Rijst koken terwijl de curry zachtjes gaart",
+    "totalTimeEstimated": true,
+    "timeNote": "Circa 30 minuten met schoongemaakte sperziebonen, dun gesneden wortel en snelkokende jasmijnrijst. Zet rijstwater meteen op. Als de bonen nog schoongemaakt moeten worden of kip langer nodig heeft, reken op 30–35 minuten.",
+    "cookPlan": [
+      {
+        "when": "0–10 min",
+        "action": "Rijst starten, kip en groenten voorbereiden."
+      },
+      {
+        "when": "10–26 min",
+        "action": "Currypasta fruiten en curry rustig laten garen, rijst parallel koken."
+      },
+      {
+        "when": "26–30 min",
+        "action": "Gaarheid controleren, proeven, limoensap toevoegen en serveren."
+      }
+    ],
+    "image": null,
+    "imageNote": "Nog geen eigen receptfoto beschikbaar.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "nutrition": {
+      "per": "portie",
+      "kcal": 720,
+      "proteinG": 35.6,
+      "carbsG": 71.4,
+      "fatG": 30.8,
+      "fiberG": 7.4,
+      "estimated": true,
+      "portionLabel": "½ basisrecept: één compleet bord",
+      "basis": "Schatting per persoon uit eerder vastgelegde bronwaarden en actuele productreferenties; olie volledig meegerekend, optionele ingrediënten niet. Kleine smaakmakers en vergelijkbare producten soms benaderd. Zie docs/voedingswaarden-snelle-maaltijden.json voor bronwaarden en hoeveelheden."
+    }
   }
 ]
