@@ -1654,7 +1654,7 @@ function renderCards(){
  }).select(collection,filters);
  el('count').textContent=shown.length+' van '+collection.length+' recepten'+(activeFilters()?' gevonden':'');
  el('resetFilters').hidden=!activeFilters();
- el('tonight').setAttribute('aria-pressed',String(time==='30'&&recipeTypeFilter==='maaltijd'&&!window.CookbookSearch.hasActiveFilters({...filters,time:'',recipeTypeFilter:''})));
+ el('tonight').setAttribute('aria-pressed',String(time==='30'&&recipeTypeFilter==='maaltijd'));
  el('quick').setAttribute('aria-pressed',time==='40');
  el('favorites').setAttribute('aria-pressed',favoriteOnly);
   el('cookedOnly').setAttribute('aria-pressed',cookedOnly);
@@ -1687,17 +1687,22 @@ function renderCards(){
  basketCount();
 }
 function resetBrowse(){
- setBrowsePreset('','');
-}
-function setBrowsePreset(type,time){
  el('search').value='';
  el('category').value='';
- el('timeFilter').value=time;
+ el('timeFilter').value='';
  el('sortRecipes').value='recommended';
  favoriteOnly=false;
  quickOnly=false;
  cookedOnly=false;
- recipeTypeFilter=type;
+ recipeTypeFilter='';
+ renderCards();
+}
+// Time shortcuts modify only their own criteria; other filters remain explicit.
+function setBrowseTime(time,completeMeals=false){
+ const active=el('timeFilter').value===time&&(!completeMeals||recipeTypeFilter==='maaltijd');
+ el('timeFilter').value=active?'':time;
+ if(completeMeals&&!active)recipeTypeFilter='maaltijd';
+ quickOnly=el('timeFilter').value==='40';
  renderCards();
 }
 function recipeText(r,mult){
@@ -2740,18 +2745,11 @@ document.querySelectorAll('[data-recipe-type]').forEach(button=>
  button.addEventListener('click',()=>setRecipeTypeFilter(button.dataset.recipeType)));
 el('favorites').onclick=()=>{favoriteOnly=!favoriteOnly;renderCards()};
 el('cookedOnly').onclick=()=>{cookedOnly=!cookedOnly;renderCards()};
-el('tonight').onclick=()=>{
- if(el('tonight').getAttribute('aria-pressed')==='true')resetBrowse();
- else setBrowsePreset('maaltijd','30');
-};
-el('quick').onclick=()=>{el('timeFilter').value=el('timeFilter').value==='40'?'':'40';quickOnly=el('timeFilter').value==='40';renderCards()};
+el('tonight').onclick=()=>setBrowseTime('30',true);
+el('quick').onclick=()=>setBrowseTime('40');
 el('resetFilters').onclick=resetBrowse;
 document.querySelectorAll('[data-search-term]').forEach(button=>button.addEventListener('click',()=>{
  el('search').value=button.dataset.searchTerm;
- el('category').value='';
- el('timeFilter').value='';
- el('sortRecipes').value='recommended';
- favoriteOnly=false;quickOnly=false;cookedOnly=false;recipeTypeFilter='';
  renderCards();
 }));
 

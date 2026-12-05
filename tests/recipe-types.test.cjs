@@ -77,11 +77,13 @@ function browser(savedFavorites=[]){
   buttons.set(type,b);
   counters.set(type||'all',{dataset:{recipeTypeCount:type||'all'},textContent:''});
  }
+ const suggestion={dataset:{searchTerm:'kip'},addEventListener(name,fn){this['on'+name]=fn}};
  const document={
   getElementById:element,querySelector:()=>element('top'),
   querySelectorAll(selector){
    if(selector==='[data-recipe-type]')return [...buttons.values()];
    if(selector==='[data-recipe-type-count]')return [...counters.values()];
+   if(selector==='[data-search-term]')return [suggestion];
    return [];
   },
   addEventListener(){},title:'Mijn Kookboek',visibilityState:'visible',
@@ -99,7 +101,7 @@ function browser(savedFavorites=[]){
    async()=>({ok:true,json:async()=>recipes}),
    function Option(label,value){this.label=label;this.value=value},
    ()=>0,()=>{},fn=>fn(),()=>0);
- return {app,element,buttons,counters,location,storage,
+ return {app,element,buttons,counters,location,storage,suggestion,
   async ready(){await app.refreshRecipeCollection()},
   select(type){const b=buttons.get(type);assert.equal(typeof b.onclick,'function');b.onclick()},
   show(id){location.hash='#recept/'+id;app.route()},
@@ -191,20 +193,82 @@ test('Nieuw gerecht runderkofta is een maaltijd voor twee en heeft volledige ber
 });
 
 
-test('Vanavond binnen 30 minuten kiest complete maaltijden en kan worden verfijnd en gewist',async()=>{
+test('Vanavond binnen 30 minuten kiest complete maaltijden en behoudt aanvullende filters',async()=>{
  const b=browser();await b.ready();
- b.element('search').value='stoofvlees';
  b.element('tonight').onclick();
  assert.deepEqual(b.ids(),recipes.filter(r=>r.recipeType==='maaltijd'&&r.minutes<=30).map(r=>r.id));
  assert.ok(b.ids().includes('gyros'));
  assert.ok(!b.ids().includes('hamburgers'));
- assert.equal(b.element('tonight').getAttribute('aria-pressed'),'true');
  b.element('search').value='gyros';b.app.renderCards();
  assert.deepEqual(b.ids(),['gyros']);
+ assert.equal(b.element('tonight').getAttribute('aria-pressed'),'true');
  b.element('tonight').onclick();
+ assert.equal(b.element('timeFilter').value,'');
+ assert.equal(b.element('search').value,'gyros');
+ assert.equal(b.buttons.get('maaltijd')['attr_aria-pressed'],'true');
+ assert.equal(b.element('tonight').getAttribute('aria-pressed'),'false');
+ b.element('resetFilters').onclick();
  assert.equal(b.element('search').value,'');
- b.element('tonight').onclick();
  assert.equal(b.ids().length,recipes.length);
+});
+
+test('Tijdsnelkeuzes behouden zoekterm, categorie, sortering en persoonlijke filters',async()=>{
+ const b=browser(['gyros']);await b.ready();
+ const category=recipes.find(r=>r.id==='gyros').category;
+ b.element('category').value=category;
+ b.element('search').value='gyros';
+ b.element('sortRecipes').value='alphabetical';
+ b.element('favorites').onclick();
+ b.element('cookedOnly').onclick();
+ b.element('tonight').onclick();
+ assert.equal(b.element('tonight').getAttribute('aria-pressed'),'true');
+ assert.equal(b.element('cookedOnly').getAttribute('aria-pressed'),'true');
+ b.element('cookedOnly').onclick();
+ assert.deepEqual(b.ids(),['gyros']);
+ b.element('quick').onclick();
+ assert.equal(b.element('timeFilter').value,'40');
+ assert.equal(b.element('quick').getAttribute('aria-pressed'),'true');
+ assert.equal(b.element('tonight').getAttribute('aria-pressed'),'false');
+ b.element('tonight').onclick();
+ assert.equal(b.element('timeFilter').value,'30');
+ assert.equal(b.element('quick').getAttribute('aria-pressed'),'false');
+ assert.equal(b.element('tonight').getAttribute('aria-pressed'),'true');
+ assert.equal(b.element('search').value,'gyros');
+ assert.equal(b.element('category').value,category);
+ assert.equal(b.element('sortRecipes').value,'alphabetical');
+ assert.equal(b.element('favorites').getAttribute('aria-pressed'),'true');
+ assert.deepEqual(b.ids(),['gyros']);
+ b.element('tonight').onclick();
+ assert.equal(b.element('timeFilter').value,'');
+ assert.equal(b.element('favorites').getAttribute('aria-pressed'),'true');
+ assert.deepEqual(b.ids(),['gyros']);
+ b.element('resetFilters').onclick();
+ assert.equal(b.element('category').value,'');
+ assert.equal(b.element('sortRecipes').value,'recommended');
+ assert.equal(b.element('favorites').getAttribute('aria-pressed'),'false');
+ assert.equal(b.ids().length,recipes.length);
+});
+
+test('Handmatige tijd- en typefilters en zoeksuggesties blijven synchroon',async()=>{
+ const b=browser();await b.ready();
+ b.select('onderdeel');
+ b.element('timeFilter').value='30';b.element('timeFilter').onchange();
+ assert.equal(b.element('tonight').getAttribute('aria-pressed'),'false');
+ b.element('tonight').onclick();
+ assert.equal(b.buttons.get('maaltijd')['attr_aria-pressed'],'true');
+ assert.equal(b.element('tonight').getAttribute('aria-pressed'),'true');
+ b.suggestion.onclick();
+ assert.equal(b.element('search').value,'kip');
+ assert.equal(b.element('timeFilter').value,'30');
+ assert.equal(b.element('tonight').getAttribute('aria-pressed'),'true');
+ b.select('onderdeel');
+ assert.equal(b.element('tonight').getAttribute('aria-pressed'),'false');
+ b.element('timeFilter').value='40';b.element('timeFilter').onchange();
+ assert.equal(b.element('quick').getAttribute('aria-pressed'),'true');
+ b.element('quick').onclick();
+ assert.equal(b.element('timeFilter').value,'');
+ assert.equal(b.buttons.get('onderdeel')['attr_aria-pressed'],'true');
+ assert.equal(b.element('search').value,'kip');
 });
 
 test('Bewaarde combinaties met bekende tijd vallen in het juiste tijdvak',async()=>{
