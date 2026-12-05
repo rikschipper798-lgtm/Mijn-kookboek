@@ -14067,5 +14067,156 @@
     "version": 1,
     "updatedAt": null,
     "changeLog": []
+  },
+  {
+    "id": "roerbak-courgette-paprika-rode-ui-citroen",
+    "title": "Goudbruin gebakken courgette met paprika, rode ui en citroen",
+    "subtitle": "Frisse groenteroerbak met goudbruine courgette, zoete paprika, knoflook en platte peterselie. Lekker bij kipschnitzel en gebakken krieltjes.",
+    "category": "Groenten",
+    "kind": "Bijgerecht",
+    "recipeType": "onderdeel",
+    "cuisine": "Mediterraan geïnspireerd",
+    "minutes": 22,
+    "prep": 7,
+    "cook": 15,
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Niet pittig",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-05",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "nutrition": null,
+    "tags": [
+      "Roerbak",
+      "Courgette",
+      "Paprika",
+      "Rode ui",
+      "Citroen",
+      "Bijgerecht"
+    ],
+    "ingredients": [
+      {
+        "name": "Courgette",
+        "qty": 250,
+        "unit": "g",
+        "group": "Groenteroerbak"
+      },
+      {
+        "name": "Rode paprika",
+        "qty": 160,
+        "unit": "g",
+        "group": "Groenteroerbak"
+      },
+      {
+        "name": "Rode ui",
+        "qty": 100,
+        "unit": "g",
+        "group": "Groenteroerbak"
+      },
+      {
+        "name": "Verse knoflook",
+        "qty": 1,
+        "unit": "teentjes",
+        "group": "Groenteroerbak"
+      },
+      {
+        "name": "Olijfolie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Groenteroerbak"
+      },
+      {
+        "name": "Gedroogde oregano",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Groenteroerbak"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Groenteroerbak"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": 0.125,
+        "unit": "tl",
+        "group": "Groenteroerbak"
+      },
+      {
+        "name": "Citroen (voor rasp en sap)",
+        "qty": 1,
+        "unit": "stuk",
+        "group": "Groenteroerbak"
+      },
+      {
+        "name": "Verse platte peterselie",
+        "qty": 3,
+        "unit": "g",
+        "group": "Groenteroerbak"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Groenten en smaakmakers voorbereiden",
+        "body": "Snijd de courgette in halve maantjes van 1 cm en dep de snijvlakken droog. Snijd de paprika in repen van 1 cm en de ui in halve ringen van ½ cm. Hak de knoflook en peterselie fijn. Boen de citroen schoon. Rasp per persoon een kwart theelepel van de gele schil en pers per persoon een halve theelepel sap uit.",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          3,
+          8,
+          9
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Courgette goudbruin bakken",
+        "body": "Verhit twee derde van de olie in een brede koekenpan op middelhoog tot hoog vuur. Leg de courgette in één laag op een snijvlak. Bak 2–3 minuten, keer om en bak nog 1–2 minuten. Schep op een bord zodra de buitenkant goudbruin en de kern nog stevig is.",
+        "ingredientIndices": [
+          0,
+          4
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Paprika en ui bakken",
+        "body": "Verhit de resterende olie in dezelfde pan. Bak de paprika 2 minuten op middelhoog tot hoog vuur en schep één keer om. Voeg de ui toe en bak 4–5 minuten op middelhoog vuur tot de ui zacht is en de paprika nog beet heeft.",
+        "ingredientIndices": [
+          1,
+          2,
+          4
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Knoflook en oregano toevoegen",
+        "body": "Schuif de groenten opzij en roer de knoflook en oregano 20–30 seconden over de geoliede panbodem tot de knoflook geurt. Schep de courgette, het zout en de peper erdoor en warm 1 minuut mee.",
+        "ingredientIndices": [
+          0,
+          3,
+          5,
+          6,
+          7
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Fris afwerken",
+        "body": "Zet het vuur uit en schep de citroenrasp, het afgemeten sap en de peterselie door de groenten. Proef courgette en paprika samen. Voeg naar smaak een snufje zout of een paar druppels extra citroensap toe.",
+        "ingredientIndices": [
+          6,
+          8,
+          9
+        ],
+        "quantityRefs": []
+      }
+    ],
+    "tips": "Gele ui kan ook. Serveer de groenten naast de schnitzel om de korst krokant te houden. Reken voor de complete maaltijd per persoon op één kipschnitzel en 200 g krieltjes.",
+    "image": null,
+    "imageNote": "Er is nog geen receptfoto toegevoegd.",
+    "nutritionNote": "Voedingswaarden zijn nog niet berekend."
   }
 ]
