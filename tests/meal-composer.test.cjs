@@ -149,8 +149,10 @@ test('Tijdsindicatie vereist dezelfde complete combinatie, apparatuur en twee po
  const alternate=resolve(fish+'-airfryer',catalog);
  assert.equal(alternate.plannedMinutes,null);
  assert.deepEqual(timeEstimate(alternate,2),{minutes:null,reason:'apparatuur'});
- for(const id of ['combi-schnitzel-bonen-rosti','combi-zalm-traybake-friet','combi-zalm-wortels-friet-yoghurtsaus']){
+ for(const keys of [['schnitzel','bonen','rosti'],['zalm','traybake','friet'],['zalm','wortels','friet','yoghurtsaus']]){
+  const id=combinationId(keys);
   const meal=resolve(id,catalog);
+  assert.ok(meal,'geldige combinatie moet openen: '+id);
   assert.equal(meal.plannedMinutes,null,id);
   assert.deepEqual(timeEstimate(meal,2),{minutes:null,reason:'combinatie'});
  }
