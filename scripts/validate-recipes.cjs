@@ -28,6 +28,13 @@ function validateRecipes(data,{rootDir=path.resolve(__dirname,'..'),existsFile=(
   else if(!existsFile(v.image))fail(p+'.image','afbeelding bestaat niet: '+v.image);
   required(v,'image_source',p);
  };
+ // Optional editorial cue: one concise plain-text action, not a difficulty score.
+ function cookingCue(r,p){
+  if(r.cookingCue===undefined)return;
+  const cue=r.cookingCue;
+  if(typeof cue!=='string'||cue.length<5||cue.length>60||cue!==cue.trim()||/[<>\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(cue))
+   fail(p+'.cookingCue','verwacht één korte tekstregel (5-60 tekens), zonder HTML of extra witruimte');
+ }
  function time(r,p){
   for(const k of TIME_KEYS)if(r[k]!==undefined&&(!Number.isInteger(r[k])||r[k]<0))fail(p+'.'+k,'minuten moeten een niet-negatief geheel getal zijn');
   for(const k of ['minutes','prep','cook'])if(r[k]===undefined)fail(p+'.'+k,'tijd ontbreekt');
@@ -184,7 +191,7 @@ function validateRecipes(data,{rootDir=path.resolve(__dirname,'..'),existsFile=(
   else if(new Set(r.tags.map(t=>t.trim().toLowerCase())).size!==r.tags.length)fail(loc+'.tags','dubbele tags');
   if(!Number.isInteger(r.servings)||r.servings<=0)fail(loc+'.servings','positief geheel aantal porties vereist');
   for(const flag of ['featured','totalTimeEstimated'])if(r[flag]!==undefined&&typeof r[flag]!=='boolean')fail(loc+'.'+flag,'true/false vereist');
-  revisions(r,loc,r.date);time(r,loc);image(r,loc);nutrition(r.nutrition,loc,r.nutritionNote);if(isText(r.image))images++;contents(r,loc);
+  cookingCue(r,loc);revisions(r,loc,r.date);time(r,loc);image(r,loc);nutrition(r.nutrition,loc,r.nutritionNote);if(isText(r.image))images++;contents(r,loc);
   if(r.variants!==undefined){
    if(!Array.isArray(r.variants)||!r.variants.length)fail(loc+'.variants','niet-lege variantenlijst vereist');
    else{
@@ -197,7 +204,7 @@ function validateRecipes(data,{rootDir=path.resolve(__dirname,'..'),existsFile=(
      seen.add(v.id);required(v,'label',p);
      if(Object.prototype.hasOwnProperty.call(v,'recipeType')&&v.recipeType!==r.recipeType)
       fail(p+'.recipeType','varianten delen het type van hun hoofdrecept');
-     revisions(v,p,r.date);nutrition(v.nutrition,p,v.nutritionNote);const merged={...r,...v};time(merged,p);contents(merged,p);
+     cookingCue(v,p);revisions(v,p,r.date);nutrition(v.nutrition,p,v.nutritionNote);const merged={...r,...v};time(merged,p);contents(merged,p);
      if(v.image!==undefined){
       image({...merged,image_source:v.image_source||r.image_source},p);if(isText(v.image))images++;
       if(v.image&&v.image!==r.image&&!isText(v.image_source))fail(p+'.image_source','eigen herkomst voor variantafbeelding vereist');

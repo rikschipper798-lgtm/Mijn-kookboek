@@ -45,8 +45,13 @@ async function testBrowseJourney(page, width) {
   };
   assert.equal(await page.locator('#browseTimeGuidance').isVisible(), false);
   // PR #60: every curated cue survives in the actual rendered catalog.
-  for (const r of catalog.filter(r => r.cookingCue)) {
-    assert.ok((await card(r.id).locator('.meta .tag').allTextContents()).includes(r.cookingCue), r.id);
+  for (const r of catalog) {
+    const cue = card(r.id).locator('.card-cooking-cue');
+    assert.equal(await cue.count(), r.cookingCue?1:0, r.id);
+    if(r.cookingCue){
+      assert.equal(await cue.locator('span').innerText(),r.cookingCue,r.id);
+      assert.equal(await cue.locator('strong').innerText(),'Kookwerk:',r.id);
+    }
     assert.ok(!(await card(r.id).locator('.meta .tag').allTextContents()).some(t => t.startsWith('Bijgewerkt ')), r.id);
   }
   assert.equal(await page.locator('#tonight').isVisible(), true);
@@ -67,13 +72,15 @@ async function testBrowseJourney(page, width) {
   assert.equal(await card('klassieke-krokante-kip-cordon-bleu').count(), 0);
   assert.match(await page.locator('#extendTime').innerText(), new RegExp('\\('+(expected(40).length-expected(30).length)+' extra\\)'));
   if (width === 390) {
-    for (const selector of ['#tonight', '#extendTime', '#browseTimeGuidance', '#cards .card-time-note']) {
+    for (const selector of ['#tonight', '#extendTime', '#browseTimeGuidance', '#cards .card-cooking-cue', '#cards .card-time-note']) {
       const item = page.locator(selector).first();
       await item.scrollIntoViewIfNeeded();
       const bounds = await item.boundingBox();
       assert.ok(bounds && bounds.x >= -1 && bounds.x + bounds.width <= width + 1, selector+' past op mobiel');
       assert.ok(await item.evaluate(n => n.scrollWidth <= n.clientWidth + 1), selector+' heeft geen horizontale overflow');
     }
+    for(const note of await page.locator('#cards .card-time-note').all())
+      assert.ok(await note.evaluate(n=>n.scrollHeight<=n.clientHeight+1),'Tijdsaanname mag niet worden afgekapt');
     const bounds = await page.locator('#extendTime').boundingBox();
     assert.ok(bounds.height >= 44, 'Verruimingsknop is groot genoeg voor aanraking');
   }

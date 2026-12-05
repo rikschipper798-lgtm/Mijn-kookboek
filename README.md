@@ -33,6 +33,10 @@ blijft beschikbaar voor de volledige recepttekst.
 
 Bij terugkeer uit een recept blijft de zoek- en filterselectie behouden en springt de receptenlijst binnen dezelfde sessie terug naar de eerder bekeken kaart. Ook de toetsenbordfocus keert terug naar die kaart. In het voedingsdagboek kun je recepten op naam en variant filteren. Kies expliciet een recept voordat je registreert; een lege zoekuitkomst kan nooit een andere maaltijd toevoegen. Directe receptlinks en de selectie na inloggen blijven werken. Er wordt geen extra persoonlijke informatie opgeslagen.
 
+### Kookkenmerken op receptkaarten
+
+Een optioneel `cookingCue` (één gewone tekstregel van 5–60 tekens) benoemt de belangrijkste praktische bijzonderheid van een recept. Kies bij meerdere mogelijkheden in deze volgorde: voorbereiding vooraf, verplichte wachttijd, parallelle bereiding/apparatuur, bijzondere actieve handeling. Gebruik een concrete handeling (bijvoorbeeld "Kip zelf paneren"), geen moeilijkheidsscore, algemene smaakkwalificatie of herhaling van de totaaltijd. Benoem optionele handelingen niet als verplicht. Laat het veld weg als er geen relevante bijzonderheid is. Een hoofdrecept met varianten gebruikt een kenmerk dat voor de kaart en alle varianten klopt; een variant kan een eigen korte tekst vastleggen. Wijzigingen in receptmetadata volgen de gewone revisieregels. Wijzigingsdatums blijven beschikbaar in de receptdetails en via sorteren op recent gewijzigd, niet als vervanging voor het kookkenmerk.
+
 ## Persoonlijke standaardgerechten
 
 Op `voeding.html` kun je onder **Maaltijd toevoegen → Zelf invoeren → Mijn standaardgerechten** eerder opgeslagen maaltijden met één klik registreren. Standaardgerechten zijn een persoonlijke snelkeuzelijst in het voedingsdagboek en worden niet in het openbare `recepten.json` geplaatst. Een standaardgerecht telt pas mee voor de gekozen dag nadat je op **Registreer geselecteerd gerecht** klikt.

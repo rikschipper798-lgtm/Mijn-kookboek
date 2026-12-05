@@ -371,3 +371,19 @@ test('Kookkenmerken en tijdsaannames blijven samen zichtbaar zonder de receptges
  assert.ok(!b.ids().includes('hamburgers'));
  assert.ok(!b.ids().includes('klassieke-krokante-kip-cordon-bleu'));
 });
+
+
+test('Kookwerk staat op een vaste plek, wijzigingsdatum alleen in de receptdetails',async()=>{
+ const b=browser();await b.ready();
+ const getCard=id=>b.element('cards').innerHTML.split('data-recipe="'+id+'"')[1]?.split('data-recipe="')[0]||'';
+ for(const r of recipes){
+  const card=getCard(r.id);
+  assert.doesNotMatch(card,/Bijgewerkt /,r.id);
+  if(r.cookingCue){
+   assert.match(card,/class="card-cooking-cue"><strong>Kookwerk:<\/strong>/,r.id);
+   assert.ok(card.includes(r.cookingCue),r.id);
+  }else assert.doesNotMatch(card,/class="card-cooking-cue"/,r.id);
+ }
+ b.show('chocolademelk');
+ assert.match(b.element('detail').innerHTML,/Receptversies en wijzigingsgeschiedenis/);
+});

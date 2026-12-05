@@ -2244,8 +2244,8 @@
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
     "marinateTiming": "parallel",
     "timeNote": "De 10 minuten marineren vallen samen met het snijden van de groenten. Ze komen niet bovenop de totale bereidingstijd.",
-    "version": 5,
-    "updatedAt": "2026-11-29",
+    "version": 6,
+    "updatedAt": "2026-12-05",
     "changeLog": [
       {
         "version": 2,
@@ -2266,9 +2266,15 @@
         "version": 5,
         "date": "2026-11-29",
         "description": "Voedingswaarden per ingrediënt herberekend en portie, bronwaarden en aannames vastgelegd."
+      },
+      {
+        "version": 6,
+        "date": "2026-12-05",
+        "description": "Kookkenmerk toegevoegd: Kip marineren terwijl je groenten snijdt."
       }
     ],
-    "recipeType": "maaltijd"
+    "recipeType": "maaltijd",
+    "cookingCue": "Kip marineren terwijl je groenten snijdt"
   },
   {
     "id": "bruschetta",
@@ -2457,8 +2463,8 @@
     "image": "images/bruschetta.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
     "timeNote": "De totale tijd bevat circa 5 minuten speling voor voorverwarmen, het beleggen en het uitserveren van de bruschetta. Tomaten uitlekken en oven voorverwarmen kunnen tegelijk.",
-    "version": 6,
-    "updatedAt": "2026-11-29",
+    "version": 7,
+    "updatedAt": "2026-12-05",
     "changeLog": [
       {
         "version": 2,
@@ -2484,9 +2490,15 @@
         "version": 6,
         "date": "2026-11-29",
         "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-05",
+        "description": "Kookkenmerk toegevoegd: Tomaten laten uitlekken."
       }
     ],
-    "recipeType": "overig"
+    "recipeType": "overig",
+    "cookingCue": "Tomaten laten uitlekken"
   },
   {
     "id": "gyros",
@@ -3519,8 +3531,8 @@
     "optionalWaitMinMinutes": 15,
     "optionalWaitMaxMinutes": 15,
     "optionalWaitType": "rusten",
-    "version": 8,
-    "updatedAt": "2026-12-04",
+    "version": 9,
+    "updatedAt": "2026-12-05",
     "changeLog": [
       {
         "version": 2,
@@ -3556,10 +3568,15 @@
         "version": 8,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Pita’s vullen en aanbakken."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-05",
+        "description": "Kookkenmerk verduidelijkt: Pita’s aanbakken en in de oven nagaren."
       }
     ],
     "recipeType": "maaltijd",
-    "cookingCue": "Pita’s vullen en aanbakken"
+    "cookingCue": "Pita’s aanbakken en in de oven nagaren"
   },
   {
     "id": "hamburgers",
@@ -3784,7 +3801,7 @@
     "optionalWaitMaxMinutes": 30,
     "optionalWaitType": "rusten",
     "version": 7,
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-05",
     "changeLog": [
       {
         "version": 2,
@@ -3813,11 +3830,12 @@
       },
       {
         "version": 7,
-        "date": "2026-12-04",
-        "description": "Ingedeeld als gerechtsonderdeel omdat het recept alleen het vlees bereidt."
+        "date": "2026-12-05",
+        "description": "Ingedeeld als gerechtsonderdeel omdat het recept alleen het vlees bereidt. Kookkenmerk toegevoegd: Burgers zelf vormen."
       }
     ],
-    "recipeType": "onderdeel"
+    "recipeType": "onderdeel",
+    "cookingCue": "Burgers zelf vormen"
   },
   {
     "id": "shawarma",
@@ -4343,8 +4361,8 @@
     "marinateMinutes": 30,
     "marinateTiming": "included",
     "timeNote": "De 30 minuten marineren vallen binnen de 70 minuten totaaltijd. Maak de saus en snijd de groenten terwijl de kip in de koelkast marineert.",
-    "version": 7,
-    "updatedAt": "2026-12-04",
+    "version": 8,
+    "updatedAt": "2026-12-05",
     "changeLog": [
       {
         "version": 2,
@@ -4375,10 +4393,15 @@
         "version": 7,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Kip vooraf marineren."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-05",
+        "description": "Kookkenmerk verduidelijkt: Kip 30 min marineren."
       }
     ],
     "recipeType": "maaltijd",
-    "cookingCue": "Kip vooraf marineren"
+    "cookingCue": "Kip 30 min marineren"
   },
   {
     "id": "kiprijst",
@@ -4757,8 +4780,8 @@
     "tips": "Bak de gekruide kip op voldoende hoog vuur en schep haar eerst uit de wok, zodat de groenten kunnen kleuren zonder te stoven. Verwijder de natste zaadlijsten van de tomaten en laat het vocht verdampen voordat de soja en ketjap erbij gaan. De 1 el tomatenpuree ondersteunt nu de ketjap-sojasaus in plaats van te overheersen. De oregano is bewust weggelaten voor een duidelijke, kruidige ketjapsmaak. Voeg 1 tl citroensap pas na het bakken toe voor frisheid. Proef vóór je zout toevoegt; sojasaus is al zout.",
     "image": "images/kiprijst.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor kruidige kip met rijst en groenten",
-    "version": 6,
-    "updatedAt": "2026-11-29",
+    "version": 7,
+    "updatedAt": "2026-12-05",
     "changeLog": [
       {
         "version": 2,
@@ -4784,9 +4807,15 @@
         "version": 6,
         "date": "2026-11-29",
         "description": "Voedingswaarden per ingrediënt herberekend en portie, bronwaarden en aannames vastgelegd."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-05",
+        "description": "Kookkenmerk toegevoegd: Rijst koken terwijl je de kip en groenten bakt."
       }
     ],
-    "recipeType": "maaltijd"
+    "recipeType": "maaltijd",
+    "cookingCue": "Rijst koken terwijl je de kip en groenten bakt"
   },
   {
     "id": "traybake",
@@ -5723,7 +5752,7 @@
     "tips": "Kook de krieltjes 7–8 minuten voor, laat ze goed droogstomen en schud de pan zodat ze ruwe randjes krijgen. Verdeel de 1½ el olijfolie in 1 el voor de krieltjes en ½ el voor de wortels; voeg de 1 tl honing pas in de laatste 10 ovenminuten toe. Bak de champignons 5–7 minuten stevig bruin voordat je sjalot en knoflook toevoegt; laat de bouillon inkoken vóór de room erbij gaat. De balsamico is optioneel en gaat pas na het proeven in de saus. Gaar de varkenshaas tot 63–65 °C kerntemperatuur en laat minimaal 5 minuten rusten. Bereid vlees, saus en sperziebonen terwijl de krieltjes in de oven staan om binnen circa 60 minuten te blijven.",
     "image": "images/varkenshaas.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor varkenshaas met champignon-pepersaus, krieltjes, honingwortels en sperziebonen",
-    "version": 7,
+    "version": 8,
     "updatedAt": "2026-12-05",
     "changeLog": [
       {
@@ -5755,10 +5784,15 @@
         "version": 7,
         "date": "2026-12-05",
         "description": "Kookoverzicht toegevoegd voor het tegelijk bereiden van vlees, saus, krieltjes en groenten."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-05",
+        "description": "Kookkenmerk verduidelijkt: Vlees en saus bereiden tijdens het roosteren."
       }
     ],
     "recipeType": "maaltijd",
-    "cookingCue": "Meerdere onderdelen tegelijk",
+    "cookingCue": "Vlees en saus bereiden tijdens het roosteren",
     "cookPlan": [
       {
         "when": "Eerst",
@@ -7570,8 +7604,8 @@
     "timeNote": "Direct klaar in 5 minuten zodra de boter zacht is. Voor meer smaak kun je de kruidenboter daarna optioneel 30 minuten in de koelkast laten rusten; dat is niet meegerekend.",
     "outputQty": 40,
     "outputUnit": "g",
-    "version": 6,
-    "updatedAt": "2026-11-29",
+    "version": 7,
+    "updatedAt": "2026-12-05",
     "changeLog": [
       {
         "version": 2,
@@ -7597,9 +7631,15 @@
         "version": 6,
         "date": "2026-11-29",
         "description": "Voedingswaarden per ingrediënt herberekend op basis van gemiddelde bronwaarden van het Voedingscentrum; portie en rekenaannames gedocumenteerd."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-05",
+        "description": "Kookkenmerk toegevoegd: Boter vooraf zacht laten worden."
       }
     ],
-    "recipeType": "onderdeel"
+    "recipeType": "onderdeel",
+    "cookingCue": "Boter vooraf zacht laten worden"
   },
   {
     "id": "kip-satesaus",
@@ -9880,7 +9920,7 @@
     "image": "images/klassieke-krokante-kip-cordon-bleu.webp",
     "image_source": "AI-gegenereerde foto speciaal gemaakt voor klassieke krokante kip cordon bleu met ham, gesmolten kaas, aardappelpartjes, sperziebonen en wortel",
     "version": 7,
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-05",
     "changeLog": [
       {
         "version": 2,
@@ -9909,11 +9949,12 @@
       },
       {
         "version": 7,
-        "date": "2026-12-04",
-        "description": "Ingedeeld als gerechtsonderdeel omdat het recept alleen het vlees bereidt."
+        "date": "2026-12-05",
+        "description": "Ingedeeld als gerechtsonderdeel omdat het recept alleen het vlees bereidt. Kookkenmerk toegevoegd: Kip zelf vullen en paneren."
       }
     ],
-    "recipeType": "onderdeel"
+    "recipeType": "onderdeel",
+    "cookingCue": "Kip zelf vullen en paneren"
   },
   {
     "id": "gevuld-kruidenboterstokbrood-kaas-oregano",
@@ -10837,8 +10878,8 @@
       }
     ],
     "tips": "Twee royale porties. Benodigd: kookpan, koekenpan, aardappelstamper en eventueel een aparte pan voor de rookworst. Reken op 40–45 minuten totaal; kook de groenten, bak de ui en verwarm de rookworst gelijktijdig. Voeg geen bouillon toe: spek, rookworst en mosterd geven al veel hartigheid en zout. De hoeveelheid benodigde melk hangt af van de aardappelen en hoeveel vocht na het afgieten achterblijft. Houd het spek apart tot het serveren zodat het knapperig blijft. Bij meer porties kan een grotere of tweede koekenpan nodig zijn om de ui goed te laten kleuren. Voedingswaarden zijn een schatting per persoon (de helft van het recept), met gewone varkensrookworst en halfvolle melk, zonder optionele extra melk, olie of mosterd. Alle vetten uit de ingrediënten zijn meegerekend; weggegooid spekvet kan de werkelijke hoeveelheid vet en calorieën verlagen. Merken en het type rookworst kunnen de waarden beïnvloeden.",
-    "version": 6,
-    "updatedAt": "2026-11-29",
+    "version": 7,
+    "updatedAt": "2026-12-05",
     "changeLog": [
       {
         "version": 1,
@@ -10869,6 +10910,11 @@
         "version": 6,
         "date": "2026-11-29",
         "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-05",
+        "description": "Kookkenmerk toegevoegd: Uien bakken terwijl de groenten koken."
       }
     ],
     "image": "images/hutspot-rookworst-spek.webp",
@@ -10883,7 +10929,8 @@
       "estimated": true,
       "portionLabel": "½ basisrecept, inclusief rookworst en spek",
       "basis": "250 g geschilde aardappelen, 200 g wortel, 125 g ui, 125 g gewone varkensrookworst en 37,5 g spek per persoon. Halfvolle melk; alle spekvet meegerekend als bovengrens. Bronwaarden: Voedingscentrum, productetiketten en eerdere auditreferenties; enkele onvolledig geverifieerde referenties. gewichten, merk en vetopname blijven schattingen. Optionele ingrediënten uitgesloten."
-    }
+    },
+    "cookingCue": "Uien bakken terwijl de groenten koken"
   },
   {
     "id": "klassieke-saucijzenbroodjes",
@@ -13477,8 +13524,8 @@
     ],
     "image": "images/romige-pasta-zalm-spinazie-zongedroogde-tomaat.avif",
     "image_source": "AI-gegenereerde foodfoto van deze romige pasta met zalm, spinazie en zongedroogde tomaat, 19 november 2026.",
-    "version": 3,
-    "updatedAt": "2026-11-29",
+    "version": 4,
+    "updatedAt": "2026-12-05",
     "changeLog": [
       {
         "version": 2,
@@ -13489,9 +13536,15 @@
         "version": 3,
         "date": "2026-11-29",
         "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
+      },
+      {
+        "version": 4,
+        "date": "2026-12-05",
+        "description": "Kookkenmerk toegevoegd: Pasta koken terwijl je zalm en saus bereidt."
       }
     ],
-    "recipeType": "maaltijd"
+    "recipeType": "maaltijd",
+    "cookingCue": "Pasta koken terwijl je zalm en saus bereidt"
   },
   {
     "id": "pangasius-tuinkruiden-sperziebonen-citroen-rosti",
@@ -13846,8 +13899,8 @@
       "Voedingswaarden zijn grof geschat per persoon en afhankelijk van de exacte AH-rösti en hoeveel bakvet achterblijft.",
       "Aanvullende boodschappen: naturel pangasius, sperziebonen, AH-rösti, verse knoflook en ongezouten roomboter indien niet aanwezig. Bloem, kruiden, zonnebloemolie en citroensap komen uit de standaardvoorraad."
     ],
-    "version": 3,
-    "updatedAt": "2026-11-29",
+    "version": 4,
+    "updatedAt": "2026-12-05",
     "changeLog": [
       {
         "version": 2,
@@ -13858,11 +13911,17 @@
         "version": 3,
         "date": "2026-11-29",
         "description": "Passende AI-receptafbeelding toegevoegd; afbeelding geoptimaliseerd als WebP."
+      },
+      {
+        "version": 4,
+        "date": "2026-12-05",
+        "description": "Kookkenmerk toegevoegd: Rösti, vis en bonen tegelijk bereiden."
       }
     ],
     "recipeType": "maaltijd",
     "image": "images/pangasius-tuinkruiden-sperziebonen-citroen-rosti.webp",
-    "image_source": "AI-afbeelding speciaal gemaakt voor de pangasius met tuinkruiden, sperziebonen en rösti."
+    "image_source": "AI-afbeelding speciaal gemaakt voor de pangasius met tuinkruiden, sperziebonen en rösti.",
+    "cookingCue": "Rösti, vis en bonen tegelijk bereiden"
   },
   {
     "id": "vlaams-stoofvlees-champignons-paprika",
@@ -14101,9 +14160,16 @@
     "nutritionNote": "Voedingswaarden nog niet berekend.",
     "image": null,
     "imageNote": "Nog geen afbeelding bij dit recept.",
-    "version": 1,
-    "updatedAt": null,
-    "changeLog": []
+    "version": 2,
+    "updatedAt": "2026-12-05",
+    "changeLog": [
+      {
+        "version": 2,
+        "date": "2026-12-05",
+        "description": "Kookkenmerk toegevoegd: Vanaf 2½ uur stoven op gaarheid controleren."
+      }
+    ],
+    "cookingCue": "Vanaf 2½ uur stoven op gaarheid controleren"
   },
   {
     "id": "roerbak-courgette-paprika-rode-ui-citroen",
@@ -14121,9 +14187,15 @@
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
     "date": "2026-12-05",
-    "version": 1,
-    "updatedAt": null,
-    "changeLog": [],
+    "version": 2,
+    "updatedAt": "2026-12-05",
+    "changeLog": [
+      {
+        "version": 2,
+        "date": "2026-12-05",
+        "description": "Kookkenmerk toegevoegd: Courgette afzonderlijk goudbruin bakken."
+      }
+    ],
     "nutrition": null,
     "tags": [
       "Roerbak",
@@ -14254,6 +14326,7 @@
     "tips": "Gele ui kan ook. Serveer de groenten naast de schnitzel om de korst krokant te houden. Reken voor de complete maaltijd per persoon op één kipschnitzel en 200 g krieltjes.",
     "image": null,
     "imageNote": "Er is nog geen receptfoto toegevoegd.",
-    "nutritionNote": "Voedingswaarden zijn nog niet berekend."
+    "nutritionNote": "Voedingswaarden zijn nog niet berekend.",
+    "cookingCue": "Courgette afzonderlijk goudbruin bakken"
   }
 ]

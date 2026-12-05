@@ -316,7 +316,8 @@ footer{padding-top:0;padding-bottom:38px}
 .browse-time-guidance{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px}
 .browse-time-guidance .browse-hint{margin:0;flex:1 1 240px}
 .browse-time-guidance .btn{min-height:44px}
-.card .card-time-note{font-size:12px;line-height:1.5;color:#465b45;margin:0 0 12px}
+.card .card-cooking-cue{font-size:13px;line-height:1.5;color:#465b45;overflow-wrap:anywhere;margin:0 0 4px}
+.card .card-time-note{font-size:12px;line-height:1.5;color:#465b45;margin:0 0 8px;display:block;flex:0;min-height:0;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere}
 @media print{.browse-time-guidance{display:none!important}}
 .reset-filters{border:0;background:transparent;color:#2f613c;font-weight:750;font-size:13px;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
 .reset-filters:hover{color:#173b26}
@@ -1682,8 +1683,8 @@ function renderCards(){
   '<p>'+safe(description(r))+'</p><div class="meta"><span class="tag">'+safe(portionsLabel(r,savedPortions(r)))+'</span>'+
   (Number.isFinite(browseMinutes(r))?'<span class="tag">'+(r.composed||timeInfo(r).estimated?'ca. ':'')+niceTime(browseMinutes(r))+'</span>':'')+
   (r.nutrition?'<span class="tag">ca. '+safe(r.nutrition.kcal)+' kcal / portie</span>':'')+
-  (r.cuisine?'<span class="tag card-cuisine">'+safe(r.cuisine)+'</span>':'')+
-   (r.cookingCue?'<span class="tag">'+safe(r.cookingCue)+'</span>':hasRecordedChanges(r)?'<span class="tag">Bijgewerkt '+safe(revisionDateLabel(latestRevisionDate(r)))+'</span>':'')+'</div>'+
+  (r.cuisine?'<span class="tag card-cuisine">'+safe(r.cuisine)+'</span>':'')+'</div>'+
+  (r.cookingCue?'<div class="card-cooking-cue"><strong>Kookwerk:</strong> <span>'+safe(r.cookingCue)+'</span></div>':'')+
   ((time==='30'||time==='40')&&!r.composed&&timeInfo(r).estimated&&r.timeNote?'<p class="card-time-note"><strong>Tijdsaanname:</strong> '+safe(r.timeNote)+'</p>':'')+personalCardSummary(r)+
   '<div class="card-actions"><a class="btn" href="#recept/'+encodeURIComponent(r.id)+'" aria-label="Bekijk recept: '+safe(title(r))+'">Bekijk recept</a>'+
   '<button type="button" class="fav '+(favorites.has(r.id)?'active':'')+'" aria-label="Favoriet: '+safe(title(r))+'" aria-pressed="'+favorites.has(r.id)+'" data-fav="'+safe(r.id)+'">'+(favorites.has(r.id)?'♥':'♡')+'</button></div></div></div>'
