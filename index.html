@@ -839,7 +839,8 @@ footer{color:#526454}
  #composeList{grid-column:1/-1;grid-row:2;max-height:32vh;margin:.25rem 0}
  .compose-actions:has(#composeToggle[aria-expanded="false"]) #composeList{display:none}
  #composeSubmit{grid-column:2;grid-row:1}
- #composeChoices input{scroll-margin:6rem 0}
+ #composeChoices input{scroll-margin:8rem 0 12rem}
+ #composeCategories button{scroll-margin:8rem 0 12rem}
 }
 #chatHelp{width:min(30rem,92vw);max-height:85dvh;border:1px solid #c7d8c7;border-radius:16px;padding:1.2rem;color:#294932}
 #chatHelp::backdrop{background:#16281eb3}
@@ -1569,7 +1570,7 @@ function renderComposer(opening=false){
   el('composeSummary').textContent=count+' '+(count===1?'onderdeel gekozen':'onderdelen gekozen')+
    (servings?' · '+servings:'');
   el('composeTime').hidden=!meal||!input.validity.valid;
-  el('composeTime').textContent=meal&&input.validity.valid?mealTimeLabel(meal,input.valueAsNumber)+(meal.planning?.shared.some(p=>p.resource==='koekenpan'||p.resource==='kookpan')?' · gedeelde pannen, zie kookplanning':''):'';
+  el('composeTime').textContent=meal&&input.validity.valid?mealTimeLabel(meal,input.valueAsNumber)+(window.CookbookMeals.timeEstimate(meal,input.valueAsNumber).reason==='planning'&&meal.planning?.shared.some(p=>p.resource==='koekenpan'||p.resource==='kookpan')?' · gedeelde pannen':''):'';
   el('composeSubmit').disabled=!meal||!input.validity.valid;
  }
  const toggle=el('composeToggle');
@@ -1593,8 +1594,17 @@ function renderComposer(opening=false){
    else if(part.type==='main')form.querySelector('[name="composeMain"]:not([data-part])').checked=true;
    dialog.close();
    updateSummary();
-   const focus=form.querySelector('[data-edit-part="'+key+'"]')||form.querySelector('[data-add-category="'+part.type+'"]')||form.querySelector('[data-category-jump="'+part.type+'"]');
-   focus.focus();
+   const categoryButton=form.querySelector('[data-category-jump="'+part.type+'"]');
+   if(window.matchMedia('(max-width:650px)').matches&&categoryButton){
+    // On a phone the expanded sticky summary can cover the category buttons.
+    // Return to the categories with the compact summary and visible keyboard focus.
+    toggle.setAttribute('aria-expanded','false');
+    categoryButton.focus({preventScroll:true});
+    el('composeCategories').scrollIntoView({block:'center'});
+   }else{
+    const focus=form.querySelector('[data-edit-part="'+key+'"]')||form.querySelector('[data-add-category="'+part.type+'"]')||categoryButton;
+    focus?.focus();
+   }
   }
   el('swapOptions').onclick=event=>{
    const option=event.target.closest('[data-swap]');

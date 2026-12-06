@@ -509,6 +509,15 @@ async function testBrowseJourney(page, width) {
       await page.locator('[data-edit-part="rosti"]').click();
       assert.match(await page.locator('#swapTitle').innerText(),/Vervang Rösti/);
       await page.locator('[data-swap="rijst"]').click();
+      if(width===390){
+        assert.equal(await page.locator('#composeToggle').getAttribute('aria-expanded'),'false');
+        assert.equal(await page.locator('#composeList').isVisible(),false);
+        assert.equal(await page.evaluate(()=>document.activeElement?.dataset.categoryJump),'side');
+        assert.ok(await page.locator('[data-category-jump="side"]').evaluate(button=>{
+          const rect=button.getBoundingClientRect();
+          return button.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2));
+        }),'Categorieknop moet vrij aanklikbaar zijn na wisselen');
+      }
       assert.deepEqual(await page.locator('[data-part="side"]:checked').evaluateAll(nodes=>nodes.map(n=>n.value)),['rijst']);
       assert.ok(await page.locator('#composeDivideVeg').isChecked());
       assert.equal(await page.locator(width===390?'#composePreview':'#composeSummary').innerText(),width===390?'Kipschnitzel · Sperziebonen · Honingwortels +1 · 4 personen':'4 onderdelen gekozen · 4 personen');
