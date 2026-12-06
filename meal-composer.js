@@ -41,13 +41,151 @@
   if(p.stepOrder!==undefined&&(!Array.isArray(p.stepOrder)||p.stepOrder.some((x,i)=>!Number.isFinite(x)||x<0||x>99||(i>0&&x<p.stepOrder[i-1]))))errors.push('ongeldige stapvolgorde');
   return errors;
  }
+
+ // Planning metadata is reviewed per source step. A stale whole-recipe profile
+ // falls back to relative instructions; it never invents a numeric estimate.
+ function planningErrors(source,p){
+  if(p.planning===undefined)return [];
+  const plan=p.planning,errors=[];
+  if(!plan||typeof plan!=='object'||!isText(plan.basis)||typeof plan.cold!=='boolean'||!Number.isFinite(plan.sourceMinutes)||plan.sourceMinutes<=0||!Number.isInteger(plan.finishFrom)||plan.finishFrom<0||!Array.isArray(plan.tasks)||plan.finishFrom>=plan.tasks.length||plan.tasks.length!==(p.steps||source.steps||[]).length)return ['ongeldig tijdsprofiel'];
+  for(const [i,task] of plan.tasks.entries()){
+   if(!task||!['active','wait','package','optional'].includes(task.mode)){errors.push('ongeldige planningstaak');continue;}
+   if(task.resource!==null&&!EQUIPMENT.includes(task.resource)&&!(task.resource==='rosti'&&p.key==='rosti'))errors.push('ongeldig planningsapparaat');
+   if(task.mode==='wait'&&!task.resource)errors.push('wachttaak vereist apparatuur');
+   if(task.overlapNext!==undefined&&(task.overlapNext!==true||task.mode!=='wait'||i+2>=plan.tasks.length||i>=plan.finishFrom||plan.tasks[i+1]?.mode!=='active'||plan.tasks[i+1]?.resource))errors.push('ongeldige expliciete overlap');
+   if(task.mode==='package'){if(task.min!==null||task.max!==null||!task.resource)errors.push('verpakkingstijd moet onbekend blijven');}
+   else if(!Number.isInteger(task.min)||!Number.isInteger(task.max)||task.min<0||task.max<task.min||task.max>240||(task.mode==='optional'?(task.min!==0||task.max!==0):task.min<1))errors.push('ongeldige tijdsbandbreedte');
+  }
+  return errors;
+ }
+ function currentPlanning(source,part){
+  return part.planning&&part.planning.basis===fingerprint(source)&&part.planning.sourceMinutes===source.minutes&&!planningErrors(source,part).length?part.planning:null;
+ }
+ const resourceName={oven:'oven',airfryer:'airfryer',koekenpan:'koekenpan',kookpan:'kookpan',grillpan:'grillpan',frituurpan:'frituurpan'};
+ // Conservative list scheduling, backwards from a common target. One cook,
+ // one appliance of each kind; no simultaneous hands-on tasks. Oven waiting
+ // still reserves brief monitoring moments. No timing is inferred from free text.
+ function schedule(tasks,bound,priority='main'){
+  const occupied=new Map(),placed=[];
+  const busy=(resource,start,end)=>(occupied.get(resource)||[]).some(([a,b])=>start<b&&a<end);
+  const reserve=(resource,start,end)=>{if(start===end)return;if(!occupied.has(resource))occupied.set(resource,[]);occupied.get(resource).push([start,end]);};
+  const remaining=new Map(),endByPart=new Map();
+  for(const task of tasks){if(!remaining.has(task.key))remaining.set(task.key,[]);remaining.get(task.key).push(task);}
+  function attention(task,start,end){
+   if(start===end)return [];
+   if(task.mode!=='wait')return [[start,end]];
+   // Oven needs loading, a halfway check/turn and unloading. The cook remains nearby.
+   const points=new Set([start,end-1]);if(end-start>=8&&!task.overlapNext)points.add(start+Math.floor((end-start)/2));
+   return [...points].map(t=>[t,t+1]);
+  }
+  function block(list){
+   const last=list.at(-1),first=last.position>=last.finishFrom?last.finishFrom:last.position;
+   const group=list.filter(t=>t.position>=first);
+   return {last,group,finish:last.position>=last.finishFrom};
+  }
+  while([...remaining.values()].some(list=>list.length)){
+   const candidates=[...remaining.values()].filter(list=>list.length).map(block);
+   const rank=x=>x.last.cold?-1000:x.finish?
+    1000+(priority==='main'?(x.last.type==='main'?200:x.last.key==='flatbread'?100:0):priority==='oven'?(x.group.some(t=>t.mode==='wait')?250:x.last.type==='main'?100:0):x.last.key==='flatbread'?250:x.last.type==='main'?100:0):0;
+   candidates.sort((a,b)=>rank(b)-rank(a)||b.last.order-a.last.order||a.last.sequence-b.last.sequence);
+   const {last,group}=candidates[0],list=remaining.get(last.key);
+   list.splice(list.length-group.length);
+   const length=group.reduce((sum,t)=>sum+t[bound],0);
+   const next=placed.find(t=>t.key===last.key&&t.position===last.position+1);
+   const afterNext=placed.find(t=>t.key===last.key&&t.position===last.position+2);
+   const allowOverlap=group.length===1&&last.overlapNext&&next&&afterNext;
+   const priorWait=list.at(-1)?.overlapNext;
+   const latest=allowOverlap?Math.min(afterNext.start,next.start+length-1):(endByPart.get(last.key)??0)-(priorWait?1:0);
+   let end=latest,start=end-length;
+   function segments(){
+    let cursor=start;
+    return group.map(t=>{const s=cursor;cursor+=t[bound];return {...t,start:s,end:cursor};});
+   }
+   let spans=segments(),attempts=0;
+   while(spans.some(t=>(t.resource&&busy(t.resource,t.start,t.end))||attention(t,t.start,t.end).some(([a,b])=>busy('cook',a,b)))){
+    if(++attempts>20000)return null;
+    end--;start--;spans=segments();
+   }
+   for(const t of spans){
+    if(t.resource)reserve(t.resource,t.start,t.end);
+    for(const [a,b] of attention(t,t.start,t.end))reserve('cook',a,b);
+    placed.push(t);
+   }
+   endByPart.set(last.key,start);
+  }
+  const first=Math.min(0,...placed.map(t=>t.start)),minutes=-first;
+  const normalized=placed.map(t=>({...t,start:t.start-first,end:t.end-first})).sort((a,b)=>a.start-b.start||a.sequence-b.sequence);
+  const delays=[...new Set(tasks.filter(t=>!t.cold).map(t=>t.key))].map(key=>{
+   const last=normalized.filter(t=>t.key===key).at(-1);return {label:last.label,type:last.type,minutes:minutes-last.end};
+  });
+  const score=minutes+delays.reduce((sum,d)=>sum+d.minutes*(d.type==='main'?3:.35),0);
+  return {minutes,tasks:normalized,delays,score};
+ }
+ function bestSchedule(tasks,bound){
+  return (tasks.some(t=>t.key==='flatbread')?['bread']:['main','oven','bread']).map(p=>schedule(tasks,bound,p)).filter(Boolean).sort((a,b)=>a.score-b.score||a.minutes-b.minutes)[0];
+ }
+ function makePlanning(chosen,planned,equipment,completeSource,sourceMinutes){
+  const tasks=planned.map((entry,sequence)=>{
+   const part=chosen.find(p=>p.key===entry.key),profile=part?.activePlanning,task=profile?.tasks[entry.position];
+   return {key:entry.key,label:part?.shortLabel||entry.key,title:entry.step.title,order:entry.order,sequence,position:entry.position,type:part?.type,finishFrom:profile?.finishFrom??0,cold:!!profile?.cold,
+    ...(task||{min:null,max:null,mode:'unknown',resource:null}),resource:task?.resource==='rosti'?equipment.rosti:task?.resource||null};
+  });
+  const packageTasks=tasks.filter(t=>t.mode==='package'),missing=tasks.some(t=>t.mode==='unknown');
+  const shared=[];
+  for(const resource of ['koekenpan','kookpan','oven','airfryer']){
+   const labels=[...new Set(tasks.filter(t=>t.resource===resource).map(t=>t.label))];
+   if(labels.length>1)shared.push({resource,labels});
+  }
+  const notes=[];
+  if(shared.some(r=>r.resource==='koekenpan'))notes.push('Meerdere onderdelen gebruiken de koekenpan. Gebruik twee pannen als dat past, of bak na elkaar. Houd groenten kort warm; bak vlees of vis zo laat mogelijk. Reinig de pan na rauw vlees.');
+  if(shared.some(r=>r.resource==='kookpan'))notes.push('Meerdere onderdelen gebruiken een kookpan. Gebruik aparte pannen of kook eerst het onderdeel dat kort kan wachten.');
+  if(packageTasks.length)notes.push('Controleer de verpakking van '+[...new Set(packageTasks.map(t=>t.label))].join(', ')+' en plan deze achteruit vanaf het serveermoment. Volg de verpakking voor voorverwarmen en gaarheid.');
+  if(missing)notes.push('Niet alle onderdelen hebben een actueel tijdsprofiel. Volg de stappen en controleer de bereiding per onderdeel.');
+  const ovenConflict=shared.some(r=>r.resource==='oven')||shared.some(r=>r.resource==='airfryer');
+  if(ovenConflict&&!equipment.messages.length)notes.push('Meerdere onderdelen delen oven of airfryer. Controleer temperatuur en ruimte; gebruik aparte rondes als samen bereiden niet past.');
+  // Original complete meals preserve their tested recipe order and source time.
+  if(completeSource&&sourceMinutes&& !equipment.messages.length){
+   return {kind:'bronrecept',minutes:sourceMinutes,min:sourceMinutes,max:sourceMinutes,notes,shared,tasks:[],phases:relativePhases(chosen,tasks)};
+  }
+  if(missing||packageTasks.length||ovenConflict||equipment.messages.length){
+   return {kind:missing?'profiel':packageTasks.length?'verpakking':'apparatuur',minutes:null,min:null,max:null,notes,shared,tasks:[],phases:relativePhases(chosen,tasks)};
+  }
+  const low=bestSchedule(tasks,'min'),high=bestSchedule(tasks,'max');
+  if(!low||!high)return {kind:'profiel',minutes:null,min:null,max:null,notes,shared,tasks:[],phases:relativePhases(chosen,tasks)};
+  // Round outward to a five-minute band; the upper end is used by time filters.
+  const min=Math.max(5,Math.floor(Math.min(low.minutes,high.minutes)/5)*5);
+  const max=Math.max(min,Math.ceil(Math.max(low.minutes,high.minutes)/5)*5);
+  const ordered=high.tasks;
+  const phases=ordered.filter(t=>t.mode!=='optional').map(t=>({
+   when:'Na ca. '+t.start+' min · '+(t.mode==='wait'?'wachttijd, blijf controleren':'actief'),
+   action:t.title+(t.resource?' · '+(resourceName[t.resource]||t.resource):'')+' (ca. '+(t.end-t.start)+' min)'
+  }));
+  for(const delay of high.delays.filter(d=>d.minutes>=5))notes.push(delay.label+' kan ongeveer '+delay.minutes+' minuten eerder klaar zijn. Houd het kort warm of warm vlak voor het serveren zo nodig opnieuw op; bij krokant gebakken onderdelen niet afdekken.');
+  if(chosen.some(p=>p.type==='main'))notes.push('Bewaar voorbereid rauw vlees of vis gekoeld tot het bakken en reinig snijplank en handen vóór andere bereidingen.');
+  notes.push('Richtplanning voor één kok met één exemplaar per apparaat. Start wachttaken op het aangegeven moment, blijf in de keuken en controleer tussendoor; werk alleen parallel zolang dat veilig kan. Optionele rust, extra bakrondes en afwijkend kooktempo kunnen tijd toevoegen.');
+  return {kind:'planning',minutes:max,min,max,notes,shared,tasks:ordered,phases};
+ }
+ function relativePhases(chosen,tasks){
+  const early=chosen.filter(p=>p.activePlanning?.cold).map(p=>p.label);
+  const prep=chosen.filter(p=>!p.activePlanning?.cold).map(p=>p.label);
+  const packages=tasks.filter(t=>t.mode==='package').map(t=>t.label);
+  const warm=chosen.filter(p=>!p.activePlanning?.cold&&!packages.includes(p.shortLabel)).map(p=>p.label);
+  const result=[];
+  if(early.length)result.push({when:'Vooraf',action:'Maak '+early.join(' en ')+'; bewaar koel waar nodig.'});
+  if(prep.length)result.push({when:'Voorbereiden',action:'Zet ingrediënten en apparatuur klaar voor '+prep.join(', ')+'.'+(chosen.some(p=>p.activePlanning?.tasks.some(t=>t.overlapNext))?' Verwarm de oven terwijl je de ingrediënten voorbereidt; controleer de oven voordat je iets erin zet.':'')});
+  if(packages.length)result.push({when:'Afstemmen op serveermoment',action:'Start '+[...new Set(packages)].join(' en ')+' volgens de verpakking; stem de andere onderdelen hierop af.'});
+  if(warm.length)result.push({when:'Warm bereiden',action:'Volg de stappen voor '+warm.join(', ')+'. Begin met de langste bereiding en werk kort bakkende onderdelen als laatste af.'});
+  result.push({when:'Serveren',action:'Controleer gaarheid en serveer de warme onderdelen samen; haal koude onderdelen pas dan uit de koelkast.'});
+  return result;
+ }
+
  function validateCatalog(recipes){
   const errors=[],keys=new Set(),orders=new Set();
   for(const source of recipes){
    if(!source||source.composerParts===undefined)continue;
    if(!Array.isArray(source.composerParts)||!source.composerParts.length){errors.push(source.id+': composerParts moet een niet-lege lijst zijn');continue;}
    for(const p of source.composerParts){
-    for(const error of partErrors(source,p))errors.push(source.id+' / '+(p?.key||'?')+': '+error);
+    for(const error of [...partErrors(source,p),...(p&&typeof p==='object'?planningErrors(source,p):[])])errors.push(source.id+' / '+(p?.key||'?')+': '+error);
     if(!p||typeof p!=='object')continue;
     if(keys.has(p.key))errors.push('dubbele onderdeelcode: '+p.key);
     if(orders.has(p.order))errors.push('dubbele onderdeelvolgorde: '+p.order);
@@ -66,7 +204,7 @@
     const audited=p.basis===fingerprint(source)&&validNutrition(p.auditedNutrition);
     const nutrition=audited?p.auditedNutrition:p.mode==='whole'&&validNutrition(source.nutrition)?source.nutrition:null;
     const info=p.mode==='whole'&&Number.isFinite(source.minutes)&&source.minutes>0?('ca. '+source.minutes+' min · '+p.equipment.join(' / ')):p.info;
-    parts.push({...p,source:source.id,sourceVersion:source.version||1,nutrition,info});
+    parts.push({...p,source:source.id,sourceVersion:source.version||1,nutrition,info,activePlanning:currentPlanning(source,p)});
    }
   }
   return parts.sort((a,b)=>a.order-b.order||a.key.localeCompare(b.key));
@@ -86,21 +224,23 @@
   return result;
  }
  const vegetableSuffix='-groenteverdeeld';
- function equipmentPlan(keys,method='auto'){
+ function equipmentPlan(keys,method='auto',recipes=[]){
   const has=key=>keys.includes(key);
-  const usesOven=has('traybake')||has('zalm');
-  const rosti=has('rosti')?(method==='auto'?(usesOven&&!has('friet')?'airfryer':'oven'):method):null;
+  const selected=partsFor(recipes).filter(p=>keys.includes(p.key));
+  const usesOven=has('traybake')||has('zalm')||selected.some(p=>p.key!=='rosti'&&p.equipment.includes('oven'));
+  const usesAirfryer=has('friet')||selected.some(p=>p.key!=='rosti'&&p.equipment.includes('airfryer'));
+  const rosti=has('rosti')?(method==='auto'?(usesOven&&!usesAirfryer?'airfryer':'oven'):method):null;
   const messages=[];
   if(has('traybake')&&has('zalm')){
    messages.push('De traybake vraagt 210 °C hetelucht en de zalm 190 °C hetelucht. Rooster eerst de groenten en verlaag daarna de temperatuur voor de zalm.'+
     (has('friet')?' De friet kan intussen in de airfryer.':''));
   }
-  if(rosti==='airfryer'&&has('friet')){
-   messages.push('De rösti en friet gebruiken dezelfde airfryer. Bak in twee rondes of kies de oven voor de rösti.');
+  if(rosti==='airfryer'&&usesAirfryer){
+   messages.push('De rösti en '+(has('friet')?'friet':'een ander onderdeel')+' gebruiken dezelfde airfryer. Bak in twee rondes of kies de oven voor de rösti.');
   }
   if(rosti==='oven'&&usesOven){
-   const setting=has('traybake')?'210 °C hetelucht':'190 °C hetelucht';
-   messages.push('Controleer de oventemperatuur op de röstiverpakking. Bij '+setting+' en voldoende ruimte kan de rösti bij de '+(has('traybake')?'traybake':'zalm')+'. Kies anders een aparte ronde of de airfryer.');
+   const setting=has('traybake')?'210 °C hetelucht':has('zalm')?'190 °C hetelucht':'de vereiste temperatuur';
+   messages.push('Controleer de oventemperatuur op de röstiverpakking. Bij '+setting+' en voldoende ruimte kan de rösti bij de '+(has('traybake')?'traybake':has('zalm')?'zalm':'andere bereiding')+'. Kies anders een aparte ronde of de airfryer.');
   }
   return {rosti,messages};
  }
@@ -174,7 +314,8 @@
      mapped.dividedPortion=true;
      mapped.quantityRefs=mapped.quantityRefs.map(ref=>'perServing' in ref?{...ref,perServing:ref.perServing/divisor}:ref);
     }
-    let order=part.stepOrder?.[position++]??99;
+    let order=part.stepOrder?.[position]??99;
+    position++;
     if(keys.includes('traybake')&&keys.includes('zalm')){
      // Rond de ovenstappen van de traybake af voordat de zalm de oven nodig heeft.
      if(part.key==='traybake')order=position;
@@ -183,11 +324,17 @@
       mapped.body='Haal de groenten uit de oven en houd ze afgedekt warm. Verlaag de oven naar 190 °C hetelucht. Zet een ovenschaal klaar.';
      }
     }
-    planned.push({order,step:mapped});
+    planned.push({order,step:mapped,key:part.key,position:position-1});
    }
 
   }
-  let steps=planned.sort((a,b)=>a.order-b.order).map(entry=>entry.step);
+  if(keys.includes('courgetterbak')&&chosen.some(p=>p.type==='main'&&p.equipment.includes('koekenpan'))){
+   // Without a numeric timeline, finish vegetables before the hot main.
+   const main=chosen.find(p=>p.type==='main');
+   const mainStart=planned.find(e=>e.key===main.key&&e.position===(main.activePlanning?.finishFrom??0))?.order??65;
+   for(const e of planned.filter(e=>e.key==='courgetterbak'))e.order=mainStart-5+e.position*.5;
+  }
+  let steps=[...planned].sort((a,b)=>a.order-b.order).map(entry=>entry.step);
   let subtitle=chosen.map(p=>p.label+' ('+p.info+')').join(' · ')+'.';
   if(completeSource){
    const source=recipes.find(r=>r.id===completeSource);
@@ -200,7 +347,7 @@
   if(selection==='combi-schnitzel-bonen-rosti'){
    subtitle='Gebruik de oven of airfryer voor de rösti, een kookpan voor de bonen en een koekenpan voor de schnitzels. Paneer de kip terwijl de bonen koken. Begin ongeveer 10–12 minuten voordat de rösti klaar is met het bakken van de kip en werk intussen de bonen af.';
   }
-  const equipment=equipmentPlan(keys,method);
+  const equipment=equipmentPlan(keys,method,recipes);
   if(equipment.rosti){
    const rostiStep=steps.find(s=>s.body.includes('oven of airfryer'));
    if(rostiStep)rostiStep.body=rostiStep.body.replace('oven of airfryer','de '+equipment.rosti);
@@ -212,22 +359,37 @@
     if(fryStep)fryStep.body='Haal eerst de gare rösti uit de airfryer. '+fryStep.body;
    }
   }
-  // Alleen de ongewijzigde bronmaaltijd met dezelfde effectieve apparatuur
-  // heeft een onderbouwde richttijd. Een afwijkend apparaat krijgt geen gok.
+  // Complete source recipes keep their own time and exact step order.
   const source=completeSource&&recipes.find(r=>r.id===completeSource);
-  const sameEquipment=equipment.rosti===equipmentPlan(keys).rosti&&!equipment.messages.length;
-  const total=source&&sameEquipment&&Number.isFinite(source.minutes)&&source.minutes>0?source.minutes:null;
-  const timeReason=total!==null?'bronrecept':source&&!sameEquipment?'apparatuur':'combinatie';
-  return {id,rostiMethod:method,equipment,plannedMinutes:total,timeReason,nutrition:mealNutrition(chosen,split,vegetableCount),nutritionNote:chosen.some(p=>!p.nutrition)?'Nog niet berekend voor alle gekozen onderdelen.':undefined,version:[...new Map(chosen.map(p=>[p.source,p.sourceVersion])).values()].reduce((a,b)=>a+b,0),sourceVersions:Object.fromEntries(chosen.map(p=>[p.source,p.sourceVersion])),partKeys:chosen.map(part=>part.key),divideVegetables:split,title:chosen.map(p=>p.key==='rosti'&&method!=='auto'?p.label+' ('+method+')':p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
+  const sameEquipment=equipment.rosti===equipmentPlan(keys,'auto',recipes).rosti&&!equipment.messages.length;
+  const sourceMinutes=source&&sameEquipment&&Number.isFinite(source.minutes)&&source.minutes>0?source.minutes:null;
+  let planning=makePlanning(chosen,planned,equipment,Boolean(completeSource),sourceMinutes);
+  if(completeSource&&!sourceMinutes){
+   planning={...planning,kind:!sameEquipment?'apparatuur':'profiel',minutes:null,min:null,max:null,tasks:[],phases:relativePhases(chosen,planned.map(e=>({label:chosen.find(p=>p.key===e.key)?.shortLabel,mode:chosen.find(p=>p.key===e.key)?.activePlanning?.tasks[e.position]?.mode})))};
+  }
+  // The actual recipe and its cook mode use the same order as the schedule.
+  // Optional steps remain visible but are excluded from the estimated duration.
+  if(planning.kind==='planning'&&!completeSource){
+   steps=planning.tasks.map(task=>planned[task.sequence].step);
+  }
+  const total=planning.minutes;
+  const timeReason=planning.kind;
+  return {id,rostiMethod:method,equipment,plannedMinutes:total,timeReason,planning,cookPlan:planning.phases,nutrition:mealNutrition(chosen,split,vegetableCount),nutritionNote:chosen.some(p=>!p.nutrition)?'Nog niet berekend voor alle gekozen onderdelen.':undefined,version:[...new Map(chosen.map(p=>[p.source,p.sourceVersion])).values()].reduce((a,b)=>a+b,0),sourceVersions:Object.fromEntries(chosen.map(p=>[p.source,p.sourceVersion])),partKeys:chosen.map(part=>part.key),divideVegetables:split,title:chosen.map(p=>p.key==='rosti'&&method!=='auto'?p.label+' ('+method+')':p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
  }
  // Eén tijdsbeslissing voor samensteller, receptdetails, favorieten en filters.
  function timeEstimate(meal,servings=meal?.servings){
   if(!meal)return {minutes:null,reason:'combinatie'};
-  if(!Number.isFinite(meal.plannedMinutes)||meal.plannedMinutes<=0)
-   return {minutes:null,reason:meal.timeReason==='apparatuur'?'apparatuur':'combinatie'};
   if(servings!==meal.servings)return {minutes:null,reason:'porties'};
+  if(!Number.isFinite(meal.plannedMinutes)||meal.plannedMinutes<=0)return {minutes:null,reason:meal.timeReason||'combinatie'};
+  if(meal.planning?.kind==='planning')return {minutes:meal.plannedMinutes,min:meal.planning.min,max:meal.planning.max,reason:'planning'};
   return {minutes:meal.plannedMinutes,reason:'bronrecept'};
  }
- const api={partsFor,validateCatalog,fingerprint,combinationId,resolve,equipmentPlan,timeEstimate};
+ function planningView(meal,servings=meal?.servings){
+  const plan=meal?.planning;
+  if(!plan)return null;
+  if(servings===meal.servings)return plan;
+  return {...plan,kind:'porties',minutes:null,min:null,max:null,tasks:[],phases:plan.phases.map(p=>({when:p.when.startsWith('Na ca.')?'Volgorde':p.when,action:p.action.replace(/ \(ca\. \d+ min\)$/,'')})),notes:[...plan.notes,'Bij afwijkende porties is de tijd niet doorgerekend. Gebruik grotere pannen of extra rondes en controleer de gaarheid.']};
+ }
+ const api={partsFor,validateCatalog,fingerprint,combinationId,resolve,equipmentPlan,timeEstimate,planningView};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.CookbookMeals=api;
 })(globalThis);

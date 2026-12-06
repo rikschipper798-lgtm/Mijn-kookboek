@@ -839,7 +839,8 @@ footer{color:#526454}
  #composeList{grid-column:1/-1;grid-row:2;max-height:32vh;margin:.25rem 0}
  .compose-actions:has(#composeToggle[aria-expanded="false"]) #composeList{display:none}
  #composeSubmit{grid-column:2;grid-row:1}
- #composeChoices input{scroll-margin:6rem 0}
+ #composeChoices input{scroll-margin:8rem 0 12rem}
+ #composeCategories button{scroll-margin:8rem 0 12rem}
 }
 #chatHelp{width:min(30rem,92vw);max-height:85dvh;border:1px solid #c7d8c7;border-radius:16px;padding:1.2rem;color:#294932}
 #chatHelp::backdrop{background:#16281eb3}
@@ -1511,7 +1512,7 @@ function renderComposer(opening=false){
   el('rostiMethodRow').hidden=!hasRosti;
   if(!hasRosti)methodSelect.value='auto';
   const plan=meal?.equipment;
-  if(hasRosti)methodSelect.options[0].textContent='Automatisch ('+window.CookbookMeals.equipmentPlan(keys).rosti+')';
+  if(hasRosti)methodSelect.options[0].textContent='Automatisch ('+window.CookbookMeals.equipmentPlan(keys,'auto',recipes).rosti+')';
   el('equipmentNotice').hidden=!plan?.messages.length;
   if(!plan?.messages.length)return;
   el('equipmentMessages').innerHTML=plan.messages.map(text=>'<p>'+safe(text)+'</p>').join('');
@@ -1529,7 +1530,7 @@ function renderComposer(opening=false){
    focusTarget=form.querySelector('[value="wortels"]');
    focusTarget.checked=true;
   }else{
-   const plan=window.CookbookMeals.equipmentPlan(selected(),methodSelect.value);
+   const plan=window.CookbookMeals.equipmentPlan(selected(),methodSelect.value,recipes);
    methodSelect.value=plan.rosti==='oven'?'airfryer':'oven';
   }
   updateSummary();
@@ -1569,7 +1570,7 @@ function renderComposer(opening=false){
   el('composeSummary').textContent=count+' '+(count===1?'onderdeel gekozen':'onderdelen gekozen')+
    (servings?' · '+servings:'');
   el('composeTime').hidden=!meal||!input.validity.valid;
-  el('composeTime').textContent=meal&&input.validity.valid?mealTimeLabel(meal,input.valueAsNumber):'';
+  el('composeTime').textContent=meal&&input.validity.valid?mealTimeLabel(meal,input.valueAsNumber)+(window.CookbookMeals.timeEstimate(meal,input.valueAsNumber).reason==='planning'&&meal.planning?.shared.some(p=>p.resource==='koekenpan'||p.resource==='kookpan')?' · gedeelde pannen':''):'';
   el('composeSubmit').disabled=!meal||!input.validity.valid;
  }
  const toggle=el('composeToggle');
@@ -1593,8 +1594,17 @@ function renderComposer(opening=false){
    else if(part.type==='main')form.querySelector('[name="composeMain"]:not([data-part])').checked=true;
    dialog.close();
    updateSummary();
-   const focus=form.querySelector('[data-edit-part="'+key+'"]')||form.querySelector('[data-add-category="'+part.type+'"]')||form.querySelector('[data-category-jump="'+part.type+'"]');
-   focus.focus();
+   const categoryButton=form.querySelector('[data-category-jump="'+part.type+'"]');
+   if(window.matchMedia('(max-width:650px)').matches&&categoryButton){
+    // On a phone the expanded sticky summary can cover the category buttons.
+    // Return to the categories with the compact summary and visible keyboard focus.
+    toggle.setAttribute('aria-expanded','false');
+    categoryButton.focus({preventScroll:true});
+    el('composeCategories').scrollIntoView({block:'center'});
+   }else{
+    const focus=form.querySelector('[data-edit-part="'+key+'"]')||form.querySelector('[data-add-category="'+part.type+'"]')||categoryButton;
+    focus?.focus();
+   }
   }
   el('swapOptions').onclick=event=>{
    const option=event.target.closest('[data-swap]');
@@ -1653,14 +1663,25 @@ function activeFilters(){
 }
 function mealTimeLabel(recipe,servings){
  const estimate=window.CookbookMeals.timeEstimate(recipe,servings);
+ if(estimate.reason==='planning')return 'ca. '+(estimate.min===estimate.max?niceTime(estimate.max):estimate.min+'–'+estimate.max+' min');
  return estimate.minutes!==null?'ca. '+niceTime(estimate.minutes):'Bereidingstijd nog niet bekend';
 }
 function mealTimeNote(recipe,servings){
  const estimate=window.CookbookMeals.timeEstimate(recipe,servings);
+ if(estimate.reason==='planning')return 'Indicatieve planning voor '+portionsLabel(recipe,servings)+', met parallelle wachttijd en één kok. Optionele rust en extra bakrondes zijn niet meegerekend.';
  if(estimate.minutes!==null)return 'Richttijd gebaseerd op het overeenkomstige bronrecept voor '+portionsLabel(recipe,servings)+', met dezelfde apparatuur. Je kooktempo en apparatuur kunnen de tijd veranderen.';
  if(estimate.reason==='porties')return 'Voor dit aantal porties is nog geen betrouwbare totaaltijd beschikbaar. Grotere hoeveelheden kunnen extra bakrondes vragen.';
+ if(estimate.reason==='verpakking')return 'De totale tijd hangt af van de verpakking. Stem het begin van de bijgerechten af op het serveermoment; tel de afzonderlijke tijden daarom niet zomaar op.';
  if(estimate.reason==='apparatuur')return 'Voor deze apparatuurkeuze is nog geen betrouwbare totaaltijd beschikbaar. Volg de bereiding per onderdeel.';
  return 'Voor deze combinatie is nog geen betrouwbare totaaltijd beschikbaar. De onderdelen kunnen deels tegelijk worden bereid; tel de afzonderlijke tijden daarom niet zomaar op.';
+}
+function mealPlanningMarkup(view,servings){
+ if(!view.composed)return '';
+ const plan=window.CookbookMeals.planningView(view,servings);
+ if(!plan)return '';
+ return '<details class="cook-plan meal-planning"><summary>Kookplanning · '+safe(mealTimeLabel(view,servings))+'</summary>'+
+  '<p class="ingredient-helper">'+(plan.kind==='planning'?'Startmomenten zijn indicatief vanaf het begin van de bereiding; pas ze aan op werkelijke gaarheid.':'Volg de volgorde en stem de onderdelen op elkaar af.')+'</p><ol>'+plan.phases.map(p=>'<li><strong>'+safe(p.when)+'</strong>'+safe(p.action)+'</li>').join('')+'</ol>'+
+  plan.notes.map(note=>'<p class="ingredient-helper">'+safe(note)+'</p>').join('')+'</details>';
 }
 function browseMinutes(recipe){
  const minutes=recipe.composed?window.CookbookMeals.timeEstimate(recipe,savedPortions(recipe)).minutes:timeInfo(recipe).total;
@@ -2307,7 +2328,7 @@ function openCookMode(recipe,view,variantId,servings){
  const steps=cookSteps(view,servings/portions(view));
  if(!steps.length)return;
  const key=listKey(recipe.id,variantId),state=cookProgress[key]||{};
- activeCook={key,view,servings,steps,index:window.CookbookMode.resumeIndex(steps.length,view.composed&&state.mealOrder!==1?{}:state),showIngredients:false,timerDraft:''};
+ activeCook={key,view,servings,steps,index:window.CookbookMode.resumeIndex(steps.length,view.composed&&state.mealOrder!==2?{}:state),showIngredients:false,timerDraft:''};
  activeCook.timerDraft=cookStepTimerMinutes(steps[activeCook.index])??'';
  cookStopTools();
  el('cookOverlay').hidden=false;
@@ -2318,7 +2339,7 @@ function openCookMode(recipe,view,variantId,servings){
 function persistCookStep(done){
  if(!activeCook)return;
  cookProgress[activeCook.key]=window.CookbookMode.progress(activeCook.index,done);
- if(activeCook.view.composed)cookProgress[activeCook.key].mealOrder=1;
+ if(activeCook.view.composed)cookProgress[activeCook.key].mealOrder=2;
  save(STORAGE.cook,cookProgress);
 }
 function closeCookMode(restoreFocus=true){
@@ -2452,6 +2473,18 @@ function renderCookCompletion(){
  el('finishSave').focus();
 }
 
+function mealStepPlanningHint(c){
+ if(!c.view.composed||c.servings!==c.view.servings||c.view.planning?.kind!=='planning')return '';
+ const tasks=c.view.planning.tasks,task=tasks[c.index];
+ if(!task)return '';
+ const ongoing=tasks.slice(0,c.index).filter(t=>t.mode==='wait'&&t.end>task.start);
+ const preceding=tasks.slice(0,c.index).filter(t=>t.mode==='wait'&&t.key===task.key&&t.end<=task.start).at(-1);
+ const parts=[];
+ if(task.mode==='wait')parts.push('Wachttaak: start de bereiding en blijf in de buurt. Ga alleen door naar een parallelle stap als dat veilig kan; controleer en beëindig deze taak op tijd.');
+ if(ongoing.length)parts.push('Controleer tussendoor: '+ongoing.map(t=>t.title).join('; ')+'.');
+ if(preceding)parts.push('Controleer vóór deze stap of de vorige wachttaak van dit onderdeel volledig klaar is.');
+ return parts.map(p=>'<p class="ingredient-helper">'+safe(p)+'</p>').join('');
+}
 function renderCookMode(focusTarget='cookNext'){
  const c=activeCook;
  if(!c)return;
@@ -2470,13 +2503,14 @@ function renderCookMode(focusTarget='cookNext'){
  '<button class="cook-close" type="button" id="cookClose" aria-label="Sluit kookmodus">✕</button></div>'+
  '<div class="cook-progress" role="progressbar" aria-label="Kookvoortgang" aria-valuemin="0" aria-valuemax="'+count+'" aria-valuenow="'+(c.index+1)+'"><span style="width:'+((c.index+1)/count*100)+'%"></span></div>'+
  '<div class="cook-dialog-body">'+
- (c.view.cookPlan?.length?'<details class="cook-plan"><summary>Kookoverzicht</summary><ol>'+
+ (c.view.composed?mealPlanningMarkup(c.view,c.servings):c.view.cookPlan?.length?'<details class="cook-plan"><summary>Kookoverzicht</summary><ol>'+
   c.view.cookPlan.map(phase=>'<li><strong>'+safe(phase.when)+'</strong>'+safe(phase.action)+'</li>').join('')+
   '</ol></details>':'')+
  '<div class="cook-step-number">Stap '+(c.index+1)+' van '+count+'</div>'+
  '<h3>'+safe(step.title)+'</h3>'+
  (step.duration?'<div class="cook-step-time">'+safe(step.duration)+'</div>':'')+
  '<p class="cook-step-body">'+safe(step.body)+'</p>'+
+ mealStepPlanningHint(c)+
  '<button type="button" class="btn alt" id="cookChatHelp">Vraag in ChatGPT</button>'+
  '<div class="cook-wake-panel" role="group" aria-label="Scherm aanhouden">'+
  '<div class="cook-wake-row"><button type="button" id="cookStayAwake" aria-pressed="false">Scherm aanhouden: uit</button>'+
@@ -2631,7 +2665,7 @@ function renderDetail(){
  scaleNote+
  (view.recipeType==='onderdeel'?'<p class="recipe-type-hint">Dit is een basisrecept of gerechtsonderdeel. Combineer het eventueel met andere gerechten voor een complete maaltijd.</p>':'')+
  (r.equipment?.messages.length?'<div class="note"><strong>Apparatuurplanning</strong>'+r.equipment.messages.map(text=>'<p>'+safe(text)+'</p>').join('')+'</div>':'')+
- (r.composed?'<p class="ingredient-helper recipe-time-note">'+safe(mealTimeNote(r,current))+'</p>':view.timeNote?'<p class="ingredient-helper recipe-time-note">'+safe(view.timeNote)+'</p>':'')+
+ (r.composed?'<p class="ingredient-helper recipe-time-note">'+safe(mealTimeNote(r,current))+'</p>'+mealPlanningMarkup(view,current):view.timeNote?'<p class="ingredient-helper recipe-time-note">'+safe(view.timeNote)+'</p>':'')+
  actions+'</div>'+
  (view.image?'<div class="recipe-intro-image"><div class="recipe-image-wrap"><img class="hero-photo" src="'+safe(view.image)+'" alt="'+safe(title(view))+'" decoding="async">'+imageLabel(view)+'</div></div>':'')+
  '</section>'+jumpNav+

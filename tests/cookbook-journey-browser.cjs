@@ -509,6 +509,15 @@ async function testBrowseJourney(page, width) {
       await page.locator('[data-edit-part="rosti"]').click();
       assert.match(await page.locator('#swapTitle').innerText(),/Vervang Rösti/);
       await page.locator('[data-swap="rijst"]').click();
+      if(width===390){
+        assert.equal(await page.locator('#composeToggle').getAttribute('aria-expanded'),'false');
+        assert.equal(await page.locator('#composeList').isVisible(),false);
+        assert.equal(await page.evaluate(()=>document.activeElement?.dataset.categoryJump),'side');
+        assert.ok(await page.locator('[data-category-jump="side"]').evaluate(button=>{
+          const rect=button.getBoundingClientRect();
+          return button.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2));
+        }),'Categorieknop moet vrij aanklikbaar zijn na wisselen');
+      }
       assert.deepEqual(await page.locator('[data-part="side"]:checked').evaluateAll(nodes=>nodes.map(n=>n.value)),['rijst']);
       assert.ok(await page.locator('#composeDivideVeg').isChecked());
       assert.equal(await page.locator(width===390?'#composePreview':'#composeSummary').innerText(),width===390?'Kipschnitzel · Sperziebonen · Honingwortels +1 · 4 personen':'4 onderdelen gekozen · 4 personen');
@@ -554,6 +563,29 @@ async function testBrowseJourney(page, width) {
       await page.goto(newPartLink);
       await page.locator('#startCooking').click();
       assert.ok(await page.locator('.cook-step-number').isVisible());
+      await page.keyboard.press('Escape');
+      assert.deepEqual(errors,[]);
+      // A new timed combination follows the same time range in composer, detail and cook mode.
+      await page.goto(url+'#samenstellen');
+      await page.reload();
+      for(const key of ['schnitzel','courgetterbak','yoghurtsaus'])await page.locator('[data-part][value="'+key+'"]').check();
+      const planLabel=await page.locator('#composeTime').innerText();
+      assert.match(planLabel,/ca\. \d+(?:–\d+)? min/);
+      assert.match(planLabel,/gedeelde pannen/);
+      await page.locator('#composeSubmit').click();
+      await page.locator('#detail[data-recipe-id="combi-schnitzel-yoghurtsaus-courgetterbak"]').waitFor();
+      const detailPlan=page.locator('#detail .meal-planning');
+      await detailPlan.locator('summary').click();
+      assert.ok(await detailPlan.locator('li').count()>5);
+      assert.match(await detailPlan.innerText(),/koekenpan/);
+      await page.locator('#plus').click();
+      assert.match(await page.locator('#detail .recipe-key-facts').innerText(),/Bereidingstijd nog niet bekend/);
+      await page.locator('#minus').click();
+      await page.locator('#startCooking').click();
+      const cookPlan=page.locator('#cookOverlay .meal-planning');
+      await cookPlan.locator('summary').click();
+      assert.ok(await cookPlan.locator('li').count()>5);
+      assert.match(await cookPlan.innerText(),/Richtplanning voor één kok/);
       await page.keyboard.press('Escape');
       assert.deepEqual(errors,[]);
       await page.goto(url+'#recept/varkenshaas');
