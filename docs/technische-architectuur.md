@@ -188,3 +188,8 @@ voorraaduitzondering 'toch kopen' blijft van toepassing. Er wordt geen
 destructieve migratie van lokale opslag of cloudgegevens uitgevoerd.
 `ingredients.js` wordt op beide pagina's vóór pantry.js geladen en is
 opgenomen in het publicatie- en offlinepakket.
+
+Ook bij verpakkingen toont de lijst de oorspronkelijke benodigde hoeveelheid.
+Bij gemengde gram- en lepelmaten blijven de beide bronmaten zichtbaar; bij
+gewichtsomrekeningen staat `ca.`. Zout gebruikt één koopprofiel met een
+indicatieve 6 g per theelepel, zonder de originele receptmaten te wijzigen.

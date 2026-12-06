@@ -16,7 +16,7 @@ test('Eenheden en koophoeveelheden: gram en kg, lepels, stuks, water en zout/pep
  const r=recipe('a',[ing('Rijst',500,'g'),ing('Rijst',.5,'kg'),ing('Olijfolie',2,'el'),ing('Olijfolie',1,'tl'),ing('Paprika',.5,'stuk'),ing('Water',1,'l'),ing('Zout en peper',null,'naar smaak')]);
  const b=engine([r],{a:entry('a')});const rows=b.basketItems();
  assert.equal(get(rows,'rijst').qty,1000);assert.equal(b.basketAmount(get(rows,'rijst')),'1 kg');
- assert.equal(get(rows,'olijfolie').qty,35);assert.equal(b.basketAmount(get(rows,'olijfolie')),'1 fles');
+ assert.equal(get(rows,'olijfolie').qty,35);assert.equal(b.basketAmount(get(rows,'olijfolie')),'1 fles (35 ml nodig)');
  assert.equal(b.basketAmount(get(rows,'paprika')),'1 stuk (½ stuk nodig)');assert.ok(!get(rows,'water'));
  assert.ok(get(rows,'zout').text&&get(rows,'zwarte peper').text);
 });
@@ -62,7 +62,7 @@ test('Grammen en aantallen tellen na portiekeuze samen op vóór het koopadvies'
 test('Losse basilicumblaadjes en grammen delen dezelfde plant',()=>{
  const r=recipe('basilicum',[ing('Verse basilicum',5,'blaadjes'),ing('Verse basilicum',15,'g')]);
  const b=engine([r],{basilicum:entry('basilicum')});
- assert.equal(b.basketAmount(b.basketItems()[0]),'1 plantje');
+ assert.equal(b.basketAmount(b.basketItems()[0]),'1 plantje (5 blaadjes + 15 g nodig)');
 });
 
 test('Centrale aliassen verbinden nieuwe receptnamen, voorraad en koophoeveelheden',()=>{
@@ -99,4 +99,15 @@ test('Oude afvinkstatus en voorraaduitzonderingen van samengevoegde producten bl
  assert.equal(B.savedStatus(row,{[keys[0]]:true,[keys[1]]:false}),false);
  assert.equal(B.savedStatus(row,{[row.key]:true,[keys[1]]:false}),true);
  assert.equal(B.savedStatus(row,{['al-in-huis:'+keys[0]]:false},'al-in-huis:'),false);
+});
+
+test('Koopadvies behoudt de oorspronkelijke behoefte bij verschillende maateenheden',()=>{
+ const r=recipe('a',[ing('Honing',14,'g'),ing('Honing',2,'tl'),ing('Tomatenpuree',30,'g'),ing('Tomatenpuree',1,'el'),ing('Zout',6,'g'),ing('Fijn zout',1,'tl'),ing('Griekse yoghurt',100,'g'),ing('Griekse yoghurt',1,'el')]);
+ const b=engine([r],{a:entry('a')}),rows=b.basketItems();
+ assert.equal(b.basketAmount(get(rows,'honing')),'1 pot (14 g + 10 ml nodig)');
+ assert.equal(b.basketAmount(get(rows,'tomatenpuree')),'1 blikje (30 g + 1 el nodig)');
+ assert.equal(rows.filter(x=>x.pantryId==='zout').length,1);
+ assert.equal(get(rows,'zout').qty,12);
+ assert.equal(b.basketAmount(get(rows,'zout')),'1 pak (6 g + 1 tl nodig)');
+ assert.equal(b.basketAmount(get(rows,'griekse yoghurt')),'ca. 115 g (100 g + 1 el nodig)');
 });

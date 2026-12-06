@@ -415,11 +415,11 @@ function legacyProfile(item){
    return {id:name,name:label,type:'pack',base:'freshHerbs',size:25,unit:name==='verse basilicum'?'plantje':'bosje'};
   if((name==='sla'||name==='ijsbergsla')&&(weight||['blaadjes','bladen'].includes(c.sourceUnit)))
    return {id:name,name:label,type:'pack',base:'lettuce',size:350,unit:'krop'};
+  if(name==='zout'&&(weight||volume||rough))return {id:name,name:label,type:'pack',base:'g',size:500,unit:'pak',spoonGrams:18};
   if(SHOP_SPICES.has(name)&&(volume||rough)){
    const size=name==='zout'?200:(['paprikapoeder','gerookt paprikapoeder','kerrie'].includes(name)?90:60);
    return {id:name,name:label,type:'pack',base:'ml',size,unit:'potje'};
   }
-  if(name==='zout'&&weight)return {id:name,name:label,type:'pack',base:'g',size:500,unit:'pak'};
   const spoonGrams=({bloem:10,suiker:12,'griekse yoghurt':15,maizena:8})[name];
   if(spoonGrams&&(weight||['el','tl'].includes(c.sourceUnit)))return {id:name,name:label,type:'weight',base:'g',spoonGrams};
   if(own(SHOP_PACKS,name)){
@@ -462,8 +462,7 @@ function legacyProfile(item){
   // New identity for changed groups, so one previously checked alias cannot hide an unchecked other alias.
   // Distinct incompatible measurements of the same product remain distinct rows.
   const name=canonical(item.name);
-  return (affected.has(name)?'winkel:v2:':'winkel:')+p.id+(p.type==='raw'?'|'+p.group:'')+
-   (name==='zout'&&p.type==='pack'&&p.base==='g'?'|gewicht':'');
+  return (affected.has(name)?'winkel:v2:':'winkel:')+p.id+(p.type==='raw'?'|'+p.group:'');
  }
  function pieceEquivalent(item,n,unusedAliases,format){
   const name=canonical(item.name),weight=PIECE_WEIGHTS[name];

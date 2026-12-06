@@ -64,7 +64,7 @@ function basketItems(){
     const oldCombinedKey=basketName(ingredient.name)+'|'+basketConversion(ingredient.unit).group;
     if(!combined.has(key))combined.set(key,{
      key,name:p.name,pantryId:Ingredients.canonical(ingredient.name),unit:p.unit||p.base,qty:0,numeric:false,text:false,optional:true,
-     type:p.type,base:p.base,size:p.size,grams:0,originalUnits:new Set(),legacyKeys:new Set(),legacyGroups:new Map(),legacyShopGroups:new Map()
+     type:p.type,base:p.base,size:p.size,grams:0,originalUnits:new Set(),legacyKeys:new Set(),legacyGroups:new Map(),legacyShopGroups:new Map(),recipeNeeds:new Map(),approxWeight:false
     });
     const row=combined.get(key);
     row.legacyKeys.add(oldKey);row.legacyKeys.add(oldCombinedKey);row.legacyGroups.set(oldCombinedKey,oldKey);
@@ -76,11 +76,17 @@ function basketItems(){
     if(p.id==='paprika'&&basketName(ingredient.name).startsWith('rode paprika'))row.name='Paprika (rood)';
     if(ingredient.qty===null||ingredient.qty===undefined){row.text=true;return}
     const scaled=ingredient.scaleRoundTo||ingredient.scaleFixed;
+    const measure=conversion(ingredient);
+    const needed=scaledIngredientQty(ingredient,mult);
+    // Exact source need remains available separately from indicative shop conversion.
+    const normalizedNeed=measure.group==='gewicht'?'g':measure.group==='volume'&&p.base==='ml'?'ml':measure.sourceUnit;
+    const need=needed*(normalizedNeed==='g'&&measure.group==='gewicht'||normalizedNeed==='ml'&&measure.group==='volume'?measure.factor:1);
+    if(Number.isFinite(need))row.recipeNeeds.set(normalizedNeed,(row.recipeNeeds.get(normalizedNeed)||0)+need);
+    if(p.type==='weight'&&['tl','el'].includes(measure.sourceUnit))row.approxWeight=true;
     const qty=basketSourceAmount(scaled?{...ingredient,qty:scaledIngredientQty(ingredient,mult)}:ingredient,p);
     if(qty!==null){
      row.qty+=scaled?qty:qty*mult;
-     const measure=conversion(ingredient);
-     if(measure.group==='gewicht')row.grams+=scaledIngredientQty(ingredient,mult)*measure.factor;
+     if(measure.group==='gewicht')row.grams+=needed*measure.factor;
      row.numeric=true;
     }
     else row.text=true;
@@ -88,6 +94,10 @@ function basketItems(){
   }
  }
  return [...combined.values()].sort((a,b)=>a.name.localeCompare(b.name,'nl'));
+}
+function recipeNeedText(item){
+ const singular={stuks:'stuk',teentjes:'teentje',plantjes:'plantje',blaadjes:'blaadje',bladen:'blad',plakken:'plak',plakjes:'plakje',sneetjes:'snee',snufjes:'snufje'};
+ return [...item.recipeNeeds].map(([unit,qty])=>fmtQty(qty,unit)+' '+(qty<=1?(singular[unit]||unit):unit)).join(' + ');
 }
 function basketAmount(item){
  if(item.type==='pieces'){
@@ -110,12 +120,13 @@ function basketAmount(item){
    const counted=slices>1e-8?fmtQty(slices,'sneetjes')+' '+(slices<=1?'snee':'sneetjes')+' + ':'';
    return buy+' ('+counted+fmtQty(item.grams,'g')+' g nodig)';
   }
-  if(item.grams>0&&[...item.originalUnits].every(u=>basketConversion(u).group==='gewicht'))return buy+' ('+fmtQty(item.grams,'g')+' g nodig)';
-  return buy;
+  const need=recipeNeedText(item);
+  return need?buy+' ('+need+' nodig)':buy;
  }
  if(!item.numeric)return item.text?(item.unit==='naar smaak'?'naar smaak':item.unit):'';
  if(item.type==='weight'||item.unit==='g'){
-  return item.qty>=1000?fmtQty(item.qty/1000,'kg')+' kg':fmtQty(item.qty,'g')+' g';
+  const weight=item.qty>=1000?fmtQty(item.qty/1000,'kg')+' kg':fmtQty(item.qty,'g')+' g';
+  return item.approxWeight?'ca. '+weight+' ('+recipeNeedText(item)+' nodig)':weight;
  }
  if(item.unit==='ml')return item.qty>=1000?fmtQty(item.qty/1000,'l')+' l':fmtQty(item.qty,'ml')+' ml';
  // Ook onbekende stukseenheden worden op hele winkelproducten afgerond.
