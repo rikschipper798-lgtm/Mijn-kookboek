@@ -779,6 +779,7 @@ body.cook-active{overflow:hidden}
  .cook-restart{min-height:44px;padding:10px 0;display:inline-flex;align-items:center}
  #pantryNew{min-height:44px}
  .recipe-jumps button,.recipe-more-actions summary,.recipe-secondary-actions .btn{min-height:44px}
+ .recipe-jumps{gap:5px}.recipe-jumps button{min-width:0;padding:9px 5px;font-size:12px}
 }
 
 /* Stap 8: WCAG AA tekstcontrast bij kleine labels, knoppen en detailinformatie.
@@ -867,7 +868,7 @@ footer{color:#526454}
 <span class="hero-stat"><strong id="heroCategories">–</strong> categorieën</span>
 <span class="hero-stat"><strong id="heroFast">–</strong> snel klaar</span>
 </div></div>
-<div class="hero-spotlight"><img src="images/gnocchi.webp" alt="" width="600" height="500" decoding="async"><div class="hero-spotlight-caption"><span>Uit het kookboek</span><strong>Gnocchi uit de oven</strong></div></div>
+<div class="hero-spotlight"><img src="images/gnocchi.webp" alt="" width="600" height="500" loading="lazy" decoding="async"><div class="hero-spotlight-caption"><span>Uit het kookboek</span><strong>Gnocchi uit de oven</strong></div></div>
 </div></header>
 <main class="wrap">
 <section id="overview">
@@ -1459,8 +1460,25 @@ function setRecipeTypeFilter(value){
  recipeTypeFilter=value;
  renderCards();
 }
+// A resolved combination depends only on the current catalog, not on portions
+// or personal data. Bound the cache; never keep results across catalog updates.
+const resolvedMeals=new Map();
+let mealCacheCatalog=null;
 function findRecipe(id){
- return recipes.find(r=>r.id===id||(r.aliases||[]).includes(id))||window.CookbookMeals?.resolve(id,recipes);
+ const recipe=recipes.find(r=>r.id===id||(r.aliases||[]).includes(id));
+ if(recipe)return recipe;
+ if(typeof id!=='string'||!id.startsWith('combi-'))return null;
+ if(mealCacheCatalog!==recipes){resolvedMeals.clear();mealCacheCatalog=recipes;}
+ if(resolvedMeals.has(id)){
+  const meal=resolvedMeals.get(id);resolvedMeals.delete(id);resolvedMeals.set(id,meal);
+  return meal;
+ }
+ const meal=window.CookbookMeals?.resolve(id,recipes);
+ if(meal){
+  resolvedMeals.set(id,meal);
+  if(resolvedMeals.size>64)resolvedMeals.delete(resolvedMeals.keys().next().value);
+ }
+ return meal||null;
 }
 function savedMeals(){
  return [...favorites].filter(id=>id.startsWith('combi-')).map(findRecipe).filter(Boolean);
@@ -1536,13 +1554,19 @@ function renderComposer(opening=false){
   updateSummary();
   focusTarget.focus();
  };
+ let summarySelection=null,summaryMeal=null;
  function updateSummary(){
   const keys=selected(),count=keys.length,input=el('composeServings');
   const vegetableCount=form.querySelectorAll('[data-part="veg"]:checked').length;
   const divide=el('composeDivideVeg');
   el('divideVegRow').hidden=vegetableCount<2;
   if(vegetableCount<2)divide.checked=false;
-  const meal=window.CookbookMeals.resolve(window.CookbookMeals.combinationId(keys,divide.checked,methodSelect.value,recipes),recipes);
+  const selection=JSON.stringify([keys,divide.checked,methodSelect.value]);
+  if(selection!==summarySelection){
+   summarySelection=selection;
+   summaryMeal=keys.length?findRecipe(window.CookbookMeals.combinationId(keys,divide.checked,methodSelect.value,recipes)):null;
+  }
+  const meal=summaryMeal;
   updateEquipment(keys,meal);
   const addLabels={main:'Vlees of vis kiezen',veg:'Groente toevoegen',side:'Bijgerecht toevoegen',extra:'Saus of extra toevoegen'};
   el('composeList').innerHTML=categories.map(([type])=>{
@@ -1647,8 +1671,9 @@ function toggleFav(id,servings){
   favorites.add(id);
   if(id.startsWith('combi-'))rememberPortions(id,servings||2);
  }
- save(STORAGE.fav,[...favorites]);renderCards();
+ save(STORAGE.fav,[...favorites]);
  if(!el('detail').hidden)renderDetail();
+ else renderCards();
  if(focusCard){
   const button=[...document.querySelectorAll('#cards [data-fav]')].find(b=>b.dataset.fav===id);
   if(button)button.focus({preventScroll:true});
@@ -1898,16 +1923,17 @@ function alreadyHomeFromRecipes(){return basketEngine().alreadyHomeFromRecipes()
 function renderBasket(){
  el('overview').hidden=true;el('detail').hidden=true;el('basket').hidden=false;
  document.title='Mijn Kookboek | Boodschappenlijst';
+ const engine=basketEngine();
  const selected=Object.entries(basket).map(([key,entry])=>{
   const recipe=findRecipe(entry.id);
   if(!recipe)return '';
-  const view=viewFor(recipe,entry.variantId),hasOptional=hasOptionalIngredients(view,entry);
+  const view=viewFor(recipe,entry.variantId),hasOptional=engine.hasOptionalIngredients(view,entry);
   const optional=hasOptional?'<label class="basket-optional"><input type="checkbox" data-optional="'+safe(key)+'"'+(entry.includeOptional!==false?' checked':'')+'> Optionele ingrediënten meenemen</label>':'';
   const selectedItems=new Set(Array.isArray(checked[listKey(recipe.id,entry.variantId)])?checked[listKey(recipe.id,entry.variantId)]:[]);
   const components=allIngredients(view).map((item,index)=>({item,index}))
-   .filter(({item,index})=>componentRecipe(item)&&!selectedItems.has(index));
+   .filter(({item,index})=>engine.componentRecipe(item)&&!selectedItems.has(index));
   const componentChoices=components.map(({item,index})=>{
-   const base=componentRecipe(item),mode=componentMode(entry,index),factor=entry.servings/portions(view);
+   const base=engine.componentRecipe(item),mode=engine.componentMode(entry,index),factor=entry.servings/portions(view);
    return '<div class="basket-component-choice"><label for="component-'+safe(key)+'-'+index+'">'+safe(amount(item,factor))+' '+safe(item.name)+'</label>'+
     '<select id="component-'+safe(key)+'-'+index+'" data-component-key="'+safe(key)+'" data-component-index="'+index+'" aria-label="Bereiding van '+safe(item.name)+'">'+
     '<option value="make"'+(mode==='make'?' selected':'')+'>Zelf maken</option>'+
@@ -1919,10 +1945,10 @@ function renderBasket(){
   }).join('');
   return '<div class="basket-recipe"><div class="basket-recipe-info"><strong>'+safe(title(view))+'</strong><span>'+safe(portionsLabel(view,entry.servings))+'</span>'+componentChoices+optional+'</div><button class="btn alt" data-remove="'+safe(key)+'" aria-label="Verwijder '+safe(title(view))+'">Verwijder</button></div>';
  }).join('');
- const products=basketItems();
+ const products=engine.basketItems();
  const shoppingList=products.filter(item=>!isAlreadyHome(item));
  const storedAtHome=products.filter(isAlreadyHome);
- const recipeAtHome=alreadyHomeFromRecipes();
+ const recipeAtHome=engine.alreadyHomeFromRecipes();
  const shopping=shoppingList.map(item=>
   '<div class="basket-product-row"><label><input type="checkbox" data-basket-item="'+safe(item.key)+'"'+(isBasketChecked(item)?' checked':'')+'>'+
   '<span>'+safe(item.name)+(item.optional?' (optioneel)':'')+' — '+safe(basketAmount(item))+'</span></label>'+
@@ -2027,7 +2053,7 @@ function renderBasket(){
  });
  el('basket').querySelectorAll('[data-house]').forEach(button=>button.onclick=()=>{
   const key='al-in-huis:'+button.dataset.house;
-  const row=basketItems().find(x=>x.key===button.dataset.house);
+  const row=products.find(x=>x.key===button.dataset.house);
   const nowHome=row?!isAlreadyHome(row):!Boolean(basketChecked[key]);
   basketChecked[key]=nowHome;
   if(nowHome)basketChecked[button.dataset.house]=false;
@@ -2324,11 +2350,11 @@ function setCookModalBackgroundInert(enabled){
  document.querySelectorAll('body > nav, body > header, body > main, body > footer')
   .forEach(node=>{node.inert=enabled;});
 }
-function openCookMode(recipe,view,variantId,servings){
+function openCookMode(recipe,view,variantId,servings,returnFocusId='startCooking'){
  const steps=cookSteps(view,servings/portions(view));
  if(!steps.length)return;
  const key=listKey(recipe.id,variantId),state=cookProgress[key]||{};
- activeCook={key,view,servings,steps,index:window.CookbookMode.resumeIndex(steps.length,view.composed&&state.mealOrder!==2?{}:state),showIngredients:false,timerDraft:''};
+ activeCook={key,view,servings,steps,returnFocusId,index:window.CookbookMode.resumeIndex(steps.length,view.composed&&state.mealOrder!==2?{}:state),showIngredients:false,timerDraft:''};
  activeCook.timerDraft=cookStepTimerMinutes(steps[activeCook.index])??'';
  cookStopTools();
  el('cookOverlay').hidden=false;
@@ -2344,13 +2370,14 @@ function persistCookStep(done){
 }
 function closeCookMode(restoreFocus=true){
  if(!activeCook)return;
+ const returnFocusId=activeCook.returnFocusId||'startCooking';
  cookStopTools();
  activeCook=null;
  el('cookOverlay').hidden=true;
  el('cookOverlay').innerHTML='';
  setCookModalBackgroundInert(false);
  document.body.classList.remove('cook-active');
- if(restoreFocus&&el('startCooking')&&!el('detail').hidden)el('startCooking').focus();
+ if(restoreFocus&&!el('detail').hidden)el(returnFocusId)?.focus();
  // Werk recepten pas bij nadat de kookmodus echt gesloten is.
  if(deferredRecipeUpdate)queueMicrotask(applyDeferredRecipeUpdate);
 }
@@ -2614,7 +2641,7 @@ function renderDetail(){
  const tips=typeof view.tips==='string'?[view.tips]:(view.tips||[]);
  const remarks=[...tips,...(view.portions_note?[view.portions_note]:[])];
  const scaleNote=current!==original?'<p class="scale-note">Ingrediënten en gekoppelde hoeveelheden in de bereidingsstappen zijn omgerekend naar '+safe(portionsLabel(view,current))+'. Temperaturen, tijden en afmetingen blijven gelijk. Bij grotere porties kan een grotere pan of bereiding in meerdere batches nodig zijn. Vaste hoeveelheden per stuk, zoals garnering per glas, blijven gelijk.'+(view.servingUnit==='stokbroden'?' Gebruik bij stokbrood circa 150 ml stoomwater per ovenronde; bak extra broden zo nodig in een tweede ronde.':'')+'</p>':'';
- const jumpNav='<nav class="recipe-jumps" aria-label="Direct naar receptonderdelen"><span>Ga naar</span><button type="button" id="jumpIngredients">Ingrediënten</button><button type="button" id="jumpSteps">Bereiding</button></nav>';
+ const jumpNav='<nav class="recipe-jumps" aria-label="Direct naar receptonderdelen"><span>Ga naar</span><button type="button" id="jumpIngredients">Ingrediënten</button><button type="button" id="jumpSteps">Bereiding</button><button type="button" id="jumpCook">Kookmodus</button></nav>';
  const originId=r.composed&&link.basketOrigin!==r.id&&link.basketOrigin;
  const originKey=originId&&listKey(originId,'klassiek');
  const originMeal=originKey&&basket[originKey]&&findRecipe(originId);
@@ -2713,6 +2740,7 @@ function renderDetail(){
  }
  el('jumpIngredients').onclick=()=>jumpTo('recipeIngredients');
  el('jumpSteps').onclick=()=>jumpTo('recipeSteps');
+ el('jumpCook').onclick=()=>openCookMode(r,view,variantId,current,'jumpCook');
  el('recipeChatHelp').onclick=()=>openChatHelp(view,mult);
  el('copy').onclick=()=>copyText(recipeText(view,mult),el('copy'));
  setupRecipeSharing(r,view,variantId,current);
@@ -2759,13 +2787,14 @@ function renderDetail(){
  }
  el('goBasket').onclick=()=>location.hash='#boodschappenlijst';
  if(canScale){
-  function changeServings(n){
+  function changeServings(n,focusId){
    el('detail').dataset.currentServings=n;
    if(r.composed&&favorites.has(r.id))rememberPortions(r.id,n);
    renderDetail();
+   if(focusId){const button=el(focusId);(button?.disabled?el('plus'):button)?.focus({preventScroll:true});}
   }
-  el('minus').onclick=()=>changeServings(Math.max(1,current-1));
-  el('plus').onclick=()=>changeServings(current+1);
+  el('minus').onclick=()=>changeServings(Math.max(1,current-1),'minus');
+  el('plus').onclick=()=>changeServings(current+1,'plus');
  }
  document.title='Mijn Kookboek | '+title(view);
 }
@@ -2799,7 +2828,7 @@ function route(){
 }
 // Gebruik dezelfde sessie bij terugkeer via de hoofdnavigatie.
 el('recipesNav').addEventListener('click',event=>{
- if(location.hash&&(location.hash.startsWith('#recept/')||location.hash==='#boodschappenlijst')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&!(event.button>0)){
+ if(location.hash&&(location.hash.startsWith('#recept/')||location.hash==='#boodschappenlijst'||onComposerPage())&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&!(event.button>0)){
   event.preventDefault();location.hash='';
  }
 });

@@ -222,6 +222,61 @@ async function testBrowseJourney(page, width) {
   assert.equal(await cards.count(), catalog.length);
 }
 
+// Measure real browser work under a repeatable, simulated mobile CPU profile.
+// Timings are diagnostic; hard assertions are deterministic work counts and UX.
+async function testMobileResponsiveness(page,width){
+ const cdp=await page.context().newCDPSession(page);
+ await cdp.send('Emulation.setCPUThrottlingRate',{rate:width===390?4:1});
+ try{
+  await page.goto(url);
+  await page.locator('#cards .card').last().waitFor();
+  const startup=await page.evaluate(()=>({
+   navigationMs:Math.round(performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd||0),
+   resources:performance.getEntriesByType('resource').length,
+   transferBytes:performance.getEntriesByType('resource').reduce((n,r)=>n+r.transferSize,0)
+  }));
+  await page.locator('#search').fill('courgette');
+  const filtered=await page.locator('#cards .card').count();
+  assert.ok(filtered>0&&filtered<catalog.length);
+  const marker=await page.evaluate(()=>{window.__navigationMarker='same-document';return window.__navigationMarker});
+  await page.locator('#overview a[href="#samenstellen"]').click();
+  await page.locator('#composeGroup-main').waitFor();
+  const work=await page.evaluate(()=>{
+   const M=window.CookbookMeals,original=M.resolve;
+   let calls=0;
+   M.resolve=function(...args){calls++;return original(...args)};
+   try{
+    const id=M.combinationId(['schnitzel','courgetterbak','yoghurtsaus'],false,'auto',recipes);
+    const start=performance.now(),first=findRecipe(id);
+    for(let i=0;i<20;i++)if(findRecipe(id)!==first)throw Error('cache miss');
+    const cachedMs=performance.now()-start;
+    const directStart=performance.now();
+    for(let i=0;i<21;i++)original(id,recipes);
+    return {calls,cachedMs:Math.round(cachedMs*10)/10,directMs:Math.round((performance.now()-directStart)*10)/10};
+   }finally{M.resolve=original;}
+  });
+  assert.equal(work.calls,1);
+  await page.locator('#recipesNav').click();
+  await page.locator('#overview').waitFor({state:'visible'});
+  assert.equal(await page.evaluate(()=>window.__navigationMarker),marker);
+  assert.equal(await page.locator('#search').inputValue(),'courgette');
+  assert.equal(await page.locator('#cards .card').count(),filtered);
+  await page.goto(url+'#recept/bruschetta');
+  await page.locator('#startCooking').waitFor();
+  await page.locator('#plus').click();
+  assert.equal(await page.evaluate(()=>document.activeElement?.id),'plus');
+  await page.locator('#minus').click();
+  assert.equal(await page.evaluate(()=>document.activeElement?.id),'minus');
+  await page.locator('#jumpSteps').click();
+  await page.locator('#jumpCook').click();
+  await page.locator('#cookOverlay').waitFor({state:'visible'});
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(()=>document.activeElement?.id),'jumpCook');
+  results.push({width,passed:true,journey:'Mobiele responsiviteit en directe kooknavigatie',startup,work});
+  console.log('PRESTATIE '+JSON.stringify({width,startup,work}));
+ }finally{await cdp.send('Emulation.setCPUThrottlingRate',{rate:1});await cdp.detach();}
+}
+
 // Isolated cross-module journey, no state from the other browser scenarios.
 async function testIntegratedJourney(page,width) {
   const M=require('../meal-composer.js');
@@ -692,6 +747,14 @@ async function testIntegratedJourney(page,width) {
       assert.deepEqual(integratedErrors,[]);
       results.push({width,passed:true,journey:'Samenstellen → delen → voorraad/boodschappen → hervatten → koken → halve portie'});
       await isolated.close();
+      const performanceContext=await browser.newContext({viewport:{width,height:900},locale:'nl-NL',timezoneId:'Europe/Amsterdam',serviceWorkers:'block',reducedMotion:'reduce'});
+      await performanceContext.route('**/*',route=>new URL(route.request().url()).origin===new URL(url).origin?route.continue():route.fulfill({status:200,contentType:'application/javascript',body:''}));
+      await performanceContext.route('**/cloud-config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.COOKBOOK_CLOUD_CONFIG={active:false};'}));
+      page=await performanceContext.newPage();page.setDefaultTimeout(15000);
+      const performanceErrors=[];page.on('pageerror',error=>performanceErrors.push(error.message));
+      await testMobileResponsiveness(page,width);
+      assert.deepEqual(performanceErrors,[]);
+      await performanceContext.close();
       page=null;
     }
   } catch (error) {
