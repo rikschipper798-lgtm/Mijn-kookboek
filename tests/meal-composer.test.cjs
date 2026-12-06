@@ -172,14 +172,15 @@ test('Nieuw onderdeel komt uit de catalogus, met bestaande stabiele combinatieco
  const meal=resolve(id,catalog);
  assert.ok(meal);
  assert.equal(meal.ingredients.find(i=>i.name==='Courgette').qty,250);
- assert.equal(meal.nutrition,null);
- assert.ok(meal.nutritionNote);
+ assert.ok(meal.nutrition&&meal.nutrition.kcal>0);
+ assert.equal(meal.nutritionNote,undefined);
  assert.ok(meal.steps.some(s=>s.title.includes('Courgette goudbruin bakken')));
  assert.equal(meal.sourceVersions[p.source],catalog.find(r=>r.id===p.source).version);
  for(const step of meal.steps)assert.deepEqual(validateStep(meal,step),[]);
  const divided=resolve(combinationId(['bonen','courgetterbak'],true),catalog);
  assert.equal(divided.ingredients.find(i=>i.name==='Courgette').qty,125);
- assert.equal(divided.nutrition,null);
+ assert.ok(divided.nutrition&&divided.nutrition.kcal>0);
+ assert.equal(divided.nutrition.kcal,Math.round((parts.find(p=>p.key==='bonen').nutrition.kcal+p.nutrition.kcal)/2/5)*5);
  const source=catalog.find(r=>r.id===p.source);
  const extra={...source,id:'nieuw-groentegerecht',composerParts:[{...source.composerParts[0],key:'nieuwgroente',order:100}]};
  const expanded=[...catalog,extra];

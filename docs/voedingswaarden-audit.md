@@ -160,3 +160,33 @@ Volledige rekenregistratie: [voedingswaarden-ronde-6-7.json](voedingswaarden-ron
 | Pangasius met tuinkruiden, sperziebonen en rösti | 680 | 630 | 34.6 | 46 | 31.8 | 11.9 |
 
 Alle 38 beschikbare schattingen zijn nu herberekend en voorzien van een specifieke rekenbasis. Eén kerstmenu blijft bewust zonder voedingswaarden. Bronkwaliteit verschilt: oudere referenties en aannames zijn geen onafhankelijk opnieuw gecontroleerde etiketten. Dit is afronding van de rekenronde, geen garantie op exacte voedingswaarden. Historische dagboekregels, ingrediënten en bereiding blijven ongewijzigd. De Vlaamse friet heeft de oorspronkelijke gedocumenteerde berekening in dit auditdocument; de overige 37 schattingen hebben JSON-rekenregistraties.
+
+## Ronde 8 – volledigheid van receptgegevens (6 december 2026)
+
+45 basisrecepten, 3 varianten; 44 basisrecepten en alle varianten hebben
+voedingswaardeschattingen met portiedefinitie en rekenbasis. De ontbrekende
+stoof en groenteroerbak zijn berekend in
+[voedingswaarden-ontbrekende-recepten.json](voedingswaarden-ontbrekende-recepten.json).
+De bronwaarden komen uit de eerdere audits; balsamico is aanvullend
+gecontroleerd bij het Voedingscentrum. Referentiegewichten: paprika 160 g,
+knoflook 3 g/teentje, olie 13,5 g/el. Volledige bierenergie is een bovengrens;
+het werkelijke alcoholverlies is onbekend. Optionele friet en smaakmakers
+zijn uitgesloten. Citroen: uitsluitend het werkelijk gebruikte sap en rasp.
+
+| Recept (per portie) | kcal | Eiwit (g) | KH (g) | Vet (g) | Vezels (g) |
+|---|---:|---:|---:|---:|---:|
+| Vlaams stoofvlees met La Trappe Dubbel, kastanjechampignons en rode paprika | 595 | 43.4 | 19.8 | 31.6 | 7.4 |
+| Goudbruin gebakken courgette met paprika, rode ui en citroen | 130 | 3 | 10.6 | 7.2 | 4.2 |
+
+Het kerstmenu blijft bewust zonder voedingswaarden zolang etiketten en de
+werkelijke portieverdeling ontbreken. Historische dagboekregels blijven
+ongewijzigd. De nieuwe roerbakwaarden lopen automatisch door naar
+maaltijdcombinaties, inclusief verdeelde groenten en het voedingsdagboek.
+De oorspronkelijke bronstappen en ingrediënten zijn inhoudelijk behouden;
+voor roerbak en stoof zijn bestaande tijden uit de staptekst als duurlabels
+opgenomen en de tijdstoelichting verduidelijkt. De roerbakplanning is opnieuw
+gecontroleerd en de fingerprint ververst. Alle 45 recepten en 3 varianten
+hebben nu een concreet kookkenmerk. De validator vereist dit voortaan ook
+bij nieuwe recepten en varianten, evenals portielabel en rekenbasis bij
+voedingswaarden, een specifieke reden bij null en toelichting op meer dan
+10 minuten onverklaarde wachttijd (behalve gespecificeerde nachtrijs).

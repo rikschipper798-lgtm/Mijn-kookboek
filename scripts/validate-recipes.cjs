@@ -30,9 +30,8 @@ function validateRecipes(data,{rootDir=path.resolve(__dirname,'..'),existsFile=(
   else if(!existsFile(v.image))fail(p+'.image','afbeelding bestaat niet: '+v.image);
   required(v,'image_source',p);
  };
- // Optional editorial cue: one concise plain-text action, not a difficulty score.
+ // Required editorial cue per base recipe and variant: one concise action.
  function cookingCue(r,p){
-  if(r.cookingCue===undefined)return;
   const cue=r.cookingCue;
   if(typeof cue!=='string'||cue.length<5||cue.length>60||cue!==cue.trim()||/[<>\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(cue))
    fail(p+'.cookingCue','verwacht één korte tekstregel (5-60 tekens), zonder HTML of extra witruimte');
@@ -43,7 +42,7 @@ function validateRecipes(data,{rootDir=path.resolve(__dirname,'..'),existsFile=(
   if(r.minutes!==undefined&&r.minutes<=0)fail(p+'.minutes','moet groter dan nul zijn');
   if(Number.isFinite(r.minutes)&&Number.isFinite(r.prep)&&Number.isFinite(r.cook)){
    if(r.minutes<Math.max(r.prep,r.cook))fail(p+'.minutes','totaal korter dan afzonderlijke fase');
-   if(r.minutes-r.prep-r.cook>10&&!isText(r.timeNote)&&!r.coldRiseMinutes)warn(p+'.minutes','wachttijd zonder toelichting');
+   if(r.minutes-r.prep-r.cook>10&&!isText(r.timeNote)&&!r.coldRiseMinutes)fail(p+'.minutes','wachttijd zonder toelichting');
   }
   for(const [num,timing] of [['marinateMinutes','marinateTiming'],['restMinutes','restTiming']]){
    if(r[num]>0&&!['included','parallel','optional'].includes(r[timing]))fail(p+'.'+timing,'kies included, parallel of optional');
@@ -106,14 +105,14 @@ function validateRecipes(data,{rootDir=path.resolve(__dirname,'..'),existsFile=(
    fail(p+'.updatedAt','moet overeenkomen met de nieuwste wijzigingsregel');
  }
  function nutrition(n,p,note){
-  if(n===null&&isText(note))return;
+  if(n===null&&isText(note)&&note.trim().length>=20&&!/^voedingswaarden (?:zijn )?nog niet berekend\.?$/i.test(note.trim()))return;
   if(!n||typeof n!=='object'||Array.isArray(n)){
    fail(p+'.nutrition','voedingswaarden per portie ontbreken');return;
   }
   if(n.per!=='portie')fail(p+'.nutrition.per','verwacht portie');
-  if(n.portionLabel!==undefined&&(!isText(n.portionLabel)||n.portionLabel.length>200))
+  if(!isText(n.portionLabel)||n.portionLabel.length>200)
    fail(p+'.nutrition.portionLabel','korte omschrijving vereist van één voedingsportie (maximaal 200 tekens)');
-  if(n.basis!==undefined&&(!isText(n.basis)||n.basis.length>600))
+  if(!isText(n.basis)||n.basis.length>600)
    fail(p+'.nutrition.basis','rekenbasis moet een niet-lege tekst van maximaal 600 tekens zijn');
   if(n.estimated!==true)fail(p+'.nutrition.estimated','verwacht geschatte voedingswaarden (true)');
   for(const k of ['kcal','proteinG','carbsG','fatG','fiberG']){

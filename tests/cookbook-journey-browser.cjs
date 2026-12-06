@@ -536,7 +536,7 @@ async function testBrowseJourney(page, width) {
       await page.locator('#detail[data-recipe-id="'+newPartId+'"]').waitFor();
       assert.match(await page.locator('#recipeSteps').innerText(),/Courgette goudbruin bakken/);
       assert.match(await page.locator('#recipeIngredients').innerText(),/500 g/);
-      assert.equal(await page.getByRole('link',{name:'Registreer maaltijd'}).count(),0);
+      assert.equal(await page.getByRole('link',{name:'Registreer maaltijd'}).count(),1);
       await page.locator('#favorite').click();
       await page.locator('#shareRecipe').click();
       const newPartLink=await page.locator('#recipeShareLink').inputValue();

@@ -110,10 +110,10 @@ rejects('Ontbrekende revisie in v1-geschiedenis wordt afgekeurd',data=>{
 
 
 
-test('Kookkenmerk is optioneel en één korte concrete tekstregel',()=>{
+test('Kookkenmerk is verplicht en één korte concrete tekstregel',()=>{
  const data=clone();
  delete data[0].cookingCue;
- assert.deepEqual(check(data).errors,[]);
+ assert.match(check(data).errors.join('\n'),/cookingCue/);
  data[0].cookingCue='Kip zelf paneren';
  assert.deepEqual(check(data).errors,[]);
  const r=data.find(x=>x.variants?.length);
@@ -130,3 +130,9 @@ test('Ongeldige kookkenmerken worden op hoofdrecept en variant afgekeurd',()=>{
 });
 
 rejects('Nieuwe onbekende productnaam vereist centrale registratie',data=>{data[0].ingredients[0].name='Onbekend nieuw supermarktproduct';},/registreer product of alias/);
+
+rejects('Variant vereist eigen kookkenmerk',data=>{delete data.find(r=>r.variants).variants[0].cookingCue;},/cookingCue/);
+rejects('Voedingswaarden vereisen een portiedefinitie',data=>{delete data[0].nutrition.portionLabel;},/nutrition.portionLabel/);
+rejects('Voedingswaarden vereisen een rekenbasis',data=>{delete data[0].nutrition.basis;},/nutrition.basis/);
+rejects('Onbekende voedingswaarden vereisen een specifieke reden',data=>{data[0].nutrition=null;data[0].nutritionNote='Voedingswaarden nog niet berekend.';},/voedingswaarden per portie ontbreken/);
+rejects('Langere wachttijd vereist tijdstoelichting',data=>{data[0].minutes+=30;delete data[0].timeNote;},/wachttijd zonder toelichting/);

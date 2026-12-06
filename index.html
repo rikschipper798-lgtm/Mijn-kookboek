@@ -2661,6 +2661,7 @@ function renderDetail(){
  (view.heat?'<span class="tag">'+safe(view.heat)+'</span>':'')+
  (view.kind?'<span class="tag">'+safe(view.kind)+'</span>':'')+'</div>'+
  chocolateChoices+choices+
+ (!r.composed&&view.cookingCue?'<p class="card-cooking-cue recipe-detail-cue"><strong>Kookwerk:</strong> <span>'+safe(view.cookingCue)+'</span></p>':'')+
  (canScale?'<div class="servings"><span>Aantal '+safe(unitLabel(view,current))+'</span><button id="minus" type="button" aria-label="Minder"'+(current<=1?' disabled':'')+'>−</button><strong aria-live="polite">'+current+'</strong><button id="plus" type="button" aria-label="Meer">+</button></div>':'')+
  scaleNote+
  (view.recipeType==='onderdeel'?'<p class="recipe-type-hint">Dit is een basisrecept of gerechtsonderdeel. Combineer het eventueel met andere gerechten voor een complete maaltijd.</p>':'')+
