@@ -14173,15 +14173,20 @@
     "tips": "Reken in totaal op circa 3¾–4¼ uur. Houd de paprika apart tot het vlees bijna mals is, zodat de stukken hun vorm houden.",
     "nutrition": null,
     "nutritionNote": "Voedingswaarden nog niet berekend.",
-    "image": null,
-    "imageNote": "Nog geen afbeelding bij dit recept.",
-    "version": 2,
-    "updatedAt": "2026-12-05",
+    "image": "images/vlaams-stoofvlees-champignons-paprika.webp",
+    "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
+    "version": 3,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
         "date": "2026-12-05",
         "description": "Kookkenmerk toegevoegd: Vanaf 2½ uur stoven op gaarheid controleren."
+      },
+      {
+        "version": 3,
+        "date": "2026-12-06",
+        "description": "Goedgekeurde AI-receptfoto toegevoegd."
       }
     ],
     "cookingCue": "Vanaf 2½ uur stoven op gaarheid controleren"
