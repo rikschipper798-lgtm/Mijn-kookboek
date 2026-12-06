@@ -742,7 +742,7 @@
     "tips": "Gebruik panko in plaats van gewoon paneermeel voor een luchtiger, krokanter korstje. De ½ tl gedroogde peterselie gaat in de panko; de overige kruiden worden verdeeld over de kip en de panko. Houd de pan op middelhoog vuur, zodat het korstje goudbruin wordt voordat de kip gaar is. Controleer de kerntemperatuur (74 °C). Laat uitlekken op een rooster in plaats van keukenpapier. Serveer met 1 tl citroensap voor een frisse afwerking en combineer eventueel met aardappeltjes en groenten voor een complete maaltijd.",
     "image": "images/gekruide-kipschnitzel.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor de krokante, kruidige kipschnitzel met aardappeltjes en salade",
-    "version": 8,
+    "version": 9,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -779,6 +779,11 @@
         "version": 8,
         "date": "2026-12-06",
         "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-06",
+        "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
       }
     ],
     "recipeType": "onderdeel",
@@ -810,6 +815,50 @@
           "carbsG": 26.445,
           "fatG": 15.907,
           "fiberG": 1.936
+        },
+        "planning": {
+          "basis": "a1b35a1e",
+          "cold": false,
+          "tasks": [
+            {
+              "min": 4,
+              "max": 5,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 2,
+              "max": 3,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 2,
+              "max": 3,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 5,
+              "max": 6,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 8,
+              "max": 12,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 1,
+              "max": 2,
+              "mode": "active",
+              "resource": null
+            }
+          ],
+          "finishFrom": 4,
+          "sourceMinutes": 30
         }
       }
     ]
@@ -2764,7 +2813,7 @@
     "tips": "Door een kwart komkommer te raspen en goed uit te knijpen krijg je een dikkere, frisse saus met dille en knoflook; gebruik de andere kwart in plakjes op het flatbread. Een halve rode ui, een halve paprika en 150 g tomaat zijn voldoende voor vier goedgevulde flatbreads. Gebruik kant-en-klaar gekruide kipgyros zonder extra kruiden toe te voegen. Bak de kip op middelhoog tot hoog vuur in 1 el olijfolie en volg bij voorgegaarde gyros de verpakking. Voeg de koude toppings pas bij het serveren toe.",
     "image": "images/gyros.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
-    "version": 8,
+    "version": 9,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -2801,6 +2850,11 @@
         "version": 8,
         "date": "2026-12-06",
         "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-06",
+        "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
       }
     ],
     "recipeType": "maaltijd",
@@ -2836,6 +2890,20 @@
           "carbsG": 2.625,
           "fatG": 36.5,
           "fiberG": 1.225
+        },
+        "planning": {
+          "basis": "16db4ad5",
+          "cold": false,
+          "tasks": [
+            {
+              "min": 8,
+              "max": 11,
+              "mode": "active",
+              "resource": "koekenpan"
+            }
+          ],
+          "finishFrom": 0,
+          "sourceMinutes": 30
         }
       },
       {
@@ -2865,6 +2933,20 @@
           "carbsG": 67.2,
           "fatG": 10.64,
           "fiberG": 2.38
+        },
+        "planning": {
+          "basis": "16db4ad5",
+          "cold": false,
+          "tasks": [
+            {
+              "min": 4,
+              "max": 8,
+              "mode": "active",
+              "resource": "koekenpan"
+            }
+          ],
+          "finishFrom": 0,
+          "sourceMinutes": 30
         }
       }
     ]
@@ -3901,7 +3983,7 @@
     "optionalWaitMinMinutes": 15,
     "optionalWaitMaxMinutes": 30,
     "optionalWaitType": "rusten",
-    "version": 8,
+    "version": 9,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -3938,6 +4020,11 @@
         "version": 8,
         "date": "2026-12-06",
         "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-06",
+        "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
       }
     ],
     "recipeType": "onderdeel",
@@ -3981,6 +4068,44 @@
           "carbsG": 1.425,
           "fatG": 31.975,
           "fiberG": 0.9
+        },
+        "planning": {
+          "basis": "e36ca916",
+          "cold": false,
+          "tasks": [
+            {
+              "min": 3,
+              "max": 4,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 3,
+              "max": 4,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 0,
+              "max": 0,
+              "mode": "optional",
+              "resource": null
+            },
+            {
+              "min": 2,
+              "max": 3,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 8,
+              "max": 12,
+              "mode": "active",
+              "resource": "koekenpan"
+            }
+          ],
+          "finishFrom": 3,
+          "sourceMinutes": 30
         }
       }
     ]
@@ -4509,7 +4634,7 @@
     "marinateMinutes": 30,
     "marinateTiming": "included",
     "timeNote": "De 30 minuten marineren vallen binnen de 70 minuten totaaltijd. Maak de saus en snijd de groenten terwijl de kip in de koelkast marineert.",
-    "version": 10,
+    "version": 11,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -4556,6 +4681,11 @@
         "version": 10,
         "date": "2026-12-06",
         "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
+      },
+      {
+        "version": 11,
+        "date": "2026-12-06",
+        "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
       }
     ],
     "recipeType": "maaltijd",
@@ -4592,6 +4722,20 @@
           "carbsG": 5.865,
           "fatG": 0.8,
           "fiberG": 2.78
+        },
+        "planning": {
+          "basis": "eebd81d9",
+          "cold": true,
+          "tasks": [
+            {
+              "min": 8,
+              "max": 10,
+              "mode": "active",
+              "resource": null
+            }
+          ],
+          "finishFrom": 0,
+          "sourceMinutes": 70
         }
       }
     ]
@@ -4973,7 +5117,7 @@
     "tips": "Bak de gekruide kip op voldoende hoog vuur en schep haar eerst uit de wok, zodat de groenten kunnen kleuren zonder te stoven. Verwijder de natste zaadlijsten van de tomaten en laat het vocht verdampen voordat de soja en ketjap erbij gaan. De 1 el tomatenpuree ondersteunt nu de ketjap-sojasaus in plaats van te overheersen. De oregano is bewust weggelaten voor een duidelijke, kruidige ketjapsmaak. Voeg 1 tl citroensap pas na het bakken toe voor frisheid. Proef vóór je zout toevoegt; sojasaus is al zout.",
     "image": "images/kiprijst.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor kruidige kip met rijst en groenten",
-    "version": 8,
+    "version": 9,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -5010,6 +5154,11 @@
         "version": 8,
         "date": "2026-12-06",
         "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-06",
+        "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
       }
     ],
     "recipeType": "maaltijd",
@@ -5042,6 +5191,20 @@
           "carbsG": 66.3,
           "fatG": 0.85,
           "fiberG": 1.275
+        },
+        "planning": {
+          "basis": "7317dfb5",
+          "cold": false,
+          "tasks": [
+            {
+              "min": null,
+              "max": null,
+              "mode": "package",
+              "resource": "kookpan"
+            }
+          ],
+          "finishFrom": 0,
+          "sourceMinutes": 40
         }
       }
     ]
@@ -6781,7 +6944,7 @@
     "tips": "Dep de zalm droog en gebruik slechts 2 tl olijfolie; de vis bevat van zichzelf al vet. Gebruik 1 tl gedroogde dille voor een duidelijke kruidensmaak. Controleer de gaarheid vanaf ongeveer 12 minuten, afhankelijk van de dikte, en houd voor een voedselveilige bereiding 63 °C kerntemperatuur aan. Voeg de 2 tl citroensap pas ná het bakken aan de zalm toe. Kook de wortels 6–8 minuten voor, laat uitlekken en glaceer ze kort in 10 g boter met 1 tl honing; de extra 1 tl citroensap hoort bij de wortels. Plan zalm en friet gelijktijdig en maak de wortels als laatste af.",
     "image": "images/zalm.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor ovenzalm met citroen en dille, rustieke friet en geglaceerde wortels",
-    "version": 7,
+    "version": 8,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -6813,6 +6976,11 @@
         "version": 7,
         "date": "2026-12-06",
         "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-06",
+        "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
       }
     ],
     "recipeType": "maaltijd",
@@ -6849,6 +7017,39 @@
           "carbsG": 1.15,
           "fatG": 31.05,
           "fiberG": 0.3
+        },
+        "planning": {
+          "basis": "56698452",
+          "cold": false,
+          "tasks": [
+            {
+              "min": 8,
+              "max": 12,
+              "mode": "wait",
+              "resource": "oven",
+              "overlapNext": true
+            },
+            {
+              "min": 3,
+              "max": 4,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 14,
+              "max": 17,
+              "mode": "wait",
+              "resource": "oven"
+            },
+            {
+              "min": 1,
+              "max": 1,
+              "mode": "active",
+              "resource": null
+            }
+          ],
+          "finishFrom": 2,
+          "sourceMinutes": 35
         }
       },
       {
@@ -6884,6 +7085,32 @@
           "carbsG": 14.0756,
           "fatG": 4.7256,
           "fiberG": 5.88929
+        },
+        "planning": {
+          "basis": "56698452",
+          "cold": false,
+          "tasks": [
+            {
+              "min": 10,
+              "max": 14,
+              "mode": "active",
+              "resource": "kookpan"
+            },
+            {
+              "min": 3,
+              "max": 4,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 1,
+              "max": 2,
+              "mode": "active",
+              "resource": "koekenpan"
+            }
+          ],
+          "finishFrom": 1,
+          "sourceMinutes": 35
         }
       },
       {
@@ -6911,6 +7138,20 @@
           "carbsG": 40,
           "fatG": 9.4,
           "fiberG": 5.6
+        },
+        "planning": {
+          "basis": "56698452",
+          "cold": false,
+          "tasks": [
+            {
+              "min": null,
+              "max": null,
+              "mode": "package",
+              "resource": "airfryer"
+            }
+          ],
+          "finishFrom": 0,
+          "sourceMinutes": 35
         }
       }
     ]
@@ -7935,7 +8176,7 @@
     "timeNote": "Direct klaar in 5 minuten zodra de boter zacht is. Voor meer smaak kun je de kruidenboter daarna optioneel 30 minuten in de koelkast laten rusten; dat is niet meegerekend.",
     "outputQty": 40,
     "outputUnit": "g",
-    "version": 8,
+    "version": 9,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -7972,6 +8213,11 @@
         "version": 8,
         "date": "2026-12-06",
         "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-06",
+        "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
       }
     ],
     "recipeType": "onderdeel",
@@ -8001,6 +8247,38 @@
           "carbsG": 0.52917,
           "fatG": 16.27917,
           "fiberG": 0.05833
+        },
+        "planning": {
+          "basis": "0ce7bd85",
+          "cold": true,
+          "tasks": [
+            {
+              "min": 2,
+              "max": 3,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 2,
+              "max": 3,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 1,
+              "max": 1,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 0,
+              "max": 0,
+              "mode": "optional",
+              "resource": null
+            }
+          ],
+          "finishFrom": 0,
+          "sourceMinutes": 5
         }
       }
     ]
@@ -10283,7 +10561,7 @@
     "tips": "Vouw de kaas zorgvuldig in de achterham, laat minimaal 1 cm ruimte tot de kipranden en sluit de kip goed om lekkage te beperken. Een mengsel van fijn paneermeel en panko geeft tegelijk een egale en luchtig krokante korst. Bak niet te heet: de korst mag niet verbranden voordat de kip gaar is. Bereid eventueel enkele uren vooraf voor en bewaar de ongegaarde, gepaneerde kip afgedekt in de koelkast. Gaar bereide restjes maximaal 2 dagen afgesloten gekoeld bewaren; opnieuw verwarmen in de oven op 170 °C boven- en onderwarmte tot door en door heet. Serveer bijvoorbeeld met geroosterde rozemarijnaardappeltjes en sperziebonen met wortel; bijgerechten vallen buiten de 45 minuten.",
     "image": "images/klassieke-krokante-kip-cordon-bleu.webp",
     "image_source": "AI-gegenereerde foto speciaal gemaakt voor klassieke krokante kip cordon bleu met ham, gesmolten kaas, aardappelpartjes, sperziebonen en wortel",
-    "version": 8,
+    "version": 9,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -10320,6 +10598,11 @@
         "version": 8,
         "date": "2026-12-06",
         "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-06",
+        "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
       }
     ],
     "recipeType": "onderdeel",
@@ -10351,6 +10634,50 @@
           "carbsG": 25.93182,
           "fatG": 23.66827,
           "fiberG": 2.138
+        },
+        "planning": {
+          "basis": "2f74566b",
+          "cold": false,
+          "tasks": [
+            {
+              "min": 5,
+              "max": 5,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 5,
+              "max": 5,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 5,
+              "max": 5,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 8,
+              "max": 10,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 15,
+              "max": 20,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 2,
+              "max": 2,
+              "mode": "active",
+              "resource": null
+            }
+          ],
+          "finishFrom": 4,
+          "sourceMinutes": 45
         }
       }
     ]
@@ -10940,7 +11267,7 @@
     "tips": "Gebruik niet te mager rundergehakt (circa 15% vet) voor sappige kofta's. Knijp geraspte ui goed uit en kneed het vlees slechts kort. Bak eerst bruin, daarna op middelhoog vuur volledig gaar tot 71 °C in de kern. Breng komkommer en tomaat pas vlak voor het serveren op smaak om het flatbread droog te houden. Als alternatief voor 1 tl gemalen komijn kun je 1¼ tl komijnzaad kort roosteren en fijnstampen. De gemalen koriander is optioneel. De voedingswaarden zijn grove schattingen op basis van gemiddeld rundergehakt, volle Griekse yoghurt en twee grote flatbreads; merk en broodformaat maken verschil. De kofta's kunnen maximaal één dag van tevoren afgedekt in de koelkast worden gevormd.",
     "image": "images/runderkofta-flatbread.webp",
     "image_source": "AI-gegenereerde fotorealistische afbeelding van runderkofta met flatbread, groenten en knoflook-yoghurtsaus.",
-    "version": 8,
+    "version": 9,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -10977,6 +11304,11 @@
         "version": 8,
         "date": "2026-12-06",
         "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-06",
+        "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
       }
     ],
     "recipeType": "maaltijd",
@@ -11007,6 +11339,20 @@
           "carbsG": 3.8625,
           "fatG": 9.8125,
           "fiberG": 0.125
+        },
+        "planning": {
+          "basis": "bcba78cd",
+          "cold": true,
+          "tasks": [
+            {
+              "min": 3,
+              "max": 5,
+              "mode": "active",
+              "resource": null
+            }
+          ],
+          "finishFrom": 0,
+          "sourceMinutes": 38
         }
       }
     ]
@@ -13596,7 +13942,7 @@
     ],
     "tips": "Snijd wortel dunner dan courgette: deze krijgt eerst 10 minuten oventijd. Rooster de groenten ruim uitgespreid zodat ze kleuren in plaats van stomen. Gebruik 5 g rode peper voor milder of maximaal 10 g voor pittiger; de basis gebruikt 7 g. De honing-citroenafwerking gaat pas na het roosteren erbij. Optioneel: 50 g feta voor een zoute, romige tegenhanger; deze is niet meegerekend in de voedingswaarden. Aanvullende boodschappen: courgette, paprika, gele ui, wortel, rode peper en verse knoflook; eventueel feta. De overige smaakmakers komen uit de standaardvoorraad. Voedingswaarden zijn schattingen per persoon, exclusief feta. Bewaar restjes afgedekt maximaal 2 dagen gekoeld en warm ze 8–10 minuten op in een hete oven.",
     "image": "images/kruidige-groentetraybake-courgette-paprika-wortel.avif",
-    "version": 5,
+    "version": 6,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -13618,6 +13964,11 @@
         "version": 5,
         "date": "2026-12-06",
         "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
+      },
+      {
+        "version": 6,
+        "date": "2026-12-06",
+        "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
       }
     ],
     "recipeType": "onderdeel",
@@ -13657,6 +14008,52 @@
           "carbsG": 17.63132,
           "fatG": 14.27243,
           "fiberG": 6.39952
+        },
+        "planning": {
+          "basis": "e90369f9",
+          "cold": false,
+          "tasks": [
+            {
+              "min": 8,
+              "max": 12,
+              "mode": "wait",
+              "resource": "oven",
+              "overlapNext": true
+            },
+            {
+              "min": 6,
+              "max": 8,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 10,
+              "max": 10,
+              "mode": "wait",
+              "resource": "oven",
+              "overlapNext": true
+            },
+            {
+              "min": 3,
+              "max": 4,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 18,
+              "max": 22,
+              "mode": "wait",
+              "resource": "oven"
+            },
+            {
+              "min": 1,
+              "max": 2,
+              "mode": "active",
+              "resource": null
+            }
+          ],
+          "finishFrom": 4,
+          "sourceMinutes": 40
         }
       }
     ]
@@ -14009,7 +14406,7 @@
     ],
     "image": "images/romige-pasta-zalm-spinazie-zongedroogde-tomaat.avif",
     "image_source": "AI-gegenereerde foodfoto van deze romige pasta met zalm, spinazie en zongedroogde tomaat, 19 november 2026.",
-    "version": 5,
+    "version": 6,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -14031,6 +14428,11 @@
         "version": 5,
         "date": "2026-12-06",
         "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
+      },
+      {
+        "version": 6,
+        "date": "2026-12-06",
+        "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
       }
     ],
     "recipeType": "maaltijd",
@@ -14064,6 +14466,20 @@
           "carbsG": 64.8,
           "fatG": 1.35,
           "fiberG": 2.7
+        },
+        "planning": {
+          "basis": "bfdcefb4",
+          "cold": false,
+          "tasks": [
+            {
+              "min": null,
+              "max": null,
+              "mode": "package",
+              "resource": "kookpan"
+            }
+          ],
+          "finishFrom": 0,
+          "sourceMinutes": 35
         }
       }
     ]
@@ -14421,7 +14837,7 @@
       "Voedingswaarden zijn grof geschat per persoon en afhankelijk van de exacte AH-rösti en hoeveel bakvet achterblijft.",
       "Aanvullende boodschappen: naturel pangasius, sperziebonen, AH-rösti, verse knoflook en ongezouten roomboter indien niet aanwezig. Bloem, kruiden, zonnebloemolie en citroensap komen uit de standaardvoorraad."
     ],
-    "version": 5,
+    "version": 6,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -14443,6 +14859,11 @@
         "version": 5,
         "date": "2026-12-06",
         "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
+      },
+      {
+        "version": 6,
+        "date": "2026-12-06",
+        "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
       }
     ],
     "recipeType": "maaltijd",
@@ -14481,6 +14902,38 @@
           "carbsG": 5.04417,
           "fatG": 13.99917,
           "fiberG": 0.71
+        },
+        "planning": {
+          "basis": "db670e34",
+          "cold": false,
+          "tasks": [
+            {
+              "min": 3,
+              "max": 4,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 1,
+              "max": 1,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 6,
+              "max": 9,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 1,
+              "max": 1,
+              "mode": "active",
+              "resource": "koekenpan"
+            }
+          ],
+          "finishFrom": 2,
+          "sourceMinutes": 35
         }
       },
       {
@@ -14515,6 +14968,32 @@
           "carbsG": 5.15833,
           "fatG": 8.65833,
           "fiberG": 7.45
+        },
+        "planning": {
+          "basis": "db670e34",
+          "cold": false,
+          "tasks": [
+            {
+              "min": 10,
+              "max": 13,
+              "mode": "active",
+              "resource": "kookpan"
+            },
+            {
+              "min": 3,
+              "max": 4,
+              "mode": "active",
+              "resource": "kookpan"
+            },
+            {
+              "min": 1,
+              "max": 1,
+              "mode": "active",
+              "resource": null
+            }
+          ],
+          "finishFrom": 1,
+          "sourceMinutes": 35
         }
       },
       {
@@ -14543,6 +15022,20 @@
           "carbsG": 35.75,
           "fatG": 9.1,
           "fiberG": 3.7375
+        },
+        "planning": {
+          "basis": "db670e34",
+          "cold": false,
+          "tasks": [
+            {
+              "min": null,
+              "max": null,
+              "mode": "package",
+              "resource": "rosti"
+            }
+          ],
+          "finishFrom": 0,
+          "sourceMinutes": 35
         }
       }
     ]
@@ -14816,7 +15309,7 @@
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
     "date": "2026-12-05",
-    "version": 4,
+    "version": 5,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -14833,6 +15326,11 @@
         "version": 4,
         "date": "2026-12-06",
         "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
+      },
+      {
+        "version": 5,
+        "date": "2026-12-06",
+        "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
       }
     ],
     "nutrition": null,
@@ -14990,7 +15488,45 @@
           72,
           76,
           97
-        ]
+        ],
+        "planning": {
+          "basis": "ef7ebdb5",
+          "cold": false,
+          "tasks": [
+            {
+              "min": 6,
+              "max": 8,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 4,
+              "max": 6,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 6,
+              "max": 7,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 2,
+              "max": 2,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 1,
+              "max": 1,
+              "mode": "active",
+              "resource": null
+            }
+          ],
+          "finishFrom": 1,
+          "sourceMinutes": 22
+        }
       }
     ]
   },

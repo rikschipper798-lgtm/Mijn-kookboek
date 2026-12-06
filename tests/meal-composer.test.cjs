@@ -57,9 +57,10 @@ test('De volledige zalmmaaltijd volgt het bronrecept en schaalt de oorspronkelij
 });
 test('Bij gyros met flatbread staan de koude bereidingen eerst en het opwarmen van brood als laatste',()=>{
  const meal=resolve(combinationId(['gyros','flatbread','salade','yoghurtsaus']),catalog);
- assert.deepEqual(meal.steps.map(s=>s.title.split(' · ')[0]),[
-  'Knoflook-yoghurtsaus met dille','Frisse salade met tomaat, komkommer en rode ui','Krokante kipgyros','Warm flatbread'
- ]);
+ const names=meal.steps.map(s=>s.title.split(' · ')[0]);
+ assert.ok(names.indexOf('Knoflook-yoghurtsaus met dille')<names.indexOf('Krokante kipgyros'));
+ assert.ok(names.indexOf('Frisse salade met tomaat, komkommer en rode ui')<names.indexOf('Krokante kipgyros'));
+ assert.ok(names.indexOf('Krokante kipgyros')<names.indexOf('Warm flatbread'));
 });
 
 test('Verdelen schaalt alleen de gekozen groenten en houdt oude combinaties intact',()=>{
@@ -137,7 +138,7 @@ test('Rösti onthoudt de apparaatkeuze en combineert met verdeelde groente en be
 });
 
 
-test('Tijdsindicatie vereist dezelfde complete combinatie, apparatuur en twee porties',()=>{
+test('Tijdsindicatie onderscheidt bronrecept, verpakking, planning en porties',()=>{
  const {timeEstimate}=require('../meal-composer');
  const salmon=resolve('combi-zalm-wortels-friet',catalog);
  assert.deepEqual(timeEstimate(salmon,2),{minutes:35,reason:'bronrecept'});
@@ -155,8 +156,8 @@ test('Tijdsindicatie vereist dezelfde complete combinatie, apparatuur en twee po
   const id=combinationId(keys);
   const meal=resolve(id,catalog);
   assert.ok(meal,'geldige combinatie moet openen: '+id);
-  assert.equal(meal.plannedMinutes,null,id);
-  assert.deepEqual(timeEstimate(meal,2),{minutes:null,reason:'combinatie'});
+  if(keys.includes('rosti')||keys.includes('traybake')||keys.includes('friet'))assert.equal(meal.plannedMinutes,null,id);
+  assert.ok(['verpakking','apparatuur'].includes(timeEstimate(meal,2).reason)||timeEstimate(meal,2).reason==='planning');
  }
  const noTime=catalog.map(r=>r.id==='zalm'?{...r,minutes:null}:r);
  assert.equal(resolve(salmon.id,noTime).plannedMinutes,null);
@@ -214,4 +215,46 @@ test('Ongeldige metadata en dubbele onderdeelcodes worden geweigerd',()=>{
  const data=[...catalog,{...source,id:'extra',composerParts:[{...source.composerParts[0],type:'onbekend'}]}];
  assert.ok(validateCatalog(data).some(e=>e.includes('dubbele onderdeelcode')));
  assert.ok(validateCatalog(data).some(e=>e.includes('categorie')));
+});
+
+test('Geïntegreerde planning geeft tijdsbandbreedte en reserveert actieve aandacht en apparaten',()=>{
+ const {timeEstimate,planningView}=require('../meal-composer');
+ const meal=resolve(combinationId(['schnitzel','courgetterbak','yoghurtsaus']),catalog);
+ const estimate=timeEstimate(meal,2);
+ assert.equal(estimate.reason,'planning');
+ assert.ok(estimate.min>0&&estimate.max>=estimate.min);
+ assert.equal(estimate.minutes,estimate.max);
+ const tasks=meal.planning.tasks;
+ assert.deepEqual(tasks.map(t=>t.title),meal.steps.map(s=>s.title));
+ assert.ok(meal.planning.shared.some(p=>p.resource==='koekenpan'));
+ const pans=tasks.filter(t=>t.resource==='koekenpan').sort((a,b)=>a.start-b.start);
+ for(let i=1;i<pans.length;i++)assert.ok(pans[i-1].end<=pans[i].start);
+ for(const key of meal.partKeys){
+  const ordered=tasks.filter(t=>t.key===key).sort((a,b)=>a.position-b.position);
+  for(let i=1;i<ordered.length;i++){
+   if(ordered[i-1].overlapNext){assert.ok(ordered[i-1].start<=ordered[i].start);assert.ok(ordered[i-1].end<=ordered[i+1].start);}
+   else assert.ok(ordered[i-1].end<=ordered[i].start);
+   if(ordered[i-1].position>=ordered[i-1].finishFrom)assert.equal(ordered[i-1].end,ordered[i].start);
+  }
+ }
+ assert.equal(timeEstimate(meal,4).minutes,null);
+ assert.ok(planningView(meal,4).phases.every(p=>!p.when.startsWith('Na ca.')));
+});
+test('Ovenwachttijd kan overlappen, maar verpakkingstijden worden niet verzonnen',()=>{
+ const {timeEstimate}=require('../meal-composer');
+ const meal=resolve(combinationId(['traybake','yoghurtsaus']),catalog);
+ assert.equal(meal.planning.kind,'planning');
+ assert.ok(meal.planning.tasks.some(a=>a.mode==='wait'&&meal.planning.tasks.some(b=>b.mode==='active'&&a.start<b.start&&b.end<a.end)));
+ const rice=resolve(combinationId(['schnitzel','rijst','courgetterbak']),catalog);
+ assert.equal(timeEstimate(rice,2).reason,'verpakking');
+ assert.equal(timeEstimate(rice,2).minutes,null);
+ assert.ok(rice.planning.notes.some(n=>n.includes('verpakking')));
+});
+test('Gewijzigde bron met verouderd tijdsprofiel levert geen schijnprecisie',()=>{
+ const source=catalog.find(r=>r.id==='roerbak-courgette-paprika-rode-ui-citroen');
+ const changed={...source,steps:source.steps.map((s,i)=>i===0?{...s,body:s.body+' Extra voorbereiding.'}:s)};
+ const data=catalog.map(r=>r===source?changed:r);
+ const meal=resolve('combi-courgetterbak',data);
+ assert.equal(meal.planning.kind,'profiel');
+ assert.equal(meal.plannedMinutes,null);
 });

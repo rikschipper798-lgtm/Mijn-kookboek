@@ -193,3 +193,38 @@ Ook bij verpakkingen toont de lijst de oorspronkelijke benodigde hoeveelheid.
 Bij gemengde gram- en lepelmaten blijven de beide bronmaten zichtbaar; bij
 gewichtsomrekeningen staat `ca.`. Zout gebruikt één koopprofiel met een
 indicatieve 6 g per theelepel, zonder de originele receptmaten te wijzigen.
+
+## Geïntegreerde kookplanning
+
+De 18 actuele maaltijdonderdelen krijgen een `planning`-profiel met
+`basis` (bronfingerprint), `cold` en per gekozen bronstap één taak:
+`min`, `max`, `mode` (active, wait, package, optional) en `resource`.
+Deze tijden zijn redactionele schattingen voor twee personen, geen gemeten
+kooktijden. Bij een veranderde bron vervalt het tijdsprofiel automatisch
+tot herbeoordeling; nieuwe onderdelen zonder profiel blijven kookbaar.
+Verpakkingstijden hebben null-grenzen, optionele rust telt niet mee.
+
+De scheduler plant achterwaarts richting serveren, met één kok, één
+apparaat per type, afhankelijkheden per onderdeel en gereserveerde
+controlemomenten tijdens wachttaken. De laatste bak- en afwerkstappen
+vormen een ononderbroken blok (finishFrom); meerdere volgordes worden
+vergeleken op totale duur en hoe lang warme onderdelen moeten wachten.
+De planning vermeldt eventuele wachttijd en koel bewaren van rauw vlees. Twee berekeningen geven een afgeronde
+bandbreedte; het boveneinde geldt voor tijdsfilters. De kookvolgorde
+en het overzicht komen uit dezelfde planning. Bij ontbrekende tijden,
+gedeelde oven/airfryer of een conflicterende apparatuurkeuze toont de app
+een relatieve planning zonder fictieve totaaltijd. De twee complete
+bronmaaltijden houden hun oorspronkelijke stappen en richttijd.
+Andere porties krijgen geen numerieke planning; extra bakrondes zijn
+niet berekend. De kookmodus biedt het overzicht en een aanwijzing bij
+wachttaken, maar geen automatische parallelle timers. Bestaande
+combinatie-ID's en voedingswaarden blijven gelijk. Oude kookvoortgang
+voor combinaties wordt eenmalig opnieuw gestart omdat de stapvolgorde
+kan wijzigen (mealOrder 2).
+
+Expliciete overlap (`overlapNext`) is uitsluitend beoordeeld bij de
+ovenvoorverwarming en het voorroosteren van wortels; de erop volgende
+voorbereiding mag tijdens die wachttijd beginnen, maar de volgende
+afhankelijke taak wacht totdat het apparaat klaar is. De profielbasis
+bewaakt ook de totale bronrecepttijd. Flatbread wordt zo laat mogelijk
+opgewarmd. De tijdsband is een redactionele schatting, niet een garantie.
