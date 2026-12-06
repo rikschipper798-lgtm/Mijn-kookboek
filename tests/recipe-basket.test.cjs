@@ -37,7 +37,8 @@ test('Basisrecept zelf maken of kopen gebruikt opbrengst en behoudt originele ge
 });
 test('Afgevinkte receptingrediënten, varianten en legacy-afvinksleutels blijven gelijk',()=>{
  const r=recipe('a',[ing('Rijst',100,'g')],{variants:[{id:'v',ingredients:[ing('Rijst',200,'g'),ing('Paprika',1,'stuk')]}]});
- const b=engine([r],{a:entry('a',{variantId:'v'})},{'a:v':[0]});const rows=b.basketItems();
+ const confirmed=B.setIngredientCheck(r.variants[0].ingredients,1,undefined,0,true,S.ingredientQty);
+ const b=engine([r],{a:entry('a',{variantId:'v'})},{'a:v':confirmed});const rows=b.basketItems();
  assert.equal(rows.length,1);assert.equal(rows[0].key,'winkel:v2:paprika');
  assert.ok(rows[0].legacyKeys.has('paprika|stuks'));assert.equal(rows[0].legacyGroups.get('paprika|eenheid:stuks'),'paprika|stuks');
  assert.deepEqual(b.alreadyHomeFromRecipes(),[{name:'Rijst',quantity:'200 g',recipe:'a'}]);

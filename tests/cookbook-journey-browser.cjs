@@ -261,6 +261,28 @@ async function testMobileResponsiveness(page,width){
   assert.equal(await page.evaluate(()=>window.__navigationMarker),marker);
   assert.equal(await page.locator('#search').inputValue(),'courgette');
   assert.equal(await page.locator('#cards .card').count(),filtered);
+  // A real recipe with a gram-based ingredient: confirm 250 g, then scale up.
+  await page.goto(url+'#recept/roerbak-courgette-paprika-rode-ui-citroen?porties=2');
+  await page.locator('#detail[data-recipe-id="roerbak-courgette-paprika-rode-ui-citroen"]').waitFor();
+  const courgette=page.locator('#recipeIngredients .ingredient-row').filter({hasText:/^Courgette/});
+  await courgette.getByRole('checkbox').check();
+  await page.locator('#plus').click();
+  await page.locator('#plus').click();
+  assert.equal(await courgette.getByRole('checkbox').isChecked(),false);
+  assert.equal(await page.locator('#ingredientCheckReview').isVisible(),true);
+  await page.locator('#addBasket').click();await page.locator('#goBasket').click();
+  await page.locator('#basketProgress').waitFor();
+  assert.equal(await page.evaluate(()=>basketItems().find(row=>row.pantryId==='courgette').grams),500);
+  await page.goto(url+'#recept/roerbak-courgette-paprika-rode-ui-citroen?porties=2');
+  await page.locator('#startCooking').waitFor();
+  assert.equal(await courgette.getByRole('checkbox').isChecked(),true);
+  await page.locator('#startCooking').click();await page.locator('#cookNext').click();
+  await page.keyboard.press('Escape');
+  await page.locator('#plus').click();
+  await page.locator('#startCooking').click();
+  assert.match(await page.locator('.cook-step-number').innerText(),/1 van /);
+  assert.equal(await page.locator('#cookResumeNotice').isVisible(),true);
+  await page.keyboard.press('Escape');
   await page.goto(url+'#recept/bruschetta');
   await page.locator('#startCooking').waitFor();
   await page.locator('#plus').click();

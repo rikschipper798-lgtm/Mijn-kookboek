@@ -148,7 +148,8 @@ test('Los toegevoegd basisrecept wordt met andere hoeveelheden samengevoegd',asy
 });
 test('Als kruidenboter al in huis is, verschijnen de grondstoffen niet op boodschappenlijst',async()=>{
  const b=browser();await b.ready();b.addRecipe(parent);
- b.api.getChecks()[key]=[1];
+ const r=b.api.getRecipes().find(x=>x.id===parent);
+ b.api.getChecks()[key]=require('../recipe-basket.js').setIngredientCheck([...r.ingredients,...(r.herbs||[])],1,undefined,1,true,require('../recipe-scaling.js').ingredientQty);
  assert.equal(b.find('Ongezouten roomboter'),undefined);
  assert.equal(b.find('Kruidenboter (kant-en-klaar)'),undefined);
  b.goBasket();

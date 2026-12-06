@@ -36,3 +36,17 @@ test('Verschillen tonen toevoegingen, verwijderingen, notities en voedingswaarde
  const x=diary(),y=diary();y.days['2026-11-16'][0].nutrition.kcal=600;const changed=Compare.rows('diary',x,y);assert.equal(changed.length,1);assert.match(changed[0].label,/Lunch/);assert.match(Compare.display(changed[0].cloud),/600/);
 });
 test('JSON-sleutelvolgorde levert geen schijnverschil op',()=>{assert.equal(D.stable({a:1,b:{x:2,y:3}}),D.stable({b:{y:3,x:2},a:1}));});
+
+test('Nieuwe receptbevestigingen en kookbasis blijven behouden in gezamenlijke back-ups',()=>{
+ const value=joint(),p=value.data.personal;
+ p.ingredientChecks={old:[0,1],new:{format:2,entries:[{key:'courgette',qty:250},{key:'peper',qty:null}]}};
+ p.cookProgress={old:{step:2,done:false},new:{step:2,done:false,basis:'1234567890abcdef'}};
+ assert.deepEqual(D.parseBackup(value,validate,pantry).personal,p);
+ for(const invalid of [-1,Infinity,'250']){
+  const bad=JSON.parse(JSON.stringify(value));bad.data.personal.ingredientChecks.new.entries[0].qty=invalid;
+  assert.throws(()=>D.parseBackup(bad,validate,pantry),/ingrediëntstatussen/);
+ }
+ const dup=JSON.parse(JSON.stringify(value));dup.data.personal.ingredientChecks.new.entries.push(dup.data.personal.ingredientChecks.new.entries[0]);
+ assert.throws(()=>D.parseBackup(dup,validate,pantry),/ingrediëntstatussen/);
+ p.cookProgress.new.basis='invalid';assert.throws(()=>D.parseBackup(value,validate,pantry),/kookvoortgang/);
+});

@@ -34,7 +34,11 @@ function validPersonal(payload,pantry){
  }
  const favoritesList=[...new Set(data.favorites)];
  const ingredientChecks=backupMap(data.ingredientChecks,'ingrediëntstatussen',value=>
-  Array.isArray(value)&&value.length<=1000&&value.every(x=>Number.isInteger(x)&&x>=0&&x<=10000));
+  Array.isArray(value)?value.length<=1000&&value.every(x=>Number.isInteger(x)&&x>=0&&x<=10000):
+  backupObject(value)&&value.format===2&&Array.isArray(value.entries)&&value.entries.length<=1000&&
+  value.entries.every(r=>backupObject(r)&&typeof r.key==='string'&&r.key.length>0&&r.key.length<=2000&&
+   (r.qty===null||Number.isFinite(r.qty)&&r.qty>=0&&r.qty<=1e12))&&
+  new Set(value.entries.map(r=>r.key)).size===value.entries.length);
  const basketData=backupMap(data.basket,'boodschappenrecepten',value=>
   backupObject(value)&&typeof value.id==='string'&&backupKey(value.id)&&
   (value.variantId===undefined||typeof value.variantId==='string'&&value.variantId.length<=200)&&
@@ -48,7 +52,8 @@ function validPersonal(payload,pantry){
   (value.rating===undefined||Number.isInteger(value.rating)&&value.rating>=0&&value.rating<=5)&&
   (value.lastCookedOn===undefined||typeof value.lastCookedOn==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value.lastCookedOn)));
  const cookProgressData=backupMap(data.cookProgress,'kookvoortgang',value=>
-  backupObject(value)&&Number.isInteger(value.step)&&value.step>=0&&value.step<=1000&&typeof value.done==='boolean');
+  backupObject(value)&&Number.isInteger(value.step)&&value.step>=0&&value.step<=1000&&typeof value.done==='boolean'&&
+  (value.basis===undefined||typeof value.basis==='string'&&/^[a-f0-9]{16}$/.test(value.basis)));
  const pantryData=data.pantry===undefined?null:pantry.validate(data.pantry);
  return {
   exportedAt:payload.exportedAt,

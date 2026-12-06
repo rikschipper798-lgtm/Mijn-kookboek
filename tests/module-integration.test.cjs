@@ -47,7 +47,8 @@ function checkBasket(data,r,variant,n){
  assert.ok(expanded.every(x=>!x.item.optional&&Number.isFinite(x.mult)&&x.mult>0));
  const chosen=allIngredients(view).findIndex(i=>!i.optional);
  if(chosen>=0){
-  const checked=engine(data,basket,{[k]:[chosen]});
+  const confirmation=B.setIngredientCheck(allIngredients(view),n/view.servings,undefined,chosen,true,S.ingredientQty);
+  const checked=engine(data,basket,{[k]:confirmation});
   assert.equal(checked.alreadyHomeFromRecipes()[0].name,allIngredients(view)[chosen].name);
   assert.equal(checked.alreadyHomeFromRecipes()[0].quantity,amount(allIngredients(view)[chosen],n/view.servings));
  }
