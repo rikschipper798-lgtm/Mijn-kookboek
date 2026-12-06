@@ -274,6 +274,7 @@ async function testMobileResponsiveness(page,width){
   await page.locator('#basketProgress').waitFor();
   assert.equal(await page.evaluate(()=>basketItems().find(row=>row.pantryId==='courgette').grams),500);
   await page.goto(url+'#recept/roerbak-courgette-paprika-rode-ui-citroen?porties=2');
+  await page.reload();
   await page.locator('#startCooking').waitFor();
   assert.equal(await courgette.getByRole('checkbox').isChecked(),true);
   await page.locator('#startCooking').click();await page.locator('#cookNext').click();
