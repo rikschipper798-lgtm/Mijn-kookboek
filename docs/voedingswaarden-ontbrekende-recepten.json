@@ -1,0 +1,641 @@
+{
+  "date": "2026-12-06",
+  "description": "Twee ontbrekende reguliere gerechten. Hergebruik eerdere referentiewaarden; nieuwe bron voor balsamico. Olie en boter volledig meegerekend; bierenergie volledig als conservatieve bovengrens. Rauwe eetbare gewichten, schattingen voor stuks en lepels.",
+  "sources": {
+    "rib": {
+      "url": "https://www.ah.nl/producten/product/wi3994/runderriblap",
+      "grams": 100,
+      "values": {
+        "kcal": 166,
+        "proteinG": 20,
+        "carbsG": 0,
+        "fatG": 9.5,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Riblap als proxy voor ongespecificeerd runderstoofvlees."
+    },
+    "mushroom": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/champignons.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 2,
+        "proteinG": 0.2,
+        "carbsG": 0,
+        "fatG": 0,
+        "fiberG": 0.2
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-pasta-bolognese.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "onion": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/ui-rauw.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 37,
+        "proteinG": 1.3,
+        "carbsG": 6.3,
+        "fatG": 0.2,
+        "fiberG": 2.7
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "redpepper": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/paprika-rode-rauw.aspx",
+      "grams": 135,
+      "values": {
+        "kcal": 34,
+        "proteinG": 1.1,
+        "carbsG": 5.8,
+        "fatG": 0.1,
+        "fiberG": 2.4
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "garlic": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/knoflook.aspx",
+      "grams": 2,
+      "values": {
+        "kcal": 3,
+        "proteinG": 0.1,
+        "carbsG": 0.6,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "beer": {
+      "url": "https://www.rewe.de/shop/p/la-trappe-dubbel-0-33l/1930563",
+      "grams": 100,
+      "values": {
+        "kcal": 62,
+        "proteinG": 0,
+        "carbsG": 5.8,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Energie 62 kcal en 5,8 g KH per 100 ml uit zoekresultaat; overige macros verwaarloosbaar aangenomen. 1 ml≈1 g; volledige energie meegerekend als bovengrens, alcohol verdampt deels bij stoven."
+    },
+    "stock": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/bouillon.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 5,
+        "proteinG": 0.5,
+        "carbsG": 0.5,
+        "fatG": 0.1,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Generieke bereide bouillon; etiket niet gecontroleerd, lage energetische bijdrage."
+    },
+    "brownBread": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/bruinbrood.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 245,
+        "proteinG": 9,
+        "carbsG": 43,
+        "fatG": 3.2,
+        "fiberG": 6
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Gangbare waarde, niet opnieuw extern gecontroleerd."
+    },
+    "mustard": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/mosterd.aspx",
+      "grams": 5,
+      "values": {
+        "kcal": 6,
+        "proteinG": 0.3,
+        "carbsG": 0.3,
+        "fatG": 0.4,
+        "fiberG": 0.2
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. "
+    },
+    "butter": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/boter-ongezouten.aspx",
+      "grams": 15,
+      "values": {
+        "kcal": 111,
+        "proteinG": 0.1,
+        "carbsG": 0.2,
+        "fatG": 12.2,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "olive": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/olijfolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "spices": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gedroogde-kruiden-en-specerijen.aspx",
+      "grams": 1,
+      "values": {
+        "kcal": 4,
+        "proteinG": 0.1,
+        "carbsG": 0.5,
+        "fatG": 0.1,
+        "fiberG": 0.2
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "courgette": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/courgette.aspx",
+      "grams": 50,
+      "values": {
+        "kcal": 9,
+        "proteinG": 0.6,
+        "carbsG": 1.2,
+        "fatG": 0.1,
+        "fiberG": 0.5
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "lemon": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/citroensap.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 5,
+        "proteinG": 0,
+        "carbsG": 0.8,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "parsley": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/peterselie-vers.aspx",
+      "grams": 2,
+      "values": {
+        "kcal": 1,
+        "proteinG": 0.1,
+        "carbsG": 0,
+        "fatG": 0,
+        "fiberG": 0.1
+      },
+      "status": "eerdere-audit",
+      "note": "Hergebruikt uit ronde 2."
+    },
+    "pepper": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/peper.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 332,
+        "proteinG": 11,
+        "carbsG": 52,
+        "fatG": 3,
+        "fiberG": 26.4
+      },
+      "status": "eerdere-audit",
+      "note": "Hergebruikt uit audit snelle maaltijden."
+    },
+    "balsamic": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/balsamico-azijn.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 12,
+        "proteinG": 0.1,
+        "carbsG": 2.5,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "direct",
+      "note": "Geraadpleegd 2026-12-06; 1 el = 10 g volgens bron."
+    }
+  },
+  "recipes": {
+    "vlaams-stoofvlees-champignons-paprika": {
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "Runderriblappen",
+          "qty": 750,
+          "unit": "g"
+        },
+        {
+          "name": "Kastanjechampignons",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "name": "Gele ui",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "name": "Rode paprika",
+          "qty": 2,
+          "unit": "stuks"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "La Trappe Dubbel",
+          "qty": 330,
+          "unit": "ml"
+        },
+        {
+          "name": "Warme runderbouillon",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "name": "Bruin brood",
+          "qty": 35,
+          "unit": "g"
+        },
+        {
+          "name": "Franse mosterd",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Roomboter",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 2,
+          "unit": "el"
+        },
+        {
+          "name": "Laurierblad",
+          "qty": 2,
+          "unit": "blaadjes"
+        },
+        {
+          "name": "Gedroogde tijm",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Fijn zout",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Balsamico",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Extra balsamico",
+          "qty": 0.5,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Extra Franse mosterd",
+          "qty": 0.5,
+          "unit": "el",
+          "optional": true
+        },
+        {
+          "name": "Gedroogde peterselie",
+          "qty": 1,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Krulfriet",
+          "qty": 700,
+          "unit": "g",
+          "optional": true
+        }
+      ],
+      "rows": [
+        {
+          "indices": [
+            0
+          ],
+          "source": "rib",
+          "grams": 187.5,
+          "assumption": "750 g rauwe riblap verdeeld over vier porties; AH-referentie, vetgehalte kan afwijken."
+        },
+        {
+          "indices": [
+            1
+          ],
+          "source": "mushroom",
+          "grams": 125,
+          "assumption": "Kastanjechampignons benaderd met gewone rauwe champignons."
+        },
+        {
+          "indices": [
+            2
+          ],
+          "source": "onion",
+          "grams": 100,
+          "assumption": "400 g eetbare gele ui / 4."
+        },
+        {
+          "indices": [
+            3
+          ],
+          "source": "redpepper",
+          "grams": 80,
+          "assumption": "Twee paprika's à 160 g eetbaar gewicht, verdeeld over vier."
+        },
+        {
+          "indices": [
+            4
+          ],
+          "source": "garlic",
+          "grams": 1.5,
+          "assumption": "Twee teentjes à circa 3 g / 4."
+        },
+        {
+          "indices": [
+            5
+          ],
+          "source": "beer",
+          "grams": 82.5,
+          "assumption": "330 ml≈330 g / 4; volledige energie meegerekend als bovengrens. Alcohol verdampt deels; retentie onbekend."
+        },
+        {
+          "indices": [
+            6
+          ],
+          "source": "stock",
+          "grams": 37.5,
+          "assumption": "150 ml≈150 g / 4; alle bouillon gerekend."
+        },
+        {
+          "indices": [
+            7
+          ],
+          "source": "brownBread",
+          "grams": 8.75,
+          "assumption": "35 g / 4."
+        },
+        {
+          "indices": [
+            8
+          ],
+          "source": "mustard",
+          "grams": 3.75,
+          "assumption": "1 el≈15 g / 4."
+        },
+        {
+          "indices": [
+            9
+          ],
+          "source": "butter",
+          "grams": 7.5,
+          "assumption": "Alle 30 g boter / 4."
+        },
+        {
+          "indices": [
+            10
+          ],
+          "source": "olive",
+          "grams": 6.75,
+          "assumption": "2 el≈27 g / 4; alle olie."
+        },
+        {
+          "indices": [
+            12
+          ],
+          "source": "spices",
+          "grams": 0.375,
+          "assumption": "0,75 tl gedroogde tijm≈1,5 g / 4."
+        },
+        {
+          "indices": [
+            14
+          ],
+          "source": "pepper",
+          "grams": 0.25,
+          "assumption": "0,5 tl zwarte peper≈1 g / 4."
+        },
+        {
+          "indices": [
+            15
+          ],
+          "source": "balsamic",
+          "grams": 0.8333333333333334,
+          "assumption": "1 tl=⅓ el, bron 10 g/el."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            11
+          ],
+          "reason": "Laurier verwijderd voor serveren."
+        },
+        {
+          "indices": [
+            13
+          ],
+          "reason": "Zout levert geen energie of macro's."
+        },
+        {
+          "indices": [
+            16
+          ],
+          "reason": "Optionele extra balsamico niet inbegrepen."
+        },
+        {
+          "indices": [
+            17
+          ],
+          "reason": "Optionele extra mosterd niet inbegrepen."
+        },
+        {
+          "indices": [
+            18
+          ],
+          "reason": "Optionele peterselie niet inbegrepen."
+        },
+        {
+          "indices": [
+            19
+          ],
+          "reason": "Optionele krulfriet valt buiten de stoofvleesportie."
+        }
+      ],
+      "values": {
+        "kcal": 595,
+        "proteinG": 43.4,
+        "carbsG": 19.8,
+        "fatG": 31.6,
+        "fiberG": 7.4
+      }
+    },
+    "roerbak-courgette-paprika-rode-ui-citroen": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Courgette",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "name": "Rode paprika",
+          "qty": 160,
+          "unit": "g"
+        },
+        {
+          "name": "Rode ui",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Verse knoflook",
+          "qty": 1,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Gedroogde oregano",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroen (voor rasp en sap)",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Verse platte peterselie",
+          "qty": 3,
+          "unit": "g"
+        }
+      ],
+      "rows": [
+        {
+          "indices": [
+            0
+          ],
+          "source": "courgette",
+          "grams": 125,
+          "assumption": "250 g / 2."
+        },
+        {
+          "indices": [
+            1
+          ],
+          "source": "redpepper",
+          "grams": 80,
+          "assumption": "160 g / 2."
+        },
+        {
+          "indices": [
+            2
+          ],
+          "source": "onion",
+          "grams": 50,
+          "assumption": "100 g / 2; gele ui als benadering voor rode ui."
+        },
+        {
+          "indices": [
+            3
+          ],
+          "source": "garlic",
+          "grams": 1.5,
+          "assumption": "1 teentje ca. 3 g / 2."
+        },
+        {
+          "indices": [
+            4
+          ],
+          "source": "olive",
+          "grams": 6.75,
+          "assumption": "1 el olijfolie≈13,5 g / 2, volledige olie."
+        },
+        {
+          "indices": [
+            5
+          ],
+          "source": "spices",
+          "grams": 0.5,
+          "assumption": "0,5 tl oregano≈1 g / 2."
+        },
+        {
+          "indices": [
+            7
+          ],
+          "source": "pepper",
+          "grams": 0.125,
+          "assumption": "0,125 tl peper≈0,25 g / 2."
+        },
+        {
+          "indices": [
+            8
+          ],
+          "source": "lemon",
+          "grams": 3.5,
+          "assumption": "Per persoon 0,5 tl sap≈2,5 g plus 0,25 tl rasp≈1 g; citroensap als benadering voor rasp; rest niet gegeten."
+        },
+        {
+          "indices": [
+            9
+          ],
+          "source": "parsley",
+          "grams": 1.5,
+          "assumption": "3 g / 2."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            6
+          ],
+          "reason": "Zout levert geen energie of macro's."
+        }
+      ],
+      "values": {
+        "kcal": 130,
+        "proteinG": 3,
+        "carbsG": 10.6,
+        "fatG": 7.2,
+        "fiberG": 4.2
+      }
+    }
+  }
+}

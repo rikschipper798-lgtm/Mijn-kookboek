@@ -1480,8 +1480,8 @@
         "tips": "Bak de 250 g champignons op voldoende hoog vuur tot het vocht grotendeels verdampt is en ze goudbruin kleuren. Voeg de 100 ml kookroom pas toe nadat de saus is ingekookt. Minder gerookt paprikapoeder en slechts ⅛ tl nootmuskaat houden de tomaat, het gehakt en de Italiaanse kruiden in balans.",
         "image": "images/bolognese.webp",
         "image_source": "AI-afbeelding uit eerdere kookboekversie",
-        "version": 6,
-        "updatedAt": "2026-12-04",
+        "version": 7,
+        "updatedAt": "2026-12-06",
         "changeLog": [
           {
             "version": 2,
@@ -1507,8 +1507,14 @@
             "version": 6,
             "date": "2026-12-04",
             "description": "Kookkenmerk voor beide pastavarianten toegevoegd: veel groenten snijden."
+          },
+          {
+            "version": 7,
+            "date": "2026-12-06",
+            "description": "Eigen kookkenmerk toegevoegd op basis van de variantbereiding."
           }
-        ]
+        ],
+        "cookingCue": "Veel groenten snijden en saus laten inkoken"
       }
     ],
     "image_source": "Herkomst afbeelding uit eerdere kookboekversie niet vastgelegd",
@@ -7767,8 +7773,8 @@
     "tips": "Voor een evenwichtige smaak bevat de kip nu 1 tl gewoon paprikapoeder en ½ tl gerookt paprikapoeder; de overige kruiden blijven gelijk. Bak kip en courgette stevig aan en verwijder de natte zaadlijsten uit de tomaat, zodat de wrapvulling niet waterig wordt. Voeg de 25 ml water alleen toe als de saus te droog is. Houd de honing op ½ tl en voeg de 1 tl citroensap pas op het einde toe. Laat de saus voldoende inkoken en bak de gevouwen wraps circa 2 minuten per kant in een droge koekenpan.",
     "image": "images/kipwraps.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
-    "version": 5,
-    "updatedAt": "2026-11-29",
+    "version": 6,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -7789,9 +7795,15 @@
         "version": 5,
         "date": "2026-11-29",
         "description": "Voedingswaarden per ingrediënt herberekend en portie, bronwaarden en aannames vastgelegd."
+      },
+      {
+        "version": 6,
+        "date": "2026-12-06",
+        "description": "Concreet kookkenmerk toegevoegd op basis van de bestaande bereiding."
       }
     ],
-    "recipeType": "maaltijd"
+    "recipeType": "maaltijd",
+    "cookingCue": "Wraps vullen en krokant bakken"
   },
   {
     "id": "chocolademelk",
@@ -7985,8 +7997,8 @@
     "tips": "Dit recept gaat uit van ongezoet bakcacaopoeder. Gebruik je instant cacaodrankpoeder (bijvoorbeeld Nesquik), volg dan de aanwijzingen op de verpakking en voeg niet automatisch 16 g suiker toe. Een glad cacaopapje voorkomt klontjes. De slagroom is ongezoet, omdat de chocolademelk al suiker bevat; zo blijft het geheel in balans. Gebruik eventueel spuitslagroom als snelle vervanger voor de zelfgeklopte topping. Voor een rijkere chocoladesmaak kun je 20 g pure chocolade toevoegen.",
     "image": "images/chocolademelk.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor zelfgemaakte warme chocolademelk met slagroomtopping",
-    "version": 6,
-    "updatedAt": "2026-11-29",
+    "version": 7,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -8012,9 +8024,15 @@
         "version": 6,
         "date": "2026-11-29",
         "description": "Voedingswaarden per ingrediënt herberekend op basis van gemiddelde bronwaarden van het Voedingscentrum; portie en rekenaannames gedocumenteerd."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-06",
+        "description": "Concreet kookkenmerk toegevoegd op basis van de bestaande bereiding."
       }
     ],
-    "recipeType": "overig"
+    "recipeType": "overig",
+    "cookingCue": "Cacao eerst met koude melk gladroeren"
   },
   {
     "id": "kruidenboter",
@@ -9183,8 +9201,8 @@
     "tips": "Gebaseerd op het eerdere Mexicaanse wraprecept van 8 augustus 2026, waarin voor twee personen 350–400 g kipdij, paprika, ui, mais, sla, tomaat, geraspte kaas en een saus van yoghurt en mayonaise werden gebruikt. In deze versie is 375 g kip gekozen, is het gerookte paprikapoeder teruggebracht van 1 naar ½ tl en het komijnzaad verhoogd naar ¾ tl voor een beter evenwicht. Gebruik 1 tl citroensap in de knoflooksaus in plaats van de eerder genoemde limoen. Laat mais uitlekken en voeg vochtige ingrediënten pas na krokant bakken toe. Als je geen Griekse yoghurt hebt, kun je crème fraîche gebruiken; gebruik geen gezoete vanillekwark.",
     "image": "images/mexicaanse-kipwraps.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor Mexicaanse kipwraps met mais en knoflooksaus",
-    "version": 6,
-    "updatedAt": "2026-12-03",
+    "version": 7,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -9210,9 +9228,15 @@
         "version": 6,
         "date": "2026-12-03",
         "description": "Knoflooksaus tijdens de bereiding koel laten trekken en vlak voor het serveren op smaak brengen."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-06",
+        "description": "Concreet kookkenmerk toegevoegd op basis van de bestaande bereiding."
       }
     ],
-    "recipeType": "maaltijd"
+    "recipeType": "maaltijd",
+    "cookingCue": "Kip en groenten bakken, knoflooksaus mengen"
   },
   {
     "id": "italiaanse-pesto-salamipizza-flatbread",
@@ -9682,8 +9706,8 @@
     "tips": "De klassieke 3-2-1-verhouding geeft een goede balans tussen frisheid, bitterheid en zoetheid. Kies droge prosecco (Brut) om het drankje niet te zoet te maken. Gebruik royaal ijs om de cocktail koud te houden en verdunning te beperken. Voor een iets minder bittere variant gebruik je per glas 100 ml prosecco, 50 ml Aperol en 30 ml bruiswater. Sodawater kan het bruiswater vervangen; tonic geeft een duidelijk bitterdere smaak.",
     "image": "images/aperol-spritz.webp",
     "image_source": "AI-gegenereerde afbeelding speciaal gemaakt voor Aperol Spritz met twee glazen, sinaasappel en ijsblokjes",
-    "version": 6,
-    "updatedAt": "2026-11-29",
+    "version": 7,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -9709,9 +9733,15 @@
         "version": 6,
         "date": "2026-11-29",
         "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-06",
+        "description": "Concreet kookkenmerk toegevoegd op basis van de bestaande bereiding."
       }
     ],
-    "recipeType": "overig"
+    "recipeType": "overig",
+    "cookingCue": "Goed gekoelde ingrediënten gebruiken"
   },
   {
     "id": "chocolade-lavacake-pure-chocolade",
@@ -10214,8 +10244,8 @@
           }
         ],
         "tips": "Omdat melkchocolade zoeter is, bevat deze variant slechts 10 g toegevoegde suiker en 8 g ongezoet cacaopoeder. Gebruik liever melkchocolade met een redelijk hoog cacaopercentage voor een vollere smaak. De baktijd is cruciaal: de randen stevig, het midden nog zacht. Verander de baktijd na de eerste proef met stappen van 1 minuut. Beslag kan afgedekt tot 24 uur in de koelkast worden bewaard; koud beslag heeft vaak 1–3 minuten extra oventijd nodig. De zachte kern is deels ongaar en bevat ei: gebruik bij voorkeur gepasteuriseerde eieren en serveer dit niet aan mensen die ongegaarde eieren moeten vermijden. Frambozen of vanille-ijs zijn optioneel.",
-        "version": 5,
-        "updatedAt": "2026-11-29",
+        "version": 6,
+        "updatedAt": "2026-12-06",
         "changeLog": [
           {
             "version": 2,
@@ -10236,15 +10266,21 @@
             "version": 5,
             "date": "2026-11-29",
             "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
+          },
+          {
+            "version": 6,
+            "date": "2026-12-06",
+            "description": "Eigen kookkenmerk toegevoegd op basis van de variantbereiding."
           }
-        ]
+        ],
+        "cookingCue": "Kort bakken voor een vloeibare kern"
       }
     ],
     "variantPrompt": "Kies je chocoladesoort",
     "image": "images/chocolade-lavacake.avif",
     "image_source": "AI-afbeelding speciaal gegenereerd voor de chocolade lavacake met vloeibare chocoladekern",
-    "version": 5,
-    "updatedAt": "2026-11-29",
+    "version": 6,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -10265,9 +10301,15 @@
         "version": 5,
         "date": "2026-11-29",
         "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
+      },
+      {
+        "version": 6,
+        "date": "2026-12-06",
+        "description": "Concreet kookkenmerk toegevoegd op basis van de bestaande bereiding."
       }
     ],
-    "recipeType": "overig"
+    "recipeType": "overig",
+    "cookingCue": "Kort bakken voor een vloeibare kern"
   },
   {
     "id": "klassieke-krokante-kip-cordon-bleu",
@@ -10808,8 +10850,8 @@
     "tips": "Gebruik het bestaande basisrecept ‘Zelfgemaakte knoflook-kruidenboter (40 g)’ voor de vulling, of gebruik kant-en-klare kruidenboter. Met 30 g kaas blijft de kruidenboter de belangrijkste smaakmaker en ontstaat toch een licht krokant kaaskorstje. Laat de onderkant van het stokbrood heel zodat het gemakkelijk te delen is. Dit brood is direct uit de oven het lekkerst. Bewaar restjes maximaal 2 dagen afgedekt in de koelkast en warm ongeveer 5 minuten op bij 180 °C boven- en onderwarmte.",
     "image": "images/gevuld-kruidenboterstokbrood-kaas-oregano.avif",
     "image_source": "AI-afbeelding speciaal gemaakt voor het gevulde kruidenboterstokbrood met kaas en oregano",
-    "version": 5,
-    "updatedAt": "2026-11-29",
+    "version": 6,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -10830,9 +10872,15 @@
         "version": 5,
         "date": "2026-11-29",
         "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
+      },
+      {
+        "version": 6,
+        "date": "2026-12-06",
+        "description": "Concreet kookkenmerk toegevoegd op basis van de bestaande bereiding."
       }
     ],
-    "recipeType": "overig"
+    "recipeType": "overig",
+    "cookingCue": "Stokbrood insnijden, vullen en afbakken"
   },
   {
     "id": "runderkofta-flatbread-knoflook-yoghurtsaus",
@@ -11953,8 +12001,8 @@
       }
     ],
     "tips": "De basishoeveelheid levert 4 saucijzenbroodjes op voor 2 personen als lunch. Totale tijd: 45–50 minuten, inclusief 5 minuten rusten; eventueel 10 minuten extra koeltijd als het bladerdeeg slap wordt. Benodigd: metalen bakplaat, bakpapier en bij voorkeur een keukenkwastje en kernthermometer. Half-om-halfgehakt houdt de vulling sappig; een ei door de vulling is bij deze verhouding niet nodig. Aanvullende boodschappen ten opzichte van de standaardvoorraad: bladerdeeg, half-om-halfgehakt, melk, mosterd en ei. Als lunch past een frisse salade van tomaat en komkommer erbij. Opwarmen: circa 10–12 minuten op 170 °C hetelucht, tot de vulling goed heet is. De magnetron maakt het bladerdeeg zacht. Voedingswaarden zijn grove schattingen per portie van 2 broodjes (de basishoeveelheid levert 4 broodjes). Berekend met 4 plakjes roomboterbladerdeeg van elk 45 g, half-om-halfgehakt met circa 20% vet, halfvolle melk en een half ei van circa 25 g voor het bestrijken. Alle vulling en het bakvet zijn meegerekend; eventuele vetverliezen tijdens het bakken niet. Exclusief bijgerechten en optionele extra chili. Merk, plakjesgewicht en vetgehalte kunnen de waarden veranderen.",
-    "version": 7,
-    "updatedAt": "2026-11-29",
+    "version": 8,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 1,
@@ -11990,6 +12038,11 @@
         "version": 7,
         "date": "2026-11-29",
         "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-06",
+        "description": "Kookkenmerk en tijdsverdeling inclusief rusten en optioneel koelen toegevoegd."
       }
     ],
     "defaultVariantLabel": "Klassiek",
@@ -12305,8 +12358,8 @@
           }
         ],
         "tips": "De basishoeveelheid levert 4 royale broodjes voor 2 personen als lunch. Reken op 60–70 minuten totaal: circa 20 minuten voorbereiding, 10–15 minuten afkoelen, 25–30 minuten bakken en 5 minuten rusten; eventueel 10 minuten extra koelen als het deeg slap wordt. Benodigd: koekenpan, metalen bakplaat, bakpapier, rooster en bij voorkeur een keukenkwastje en kernthermometer. Aanvullende boodschappen: bladerdeeg, gehakt, ui, paprika, melk, ei en zoet paprikapoeder. Komijnzaad uit de voorraad kun je fijnstampen; meet daarvan ⅛ tl af. Gebruik zoet paprikapoeder als basis: gerookt paprikapoeder geeft een duidelijk andere smaak. Voeg geen extra paneermeel toe zolang dat niet nodig is; goed drooggebakken groenten houden de vulling stevig en te veel paneermeel maakt haar broodachtig. Opwarmen: circa 10–12 minuten op 170 °C hetelucht, tot de vulling goed heet is. Vermijd de magnetron als je het bladerdeeg krokant wilt houden. Voedingswaarden zijn grove schattingen per portie van 2 broodjes (de basishoeveelheid levert 4 broodjes). Berekend met 4 plakjes roomboterbladerdeeg van elk 45 g, half-om-halfgehakt met circa 20% vet, halfvolle melk en een half ei van circa 25 g voor het bestrijken. Alle vulling en het bakvet zijn meegerekend; eventuele vetverliezen tijdens het bakken niet. Exclusief bijgerechten en optionele extra chili. Merk, plakjesgewicht en vetgehalte kunnen de waarden veranderen.",
-        "version": 6,
-        "updatedAt": "2026-11-29",
+        "version": 7,
+        "updatedAt": "2026-12-06",
         "changeLog": [
           {
             "version": 1,
@@ -12337,6 +12390,11 @@
             "version": 6,
             "date": "2026-11-29",
             "description": "Voedingswaarden per ingrediënt herberekend; portie, bronstatus en rekenaannames vastgelegd."
+          },
+          {
+            "version": 7,
+            "date": "2026-12-06",
+            "description": "Eigen kookkenmerk en tijdsverdeling inclusief afkoelen, rusten en optioneel koelen toegevoegd."
           }
         ],
         "image": "images/kruidige-poestabroodjes.webp",
@@ -12351,7 +12409,9 @@
           "estimated": true,
           "portionLabel": "2 poestabroodjes",
           "basis": "Twee van vier broodjes per portie: 90 g roomboterbladerdeeg (45 g/plak), 100 g half-om-halfgehakt en de helft van de groentevulling; 25 g ei per basisrecept voor bestrijken. Alle olie en vet meegerekend. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
-        }
+        },
+        "cookingCue": "Groentevulling bakken en volledig afkoelen",
+        "timeNote": "Circa 70 minuten inclusief afkoelen van de groentebasis (10–15 minuten) en 5 minuten rusten na het bakken. Oven voorverwarmen, deeg ontdooien en paneermeel weken deels parallel. Zo nodig 10 minuten extra koelen bij slap deeg."
       }
     ],
     "image": "images/klassieke-saucijzenbroodjes.webp",
@@ -12366,7 +12426,9 @@
       "estimated": true,
       "portionLabel": "2 saucijzenbroodjes",
       "basis": "Twee van vier broodjes per portie: 90 g roomboterbladerdeeg (45 g/plak), 125 g half-om-halfgehakt en de helft van de vulling; 25 g ei per basisrecept voor bestrijken. Al het vet meegerekend, behalve niet gebruikte helft van ei. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
-    }
+    },
+    "cookingCue": "Gehakt vullen en bladerdeeg dichtvouwen",
+    "timeNote": "Circa 50 minuten inclusief 5 minuten rusten op een rooster. Ontdooien en oven voorverwarmen kunnen parallel aan de vulling; bij slap deeg komt 10 minuten optioneel koelen erbij."
   },
   {
     "id": "kerstmenu-18-personen-ofyr-bavette-varkenshaas",
@@ -15211,7 +15273,8 @@
           9,
           10
         ],
-        "quantityRefs": []
+        "quantityRefs": [],
+        "duration": "4–5 min per portie"
       },
       {
         "title": "Biersaus maken",
@@ -15223,7 +15286,8 @@
           9,
           12
         ],
-        "quantityRefs": []
+        "quantityRefs": [],
+        "duration": "15–18 min"
       },
       {
         "title": "Riblap zachtjes stoven",
@@ -15235,7 +15299,8 @@
           8,
           11
         ],
-        "quantityRefs": []
+        "quantityRefs": [],
+        "duration": "vanaf 150 min controleren"
       },
       {
         "title": "Champignons en paprika bakken",
@@ -15245,7 +15310,8 @@
           3,
           10
         ],
-        "quantityRefs": []
+        "quantityRefs": [],
+        "duration": "6–8 min per portie champignons, 2–3 min paprika"
       },
       {
         "title": "Groenten laten meestoven",
@@ -15257,7 +15323,8 @@
           18,
           19
         ],
-        "quantityRefs": []
+        "quantityRefs": [],
+        "duration": "15–20 min"
       },
       {
         "title": "Afproeven en serveren",
@@ -15273,11 +15340,20 @@
       }
     ],
     "tips": "Reken in totaal op circa 3¾–4¼ uur. Houd de paprika apart tot het vlees bijna mals is, zodat de stukken hun vorm houden.",
-    "nutrition": null,
-    "nutritionNote": "Voedingswaarden nog niet berekend.",
+    "nutrition": {
+      "per": "portie",
+      "kcal": 595,
+      "proteinG": 43.4,
+      "carbsG": 19.8,
+      "fatG": 31.6,
+      "fiberG": 7.4,
+      "estimated": true,
+      "portionLabel": "¼ van de stoof, zonder optionele krulfriet",
+      "basis": "Per portie 187,5 g rauwe riblap, 125 g champignons, 100 g ui en ca. 80 g paprika. Alle boter en olie, bouillon en bierenergie meegerekend; alcohol verdampt deels bij stoven, vleesvet varieert. Optionele friet en smaakmakers uitgesloten. Referenties uit eerdere audits, plus Voedingscentrum voor balsamico."
+    },
     "image": "images/vlaams-stoofvlees-champignons-paprika.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
-    "version": 3,
+    "version": 4,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -15289,9 +15365,16 @@
         "version": 3,
         "date": "2026-12-06",
         "description": "Goedgekeurde AI-receptfoto toegevoegd."
+      },
+      {
+        "version": 4,
+        "date": "2026-12-06",
+        "description": "Voedingswaarden per portie berekend, exclusief optionele friet; stooftijd en stapduur verduidelijkt."
       }
     ],
-    "cookingCue": "Vanaf 2½ uur stoven op gaarheid controleren"
+    "cookingCue": "Vanaf 2½ uur stoven op gaarheid controleren",
+    "timeNote": "Circa 4 uur voor vier personen; controleer de riblap vanaf 2½ uur zacht stoven. Afhankelijk van dikte, vlees en aantal bakrondes kan het langer duren. Bak de groenten tegen het einde van het stoven; reken 15–20 minuten meestoven. Optionele friet volgens verpakking.",
+    "totalTimeEstimated": true
   },
   {
     "id": "roerbak-courgette-paprika-rode-ui-citroen",
@@ -15309,7 +15392,7 @@
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
     "date": "2026-12-05",
-    "version": 5,
+    "version": 6,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -15331,9 +15414,24 @@
         "version": 5,
         "date": "2026-12-06",
         "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
+      },
+      {
+        "version": 6,
+        "date": "2026-12-06",
+        "description": "Voedingswaarden per portie berekend; tijdsindicatie, stapduur en kookprofiel gecontroleerd."
       }
     ],
-    "nutrition": null,
+    "nutrition": {
+      "per": "portie",
+      "kcal": 130,
+      "proteinG": 3,
+      "carbsG": 10.6,
+      "fatG": 7.2,
+      "fiberG": 4.2,
+      "estimated": true,
+      "portionLabel": "½ van de groenteroerbak, zonder vlees of aardappel",
+      "basis": "Per portie 125 g courgette, 80 g paprika, 50 g rode ui en ca. 6,75 g olie. Alleen het gebruikte citroensap en de rasp, niet de hele citroen. Gele ui en citroensap als benadering voor rode ui en rasp. Referentiewaarden uit eerdere Voedingscentrum-audits; alle olie meegerekend."
+    },
     "tags": [
       "Roerbak",
       "Courgette",
@@ -15425,7 +15523,8 @@
           0,
           4
         ],
-        "quantityRefs": []
+        "quantityRefs": [],
+        "duration": "4–5 min totaal"
       },
       {
         "title": "Paprika en ui bakken",
@@ -15435,7 +15534,8 @@
           2,
           4
         ],
-        "quantityRefs": []
+        "quantityRefs": [],
+        "duration": "6–7 min totaal"
       },
       {
         "title": "Knoflook en oregano toevoegen",
@@ -15447,7 +15547,8 @@
           6,
           7
         ],
-        "quantityRefs": []
+        "quantityRefs": [],
+        "duration": "ca. 1–2 min"
       },
       {
         "title": "Fris afwerken",
@@ -15463,7 +15564,6 @@
     "tips": "Gele ui kan ook. Serveer de groenten naast de schnitzel om de korst krokant te houden. Reken voor de complete maaltijd per persoon op één kipschnitzel en 200 g krieltjes.",
     "image": "images/roerbak-courgette-paprika-rode-ui-citroen.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
-    "nutritionNote": "Voedingswaarden zijn nog niet berekend.",
     "cookingCue": "Courgette afzonderlijk goudbruin bakken",
     "composerParts": [
       {
@@ -15490,7 +15590,7 @@
           97
         ],
         "planning": {
-          "basis": "ef7ebdb5",
+          "basis": "1d001dc6",
           "cold": false,
           "tasks": [
             {
@@ -15528,7 +15628,9 @@
           "sourceMinutes": 22
         }
       }
-    ]
+    ],
+    "timeNote": "Circa 22 minuten voor twee personen met een brede koekenpan. Bij meer porties of een kleine pan de courgette in extra rondes bakken; de totale tijd kan oplopen.",
+    "totalTimeEstimated": true
   },
   {
     "id": "aziatische-rundergehakt-rijstbowl",

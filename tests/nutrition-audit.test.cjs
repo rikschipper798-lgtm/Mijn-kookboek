@@ -2,7 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const catalog=require('../recepten.json');
-const audits=[require('../docs/voedingswaarden-ronde-2.json'),require('../docs/voedingswaarden-ronde-3.json'),require('../docs/voedingswaarden-pasta-bolognese.json'),require('../docs/voedingswaarden-gnocchi.json'),require('../docs/voedingswaarden-ronde-4c-5.json'),require('../docs/voedingswaarden-ronde-6-7.json'),require('../docs/voedingswaarden-snelle-maaltijden.json')];
+const audits=[require('../docs/voedingswaarden-ronde-2.json'),require('../docs/voedingswaarden-ronde-3.json'),require('../docs/voedingswaarden-pasta-bolognese.json'),require('../docs/voedingswaarden-gnocchi.json'),require('../docs/voedingswaarden-ronde-4c-5.json'),require('../docs/voedingswaarden-ronde-6-7.json'),require('../docs/voedingswaarden-snelle-maaltijden.json'),require('../docs/voedingswaarden-ontbrekende-recepten.json')];
 const keys=['kcal','proteinG','carbsG','fatG','fiberG'];
 function recipeView(id){
  const [baseId,variantId]=id.split('::');const base=catalog.find(x=>x.id===baseId);
@@ -72,11 +72,20 @@ for(const [id,entry] of Object.entries(audits[5].recipes))test('Dagboek halve po
 test('Alle bestaande voedingswaarden hebben een auditbasis en unieke rekenregistratie; kerstmenu blijft onbekend',()=>{
  const audited=audits.flatMap(a=>Object.keys(a.recipes));assert.equal(new Set(audited).size,audited.length);
  for(const base of catalog)for(const [id,r] of [[base.id,base],...(base.variants||[]).map(v=>[base.id+'::'+v.id,v])]){
-  if(r.nutrition===null){assert.ok(r.nutritionNote);continue;}
+  if(r.nutrition===null){assert.ok(r.nutritionNote&&r.nutritionNote.length>=20);continue;}
   assert.ok(r.nutrition.basis,id);assert.ok(audited.includes(id)||id==='vlaamse-friet-kruidenzout-mayonaise',id);
  }
 });
 test('Kruidenboter in gevuld stokbrood volgt de ongeronde componentberekening',()=>{
  const old=audits[0],entry=old.recipes.kruidenboter,component=audits[5].sources.herbButter;
  for(const k of keys)assert.equal(component.values[k],entry.rows.reduce((n,row)=>n+row.grams/old.sources[row.source].grams*old.sources[row.source].values[k],0)*entry.servings);
+});
+
+test('Laatste twee reguliere recepten hebben een volledige berekening en portie in het dagboek',()=>{
+ for(const [id,entry] of Object.entries(audits.at(-1).recipes)){
+  const r=recipeView(id);const e=N.fromRecipe({id:r.id,variant:'klassiek',title:r.title,version:r.version,baseVersion:r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
+  assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
+ }
+ assert.equal(catalog.find(r=>r.id==='kerstmenu-18-personen-ofyr-bavette-varkenshaas').nutrition,null);
+ assert.ok(audits.at(-1).recipes['vlaams-stoofvlees-champignons-paprika'].excluded.some(x=>x.indices.includes(19)));
 });
