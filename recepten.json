@@ -14207,13 +14207,18 @@
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
     "date": "2026-12-05",
-    "version": 2,
-    "updatedAt": "2026-12-05",
+    "version": 3,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
         "date": "2026-12-05",
         "description": "Kookkenmerk toegevoegd: Courgette afzonderlijk goudbruin bakken."
+      },
+      {
+        "version": 3,
+        "date": "2026-12-06",
+        "description": "Goedgekeurde AI-receptfoto toegevoegd."
       }
     ],
     "nutrition": null,
@@ -14344,8 +14349,8 @@
       }
     ],
     "tips": "Gele ui kan ook. Serveer de groenten naast de schnitzel om de korst krokant te houden. Reken voor de complete maaltijd per persoon op één kipschnitzel en 200 g krieltjes.",
-    "image": null,
-    "imageNote": "Er is nog geen receptfoto toegevoegd.",
+    "image": "images/roerbak-courgette-paprika-rode-ui-citroen.webp",
+    "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
     "nutritionNote": "Voedingswaarden zijn nog niet berekend.",
     "cookingCue": "Courgette afzonderlijk goudbruin bakken"
   },
