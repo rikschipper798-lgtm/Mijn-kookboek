@@ -405,8 +405,13 @@ async function testBrowseJourney(page, width) {
       sharedFour.hash=sharedFour.hash.replace('porties=2','porties=4');
       await page.goto(sharedFour.href);
       await page.reload();
-      await page.getByRole('link',{name:'Pas maaltijd aan'}).click();
+      const editSharedMeal=page.getByRole('link',{name:'Pas maaltijd aan'});
+      assert.match(await editSharedMeal.getAttribute('href'),/[?&]porties=4(?:&|$)/);
+      await editSharedMeal.click();
+      await page.waitForURL(u=>u.hash.startsWith('#samenstellen/')&&new URLSearchParams(u.hash.split('?')[1]).get('porties')==='4');
       await page.reload();
+      // De statische invoer begint op 2; wacht tot de geladen maaltijd is weergegeven.
+      await page.locator('#composeGroup-main').waitFor({state:'visible'});
       assert.equal(await page.locator('#composeServings').inputValue(),'4');
       assert.equal(await page.locator('#composeDivideVeg').isChecked(),true);
       for(const key of ['schnitzel','bonen','wortels','rosti'])assert.ok(await page.locator('[value="'+key+'"]').isChecked());
