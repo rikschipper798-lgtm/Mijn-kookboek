@@ -90,3 +90,25 @@ De tien overige browserscripts staan in de matrix van de workflow. De vroegere
 workflows die alleen op specifieke ontwikkelbranches draaiden zijn daarin
 samengevoegd. De aparte dagelijkse databaseback-up blijft ongewijzigd.
 
+
+## Integrale regressiecontrole (punt 5)
+
+`tests/module-integration.test.cjs` gebruikt de werkelijke modules gezamenlijk:
+- alle hoofdrecepten en varianten via zoeken, kookstappen, ingrediënten,
+  boodschappen en voedingsdagboek bij 1, 2 en 4 receptporties;
+- alle afzonderlijke maaltijdonderdelen en geldige paren, verdeelde groenten,
+  een samengestelde route per hoofdonderdeel en expliciete apparaatkeuzes;
+- een synthetisch nieuw onderdeel en een bronwijziging: actuele hoeveelheden,
+  voedingswaarden, verouderde planning en historische voedingssnapshot;
+- gezamenlijke back-up van een echte combinatie, voorraadalias, winkelstatus,
+  favoriet, kookvoortgang, notitie en dagboekregistratie.
+
+Het bestaande browseronderdeel Complete gebruikersroute krijgt een extra
+route in een schone browsercontext op 390 en 1280 pixels breed. De route
+doorloopt samenstellen, delen, vier porties boodschappen, aliasvoorraad,
+afgevinkte winkelstatus, kookmodus hervatten en afronden en een halve
+gegeten portie registreren. Geen echte account- of cloudgegevens worden
+gebruikt. Zowel de modulecontracten als de browserroute zijn onderdeel
+van de bestaande verplichte kwaliteitscontrole; er komt geen aparte
+publicatieroute of versoepelde controle bij. De scenario's zijn niet
+een volledige uitputtende test van alle mogelijke combinaties of apparaten.
