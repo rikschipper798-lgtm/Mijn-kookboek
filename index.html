@@ -1235,7 +1235,9 @@ function amount(i,mult){
  if(i.qty!==undefined){
   const n=scaledIngredientQty(i,mult);
   const unit=Number.isFinite(n)?displayUnit(i.unit||'',n):i.unit||'';
-  return (Number.isFinite(n)?fmtQty(n,i.unit):String(i.qty))+(unit?' '+unit:'');
+  const primary=(Number.isFinite(n)?fmtQty(n,i.unit):String(i.qty))+(unit?' '+unit:'');
+  const equivalent=window.CookbookBasket.pieceEquivalent(i,n,window.CookbookPantry.aliases,fmtQty);
+  return equivalent?primary+' ('+equivalent+')':primary;
  }
  return i.quantity!==undefined?String(i.quantity):'';
 }
@@ -2015,7 +2017,7 @@ function renderBasket(){
   renderBasket();
  });
  if(selected){
-  el('copyBasket').onclick=()=>copyText(shoppingList.filter(i=>!isBasketChecked(i)).map(i=>'- '+basketAmount(i)+' '+i.name+(i.optional?' (optioneel)':'')).join('\n')||'Geen openstaande boodschappen.',el('copyBasket'));
+  el('copyBasket').onclick=()=>copyText(shoppingList.filter(i=>!isBasketChecked(i)).map(i=>'- '+i.name+(i.optional?' (optioneel)':'')+' — '+basketAmount(i)).join('\n')||'Geen openstaande boodschappen.',el('copyBasket'));
   el('clearBasket').onclick=()=>{if(window.confirm('Alle recepten uit de lijst verwijderen?')){basket={};basketChecked={};save(STORAGE.basket,basket);save(STORAGE.basketChecked,basketChecked);basketCount();renderBasket()}};
  }
 }

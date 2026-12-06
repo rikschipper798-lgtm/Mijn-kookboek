@@ -4028,7 +4028,7 @@
         "group": "Groenten"
       },
       {
-        "name": "Tomaten",
+        "name": "Tomaat",
         "qty": 2,
         "unit": "stuks",
         "group": "Groenten"
@@ -4361,8 +4361,8 @@
     "marinateMinutes": 30,
     "marinateTiming": "included",
     "timeNote": "De 30 minuten marineren vallen binnen de 70 minuten totaaltijd. Maak de saus en snijd de groenten terwijl de kip in de koelkast marineert.",
-    "version": 8,
-    "updatedAt": "2026-12-05",
+    "version": 9,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -4398,6 +4398,11 @@
         "version": 8,
         "date": "2026-12-05",
         "description": "Kookkenmerk verduidelijkt: Kip 30 min marineren."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-06",
+        "description": "Ingrediëntnaam gelijkgetrokken voor het samenvoegen op de boodschappenlijst."
       }
     ],
     "recipeType": "maaltijd",
@@ -10271,7 +10276,7 @@
         "group": "Flatbread & groenten"
       },
       {
-        "name": "Tomaten",
+        "name": "Tomaat",
         "qty": 160,
         "unit": "g",
         "group": "Flatbread & groenten"
@@ -10541,8 +10546,8 @@
     "tips": "Gebruik niet te mager rundergehakt (circa 15% vet) voor sappige kofta's. Knijp geraspte ui goed uit en kneed het vlees slechts kort. Bak eerst bruin, daarna op middelhoog vuur volledig gaar tot 71 °C in de kern. Breng komkommer en tomaat pas vlak voor het serveren op smaak om het flatbread droog te houden. Als alternatief voor 1 tl gemalen komijn kun je 1¼ tl komijnzaad kort roosteren en fijnstampen. De gemalen koriander is optioneel. De voedingswaarden zijn grove schattingen op basis van gemiddeld rundergehakt, volle Griekse yoghurt en twee grote flatbreads; merk en broodformaat maken verschil. De kofta's kunnen maximaal één dag van tevoren afgedekt in de koelkast worden gevormd.",
     "image": "images/runderkofta-flatbread.webp",
     "image_source": "AI-gegenereerde fotorealistische afbeelding van runderkofta met flatbread, groenten en knoflook-yoghurtsaus.",
-    "version": 6,
-    "updatedAt": "2026-12-04",
+    "version": 7,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -10568,6 +10573,11 @@
         "version": 6,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Kofta’s zelf vormen."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-06",
+        "description": "Ingrediëntnaam gelijkgetrokken voor het samenvoegen op de boodschappenlijst."
       }
     ],
     "recipeType": "maaltijd",
@@ -11599,8 +11609,8 @@
     "heat": "Mild kruidig",
     "difficulty": "Gemiddeld (OFYR voor 18 personen; grotendeels ingekocht en voorbereid)",
     "date": "2026-11-11",
-    "updatedAt": "2026-12-04",
-    "version": 6,
+    "updatedAt": "2026-12-06",
+    "version": 7,
     "recipeType": "maaltijd",
     "featured": false,
     "tags": [
@@ -11781,7 +11791,7 @@
         "group": "Bijgerecht – kruidenaardappeltjes uit de OFYR-pan"
       },
       {
-        "name": "Wortelen",
+        "name": "Wortel",
         "qty": 2200,
         "unit": "g",
         "group": "Bijgerecht – honing-tijmwortelen"
@@ -12243,6 +12253,11 @@
         "version": 6,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Een dag vooraf beginnen."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-06",
+        "description": "Ingrediëntnaam gelijkgetrokken voor het samenvoegen op de boodschappenlijst."
       }
     ],
     "nutrition": null,
