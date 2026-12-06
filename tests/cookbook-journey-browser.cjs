@@ -222,6 +222,86 @@ async function testBrowseJourney(page, width) {
   assert.equal(await cards.count(), catalog.length);
 }
 
+// Isolated cross-module journey, no state from the other browser scenarios.
+async function testIntegratedJourney(page,width) {
+  const M=require('../meal-composer.js');
+  const id=M.combinationId(['schnitzel','courgetterbak','rosti'],false,'auto',catalog);
+  const meal=M.resolve(id,catalog),key=id+':klassiek';
+  await page.goto(url+'#samenstellen');
+  await page.locator('#composeGroup-main').waitFor();
+  for(const part of ['schnitzel','courgetterbak','rosti'])await page.locator('[data-part][value="'+part+'"]').check();
+  await page.locator('#composeServings').fill('4');
+  await page.locator('#composeSubmit').click();
+  const detail=page.locator('#detail[data-recipe-id="'+id+'"]');
+  await detail.waitFor();
+  assert.equal(await detail.locator('.servings strong').innerText(),'4');
+  await page.locator('#favorite').click();
+  await page.locator('#shareRecipe').click();
+  const shared=await page.locator('#recipeShareLink').inputValue();
+  assert.ok(shared.includes(id));
+  await page.goto(shared);
+  await page.reload();
+  await detail.waitFor();
+  assert.equal(await detail.locator('.servings strong').innerText(),'4');
+  await page.locator('#addBasket').click();
+  await page.locator('#goBasket').click();
+  await page.locator('#basketProgress').waitFor();
+  const courgette=page.locator('.basket-shop .basket-product-row').filter({hasText:/Courgette —/});
+  assert.match(await courgette.innerText(),/500 g/);
+  const garlic=page.locator('.basket-shop .basket-product-row').filter({hasText:/Knoflook —/});
+  await garlic.getByRole('checkbox').check();
+  await page.locator('#pantryPanel summary').click();
+  await page.locator('#pantryNew').fill('Verse knoflook');
+  await page.locator('#pantryAdd').click();
+  assert.equal(await garlic.count(),0);
+  await page.locator('#basketHomePanel summary').click();
+  const home=page.locator('.basket-stock-list .basket-home-row').filter({hasText:/Knoflook —/});
+  assert.match(await home.innerText(),/Standaardvoorraad/);
+  await home.getByRole('button',{name:/Zet Knoflook terug/}).click();
+  assert.equal(await garlic.getByRole('checkbox').isChecked(),true);
+  await page.reload();
+  assert.equal(await garlic.getByRole('checkbox').isChecked(),true);
+  await page.goto(shared);
+  await detail.waitFor();
+  await page.locator('#startCooking').click();
+  await page.locator('#cookNext').click();
+  assert.match(await page.locator('.cook-step-number').innerText(),/2 van /);
+  await page.keyboard.press('Escape');
+  await page.reload();
+  await detail.waitFor();
+  await page.locator('#startCooking').click();
+  assert.match(await page.locator('.cook-step-number').innerText(),/2 van /);
+  for(let i=1;i<meal.steps.length;i++)await page.locator('#cookNext').click();
+  await page.locator('[data-finish-star="4"]').click();
+  await page.locator('#finishFeedback').fill('Integrale test: maaltijd gekookt');
+  await page.locator('#finishSave').click();
+  await page.reload();
+  assert.equal(await page.locator('#recipeRating').inputValue(),'4');
+  assert.match(await page.locator('#cookDateLabel').innerText(),/Laatst gekookt:/);
+  await page.getByRole('link',{name:'Registreer maaltijd',exact:true}).click();
+  await page.locator('#recipeSelect option:checked').filter({hasText:'courgetteroerbak'}).waitFor({state:'attached'});
+  assert.equal(await page.locator('#recipeQty').inputValue(),'1');
+  await page.locator('#recipeQty').fill('0.5');
+  await page.locator('#addRecipe').click();
+  await page.reload();
+  await page.locator('#entries > li').waitFor();
+  const state=await page.evaluate(k=>{
+    const read=n=>JSON.parse(localStorage.getItem('mijn-kookboek-'+n));
+    return {entry:Object.values(read('voedingsdagboek').days).flat().find(e=>e.recipe?.id===k.split(':')[0]),basket:read('boodschappen')[k],notes:read('persoonlijke-notities')[k],progress:read('kookvoortgang')[k],favorites:read('favorieten'),pantry:read('voorraad')};
+  },key);
+  assert.equal(state.basket.servings,4);
+  assert.equal(state.notes.rating,4);
+  assert.equal(state.progress.done,true);
+  assert.ok(state.favorites.includes(id));
+  assert.ok(state.pantry.some(p=>p.id==='knoflook'&&p.have));
+  assert.equal(state.entry.recipe.id,id);
+  assert.equal(state.entry.recipe.version,meal.version);
+  assert.equal(state.entry.portion.quantity,.5);
+  assert.equal(state.entry.nutrition.kcal,meal.nutrition.kcal*.5);
+  await page.screenshot({path:path.join(output,'integrale-keten-'+width+'.png'),fullPage:true});
+  console.log('GESLAAGD '+width+'px: samenstellen → delen → voorraad en boodschappen → hervatten → koken → halve portie registreren.');
+}
+
 (async () => {
   try {
     await ready();
@@ -603,7 +683,16 @@ async function testBrowseJourney(page, width) {
       assert.match(await page.locator('#cookTimerStart').innerText(),/pauz/i);
       assert.deepEqual(errors,[]);
       await context.close();
-      page = null;
+      const isolated=await browser.newContext({viewport:{width,height:900},locale:'nl-NL',timezoneId:'Europe/Amsterdam',serviceWorkers:'block',reducedMotion:'reduce'});
+      await isolated.route('**/*',route=>new URL(route.request().url()).origin===new URL(url).origin?route.continue():route.fulfill({status:200,contentType:'application/javascript',body:''}));
+      await isolated.route('**/cloud-config.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:'window.COOKBOOK_CLOUD_CONFIG={active:false};'}));
+      page=await isolated.newPage();page.setDefaultTimeout(10000);
+      const integratedErrors=[];page.on('pageerror',error=>integratedErrors.push(error.message));
+      await testIntegratedJourney(page,width);
+      assert.deepEqual(integratedErrors,[]);
+      results.push({width,passed:true,journey:'Samenstellen → delen → voorraad/boodschappen → hervatten → koken → halve portie'});
+      await isolated.close();
+      page=null;
     }
   } catch (error) {
     results.push({ passed: false, error: error.message });
