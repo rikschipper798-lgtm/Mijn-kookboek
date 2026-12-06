@@ -31,7 +31,7 @@ test('Afbeeldingen bestaan of ontbreken met een expliciete toelichting',()=>{
 });
 test('Los ingrediënt zonder stapverwijzing is waarschuwing',()=>{
  const data=clone();
- const name='Testingrediënt zonder stapverwijzing';
+ const name='Chilivlokken';
  const index=data[0].ingredients.length;
  data[0].ingredients.push({name,qty:null,unit:'naar smaak',group:'Testgroep'});
  const result=check(data);
@@ -128,3 +128,5 @@ test('Ongeldige kookkenmerken worden op hoofdrecept en variant afgekeurd',()=>{
   assert.match(check(variantData).errors.join('\n'),/variants\[0\]\.cookingCue/);
  }
 });
+
+rejects('Nieuwe onbekende productnaam vereist centrale registratie',data=>{data[0].ingredients[0].name='Onbekend nieuw supermarktproduct';},/registreer product of alias/);

@@ -182,3 +182,24 @@ test('Bewerkte voorraad wordt veilig uit nieuwe back-up gelezen',async()=>{
  assert.throws(()=>b.api.validBackup({app:'mijn-kookboek',version:1,exportedAt:new Date().toISOString(),data}));
 });
 
+
+test('Oude voorraad-ID blijft geldig en nieuwe alias herkent dezelfde voorraad',()=>{
+ const store=storage();
+ const old=[{id:'verse knoflook',name:'Verse knoflook',group:'Zelf toegevoegd',have:true},{id:'verse platte peterselie',name:'Verse platte peterselie',group:'Zelf toegevoegd',have:false}];
+ store.setItem('mijn-kookboek-voorraad',JSON.stringify(old));
+ const p=CookbookPantry.create(store,'mijn-kookboek-voorraad',CookbookPantry.canonical);
+ assert.deepEqual(p.get(),old);
+ assert.equal(p.isHome('Knoflook'),true);
+ assert.equal(p.isHome('Verse peterselie'),false);
+ p.add('Knoflook');assert.equal(p.get().length,2);
+ assert.equal(p.set('verse knoflook',false),true);assert.equal(p.isHome('Knoflook'),false);
+ assert.equal(p.isHome('Gedroogde peterselie'),false);
+});
+test('Tegenstrijdige oude aliasvoorraad leidt niet ongemerkt tot in huis',()=>{
+ const store=storage();
+ const old=[{id:'verse knoflook',name:'Verse knoflook',group:'Zelf toegevoegd',have:true},{id:'knoflook',name:'Knoflook',group:'Zelf toegevoegd',have:false}];
+ store.setItem('mijn-kookboek-voorraad',JSON.stringify(old));
+ const p=CookbookPantry.create(store,'mijn-kookboek-voorraad',CookbookPantry.canonical);
+ assert.equal(p.isHome('knoflook'),false);
+ p.set('verse knoflook',true);assert.ok(p.get().every(x=>x.have));
+});
