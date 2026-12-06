@@ -97,7 +97,7 @@ function browser(savedFavorites=[],savedNotes={}){
  const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
  const app=new Function('document','window','navigator','localStorage','location','fetch','Option',
   'setInterval','clearInterval','queueMicrotask','setTimeout',
-  "'use strict';"+js[1]+"\nreturn {refreshRecipeCollection,renderCards,renderDetail,renderBasket,route,resetBrowse,setRecipeTypeFilter,recipeTypeLabel,viewFor,basketItems,getBasket:()=>basket};")(
+  "'use strict';"+js[1]+"\nreturn {refreshRecipeCollection,renderCards,renderDetail,renderBasket,route,resetBrowse,setRecipeTypeFilter,recipeTypeLabel,viewFor,basketItems,findRecipe,applyRecipeUpdate,resolvedMeals,getBasket:()=>basket};")(
    document,window,navigator,localStorage,location,
    async()=>({ok:true,json:async()=>recipes}),
    function Option(label,value){this.label=label;this.value=value},
@@ -422,4 +422,26 @@ test('Onbekende en afwijkende combinatietijden zijn zichtbaar en uitgesloten van
  assert.match(b.element('detail').innerHTML,/Bereidingstijd nog niet bekend/);
  b.element('minus').onclick();
  assert.match(b.element('detail').innerHTML,/ca\. 35 min/);
+});
+
+test('Combinatiecache hergebruikt de berekening en vervalt bij een nieuwe receptencatalogus',async()=>{
+ const b=browser();await b.ready();
+ // Gebruik de canonieke ID, niet de presentatievolgorde.
+ const M=require('../meal-composer.js');
+ const canonical=M.combinationId(['schnitzel','courgetterbak','yoghurtsaus'],false,'auto',recipes);
+ const first=b.app.findRecipe(canonical);
+ assert.ok(first&&first.composed);
+ for(let i=0;i<20;i++)assert.equal(b.app.findRecipe(canonical),first);
+ assert.equal(b.app.resolvedMeals.size,1);
+ const changed=clone();
+ const source=changed.find(r=>r.id==='roerbak-courgette-paprika-rode-ui-citroen');
+ source.ingredients[0].qty+=100;source.nutrition.kcal+=50;source.version++;
+ b.app.applyRecipeUpdate(changed,JSON.stringify(changed));
+ const next=b.app.findRecipe(canonical);
+ assert.notEqual(next,first);
+ assert.equal(next.ingredients.find(i=>i.name==='Courgette').qty,350);
+ assert.equal(next.nutrition.kcal,first.nutrition.kcal+50);
+ assert.equal(next.planning.kind,'profiel');
+ assert.equal(b.app.findRecipe(canonical),next);
+ assert.equal(b.app.resolvedMeals.size,1);
 });

@@ -112,3 +112,17 @@ gebruikt. Zowel de modulecontracten als de browserroute zijn onderdeel
 van de bestaande verplichte kwaliteitscontrole; er komt geen aparte
 publicatieroute of versoepelde controle bij. De scenario's zijn niet
 een volledige uitputtende test van alle mogelijke combinaties of apparaten.
+
+## Mobiele responsiviteit en werkbudget
+
+De volledige gebruikersroute rapporteert in Chromium voor 390 en 1280 px
+de initiële DOM-laadtijd, het aantal geladen resources, transferbytes,
+en de duur van 21 opvragingen van dezelfde maaltijd met en zonder cache.
+Op 390 px wordt 4x CPU-vertraging gesimuleerd; dit is geen meting op een
+fysieke telefoon of een mobiele netwerkverbinding. Timingwaarden zijn
+diagnostisch, omdat gedeelde runners variëren. De harde regressiegrens
+is één onderliggende resolutie voor 21 identieke opvragingen; een nieuwe
+catalogus moet de cache ongeldig maken. De browserroute controleert ook
+filterbehoud na samenstellen en terug, focus bij portieknoppen en directe
+kooknavigatie. De bestaande offline-, toegankelijkheids- en mobiele
+touch-targettests blijven onderdeel van de verplichte kwaliteitscontrole.

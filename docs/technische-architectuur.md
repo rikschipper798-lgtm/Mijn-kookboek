@@ -228,3 +228,24 @@ voorbereiding mag tijdens die wachttijd beginnen, maar de volgende
 afhankelijke taak wacht totdat het apparaat klaar is. De profielbasis
 bewaakt ook de totale bronrecepttijd. Flatbread wordt zo laat mogelijk
 opgewarmd. De tijdsband is een redactionele schatting, niet een garantie.
+
+## Mobiele prestaties en gebruiksgemak (punt 6)
+
+De pagina hergebruikt de resolutie van samengestelde maaltijden in een
+begrensde LRU-cache van 64 geldige combinaties. De catalogusreferentie is
+de levensduur van de cache: na een receptupdate worden oude berekeningen
+niet meer gebruikt. Porties, favorieten, boodschappenstatus en persoonlijke
+gegevens staan buiten deze cache. De pure componermodule blijft onafhankelijk
+van caching; redactionele validatie mag een bronobject wijzigen.
+De samensteller hergebruikt bij wijziging van uitsluitend de porties
+de bestaande selectie. De boodschappenweergave gebruikt één engine en
+hergebruikt de actuele productregels voor de voorraadknop. Een favoriet
+wijzigen in het detail bouwt het verborgen overzicht niet meer opnieuw op.
+De hero-afbeelding wordt lazy geladen; de bestaande offline fotocache
+blijft behouden.
+
+De terugkeer uit de samensteller via Recepten blijft in dezelfde pagina,
+met behoud van filters en positie. De bestaande receptnavigatie biedt nu
+directe toegang tot de kookmodus; afsluiten herstelt de focus op de
+startknop. Bij portieaanpassing blijft de toetsenbordfocus behouden.
+Geen wijziging aan receptinhoud, database, voedingshistorie of opslagformaat.
