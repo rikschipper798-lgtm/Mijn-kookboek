@@ -1,54 +1,85 @@
-// Een combinatie-ID bevat uitsluitend vaste onderdeelcodes en werkt ook als deellink.
+// Stabiele onderdeelcodes uit de receptcatalogus; bestaande deellinks blijven geldig.
 (function(root){
  'use strict';
  const fishRecipe='pangasius-tuinkruiden-sperziebonen-citroen-rosti';
- const parts=[
-  {key:'schnitzel',shortLabel:'Kipschnitzel',label:'Gekruide kipschnitzel',type:'main',source:'gekruide-kipschnitzel',info:'30 min · koekenpan'},
-  {key:'pangasius',shortLabel:'Pangasius',label:'Pangasius met tuinkruiden',type:'main',source:fishRecipe,group:'Pangasius met tuinkruiden',steps:[2,3,4,6],info:'ca. 15 min · koekenpan'},
-  {key:'bonen',shortLabel:'Sperziebonen',vegetables:['Sperziebonen'],label:'Sperziebonen met citroen-knoflookboter',type:'veg',source:fishRecipe,group:'Sperziebonen met citroen-knoflookboter',steps:[1,5,7],info:'ca. 15 min · kookpan'},
-  {key:'traybake',shortLabel:'Groentetraybake',vegetables:['Courgette', 'Paprika', 'Gele ui', 'Wortel', 'Rode peper'],label:'Kruidige groentetraybake',type:'veg',source:'kruidige-groentetraybake-courgette-paprika-wortel',info:'40 min · oven'},
-  {key:'rosti',label:'Rösti',type:'side',source:fishRecipe,group:'Rösti',steps:[0],info:'tijd op verpakking · oven of airfryer'},
-  {key:'zalm',shortLabel:'Zalm',label:'Ovenzalm met dille en citroen',type:'main',source:'zalm',group:'Zalm',steps:[0,2,4,7],info:'ca. 25 min · oven'},
-  {key:'burger',shortLabel:'Runderburger',label:'Gekruide runderburger',type:'main',source:'hamburgers',groups:['Basis','Kruiden','Bereiding'],steps:[0,1,2,3,4],info:'ca. 25 min · koekenpan of grillpan'},
-  {key:'gyros',shortLabel:'Kipgyros',label:'Krokante kipgyros',type:'main',source:'gyros',names:['Kipgyros','Olijfolie'],steps:[2],info:'ca. 10 min · koekenpan'},
-  {key:'cordonbleu',shortLabel:'Cordon bleu',label:'Kip cordon bleu',type:'main',source:'klassieke-krokante-kip-cordon-bleu',info:'45 min · koekenpan'},
-  {key:'wortels',shortLabel:'Honingwortels',vegetables:['Wortels'],label:'Honingwortels met citroen',type:'veg',source:'zalm',group:'Wortels',steps:[1,5,6],info:'ca. 20 min · kookpan en koekenpan'},
-  {key:'salade',shortLabel:'Salade',vegetables:['Rode ui', 'Tomaten', 'Komkommer', 'IJsbergsla'],label:'Frisse salade met tomaat, komkommer en rode ui',type:'veg',source:'shawarma',group:'Groenten',steps:[2],info:'10 min · snijplank'},
-  {key:'rijst',shortLabel:'Rijst',label:'Gekookte rijst',type:'side',source:'kiprijst',names:['Rijst'],steps:[1],info:'tijd op verpakking · kookpan'},
-  {key:'pasta',shortLabel:'Pasta',label:'Pasta al dente',type:'side',source:'romige-pasta-zalm-spinazie-zongedroogde-tomaat',names:['Pasta (rigatoni of penne)','Zout'],steps:[1],info:'tijd op verpakking · kookpan'},
-  {key:'friet',shortLabel:'Friet',label:'Krokante airfryerfriet',type:'side',source:'zalm',group:'Friet',steps:[3],info:'ca. 15 min · airfryer'},
-  {key:'flatbread',shortLabel:'Flatbread',label:'Warm flatbread',type:'side',source:'gyros',names:['Flatbread'],steps:[3],info:'ca. 5 min · droge koekenpan'},
-  {key:'yoghurtsaus',shortLabel:'Yoghurtsaus',label:'Knoflook-yoghurtsaus met dille',type:'extra',source:'runderkofta-flatbread-knoflook-yoghurtsaus',group:'Knoflook-yoghurtsaus',steps:[1],info:'5 min · mengkom'},
-  {key:'kruidenboter',shortLabel:'Kruidenboter',label:'Zelfgemaakte kruidenboter',type:'extra',source:'kruidenboter',info:'5 min met zachte boter · eventueel 30 min rust'}
- ];
- // Geschatte bijdrage voor één persoon, uit de ingrediëntregels van de voedingswaardenaudits.
- const perPart={
-  schnitzel:{kcal:443.21,proteinG:47.67,carbsG:26.445,fatG:15.907,fiberG:1.936},
-  pangasius:{kcal:253.6,proteinG:26.40833,carbsG:5.04417,fatG:13.99917,fiberG:0.71},
-  bonen:{kcal:131.25,proteinG:5.09167,carbsG:5.15833,fatG:8.65833,fiberG:7.45},
-  traybake:{kcal:226.0418,proteinG:3.44999,carbsG:17.63132,fatG:14.27243,fiberG:6.39952},
-  rosti:{kcal:245.375,proteinG:3.0875,carbsG:35.75,fatG:9.1,fiberG:3.7375},
-  zalm:{kcal:412,proteinG:31.5,carbsG:1.15,fatG:31.05,fiberG:0.3},
-  burger:{kcal:409.5,proteinG:28.575,carbsG:1.425,fatG:31.975,fiberG:0.9},
-  gyros:{kcal:417.75,proteinG:19.25,carbsG:2.625,fatG:36.5,fiberG:1.225},
-  cordonbleu:{kcal:555.46955,proteinG:58.60045,carbsG:25.93182,fatG:23.66827,fiberG:2.138},
-  wortels:{kcal:115.80714,proteinG:1.85262,carbsG:14.0756,fatG:4.7256,fiberG:5.88929},
-  salade:{kcal:45.4,proteinG:1.945,carbsG:5.865,fatG:0.8,fiberG:2.78},
-  rijst:{kcal:299.2,proteinG:5.95,carbsG:66.3,fatG:0.85,fiberG:1.275},
-  pasta:{kcal:320.4,proteinG:11.07,carbsG:64.8,fatG:1.35,fiberG:2.7},
-  friet:{kcal:276,proteinG:5.2,carbsG:40,fatG:9.4,fiberG:5.6},
-  flatbread:{kcal:422.8,proteinG:13.3,carbsG:67.2,fatG:10.64,fiberG:2.38},
-  yoghurtsaus:{kcal:118.25,proteinG:2.9625,carbsG:3.8625,fatG:9.8125,fiberG:0.125},
-  kruidenboter:{kcal:149.89583,proteinG:0.20417,carbsG:0.52917,fatG:16.27917,fiberG:0.05833},
- };
+ const NUTRIENTS=['kcal','proteinG','carbsG','fatG','fiberG'];
+ const TYPES=['main','veg','side','extra'];
+ const EQUIPMENT=['koekenpan','kookpan','oven','airfryer','grillpan','mengkom','snijplank','frituurpan'];
+ const stable=value=>Array.isArray(value)?value.map(stable):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,stable(value[key])])):value;
+ // Review guard, not a security hash. Ignores title/photo/version-only revisions.
+ function fingerprint(recipe){
+  const value=JSON.stringify(stable({servings:recipe.servings,servingUnit:recipe.servingUnit,ingredients:recipe.ingredients,herbs:recipe.herbs||[],steps:recipe.steps,nutrition:recipe.nutrition}));
+  let hash=2166136261;
+  for(let i=0;i<value.length;i++)hash=Math.imul(hash^value.charCodeAt(i),16777619);
+  return (hash>>>0).toString(16).padStart(8,'0');
+ }
+ const isText=value=>typeof value==='string'&&value.trim().length>0;
+ const validNutrition=n=>n&&NUTRIENTS.every(key=>Number.isFinite(n[key])&&n[key]>=0)&&n.kcal>0;
+ function partErrors(source,p){
+  const errors=[];
+  if(!p||typeof p!=='object'||Array.isArray(p))return ['ongeldig onderdeel'];
+  if(!/^[a-z][a-z0-9]{0,23}$/.test(p.key||'')||['oven','airfryer','groenteverdeeld','combi'].includes(p.key))errors.push('ongeldige of gereserveerde onderdeelcode');
+  if(!TYPES.includes(p.type)||!isText(p.label)||!isText(p.shortLabel)||!isText(p.info))errors.push('categorie, naam of toelichting ontbreekt');
+  if(!Number.isSafeInteger(p.order)||p.order<0)errors.push('ongeldige vaste volgorde');
+  const ingredients=Array.isArray(source.ingredients)?source.ingredients:[];
+  const steps=Array.isArray(source.steps)?source.steps:[];
+  if(source.servings!==2||source.servingUnit!=='personen'||!ingredients.length||!steps.length||source.herbs?.length||steps.some(s=>!s||typeof s!=='object'||!Array.isArray(s.ingredientIndices)))errors.push('onderdeel vereist een bronrecept voor twee personen met ingrediënten en gestructureerde stappen');
+  if(!Array.isArray(p.equipment)||!p.equipment.length||p.equipment.some(x=>!EQUIPMENT.includes(x)))errors.push('ongeldige apparatuur');
+  if(p.type==='veg'&&(!Array.isArray(p.vegetables)||!p.vegetables.length||p.vegetables.some(x=>!ingredients.some(i=>i?.name===x))))errors.push('groentehoeveelheden verwijzen niet naar broningrediënten');
+  const partial=p.mode==='selection';
+  if(!partial&&p.mode!=='whole')errors.push('kies whole of selection');
+  if(!partial&&(p.group!==undefined||p.groups!==undefined||p.names!==undefined||p.steps!==undefined))errors.push('volledig onderdeel mag geen selectie bevatten');
+  if(partial){
+   if(!Array.isArray(p.steps)||!p.steps.length||p.steps.some((x,i)=>!Number.isInteger(x)||x<0||x>=steps.length||(i>0&&x<=p.steps[i-1])))errors.push('ongeldige stapselectie');
+   if([p.group!==undefined,p.groups!==undefined,p.names!==undefined].filter(Boolean).length!==1)errors.push('precies één ingrediëntselectie vereist');
+   if(p.group!==undefined&&(!isText(p.group)||!ingredients.some(i=>i?.group===p.group)))errors.push('onbekende ingrediëntgroep');
+   if(p.groups!==undefined&&(!Array.isArray(p.groups)||!p.groups.length||p.groups.some(g=>!ingredients.some(i=>i?.group===g))))errors.push('onbekende ingrediëntgroepen');
+   if(p.names!==undefined&&(!Array.isArray(p.names)||!p.names.length||p.names.some(n=>!ingredients.some(i=>i?.name===n))))errors.push('onbekende ingrediënten');
+   if(p.basis!==fingerprint(source)||!validNutrition(p.auditedNutrition))errors.push('bron gewijzigd: controleer selectie, stappen en voedingsaudit en vernieuw basis');
+  }
+  if(p.auditedNutrition!==undefined&&(!validNutrition(p.auditedNutrition)||!isText(p.basis)))errors.push('ongeldige voedingsaudit');
+  if(p.stepOrder!==undefined&&(!Array.isArray(p.stepOrder)||p.stepOrder.some((x,i)=>!Number.isFinite(x)||x<0||x>99||(i>0&&x<p.stepOrder[i-1]))))errors.push('ongeldige stapvolgorde');
+  return errors;
+ }
+ function validateCatalog(recipes){
+  const errors=[],keys=new Set(),orders=new Set();
+  for(const source of recipes){
+   if(!source||source.composerParts===undefined)continue;
+   if(!Array.isArray(source.composerParts)||!source.composerParts.length){errors.push(source.id+': composerParts moet een niet-lege lijst zijn');continue;}
+   for(const p of source.composerParts){
+    for(const error of partErrors(source,p))errors.push(source.id+' / '+(p?.key||'?')+': '+error);
+    if(!p||typeof p!=='object')continue;
+    if(keys.has(p.key))errors.push('dubbele onderdeelcode: '+p.key);
+    if(orders.has(p.order))errors.push('dubbele onderdeelvolgorde: '+p.order);
+    keys.add(p.key);orders.add(p.order);
+   }
+  }
+  return errors;
+ }
+ function partsFor(recipes){
+  if(!Array.isArray(recipes))return [];
+  const parts=[];
+  for(const source of recipes){
+   if(!source||!Array.isArray(source.composerParts))continue;
+   for(const p of source.composerParts){
+    if(partErrors(source,p).length)continue;
+    const audited=p.basis===fingerprint(source)&&validNutrition(p.auditedNutrition);
+    const nutrition=audited?p.auditedNutrition:p.mode==='whole'&&validNutrition(source.nutrition)?source.nutrition:null;
+    const info=p.mode==='whole'&&Number.isFinite(source.minutes)&&source.minutes>0?('ca. '+source.minutes+' min · '+p.equipment.join(' / ')):p.info;
+    parts.push({...p,source:source.id,sourceVersion:source.version||1,nutrition,info});
+   }
+  }
+  return parts.sort((a,b)=>a.order-b.order||a.key.localeCompare(b.key));
+ }
  function mealNutrition(chosen,divideVegetables,vegetableCount){
-  const result={per:'portie',portionLabel:'één bord voor één persoon',
+  if(chosen.some(part=>!part.nutrition))return null;
+  const result={per:'portie',portionLabel:'één bord voor één persoon',estimated:true,
    basis:'Schatting voor de gekozen onderdelen en groenteverdeling, inclusief de bijbehorende smaakmakers. Optionele ingrediënten zijn uitgesloten.'};
-  for(const key of ['kcal','proteinG','carbsG','fatG','fiberG']){
+  for(const key of NUTRIENTS){
    let total=0;
    for(const part of chosen){
     const divisor=divideVegetables&&part.type==='veg'?vegetableCount:1;
-    total+=perPart[part.key][key]/divisor;
+    total+=part.nutrition[key]/divisor;
    }
    result[key]=key==='kcal'?Math.round(total/5)*5:Math.round(total*10)/10;
   }
@@ -73,8 +104,8 @@
   }
   return {rosti,messages};
  }
- function combinationId(keys,divideVegetables=false,method='auto'){
-  const chosen=parts.filter(p=>keys.includes(p.key));
+ function combinationId(keys,divideVegetables=false,method='auto',recipes=[]){
+  const chosen=partsFor(recipes).filter(p=>keys.includes(p.key));
   const split=divideVegetables&&chosen.filter(p=>p.type==='veg').length>1;
   return 'combi-'+chosen.map(p=>p.key).join('-')+(split?vegetableSuffix:'')+(keys.includes('rosti')&&['oven','airfryer'].includes(method)?'-'+method:'');
  }
@@ -102,21 +133,15 @@
   if(part.key==='bonen'&&index===7)body=body.split(' Verdeel de vis')[0];
   return {...step,title,body,duration};
  }
- // Lagere waarden beginnen eerder. Binnen elk onderdeel blijft de receptvolgorde intact.
- const cookingOrder={
-  kruidenboter:[0,1,2,3],traybake:[4,5,6,20,27,94],zalm:[4,31,62,99],
-  yoghurtsaus:[9],salade:[12],burger:[14,15,16,59,67],cordonbleu:[14,15,16,17,53,98],
-  rosti:[22],bonen:[28,83,95],wortels:[28,82,94],rijst:[38],pasta:[51],friet:[48],
-  schnitzel:[30,31,32,33,66,98],pangasius:[31,61,67,96],gyros:[70],flatbread:[92]
- };
+ // Lagere stapvolgordes beginnen eerder; volgorde binnen een onderdeel blijft intact.
  function resolve(id,recipes){
   if(typeof id!=='string'||!id.startsWith('combi-'))return null;
   const method=id.match(/-(oven|airfryer)$/)?.[1]||'auto';
   const selection=method==='auto'?id:id.slice(0,-method.length-1);
   const split=selection.endsWith(vegetableSuffix);
   const baseId=split?selection.slice(0,-vegetableSuffix.length):selection;
-  const keys=baseId.slice(6).split('-'),chosen=parts.filter(p=>keys.includes(p.key));
-  if(!chosen.length||id!==combinationId(keys,split,method)||chosen.filter(p=>p.type==='main').length>1)return null;
+  const keys=baseId.slice(6).split('-'),chosen=partsFor(recipes).filter(p=>keys.includes(p.key));
+  if(!chosen.length||id!==combinationId(keys,split,method,recipes)||chosen.filter(p=>p.type==='main').length>1)return null;
   const vegetableCount=chosen.filter(p=>p.type==='veg').length;
   const ingredients=[],planned=[],sourceIndices=new Map();
   const completeSource={
@@ -149,7 +174,7 @@
      mapped.dividedPortion=true;
      mapped.quantityRefs=mapped.quantityRefs.map(ref=>'perServing' in ref?{...ref,perServing:ref.perServing/divisor}:ref);
     }
-    let order=cookingOrder[part.key][position++]??99;
+    let order=part.stepOrder?.[position++]??99;
     if(keys.includes('traybake')&&keys.includes('zalm')){
      // Rond de ovenstappen van de traybake af voordat de zalm de oven nodig heeft.
      if(part.key==='traybake')order=position;
@@ -193,7 +218,7 @@
   const sameEquipment=equipment.rosti===equipmentPlan(keys).rosti&&!equipment.messages.length;
   const total=source&&sameEquipment&&Number.isFinite(source.minutes)&&source.minutes>0?source.minutes:null;
   const timeReason=total!==null?'bronrecept':source&&!sameEquipment?'apparatuur':'combinatie';
-  return {id,rostiMethod:method,equipment,plannedMinutes:total,timeReason,nutrition:mealNutrition(chosen,split,vegetableCount),partKeys:chosen.map(part=>part.key),divideVegetables:split,title:chosen.map(p=>p.key==='rosti'&&method!=='auto'?p.label+' ('+method+')':p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
+  return {id,rostiMethod:method,equipment,plannedMinutes:total,timeReason,nutrition:mealNutrition(chosen,split,vegetableCount),nutritionNote:chosen.some(p=>!p.nutrition)?'Nog niet berekend voor alle gekozen onderdelen.':undefined,version:[...new Map(chosen.map(p=>[p.source,p.sourceVersion])).values()].reduce((a,b)=>a+b,0),sourceVersions:Object.fromEntries(chosen.map(p=>[p.source,p.sourceVersion])),partKeys:chosen.map(part=>part.key),divideVegetables:split,title:chosen.map(p=>p.key==='rosti'&&method!=='auto'?p.label+' ('+method+')':p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
  }
  // Eén tijdsbeslissing voor samensteller, receptdetails, favorieten en filters.
  function timeEstimate(meal,servings=meal?.servings){
@@ -203,6 +228,6 @@
   if(servings!==meal.servings)return {minutes:null,reason:'porties'};
   return {minutes:meal.plannedMinutes,reason:'bronrecept'};
  }
- const api={parts,combinationId,resolve,equipmentPlan,timeEstimate};
+ const api={partsFor,validateCatalog,fingerprint,combinationId,resolve,equipmentPlan,timeEstimate};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.CookbookMeals=api;
 })(globalThis);

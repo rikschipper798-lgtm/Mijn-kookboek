@@ -2,6 +2,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {validateStep}=require('../recipe-scaling.js');
+const {validateCatalog}=require('../meal-composer.js');
 const UNITS=new Set('g|kg|ml|l|tl|el|stuk|stuks|teentje|teentjes|snee|snufje|klein snufje|plakken|plakjes|blad|blaadjes|plantje|schijfjes|bolletjes|grote|porties|takjes|naar smaak'.split('|'));
 const TIME_KEYS='minutes prep cook marinateMinutes restMinutes activeMinutes optionalWaitMinMinutes optionalWaitMaxMinutes initialRestMinutes coldRiseMinutes coldRiseMinimumMinutes coldRiseRecommendedMinMinutes coldRiseRecommendedMaxMinutes benchRestMinutes finalProofMinutes finalProofMinMinutes finalProofMaxMinutes coolMinutes'.split(' ');
 const ID=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -263,6 +264,7 @@ function validateRecipes(data,{rootDir=path.resolve(__dirname,'..'),existsFile=(
   visiting.delete(id);done.add(id);
  }
  for(const id of dependencyGraph.keys())visit(id,[]);
+ for(const error of validateCatalog(data))fail('maaltijdsamensteller',error);
  return {errors,warnings,stats:{recipes:data.length,variants,images}};
 }
 if(require.main===module){

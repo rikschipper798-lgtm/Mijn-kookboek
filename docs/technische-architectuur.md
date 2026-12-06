@@ -125,3 +125,32 @@ De twee HTML-hoofdbestanden zijn door de eerdere extracties samen van 281.704
 naar 261.684 bytes gegaan (-20.020 bytes). De totale JavaScript-grootte is niet
 noodzakelijk gedaald; modulariteit en afzonderlijke tests zijn de primaire winst.
 Geen afbeeldingen verwijderd en geen echte laadtijdbenchmark uitgevoerd.
+
+## Datagedreven maaltijdsamensteller
+
+`recepten.json` bevat optionele `composerParts`: stabiele unieke
+alfanumerieke `key` (max. 24 tekens), unieke oplopende `order` (bestaande
+waarden niet wijzigen), `type` (main, veg, side, extra), `label`,
+`shortLabel`, `info`, `equipment` en eventueel `stepOrder`.
+Groenteonderdelen noemen de zichtbare broningrediënten in `vegetables`.
+Alleen recepten voor twee personen met gestructureerde stappen zijn
+momenteel geschikt. Bestaande combinatiecodes en deellinks blijven gelijk.
+
+- `mode: "whole"`: alle broningrediënten en -stappen; actuele voeding uit
+  het bronrecept. De bestaande nauwkeurige audit wordt alleen gebruikt zolang
+  de bronfingerprint gelijk blijft.
+- `mode: "selection"`: expliciete groepen of ingrediënten en stapindices uit
+  een groter recept. De voedingsaudit en `basis` (fingerprint van ingrediënten,
+  stappen, porties en voeding) zijn verplicht. Bij verandering blokkeert de
+  kwaliteitscontrole totdat selectie, stappen en voeding opnieuw zijn
+  beoordeeld. Een foto- of versie-update alleen verandert de fingerprint niet.
+  Gebruik `require('./meal-composer').fingerprint(recept)` pas na controle.
+  Bestaande speciale bereidingsaanpassingen en apparatuurregels blijven behouden.
+
+Zonder voedingswaarden kan een onderdeel worden gekookt en aan de boodschappen
+worden toegevoegd; de combinatie krijgt geen onvolledig dagboektotaal.
+De combinatieversie is de som van de versies van unieke bronrecepten.
+Historische dagboekregistraties behouden hun bestaande voedingssnapshot.
+De courgetteroerbak is het eerste nieuw aangesloten onderdeel; daarvoor
+ontbreken nog voedingswaarden. Algemene tijds- en apparatuurplanning voor
+willekeurige combinaties volgt in een aparte stap.
