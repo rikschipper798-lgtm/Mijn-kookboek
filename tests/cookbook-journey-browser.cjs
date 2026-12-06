@@ -538,6 +538,19 @@ async function testBrowseJourney(page, width) {
       await page.locator('#goBasket').click();
       await page.locator('#basketProgress').waitFor();
       assert.equal(await page.evaluate(()=>basketItems().find(item=>item.name.toLowerCase()==='courgette').grams),500);
+      // Cross-module: new composed part, an independent recipe, and the same garlic purchase.
+      await page.goto(url+'#recept/bruschetta?porties=2');
+      await page.locator('#detail[data-recipe-id="bruschetta"] #addBasket').click();
+      await page.locator('#goBasket').click();
+      await page.locator('#basketProgress').waitFor();
+      const garlic=await page.evaluate(()=>basketItems().filter(item=>item.pantryId==='knoflook').map(item=>({key:item.key,qty:item.qty,legacy:[...item.legacyShopGroups.keys()]})));
+      assert.equal(garlic.length,1);
+      assert.ok(garlic[0].qty>=2&&garlic[0].legacy.length>=2);
+      const garlicRow=page.locator('.basket-product-row').filter({hasText:/Knoflook —/});
+      assert.equal(await garlicRow.count(),1);
+      await garlicRow.getByRole('checkbox').check();
+      await page.reload();
+      assert.equal(await garlicRow.getByRole('checkbox').isChecked(),true);
       await page.goto(newPartLink);
       await page.locator('#startCooking').click();
       assert.ok(await page.locator('.cook-step-number').isVisible());

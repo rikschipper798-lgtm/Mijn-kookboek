@@ -1013,6 +1013,7 @@ footer{color:#526454}
 <script src="./cloud-client.js"></script>
 <script src="./conflict-review.js"></script>
 <script src="./personal-cloud.js"></script>
+<script src="./ingredients.js"></script>
 <script src="./pantry.js"></script>
 <script src="./recipe-scaling.js?v=2026-11-11-porties-v1"></script>
 <script src="./nutrition-entries.js"></script>
@@ -1848,7 +1849,11 @@ let basketRecipesExpanded=false;
 let basketHomeExpanded=false;
 let basketHelpExpanded=false;
 function clearPantryBasketOverride(id){
- for(const row of basketItems())if(row.pantryId===id)delete basketChecked[homeStockKey(row)];
+ for(const row of basketItems())if(row.pantryId===window.CookbookPantry.canonical(id)){
+  delete basketChecked[homeStockKey(row)];
+  for(const key of row.legacyShopGroups.keys())if(key)delete basketChecked['al-in-huis:'+key];
+  for(const key of row.legacyKeys)delete basketChecked['al-in-huis:'+key];
+ }
  save(STORAGE.basketChecked,basketChecked);
 }
 function basketEngine(){
@@ -1861,20 +1866,12 @@ function hasOptionalIngredients(view,entry){return basketEngine().hasOptionalIng
 function basketItems(){return basketEngine().basketItems()}
 function basketAmount(item){return basketEngine().basketAmount(item)}
 function isBasketChecked(item){
- if(Object.prototype.hasOwnProperty.call(basketChecked,item.key))return Boolean(basketChecked[item.key]);
- // Behoud oude afvinkstatus per oorspronkelijk samengevoegde productregel.
- const groups=[...item.legacyGroups];
- return groups.length>0&&groups.every(([combined,original])=>
-  basketChecked[combined]===true||(basketChecked[combined]===undefined&&basketChecked[original]===true));
+ return window.CookbookBasket.savedStatus(item,basketChecked)===true;
 }
 function homeStockKey(item){return 'al-in-huis:'+item.key}
 function isAlreadyHome(item){
- if(Object.prototype.hasOwnProperty.call(basketChecked,homeStockKey(item)))return Boolean(basketChecked[homeStockKey(item)]);
- const groups=[...item.legacyGroups];
- const manually=groups.length>0&&groups.every(([combined,original])=>
-  basketChecked['al-in-huis:'+combined]===true||
-  (basketChecked['al-in-huis:'+combined]===undefined&&basketChecked['al-in-huis:'+original]===true));
- return manually||pantry.isHome(item.pantryId||item.name);
+ const explicit=window.CookbookBasket.savedStatus(item,basketChecked,'al-in-huis:');
+ return explicit===undefined?pantry.isHome(item.pantryId||item.name):explicit;
 }
 function alreadyHomeFromRecipes(){return basketEngine().alreadyHomeFromRecipes()}
 function renderBasket(){

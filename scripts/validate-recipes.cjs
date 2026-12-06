@@ -3,7 +3,8 @@
 const fs=require('node:fs'),path=require('node:path');
 const {validateStep}=require('../recipe-scaling.js');
 const {validateCatalog}=require('../meal-composer.js');
-const UNITS=new Set('g|kg|ml|l|tl|el|stuk|stuks|teentje|teentjes|snee|snufje|klein snufje|plakken|plakjes|blad|blaadjes|plantje|schijfjes|bolletjes|grote|porties|takjes|naar smaak'.split('|'));
+const Ingredients=require('../ingredients.js');
+const UNITS=new Set(Ingredients.supportedUnits);
 const TIME_KEYS='minutes prep cook marinateMinutes restMinutes activeMinutes optionalWaitMinMinutes optionalWaitMaxMinutes initialRestMinutes coldRiseMinutes coldRiseMinimumMinutes coldRiseRecommendedMinMinutes coldRiseRecommendedMaxMinutes benchRestMinutes finalProofMinutes finalProofMinMinutes finalProofMaxMinutes coolMinutes'.split(' ');
 const ID=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const RECIPE_TYPES=new Set(['maaltijd','overig','onderdeel']);
@@ -137,6 +138,8 @@ function validateRecipes(data,{rootDir=path.resolve(__dirname,'..'),existsFile=(
    const loc=p+'.ingredients['+j+']';
    if(!i||typeof i!=='object'||Array.isArray(i)){fail(loc,'ongeldig ingrediëntobject');return;}
    for(const k of ['name','unit','group'])required(i,k,loc);
+   if(isText(i.name)&&!Ingredients.registeredName(i.name))fail(loc+'.name','onbekend ingrediënt: registreer product of alias in ingredients.js');
+   if(isText(i.readyMadeName)&&!Ingredients.registeredName(i.readyMadeName))fail(loc+'.readyMadeName','onbekend koopproduct: registreer in ingredients.js');
    if(isText(i.unit)&&!UNITS.has(i.unit))fail(loc+'.unit','onbekende eenheid '+i.unit);
    if(i.qty===null){if(i.unit!=='naar smaak')fail(loc+'.qty','null alleen bij naar smaak');}
    else if(typeof i.qty!=='number'||!Number.isFinite(i.qty)||i.qty<=0)fail(loc+'.qty','positief getal vereist');

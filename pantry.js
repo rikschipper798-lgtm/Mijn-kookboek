@@ -1,24 +1,8 @@
 'use strict';
 /* Persoonlijke standaardvoorraad. Zelfstandig, zodat de receptenlogica klein blijft. */
 (function(root){
-const aliases={
- 'rode paprika':'paprika',
- 'verse tomaat':'tomaat','verse tomaten':'tomaat','rijpe tomaten':'tomaat','eieren':'ei','gedroogde oregano':'oregano',
- 'wortels':'wortel','verse rode peper':'rode peper',
- 'knoflookpoeder voor de saus':'knoflookpoeder','zout voor de rode ui':'zout',
- 'grofgemalen zwarte peper':'zwarte peper',
- 'gedroogde dille':'dille','gedroogde peterselie':'peterselie (gedroogd)',
- 'marjoraan (gedroogd)':'marjoraan','korianderblad (gedroogd)':'korianderblad',
- 'olijfolie voor de pitabroodjes':'olijfolie','extra vierge olijfolie':'olijfolie',
- 'balsamico':'balsamicoazijn','ketjap manis':'ketjap',
- 'griekse yoghurt (naturel)':'griekse yoghurt',
- 'witte of basmatirijst':'rijst','rijst (ongekookt)':'rijst',
- 'pasta (penne of fusilli)':'pasta','tarwebloem':'bloem'
-};
- function canonical(name){
-  const normalized=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLocaleLowerCase('nl-NL');
-  return aliases[normalized]||normalized;
- }
+const Ingredients=typeof module==='object'&&module.exports?require('./ingredients.js'):root.CookbookIngredients;
+ const {aliases,canonical,legacyCanonical}=Ingredients;
  const groups=[
   ['Kruiden en specerijen','Gedroogde basilicum|Chilipoeder|Dille|Gerookt paprikapoeder|Kurkuma|Kaneel|Kerrie|Knoflookpoeder|Komijnzaad|Korianderblad|Laurierblad|Marjoraan|Nootmuskaat|Oregano|Peterselie (gedroogd)|Uienpoeder|Rozemarijn|Tijm|Zout|Zwarte peper'.split('|')],
   ['Smaakmakers en sauzen','Honing|Sojasaus|Ketjap|Citroensap|Balsamicoazijn|Runderbouillon|Tomatenpuree'.split('|')],
@@ -39,7 +23,7 @@ const aliases={
        x.id.length<2||x.id.length>100||reserved.has(x.id)||
        typeof x.name!=='string'||x.name.trim().length<2||x.name.length>100||
        !allowedGroups.has(x.group)||typeof x.have!=='boolean'||
-       canonicalId(x.name)!==x.id||seen.has(x.id))throw Error('Ongeldig voorraadproduct.');
+       (canonicalId(x.name)!==x.id&&legacyCanonical(x.name)!==x.id)||seen.has(x.id))throw Error('Ongeldig voorraadproduct.');
     seen.add(x.id);
     return {id:x.id,name:x.name,group:x.group,have:x.have};
    });
@@ -59,19 +43,20 @@ const aliases={
    }catch(e){return false;}
   }
   function get(){return items.map(p=>({...p}));}
-  function isHome(name){const id=canonicalId(name);return items.some(p=>p.id===id&&p.have);}
+  function isHome(name){const id=canonicalId(name);const matches=items.filter(p=>canonicalId(p.name)===id);return matches.length>0&&matches.every(p=>p.have);}
   function set(id,have){
    const p=items.find(p=>p.id===id);
    if(!p)return false;
-   p.have=!!have;persist();return true;
+   for(const item of items)if(canonicalId(item.name)===canonicalId(p.name))item.have=!!have;
+   persist();return true;
   }
   function add(value){
    const name=String(value||'').trim().replace(/\s+/g,' ');
    const id=canonicalId(name);
    if(name.length<2||name.length>100||id.length>100||reserved.has(id))
     return {ok:false,message:'Vul een geldige productnaam van 2 tot 100 tekens in.'};
-   const existing=items.find(x=>x.id===id);
-   if(existing){set(id,true);return {ok:true,id,message:name+' is weer als in huis gemarkeerd.'};}
+   const existing=items.find(x=>canonicalId(x.name)===id);
+   if(existing){set(existing.id,true);return {ok:true,id:existing.id,message:name+' is weer als in huis gemarkeerd.'};}
    if(items.length>=200)return {ok:false,message:'De voorraad kan maximaal 200 producten bevatten.'};
    items.push({id,name,group:'Zelf toegevoegd',have:true});persist();
    return {ok:true,id,message:name+' is toegevoegd aan je voorraad.'};

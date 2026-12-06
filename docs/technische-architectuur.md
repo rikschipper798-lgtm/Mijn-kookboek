@@ -154,3 +154,42 @@ Historische dagboekregistraties behouden hun bestaande voedingssnapshot.
 De courgetteroerbak is het eerste nieuw aangesloten onderdeel; daarvoor
 ontbreken nog voedingswaarden. Algemene tijds- en apparatuurplanning voor
 willekeurige combinaties volgt in een aparte stap.
+
+## Centrale ingrediëntenstandaard
+
+`ingredients.js` is de gedeelde bron voor productidentiteiten, expliciete
+aliassen, ondersteunde recepteenheden, koopprofielen en indicatieve
+stuk-/verpakkingsgewichten. Recepten houden hun oorspronkelijke ingrediënten,
+hoeveelheden, namen, indexverwijzingen en voedingsaudits. De validator
+vereist dat nieuwe productnamen (ook koopalternatieven) een geregistreerde
+identiteit of expliciete alias hebben. Voeg een nieuw product toe aan de
+registerlijst of een gecontroleerde alias aan de aliaslijst; maak geen
+generieke fuzzy koppelingen. Verschillende vetpercentages, dieetproducten,
+specifieke rijstsoorten en verse versus gedroogde kruiden blijven gescheiden.
+
+De boodschappenmodule gebruikt dezelfde identiteit als de voorraad en
+rekent alleen ondersteunde eenheden samen. Gewichten per stuk en
+verpakkingsgroottes zijn indicatief. Niet-converteerbare eenheden blijven
+gescheiden; kraanwater, bewaard pastakookwater en olie uit een reeds
+benodigde pot zijn geen losse boodschappen. De nieuwe koopprofielen
+omvatten onder meer bosui, citroen, verse knoflook en verse peterselie.
+Honing gebruikt een benaderde dichtheid van 1,4 g/ml; voor tomatenpuree
+en yoghurt wordt 15 g per eetlepel aangenomen. Sla wordt als een
+indicatieve krop van 350 g gerekend, bladgewicht 12 g.
+
+Bestaande voorraadsleutels blijven geldig bij laden, cloud en back-up.
+De nieuwe canonicalisatie wordt gebruikt bij vergelijken en toevoegen;
+bij tegenstrijdige historische aliassen geldt niet in huis totdat de
+gebruiker expliciet de voorraadstatus wijzigt. Gewijzigde koopprofielen
+gebruiken een eigen `winkel:v2:`-sleutel. De oude winkel- en
+afvinksleutels worden gelezen: een samengevoegde regel telt alleen als
+afgevinkt als alle oude regels afgevinkt waren. Een expliciete oude
+voorraaduitzondering 'toch kopen' blijft van toepassing. Er wordt geen
+destructieve migratie van lokale opslag of cloudgegevens uitgevoerd.
+`ingredients.js` wordt op beide pagina's vóór pantry.js geladen en is
+opgenomen in het publicatie- en offlinepakket.
+
+Ook bij verpakkingen toont de lijst de oorspronkelijke benodigde hoeveelheid.
+Bij gemengde gram- en lepelmaten blijven de beide bronmaten zichtbaar; bij
+gewichtsomrekeningen staat `ca.`. Zout gebruikt één koopprofiel met een
+indicatieve 6 g per theelepel, zonder de originele receptmaten te wijzigen.
