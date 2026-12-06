@@ -26,6 +26,14 @@ function views(recipes){
 }
 function checkChanges(previous,current){
  const old=views(previous),now=views(current),errors=[];
+ // Onderdeelcodes en de volgorde zijn blijvende publieke identiteiten.
+ const parts=recipes=>new Map(recipes.flatMap(recipe=>(recipe.composerParts||[]).map(part=>[part.key,{source:recipe.id,order:part.order}])));
+ const oldParts=parts(previous),newParts=parts(current);
+ for(const [key,part] of oldParts){
+  const next=newParts.get(key);
+  if(!next||next.order!==part.order||next.source!==part.source)
+   errors.push('maaltijdonderdeel '+key+': bestaande code, bron en volgorde mogen niet verdwijnen of wijzigen zonder compatibiliteitsmigratie.');
+ }
  for(const [key,item] of now){
   const before=old.get(key),newMeta=item.meta;
   if(!before){
