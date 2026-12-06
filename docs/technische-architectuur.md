@@ -249,3 +249,23 @@ met behoud van filters en positie. De bestaande receptnavigatie biedt nu
 directe toegang tot de kookmodus; afsluiten herstelt de focus op de
 startknop. Bij portieaanpassing blijft de toetsenbordfocus behouden.
 Geen wijziging aan receptinhoud, database, voedingshistorie of opslagformaat.
+
+## Versiebewuste persoonlijke receptgegevens
+
+De bestaande `ingredientChecks`-map ondersteunt naast oude indexlijsten
+een record `{format:2,entries:[{key,qty}]}` per receptvariant. De identiteit
+is gebaseerd op naam, eenheid, groep en gekoppeld basisrecept, met
+onderscheid bij dubbele regels. Een vinkje is een bevestiging van een
+receptbehoefte, geen voorraadadministratie: bij een grotere hoeveelheid
+valt de hele regel terug op de boodschappenlijst tot herbevestiging.
+Bij een lagere behoefte blijft de bevestiging geldig; herordenen van
+unieke regels behoudt de koppeling. Oude indexlijsten zijn nog leesbaar
+en exporteerbaar, maar worden niet stilzwijgend toegepast omdat portie
+en herkomst onbekend zijn. De UI vraagt expliciet om hercontrole.
+Kookvoortgang bevat optioneel een 64-bit fingerprint van de relevante
+bereiding, ingrediënten, planning en porties. Een oude of afwijkende
+basis start bij stap 1 met een toelichting; foto- of uitsluitend
+voedingswijzigingen resetten de gewone receptbereiding niet. De
+bestaande back-upversie en databasekolommen blijven behouden.
+Er is geen automatische migratie die een onbewezen voorraadhoeveelheid
+aanneemt. Kooknotities, favorieten en dagboekhistorie blijven intact.

@@ -1250,8 +1250,12 @@ function groups(list){
  return [...m];
 }
 function listKey(id,variant){return id+':'+variant}
+function ingredientCheckStatus(list,mult,key){
+ return window.CookbookBasket.ingredientCheckStatus(list,mult,checked[key],scaledIngredientQty);
+}
+const ingredientReviewText='Controleer opnieuw wat je in huis hebt: eerdere vinkjes gelden niet voor een grotere hoeveelheid of een gewijzigd ingrediënt.';
 function checkableIngredientRows(list,mult,key){
- const state=new Set(Array.isArray(checked[key])?checked[key]:[]);
+ const state=new Set(ingredientCheckStatus(list,mult,key).indices);
  return groups(list).map(([g,items])=>'<li class="ingredient-heading">'+safe(g)+'</li>'+items.map(({item,index})=>
   '<li class="ingredient-row"><label><input type="checkbox" data-item="'+index+'"'+(state.has(index)?' checked':'')+'>'+
   '<span class="ingredient-name">'+safe(item.name)+(item.optional?' <small>(optioneel)</small>':'')+'</span>'+
@@ -1929,7 +1933,8 @@ function renderBasket(){
   if(!recipe)return '';
   const view=viewFor(recipe,entry.variantId),hasOptional=engine.hasOptionalIngredients(view,entry);
   const optional=hasOptional?'<label class="basket-optional"><input type="checkbox" data-optional="'+safe(key)+'"'+(entry.includeOptional!==false?' checked':'')+'> Optionele ingrediënten meenemen</label>':'';
-  const selectedItems=new Set(Array.isArray(checked[listKey(recipe.id,entry.variantId)])?checked[listKey(recipe.id,entry.variantId)]:[]);
+  const checkStatus=ingredientCheckStatus(allIngredients(view),entry.servings/portions(view),listKey(recipe.id,entry.variantId));
+  const selectedItems=new Set(checkStatus.indices);
   const components=allIngredients(view).map((item,index)=>({item,index}))
    .filter(({item,index})=>engine.componentRecipe(item)&&!selectedItems.has(index));
   const componentChoices=components.map(({item,index})=>{
@@ -1943,7 +1948,7 @@ function renderBasket(){
     (base.restMinutes&&base.restTiming==='optional'?' + optioneel '+safe(niceTime(base.restMinutes))+' rusten':'')+
     '</small></div>';
   }).join('');
-  return '<div class="basket-recipe"><div class="basket-recipe-info"><strong>'+safe(title(view))+'</strong><span>'+safe(portionsLabel(view,entry.servings))+'</span>'+componentChoices+optional+'</div><button class="btn alt" data-remove="'+safe(key)+'" aria-label="Verwijder '+safe(title(view))+'">Verwijder</button></div>';
+  return '<div class="basket-recipe"><div class="basket-recipe-info"><strong>'+safe(title(view))+'</strong><span>'+safe(portionsLabel(view,entry.servings))+'</span>'+(checkStatus.review?'<small class="ingredient-helper">'+safe(ingredientReviewText)+'</small>':'')+componentChoices+optional+'</div><button class="btn alt" data-remove="'+safe(key)+'" aria-label="Verwijder '+safe(title(view))+'">Verwijder</button></div>';
  }).join('');
  const products=engine.basketItems();
  const shoppingList=products.filter(item=>!isAlreadyHome(item));
@@ -2354,7 +2359,9 @@ function openCookMode(recipe,view,variantId,servings,returnFocusId='startCooking
  const steps=cookSteps(view,servings/portions(view));
  if(!steps.length)return;
  const key=listKey(recipe.id,variantId),state=cookProgress[key]||{};
- activeCook={key,view,servings,steps,returnFocusId,index:window.CookbookMode.resumeIndex(steps.length,view.composed&&state.mealOrder!==2?{}:state),showIngredients:false,timerDraft:''};
+ const basis=window.CookbookMode.cookBasis(view,servings);
+ const resume=window.CookbookMode.resumeStatus(steps.length,state,basis);
+ activeCook={key,view,servings,steps,basis,resumeReset:resume.reset,returnFocusId,index:resume.index,showIngredients:false,timerDraft:''};
  activeCook.timerDraft=cookStepTimerMinutes(steps[activeCook.index])??'';
  cookStopTools();
  el('cookOverlay').hidden=false;
@@ -2364,7 +2371,8 @@ function openCookMode(recipe,view,variantId,servings,returnFocusId='startCooking
 }
 function persistCookStep(done){
  if(!activeCook)return;
- cookProgress[activeCook.key]=window.CookbookMode.progress(activeCook.index,done);
+ activeCook.resumeReset=false;
+ cookProgress[activeCook.key]=window.CookbookMode.progress(activeCook.index,done,activeCook.basis);
  if(activeCook.view.composed)cookProgress[activeCook.key].mealOrder=2;
  save(STORAGE.cook,cookProgress);
 }
@@ -2423,7 +2431,7 @@ function finishSave(){
  }
  const date=new Date().toLocaleDateString('sv-SE');
  const nextNotes={...personalNotes,[c.key]:{...noteRecord(c.key),notes:d.notes,feedback:d.feedback,rating:d.rating,lastCookedOn:date}};
- const nextProgress={...cookProgress,[c.key]:window.CookbookMode.progress(c.index,true)};
+ const nextProgress={...cookProgress,[c.key]:window.CookbookMode.progress(c.index,true,c.basis)};
  let oldNotes,oldProgress;
  try{
   oldNotes=localStorage.getItem(STORAGE.notes);
@@ -2530,6 +2538,7 @@ function renderCookMode(focusTarget='cookNext'){
  '<button class="cook-close" type="button" id="cookClose" aria-label="Sluit kookmodus">✕</button></div>'+
  '<div class="cook-progress" role="progressbar" aria-label="Kookvoortgang" aria-valuemin="0" aria-valuemax="'+count+'" aria-valuenow="'+(c.index+1)+'"><span style="width:'+((c.index+1)/count*100)+'%"></span></div>'+
  '<div class="cook-dialog-body">'+
+ (c.resumeReset?'<p class="note" role="status" id="cookResumeNotice">De eerdere kookvoortgang hoort niet aantoonbaar bij deze bereiding of porties. We starten veilig bij stap 1.</p>':'')+
  (c.view.composed?mealPlanningMarkup(c.view,c.servings):c.view.cookPlan?.length?'<details class="cook-plan"><summary>Kookoverzicht</summary><ol>'+
   c.view.cookPlan.map(phase=>'<li><strong>'+safe(phase.when)+'</strong>'+safe(phase.action)+'</li>').join('')+
   '</ol></details>':'')+
@@ -2697,7 +2706,7 @@ function renderDetail(){
  actions+'</div>'+
  (view.image?'<div class="recipe-intro-image"><div class="recipe-image-wrap"><img class="hero-photo" src="'+safe(view.image)+'" alt="'+safe(title(view))+'" decoding="async">'+imageLabel(view)+'</div></div>':'')+
  '</section>'+jumpNav+
- '<div class="recipe-layout"><section class="recipe-ingredients" id="recipeIngredients" tabindex="-1"><h3>Ingrediënten</h3><p class="ingredient-helper">Vink aan wat je al in huis hebt. Dit ingrediënt wordt dan voor dit recept niet op je boodschappenlijst gezet.</p><ul class="ingredients recipe-ingredient-list">'+checkableIngredientRows(items,mult,key)+'</ul></section>'+
+ '<div class="recipe-layout"><section class="recipe-ingredients" id="recipeIngredients" tabindex="-1"><h3>Ingrediënten</h3><p class="ingredient-helper">Vink aan wat je al in huis hebt. Bevestig de getoonde hoeveelheid; die wordt dan voor dit recept niet op je boodschappenlijst gezet.</p><p id="ingredientCheckReview" class="ingredient-helper" role="status"'+(ingredientCheckStatus(items,mult,key).review?'':' hidden')+'>'+safe(ingredientReviewText)+'</p><ul class="ingredients recipe-ingredient-list">'+checkableIngredientRows(items,mult,key)+'</ul></section>'+
  '<section class="recipe-steps" id="recipeSteps" tabindex="-1"><h3>Bereiding</h3><ol class="steps">'+steps+'</ol></section></div>'+
  (remarks.length?'<section class="recipe-tips"><h3>Kooktips</h3>'+(current!==original?'<p class="ingredient-helper">Deze kooktips beschrijven het basisrecept voor '+safe(portionsLabel(view,original))+'. Gebruik hierboven de omgerekende ingrediënten en bereidingsstappen.</p>':'')+'<div class="note">'+remarks.map(x=>'<p>'+safe(x)+'</p>').join('')+'</div></section>':'')+
  extraDetails+
@@ -2730,9 +2739,16 @@ function renderDetail(){
   if(activeOption)activeOption.focus({preventScroll:true});
  });
  el('detail').querySelectorAll('[data-item]').forEach(b=>b.onchange=()=>{
-  const marked=new Set(Array.isArray(checked[key])?checked[key]:[]),idx=number(b.dataset.item);
-  if(b.checked)marked.add(idx);else marked.delete(idx);
-  checked[key]=[...marked];save(STORAGE.checked,checked);
+  const previous=checked[key],idx=number(b.dataset.item);
+  checked[key]=window.CookbookBasket.setIngredientCheck(items,mult,previous,idx,b.checked,scaledIngredientQty);
+  const review=el('ingredientCheckReview');
+  if(!save(STORAGE.checked,checked)){
+   if(previous===undefined)delete checked[key];else checked[key]=previous;
+   b.checked=!b.checked;
+   review.textContent='Opslaan is mislukt. Probeer het opnieuw.';review.hidden=false;return;
+  }
+  review.textContent=ingredientReviewText;
+  review.hidden=!ingredientCheckStatus(items,mult,key).review;
  });
  function jumpTo(elementId){
   const element=el(elementId);

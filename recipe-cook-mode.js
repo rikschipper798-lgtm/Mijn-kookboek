@@ -65,9 +65,21 @@ function action(timer,value,now){
 function resumeIndex(count,state={}){
  return state.done?0:Math.max(0,Math.min(count-1,Number(state.step)||0));
 }
-function progress(index,done){return {step:index,done:Boolean(done)}}
+// Compare the actual preparation and quantities, including composed steps.
+ // Photos, notes and nutritional-only revisions do not invalidate cooking.
+function cookBasis(view,servings){
+ const value=JSON.stringify([servings,view.servings,view.servingUnit,view.ingredients,view.herbs||[],view.steps,view.cookPlan||[],view.planning||null]);
+ let hash=14695981039346656037n;
+ for(let i=0;i<value.length;i++)hash=BigInt.asUintN(64,(hash^BigInt(value.charCodeAt(i)))*1099511628211n);
+ return hash.toString(16).padStart(16,'0');
+}
+function resumeStatus(count,state={},basis){
+ const reset=!state.done&&Number(state.step)>0&&(state.basis!==basis||state.step>=count);
+ return {index:reset?0:resumeIndex(count,state),reset};
+}
+function progress(index,done,basis){return {step:index,done:Boolean(done),...(basis?{basis}:{})}}
 function relevantIngredients(items,step,showAll){
  return showAll||step.ingredientIndices===null?items:step.ingredientIndices.map(index=>items[index]).filter(Boolean);
 }
-return {cookSteps,cookStepTimerMinutes,cookTimerText,emptyTimer,currentSeconds,validMinutes,tick,action,resumeIndex,progress,relevantIngredients};
+return {cookSteps,cookStepTimerMinutes,cookTimerText,emptyTimer,currentSeconds,validMinutes,tick,action,resumeIndex,resumeStatus,cookBasis,progress,relevantIngredients};
 });

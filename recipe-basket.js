@@ -7,6 +7,46 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(Ingredients){
  'use strict';
 const {normalizedUnit,basketName,basketConversion,conversion,profile:basketProfile,sourceAmount:basketSourceAmount,shopKey,legacyShopKey,pieceEquivalent,savedStatus,PIECE_WEIGHTS:SHOP_PIECE_WEIGHTS,BREAD_SLICE_GRAMS,SHOP_PLURALS}=Ingredients;
+// Exact recipe-line identity, not the shopping alias: fresh/dried, groups,
+ // units and linked preparations must not silently inherit one another's check.
+function ingredientKeys(items){
+ const base=items.map(i=>JSON.stringify([i.name,i.unit,i.group||'',i.componentRecipeId||'',i.readyMadeName||'']));
+ const counts=new Map(),seen=new Map();
+ for(const k of base)counts.set(k,(counts.get(k)||0)+1);
+ return base.map((k,i)=>{
+  if(counts.get(k)===1)return k;
+  // Ambiguous repeated rows are separated by their original quantity and
+  // occurrence. A change to an ambiguous row requires reconfirmation.
+  const part=JSON.stringify([k,items[i].qty]);
+  const n=seen.get(part)||0;seen.set(part,n+1);
+  return JSON.stringify([part,n]);
+ });
+}
+function neededQty(item,mult,scale){
+ return item.qty===null||item.qty===undefined?null:scale(item,mult);
+}
+function ingredientCheckStatus(items,mult,state,scale){
+ const keys=ingredientKeys(items);
+ const records=state?.format===2&&Array.isArray(state.entries)?state.entries:[];
+ const byKey=new Map(records.filter(r=>r&&typeof r.key==='string').map(r=>[r.key,r.qty]));
+ const indices=[];
+ for(const [index,item] of items.entries()){
+  const key=keys[index],needed=neededQty(item,mult,scale);
+  if(!byKey.has(key))continue;
+  const have=byKey.get(key);
+  if(needed===null?have===null:Number.isFinite(needed)&&Number.isFinite(have)&&have>=needed-1e-8)indices.push(index);
+ }
+ return {indices,review:(Array.isArray(state)&&state.length>0)||records.length>indices.length};
+}
+function setIngredientCheck(items,mult,state,index,marked,scale){
+ const keys=ingredientKeys(items);
+ if(!Number.isInteger(index)||index<0||index>=items.length)return state;
+ const entries=new Map((state?.format===2&&Array.isArray(state.entries)?state.entries:[])
+  .filter(r=>r&&keys.includes(r.key)).map(r=>[r.key,r.qty]));
+ if(marked)entries.set(keys[index],neededQty(items[index],mult,scale));
+ else entries.delete(keys[index]);
+ return {format:2,entries:[...entries].map(([key,qty])=>({key,qty}))};
+}
 function create({aliases,recipes,findRecipe=id=>recipes.find(r=>r.id===id),basket,checked,allIngredients,viewFor,portions,listKey,scaledIngredientQty,fmtQty,amount,title,number}){
 // Een basisrecept kan als kant-en-klaar product worden gekocht of worden
 // uitgesplitst in grondstoffen op basis van de werkelijke opbrengst.
@@ -29,7 +69,7 @@ function hasOptionalIngredients(view,entry,visited=new Set()){
 }
 function basketIngredients(entry,view,recipeId){
  const mult=Math.max(1,number(entry.servings))/portions(view);
- const available=new Set(Array.isArray(checked[listKey(recipeId,entry.variantId)])?checked[listKey(recipeId,entry.variantId)]:[]);
+ const available=new Set(ingredientCheckStatus(allIngredients(view),mult,checked[listKey(recipeId,entry.variantId)],scaledIngredientQty).indices);
  const rows=[];
  function expand(item,factor,mode,visited){
   if(item.optional&&entry.includeOptional===false)return;
@@ -144,9 +184,8 @@ function alreadyHomeFromRecipes(){
   const recipe=findRecipe(entry.id);
   if(!recipe)continue;
   const view=viewFor(recipe,entry.variantId),items=allIngredients(view);
-  const selected=checked[listKey(recipe.id,entry.variantId)];
-  if(!Array.isArray(selected))continue;
   const mult=Math.max(1,number(entry.servings))/portions(view);
+  const selected=ingredientCheckStatus(items,mult,checked[listKey(recipe.id,entry.variantId)],scaledIngredientQty).indices;
   for(const index of selected){
    if(!Number.isInteger(index)||index<0||index>=items.length)continue;
    const item=items[index];
@@ -159,5 +198,5 @@ function alreadyHomeFromRecipes(){
 
  return {componentRecipe,componentMode,hasOptionalIngredients,basketIngredients,basketItems,basketAmount,alreadyHomeFromRecipes};
 }
-return {create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus};
+return {create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
 });
