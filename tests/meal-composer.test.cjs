@@ -1,9 +1,11 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {resolve,combinationId,parts}=require('../meal-composer');
+const {resolve,combinationId:makeId,partsFor,validateCatalog,fingerprint}=require('../meal-composer');
 const {renderStep,validateStep}=require('../recipe-scaling');
 const catalog=require('../recepten.json');
+const parts=partsFor(catalog);
+const combinationId=(keys,divide=false,method='auto',recipes=catalog)=>makeId(keys,divide,method,recipes);
 
 test('Bestaande combinaties en alle paren van onderdelen openen en schalen',()=>{
  const original=parts.slice(0,5);
@@ -90,7 +92,7 @@ test('Voedingswaarden per onderdeel komen uit de bijbehorende ingredientregels v
  const dir=path.join(__dirname,'../docs');
  const audits=fs.readdirSync(dir).filter(name=>name.startsWith('voedingswaarden-')&&name.endsWith('.json')).map(name=>require(path.join(dir,name)));
  const keys=['kcal','proteinG','carbsG','fatG','fiberG'];
- for(const part of parts){
+ for(const part of parts.filter(p=>p.auditedNutrition)){
   const audit=audits.find(a=>a.recipes[part.source]);
   const source=catalog.find(r=>r.id===part.source);
   const meal=resolve(combinationId([part.key]),catalog);
@@ -158,4 +160,58 @@ test('Tijdsindicatie vereist dezelfde complete combinatie, apparatuur en twee po
  }
  const noTime=catalog.map(r=>r.id==='zalm'?{...r,minutes:null}:r);
  assert.equal(resolve(salmon.id,noTime).plannedMinutes,null);
+});
+
+test('Nieuw onderdeel komt uit de catalogus, met bestaande stabiele combinatiecodes',()=>{
+ assert.deepEqual(validateCatalog(catalog),[]);
+ const p=parts.find(p=>p.key==='courgetterbak');
+ assert.ok(p&&p.type==='veg');
+ const id=combinationId(['schnitzel','courgetterbak','rosti']);
+ assert.equal(id,'combi-schnitzel-rosti-courgetterbak');
+ const meal=resolve(id,catalog);
+ assert.ok(meal);
+ assert.equal(meal.ingredients.find(i=>i.name==='Courgette').qty,250);
+ assert.equal(meal.nutrition,null);
+ assert.ok(meal.nutritionNote);
+ assert.ok(meal.steps.some(s=>s.title.includes('Courgette goudbruin bakken')));
+ assert.equal(meal.sourceVersions[p.source],catalog.find(r=>r.id===p.source).version);
+ for(const step of meal.steps)assert.deepEqual(validateStep(meal,step),[]);
+ const divided=resolve(combinationId(['bonen','courgetterbak'],true),catalog);
+ assert.equal(divided.ingredients.find(i=>i.name==='Courgette').qty,125);
+ assert.equal(divided.nutrition,null);
+ const source=catalog.find(r=>r.id===p.source);
+ const extra={...source,id:'nieuw-groentegerecht',composerParts:[{...source.composerParts[0],key:'nieuwgroente',order:100}]};
+ const expanded=[...catalog,extra];
+ assert.deepEqual(validateCatalog(expanded),[]);
+ assert.ok(partsFor(expanded).some(p=>p.key==='nieuwgroente'));
+ assert.ok(resolve(combinationId(['nieuwgroente'],false,'auto',expanded),expanded));
+});
+test('Volledige onderdelen volgen gewijzigde bronhoeveelheden, stappen, voeding en versie',()=>{
+ const source=catalog.find(r=>r.id==='gekruide-kipschnitzel');
+ const original=resolve('combi-schnitzel',catalog);
+ const updated={...source,version:source.version+1,ingredients:source.ingredients.map((i,n)=>n===0?{...i,qty:i.qty+20}:i),
+  steps:source.steps.map((s,n)=>n===0?{...s,title:'Kip voorbereiden'}:s),nutrition:{...source.nutrition,kcal:500}};
+ const data=catalog.map(r=>r===source?updated:r);
+ const meal=resolve('combi-schnitzel',data);
+ assert.equal(meal.ingredients[0].qty,original.ingredients[0].qty+20);
+ assert.equal(meal.nutrition.kcal,500);
+ assert.match(meal.steps[0].title,/Kip voorbereiden/);
+ assert.equal(meal.version,original.version+1);
+});
+test('Geselecteerd onderdeel met gewijzigde bron faalt veilig tot herbeoordeling',()=>{
+ const source=catalog.find(r=>r.id==='zalm');
+ const changed={...source,steps:source.steps.map((s,n)=>n===1?{...s,body:s.body+' Controleer.'}:s)};
+ const data=catalog.map(r=>r===source?changed:r);
+ assert.ok(validateCatalog(data).some(e=>e.includes('bron gewijzigd')));
+ assert.equal(resolve('combi-zalm-wortels-friet',data),null);
+ assert.notEqual(fingerprint(source),fingerprint(changed));
+ const photoOnly={...source,version:source.version+1,image:'images/andere.webp'};
+ assert.equal(fingerprint(source),fingerprint(photoOnly));
+ assert.ok(resolve('combi-zalm-wortels-friet',catalog.map(r=>r===source?photoOnly:r)));
+});
+test('Ongeldige metadata en dubbele onderdeelcodes worden geweigerd',()=>{
+ const source=catalog.find(r=>r.id==='roerbak-courgette-paprika-rode-ui-citroen');
+ const data=[...catalog,{...source,id:'extra',composerParts:[{...source.composerParts[0],type:'onbekend'}]}];
+ assert.ok(validateCatalog(data).some(e=>e.includes('dubbele onderdeelcode')));
+ assert.ok(validateCatalog(data).some(e=>e.includes('categorie')));
 });

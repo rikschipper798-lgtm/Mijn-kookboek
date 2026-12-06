@@ -1469,7 +1469,7 @@ function onComposerPage(){
 function renderComposer(opening=false){
  el('overview').hidden=true;el('detail').hidden=true;el('basket').hidden=true;el('composer').hidden=false;
  document.title='Stel je maaltijd samen | Mijn Kookboek';
- const form=el('composeForm'),parts=window.CookbookMeals.parts;
+ const form=el('composeForm'),parts=window.CookbookMeals.partsFor(recipes);
  const selected=()=>Array.from(form.querySelectorAll('[data-part]:checked'),input=>input.value);
  let method=el('composeRostiMethod')?.value||'auto';
  let previous=selected(),wasDivided=el('composeDivideVeg')?.checked===true;
@@ -1540,7 +1540,7 @@ function renderComposer(opening=false){
   const divide=el('composeDivideVeg');
   el('divideVegRow').hidden=vegetableCount<2;
   if(vegetableCount<2)divide.checked=false;
-  const meal=window.CookbookMeals.resolve(window.CookbookMeals.combinationId(keys,divide.checked,methodSelect.value),recipes);
+  const meal=window.CookbookMeals.resolve(window.CookbookMeals.combinationId(keys,divide.checked,methodSelect.value,recipes),recipes);
   updateEquipment(keys,meal);
   const addLabels={main:'Vlees of vis kiezen',veg:'Groente toevoegen',side:'Bijgerecht toevoegen',extra:'Saus of extra toevoegen'};
   el('composeList').innerHTML=categories.map(([type])=>{
@@ -1569,7 +1569,7 @@ function renderComposer(opening=false){
    (servings?' · '+servings:'');
   el('composeTime').hidden=!meal||!input.validity.valid;
   el('composeTime').textContent=meal&&input.validity.valid?mealTimeLabel(meal,input.valueAsNumber):'';
-  el('composeSubmit').disabled=!count||!input.validity.valid;
+  el('composeSubmit').disabled=!meal||!input.validity.valid;
  }
  const toggle=el('composeToggle');
  toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
@@ -1608,7 +1608,7 @@ function renderComposer(opening=false){
  form.onsubmit=event=>{
   event.preventDefault();
   if(!selected().length)return;
-  const id=window.CookbookMeals.combinationId(selected(),el('composeDivideVeg').checked,methodSelect.value);
+  const id=window.CookbookMeals.combinationId(selected(),el('composeDivideVeg').checked,methodSelect.value,recipes);
   const edit=parseRecipeLink(location.hash,'#samenstellen/');
   const origin=edit&&(edit.basketOrigin||edit.id);
   const params=new URLSearchParams({porties:el('composeServings').value});

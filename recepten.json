@@ -742,8 +742,8 @@
     "tips": "Gebruik panko in plaats van gewoon paneermeel voor een luchtiger, krokanter korstje. De ½ tl gedroogde peterselie gaat in de panko; de overige kruiden worden verdeeld over de kip en de panko. Houd de pan op middelhoog vuur, zodat het korstje goudbruin wordt voordat de kip gaar is. Controleer de kerntemperatuur (74 °C). Laat uitlekken op een rooster in plaats van keukenpapier. Serveer met 1 tl citroensap voor een frisse afwerking en combineer eventueel met aardappeltjes en groenten voor een complete maaltijd.",
     "image": "images/gekruide-kipschnitzel.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor de krokante, kruidige kipschnitzel met aardappeltjes en salade",
-    "version": 7,
-    "updatedAt": "2026-12-04",
+    "version": 8,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -774,10 +774,45 @@
         "version": 7,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Kip zelf paneren."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-06",
+        "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
       }
     ],
     "recipeType": "onderdeel",
-    "cookingCue": "Kip zelf paneren"
+    "cookingCue": "Kip zelf paneren",
+    "composerParts": [
+      {
+        "key": "schnitzel",
+        "shortLabel": "Kipschnitzel",
+        "label": "Gekruide kipschnitzel",
+        "type": "main",
+        "info": "30 min · koekenpan",
+        "order": 0,
+        "mode": "whole",
+        "equipment": [
+          "koekenpan"
+        ],
+        "stepOrder": [
+          30,
+          31,
+          32,
+          33,
+          66,
+          98
+        ],
+        "basis": "a1b35a1e",
+        "auditedNutrition": {
+          "kcal": 443.21,
+          "proteinG": 47.67,
+          "carbsG": 26.445,
+          "fatG": 15.907,
+          "fiberG": 1.936
+        }
+      }
+    ]
   },
   {
     "id": "pasta-rundergehakt-groenten",
@@ -2729,8 +2764,8 @@
     "tips": "Door een kwart komkommer te raspen en goed uit te knijpen krijg je een dikkere, frisse saus met dille en knoflook; gebruik de andere kwart in plakjes op het flatbread. Een halve rode ui, een halve paprika en 150 g tomaat zijn voldoende voor vier goedgevulde flatbreads. Gebruik kant-en-klaar gekruide kipgyros zonder extra kruiden toe te voegen. Bak de kip op middelhoog tot hoog vuur in 1 el olijfolie en volg bij voorgegaarde gyros de verpakking. Voeg de koude toppings pas bij het serveren toe.",
     "image": "images/gyros.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
-    "version": 7,
-    "updatedAt": "2026-12-04",
+    "version": 8,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -2761,12 +2796,78 @@
         "version": 7,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Brood en gyros tegelijk bakken. Toegelicht wanneer de geschatte 30 minuten haalbaar zijn."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-06",
+        "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
       }
     ],
     "recipeType": "maaltijd",
     "cookingCue": "Brood en gyros tegelijk bakken",
     "totalTimeEstimated": true,
-    "timeNote": "Reken voor twee personen op circa 15 minuten voor de groenten en saus en 15 minuten voor pan opwarmen, bakken en vullen. Verwarm de flatbreads in een tweede pan terwijl de gyros bakt. Bak je de kip in twee rondes, trek dan extra tijd uit."
+    "timeNote": "Reken voor twee personen op circa 15 minuten voor de groenten en saus en 15 minuten voor pan opwarmen, bakken en vullen. Verwarm de flatbreads in een tweede pan terwijl de gyros bakt. Bak je de kip in twee rondes, trek dan extra tijd uit.",
+    "composerParts": [
+      {
+        "key": "gyros",
+        "shortLabel": "Kipgyros",
+        "label": "Krokante kipgyros",
+        "type": "main",
+        "names": [
+          "Kipgyros",
+          "Olijfolie"
+        ],
+        "steps": [
+          2
+        ],
+        "info": "ca. 10 min · koekenpan",
+        "order": 7,
+        "mode": "selection",
+        "equipment": [
+          "koekenpan"
+        ],
+        "stepOrder": [
+          70
+        ],
+        "basis": "16db4ad5",
+        "auditedNutrition": {
+          "kcal": 417.75,
+          "proteinG": 19.25,
+          "carbsG": 2.625,
+          "fatG": 36.5,
+          "fiberG": 1.225
+        }
+      },
+      {
+        "key": "flatbread",
+        "shortLabel": "Flatbread",
+        "label": "Warm flatbread",
+        "type": "side",
+        "names": [
+          "Flatbread"
+        ],
+        "steps": [
+          3
+        ],
+        "info": "ca. 5 min · droge koekenpan",
+        "order": 14,
+        "mode": "selection",
+        "equipment": [
+          "koekenpan"
+        ],
+        "stepOrder": [
+          92
+        ],
+        "basis": "16db4ad5",
+        "auditedNutrition": {
+          "kcal": 422.8,
+          "proteinG": 13.3,
+          "carbsG": 67.2,
+          "fatG": 10.64,
+          "fiberG": 2.38
+        }
+      }
+    ]
   },
   {
     "id": "goulash",
@@ -3800,8 +3901,8 @@
     "optionalWaitMinMinutes": 15,
     "optionalWaitMaxMinutes": 30,
     "optionalWaitType": "rusten",
-    "version": 7,
-    "updatedAt": "2026-12-05",
+    "version": 8,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -3832,10 +3933,57 @@
         "version": 7,
         "date": "2026-12-05",
         "description": "Ingedeeld als gerechtsonderdeel omdat het recept alleen het vlees bereidt. Kookkenmerk toegevoegd: Burgers zelf vormen."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-06",
+        "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
       }
     ],
     "recipeType": "onderdeel",
-    "cookingCue": "Burgers zelf vormen"
+    "cookingCue": "Burgers zelf vormen",
+    "composerParts": [
+      {
+        "key": "burger",
+        "shortLabel": "Runderburger",
+        "label": "Gekruide runderburger",
+        "type": "main",
+        "groups": [
+          "Basis",
+          "Kruiden",
+          "Bereiding"
+        ],
+        "steps": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "info": "ca. 25 min · koekenpan of grillpan",
+        "order": 6,
+        "mode": "selection",
+        "equipment": [
+          "koekenpan",
+          "grillpan"
+        ],
+        "stepOrder": [
+          14,
+          15,
+          16,
+          59,
+          67
+        ],
+        "basis": "e36ca916",
+        "auditedNutrition": {
+          "kcal": 409.5,
+          "proteinG": 28.575,
+          "carbsG": 1.425,
+          "fatG": 31.975,
+          "fiberG": 0.9
+        }
+      }
+    ]
   },
   {
     "id": "shawarma",
@@ -4361,7 +4509,7 @@
     "marinateMinutes": 30,
     "marinateTiming": "included",
     "timeNote": "De 30 minuten marineren vallen binnen de 70 minuten totaaltijd. Maak de saus en snijd de groenten terwijl de kip in de koelkast marineert.",
-    "version": 9,
+    "version": 10,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -4403,10 +4551,50 @@
         "version": 9,
         "date": "2026-12-06",
         "description": "Ingrediëntnaam gelijkgetrokken voor het samenvoegen op de boodschappenlijst."
+      },
+      {
+        "version": 10,
+        "date": "2026-12-06",
+        "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
       }
     ],
     "recipeType": "maaltijd",
-    "cookingCue": "Kip 30 min marineren"
+    "cookingCue": "Kip 30 min marineren",
+    "composerParts": [
+      {
+        "key": "salade",
+        "shortLabel": "Salade",
+        "vegetables": [
+          "Rode ui",
+          "Tomaat",
+          "Komkommer",
+          "IJsbergsla"
+        ],
+        "label": "Frisse salade met tomaat, komkommer en rode ui",
+        "type": "veg",
+        "group": "Groenten",
+        "steps": [
+          2
+        ],
+        "info": "10 min · snijplank",
+        "order": 10,
+        "mode": "selection",
+        "equipment": [
+          "snijplank"
+        ],
+        "stepOrder": [
+          12
+        ],
+        "basis": "eebd81d9",
+        "auditedNutrition": {
+          "kcal": 45.4,
+          "proteinG": 1.945,
+          "carbsG": 5.865,
+          "fatG": 0.8,
+          "fiberG": 2.78
+        }
+      }
+    ]
   },
   {
     "id": "kiprijst",
@@ -4785,8 +4973,8 @@
     "tips": "Bak de gekruide kip op voldoende hoog vuur en schep haar eerst uit de wok, zodat de groenten kunnen kleuren zonder te stoven. Verwijder de natste zaadlijsten van de tomaten en laat het vocht verdampen voordat de soja en ketjap erbij gaan. De 1 el tomatenpuree ondersteunt nu de ketjap-sojasaus in plaats van te overheersen. De oregano is bewust weggelaten voor een duidelijke, kruidige ketjapsmaak. Voeg 1 tl citroensap pas na het bakken toe voor frisheid. Proef vóór je zout toevoegt; sojasaus is al zout.",
     "image": "images/kiprijst.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor kruidige kip met rijst en groenten",
-    "version": 7,
-    "updatedAt": "2026-12-05",
+    "version": 8,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -4817,10 +5005,46 @@
         "version": 7,
         "date": "2026-12-05",
         "description": "Kookkenmerk toegevoegd: Rijst koken terwijl je de kip en groenten bakt."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-06",
+        "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
       }
     ],
     "recipeType": "maaltijd",
-    "cookingCue": "Rijst koken terwijl je de kip en groenten bakt"
+    "cookingCue": "Rijst koken terwijl je de kip en groenten bakt",
+    "composerParts": [
+      {
+        "key": "rijst",
+        "shortLabel": "Rijst",
+        "label": "Gekookte rijst",
+        "type": "side",
+        "names": [
+          "Rijst"
+        ],
+        "steps": [
+          1
+        ],
+        "info": "tijd op verpakking · kookpan",
+        "order": 11,
+        "mode": "selection",
+        "equipment": [
+          "kookpan"
+        ],
+        "stepOrder": [
+          38
+        ],
+        "basis": "7317dfb5",
+        "auditedNutrition": {
+          "kcal": 299.2,
+          "proteinG": 5.95,
+          "carbsG": 66.3,
+          "fatG": 0.85,
+          "fiberG": 1.275
+        }
+      }
+    ]
   },
   {
     "id": "traybake",
@@ -6557,8 +6781,8 @@
     "tips": "Dep de zalm droog en gebruik slechts 2 tl olijfolie; de vis bevat van zichzelf al vet. Gebruik 1 tl gedroogde dille voor een duidelijke kruidensmaak. Controleer de gaarheid vanaf ongeveer 12 minuten, afhankelijk van de dikte, en houd voor een voedselveilige bereiding 63 °C kerntemperatuur aan. Voeg de 2 tl citroensap pas ná het bakken aan de zalm toe. Kook de wortels 6–8 minuten voor, laat uitlekken en glaceer ze kort in 10 g boter met 1 tl honing; de extra 1 tl citroensap hoort bij de wortels. Plan zalm en friet gelijktijdig en maak de wortels als laatste af.",
     "image": "images/zalm.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor ovenzalm met citroen en dille, rustieke friet en geglaceerde wortels",
-    "version": 6,
-    "updatedAt": "2026-12-04",
+    "version": 7,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -6584,10 +6808,112 @@
         "version": 6,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Oven en airfryer tegelijk."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-06",
+        "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
       }
     ],
     "recipeType": "maaltijd",
-    "cookingCue": "Oven en airfryer tegelijk"
+    "cookingCue": "Oven en airfryer tegelijk",
+    "composerParts": [
+      {
+        "key": "zalm",
+        "shortLabel": "Zalm",
+        "label": "Ovenzalm met dille en citroen",
+        "type": "main",
+        "group": "Zalm",
+        "steps": [
+          0,
+          2,
+          4,
+          7
+        ],
+        "info": "ca. 25 min · oven",
+        "order": 5,
+        "mode": "selection",
+        "equipment": [
+          "oven"
+        ],
+        "stepOrder": [
+          4,
+          31,
+          62,
+          99
+        ],
+        "basis": "56698452",
+        "auditedNutrition": {
+          "kcal": 412,
+          "proteinG": 31.5,
+          "carbsG": 1.15,
+          "fatG": 31.05,
+          "fiberG": 0.3
+        }
+      },
+      {
+        "key": "wortels",
+        "shortLabel": "Honingwortels",
+        "vegetables": [
+          "Wortels"
+        ],
+        "label": "Honingwortels met citroen",
+        "type": "veg",
+        "group": "Wortels",
+        "steps": [
+          1,
+          5,
+          6
+        ],
+        "info": "ca. 20 min · kookpan en koekenpan",
+        "order": 9,
+        "mode": "selection",
+        "equipment": [
+          "kookpan",
+          "koekenpan"
+        ],
+        "stepOrder": [
+          28,
+          82,
+          94
+        ],
+        "basis": "56698452",
+        "auditedNutrition": {
+          "kcal": 115.80714,
+          "proteinG": 1.85262,
+          "carbsG": 14.0756,
+          "fatG": 4.7256,
+          "fiberG": 5.88929
+        }
+      },
+      {
+        "key": "friet",
+        "shortLabel": "Friet",
+        "label": "Krokante airfryerfriet",
+        "type": "side",
+        "group": "Friet",
+        "steps": [
+          3
+        ],
+        "info": "ca. 15 min · airfryer",
+        "order": 13,
+        "mode": "selection",
+        "equipment": [
+          "airfryer"
+        ],
+        "stepOrder": [
+          48
+        ],
+        "basis": "56698452",
+        "auditedNutrition": {
+          "kcal": 276,
+          "proteinG": 5.2,
+          "carbsG": 40,
+          "fatG": 9.4,
+          "fiberG": 5.6
+        }
+      }
+    ]
   },
   {
     "id": "stokbrood",
@@ -7609,8 +7935,8 @@
     "timeNote": "Direct klaar in 5 minuten zodra de boter zacht is. Voor meer smaak kun je de kruidenboter daarna optioneel 30 minuten in de koelkast laten rusten; dat is niet meegerekend.",
     "outputQty": 40,
     "outputUnit": "g",
-    "version": 7,
-    "updatedAt": "2026-12-05",
+    "version": 8,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -7641,10 +7967,43 @@
         "version": 7,
         "date": "2026-12-05",
         "description": "Kookkenmerk toegevoegd: Boter vooraf zacht laten worden."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-06",
+        "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
       }
     ],
     "recipeType": "onderdeel",
-    "cookingCue": "Boter vooraf zacht laten worden"
+    "cookingCue": "Boter vooraf zacht laten worden",
+    "composerParts": [
+      {
+        "key": "kruidenboter",
+        "shortLabel": "Kruidenboter",
+        "label": "Zelfgemaakte kruidenboter",
+        "type": "extra",
+        "info": "5 min met zachte boter · eventueel 30 min rust",
+        "order": 16,
+        "mode": "whole",
+        "equipment": [
+          "mengkom"
+        ],
+        "stepOrder": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "basis": "0ce7bd85",
+        "auditedNutrition": {
+          "kcal": 149.89583,
+          "proteinG": 0.20417,
+          "carbsG": 0.52917,
+          "fatG": 16.27917,
+          "fiberG": 0.05833
+        }
+      }
+    ]
   },
   {
     "id": "kip-satesaus",
@@ -9924,8 +10283,8 @@
     "tips": "Vouw de kaas zorgvuldig in de achterham, laat minimaal 1 cm ruimte tot de kipranden en sluit de kip goed om lekkage te beperken. Een mengsel van fijn paneermeel en panko geeft tegelijk een egale en luchtig krokante korst. Bak niet te heet: de korst mag niet verbranden voordat de kip gaar is. Bereid eventueel enkele uren vooraf voor en bewaar de ongegaarde, gepaneerde kip afgedekt in de koelkast. Gaar bereide restjes maximaal 2 dagen afgesloten gekoeld bewaren; opnieuw verwarmen in de oven op 170 °C boven- en onderwarmte tot door en door heet. Serveer bijvoorbeeld met geroosterde rozemarijnaardappeltjes en sperziebonen met wortel; bijgerechten vallen buiten de 45 minuten.",
     "image": "images/klassieke-krokante-kip-cordon-bleu.webp",
     "image_source": "AI-gegenereerde foto speciaal gemaakt voor klassieke krokante kip cordon bleu met ham, gesmolten kaas, aardappelpartjes, sperziebonen en wortel",
-    "version": 7,
-    "updatedAt": "2026-12-05",
+    "version": 8,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -9956,10 +10315,45 @@
         "version": 7,
         "date": "2026-12-05",
         "description": "Ingedeeld als gerechtsonderdeel omdat het recept alleen het vlees bereidt. Kookkenmerk toegevoegd: Kip zelf vullen en paneren."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-06",
+        "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
       }
     ],
     "recipeType": "onderdeel",
-    "cookingCue": "Kip zelf vullen en paneren"
+    "cookingCue": "Kip zelf vullen en paneren",
+    "composerParts": [
+      {
+        "key": "cordonbleu",
+        "shortLabel": "Cordon bleu",
+        "label": "Kip cordon bleu",
+        "type": "main",
+        "info": "45 min · koekenpan",
+        "order": 8,
+        "mode": "whole",
+        "equipment": [
+          "koekenpan"
+        ],
+        "stepOrder": [
+          14,
+          15,
+          16,
+          17,
+          53,
+          98
+        ],
+        "basis": "2f74566b",
+        "auditedNutrition": {
+          "kcal": 555.46955,
+          "proteinG": 58.60045,
+          "carbsG": 25.93182,
+          "fatG": 23.66827,
+          "fiberG": 2.138
+        }
+      }
+    ]
   },
   {
     "id": "gevuld-kruidenboterstokbrood-kaas-oregano",
@@ -10546,7 +10940,7 @@
     "tips": "Gebruik niet te mager rundergehakt (circa 15% vet) voor sappige kofta's. Knijp geraspte ui goed uit en kneed het vlees slechts kort. Bak eerst bruin, daarna op middelhoog vuur volledig gaar tot 71 °C in de kern. Breng komkommer en tomaat pas vlak voor het serveren op smaak om het flatbread droog te houden. Als alternatief voor 1 tl gemalen komijn kun je 1¼ tl komijnzaad kort roosteren en fijnstampen. De gemalen koriander is optioneel. De voedingswaarden zijn grove schattingen op basis van gemiddeld rundergehakt, volle Griekse yoghurt en twee grote flatbreads; merk en broodformaat maken verschil. De kofta's kunnen maximaal één dag van tevoren afgedekt in de koelkast worden gevormd.",
     "image": "images/runderkofta-flatbread.webp",
     "image_source": "AI-gegenereerde fotorealistische afbeelding van runderkofta met flatbread, groenten en knoflook-yoghurtsaus.",
-    "version": 7,
+    "version": 8,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -10578,10 +10972,44 @@
         "version": 7,
         "date": "2026-12-06",
         "description": "Ingrediëntnaam gelijkgetrokken voor het samenvoegen op de boodschappenlijst."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-06",
+        "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
       }
     ],
     "recipeType": "maaltijd",
-    "cookingCue": "Kofta’s zelf vormen"
+    "cookingCue": "Kofta’s zelf vormen",
+    "composerParts": [
+      {
+        "key": "yoghurtsaus",
+        "shortLabel": "Yoghurtsaus",
+        "label": "Knoflook-yoghurtsaus met dille",
+        "type": "extra",
+        "group": "Knoflook-yoghurtsaus",
+        "steps": [
+          1
+        ],
+        "info": "5 min · mengkom",
+        "order": 15,
+        "mode": "selection",
+        "equipment": [
+          "mengkom"
+        ],
+        "stepOrder": [
+          9
+        ],
+        "basis": "bcba78cd",
+        "auditedNutrition": {
+          "kcal": 118.25,
+          "proteinG": 2.9625,
+          "carbsG": 3.8625,
+          "fatG": 9.8125,
+          "fiberG": 0.125
+        }
+      }
+    ]
   },
   {
     "id": "hutspot-rookworst-spek-gebakken-ui",
@@ -13168,8 +13596,8 @@
     ],
     "tips": "Snijd wortel dunner dan courgette: deze krijgt eerst 10 minuten oventijd. Rooster de groenten ruim uitgespreid zodat ze kleuren in plaats van stomen. Gebruik 5 g rode peper voor milder of maximaal 10 g voor pittiger; de basis gebruikt 7 g. De honing-citroenafwerking gaat pas na het roosteren erbij. Optioneel: 50 g feta voor een zoute, romige tegenhanger; deze is niet meegerekend in de voedingswaarden. Aanvullende boodschappen: courgette, paprika, gele ui, wortel, rode peper en verse knoflook; eventueel feta. De overige smaakmakers komen uit de standaardvoorraad. Voedingswaarden zijn schattingen per persoon, exclusief feta. Bewaar restjes afgedekt maximaal 2 dagen gekoeld en warm ze 8–10 minuten op in een hete oven.",
     "image": "images/kruidige-groentetraybake-courgette-paprika-wortel.avif",
-    "version": 4,
-    "updatedAt": "2026-12-04",
+    "version": 5,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -13185,11 +13613,53 @@
         "version": 4,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Groenten in etappes roosteren."
+      },
+      {
+        "version": 5,
+        "date": "2026-12-06",
+        "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
       }
     ],
     "recipeType": "onderdeel",
     "image_source": "AI-gegenereerde afbeelding van deze kruidige groentetraybake met optionele feta, gemaakt voor het kookboek",
-    "cookingCue": "Groenten in etappes roosteren"
+    "cookingCue": "Groenten in etappes roosteren",
+    "composerParts": [
+      {
+        "key": "traybake",
+        "shortLabel": "Groentetraybake",
+        "vegetables": [
+          "Courgette",
+          "Paprika",
+          "Gele ui",
+          "Wortel",
+          "Rode peper"
+        ],
+        "label": "Kruidige groentetraybake",
+        "type": "veg",
+        "info": "40 min · oven",
+        "order": 3,
+        "mode": "whole",
+        "equipment": [
+          "oven"
+        ],
+        "stepOrder": [
+          4,
+          5,
+          6,
+          20,
+          27,
+          94
+        ],
+        "basis": "e90369f9",
+        "auditedNutrition": {
+          "kcal": 226.0418,
+          "proteinG": 3.44999,
+          "carbsG": 17.63132,
+          "fatG": 14.27243,
+          "fiberG": 6.39952
+        }
+      }
+    ]
   },
   {
     "id": "romige-pasta-zalm-spinazie-zongedroogde-tomaat",
@@ -13539,8 +14009,8 @@
     ],
     "image": "images/romige-pasta-zalm-spinazie-zongedroogde-tomaat.avif",
     "image_source": "AI-gegenereerde foodfoto van deze romige pasta met zalm, spinazie en zongedroogde tomaat, 19 november 2026.",
-    "version": 4,
-    "updatedAt": "2026-12-05",
+    "version": 5,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -13556,10 +14026,47 @@
         "version": 4,
         "date": "2026-12-05",
         "description": "Kookkenmerk toegevoegd: Pasta koken terwijl je zalm en saus bereidt."
+      },
+      {
+        "version": 5,
+        "date": "2026-12-06",
+        "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
       }
     ],
     "recipeType": "maaltijd",
-    "cookingCue": "Pasta koken terwijl je zalm en saus bereidt"
+    "cookingCue": "Pasta koken terwijl je zalm en saus bereidt",
+    "composerParts": [
+      {
+        "key": "pasta",
+        "shortLabel": "Pasta",
+        "label": "Pasta al dente",
+        "type": "side",
+        "names": [
+          "Pasta (rigatoni of penne)",
+          "Zout"
+        ],
+        "steps": [
+          1
+        ],
+        "info": "tijd op verpakking · kookpan",
+        "order": 12,
+        "mode": "selection",
+        "equipment": [
+          "kookpan"
+        ],
+        "stepOrder": [
+          51
+        ],
+        "basis": "bfdcefb4",
+        "auditedNutrition": {
+          "kcal": 320.4,
+          "proteinG": 11.07,
+          "carbsG": 64.8,
+          "fatG": 1.35,
+          "fiberG": 2.7
+        }
+      }
+    ]
   },
   {
     "id": "pangasius-tuinkruiden-sperziebonen-citroen-rosti",
@@ -13914,8 +14421,8 @@
       "Voedingswaarden zijn grof geschat per persoon en afhankelijk van de exacte AH-rösti en hoeveel bakvet achterblijft.",
       "Aanvullende boodschappen: naturel pangasius, sperziebonen, AH-rösti, verse knoflook en ongezouten roomboter indien niet aanwezig. Bloem, kruiden, zonnebloemolie en citroensap komen uit de standaardvoorraad."
     ],
-    "version": 4,
-    "updatedAt": "2026-12-05",
+    "version": 5,
+    "updatedAt": "2026-12-06",
     "changeLog": [
       {
         "version": 2,
@@ -13931,12 +14438,114 @@
         "version": 4,
         "date": "2026-12-05",
         "description": "Kookkenmerk toegevoegd: Rösti, vis en bonen tegelijk bereiden."
+      },
+      {
+        "version": 5,
+        "date": "2026-12-06",
+        "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
       }
     ],
     "recipeType": "maaltijd",
     "image": "images/pangasius-tuinkruiden-sperziebonen-citroen-rosti.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor de pangasius met tuinkruiden, sperziebonen en rösti.",
-    "cookingCue": "Rösti, vis en bonen tegelijk bereiden"
+    "cookingCue": "Rösti, vis en bonen tegelijk bereiden",
+    "composerParts": [
+      {
+        "key": "pangasius",
+        "shortLabel": "Pangasius",
+        "label": "Pangasius met tuinkruiden",
+        "type": "main",
+        "group": "Pangasius met tuinkruiden",
+        "steps": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "info": "ca. 15 min · koekenpan",
+        "order": 1,
+        "mode": "selection",
+        "equipment": [
+          "koekenpan"
+        ],
+        "stepOrder": [
+          31,
+          61,
+          67,
+          96
+        ],
+        "basis": "db670e34",
+        "auditedNutrition": {
+          "kcal": 253.6,
+          "proteinG": 26.40833,
+          "carbsG": 5.04417,
+          "fatG": 13.99917,
+          "fiberG": 0.71
+        }
+      },
+      {
+        "key": "bonen",
+        "shortLabel": "Sperziebonen",
+        "vegetables": [
+          "Sperziebonen"
+        ],
+        "label": "Sperziebonen met citroen-knoflookboter",
+        "type": "veg",
+        "group": "Sperziebonen met citroen-knoflookboter",
+        "steps": [
+          1,
+          5,
+          7
+        ],
+        "info": "ca. 15 min · kookpan",
+        "order": 2,
+        "mode": "selection",
+        "equipment": [
+          "kookpan"
+        ],
+        "stepOrder": [
+          28,
+          83,
+          95
+        ],
+        "basis": "db670e34",
+        "auditedNutrition": {
+          "kcal": 131.25,
+          "proteinG": 5.09167,
+          "carbsG": 5.15833,
+          "fatG": 8.65833,
+          "fiberG": 7.45
+        }
+      },
+      {
+        "key": "rosti",
+        "label": "Rösti",
+        "type": "side",
+        "group": "Rösti",
+        "steps": [
+          0
+        ],
+        "info": "tijd op verpakking · oven of airfryer",
+        "shortLabel": "Rösti",
+        "order": 4,
+        "mode": "selection",
+        "equipment": [
+          "oven",
+          "airfryer"
+        ],
+        "stepOrder": [
+          22
+        ],
+        "basis": "db670e34",
+        "auditedNutrition": {
+          "kcal": 245.375,
+          "proteinG": 3.0875,
+          "carbsG": 35.75,
+          "fatG": 9.1,
+          "fiberG": 3.7375
+        }
+      }
+    ]
   },
   {
     "id": "vlaams-stoofvlees-champignons-paprika",
@@ -14207,7 +14816,7 @@
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
     "date": "2026-12-05",
-    "version": 3,
+    "version": 4,
     "updatedAt": "2026-12-06",
     "changeLog": [
       {
@@ -14219,6 +14828,11 @@
         "version": 3,
         "date": "2026-12-06",
         "description": "Goedgekeurde AI-receptfoto toegevoegd."
+      },
+      {
+        "version": 4,
+        "date": "2026-12-06",
+        "description": "Maaltijdonderdeelmetadata toegevoegd voor de datagedreven maaltijdsamensteller."
       }
     ],
     "nutrition": null,
@@ -14352,7 +14966,33 @@
     "image": "images/roerbak-courgette-paprika-rode-ui-citroen.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
     "nutritionNote": "Voedingswaarden zijn nog niet berekend.",
-    "cookingCue": "Courgette afzonderlijk goudbruin bakken"
+    "cookingCue": "Courgette afzonderlijk goudbruin bakken",
+    "composerParts": [
+      {
+        "key": "courgetterbak",
+        "label": "Goudbruine courgetteroerbak met paprika en citroen",
+        "shortLabel": "Courgetteroerbak",
+        "type": "veg",
+        "order": 17,
+        "mode": "whole",
+        "vegetables": [
+          "Courgette",
+          "Rode paprika",
+          "Rode ui"
+        ],
+        "info": "22 min · koekenpan",
+        "equipment": [
+          "koekenpan"
+        ],
+        "stepOrder": [
+          34,
+          68,
+          72,
+          76,
+          97
+        ]
+      }
+    ]
   },
   {
     "id": "aziatische-rundergehakt-rijstbowl",
