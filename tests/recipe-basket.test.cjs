@@ -17,7 +17,7 @@ test('Eenheden en koophoeveelheden: gram en kg, lepels, stuks, water en zout/pep
  const b=engine([r],{a:entry('a')});const rows=b.basketItems();
  assert.equal(get(rows,'rijst').qty,1000);assert.equal(b.basketAmount(get(rows,'rijst')),'1 kg');
  assert.equal(get(rows,'olijfolie').qty,35);assert.equal(b.basketAmount(get(rows,'olijfolie')),'1 fles');
- assert.equal(b.basketAmount(get(rows,'paprika')),'1 stuk');assert.ok(!get(rows,'water'));
+ assert.equal(b.basketAmount(get(rows,'paprika')),'1 stuk (½ stuk nodig)');assert.ok(!get(rows,'water'));
  assert.ok(get(rows,'zout').text&&get(rows,'zwarte peper').text);
 });
 test('Porties, vaste hoeveelheden, afronden en optionele ingrediënten blijven behouden',()=>{
@@ -46,4 +46,21 @@ test('Verplicht ingrediënt wint van optioneel bij samenvoeging van meerdere rec
  const a=recipe('a',[ing('Rijst',100,'g',{optional:true})]),b=recipe('b',[ing('Rijst',200,'g')]);
  const rows=engine([a,b],{a:entry('a'),b:entry('b')}).basketItems();
  assert.equal(rows.length,1);assert.equal(rows[0].qty,300);assert.equal(rows[0].optional,false);
+});
+test('Grammen en aantallen tellen na portiekeuze samen op vóór het koopadvies',()=>{
+ const a=recipe('a',[ing('Rode paprika',.5,'stuk'),ing('Bruin brood',1,'snee')]);
+ const b=recipe('b',[ing('Paprika',.16,'kg'),ing('Bruin brood',35,'g')]);
+ const basket=engine([a,b],{a:entry('a'),b:entry('b',{servings:3})});
+ const rows=basket.basketItems();
+ assert.equal(basket.basketAmount(get(rows,'paprika')),'ca. 2 stuks (½ stuk + 240 g nodig)');
+ assert.equal(basket.basketAmount(get(rows,'bruin brood')),'1 brood (1 snee + 52,5 g nodig)');
+ const equivalent=(i,n)=>B.pieceEquivalent(i,n,P.aliases,S.formatQty);
+ assert.equal(equivalent(a.ingredients[0],.5),'ca. 80 g');
+ assert.equal(equivalent(b.ingredients[0],.24),'ca. 1½ stuks');
+ assert.equal(equivalent(ing('Paprikapoeder',1,'tl'),1),'');
+});
+test('Losse basilicumblaadjes en grammen delen dezelfde plant',()=>{
+ const r=recipe('basilicum',[ing('Verse basilicum',5,'blaadjes'),ing('Verse basilicum',15,'g')]);
+ const b=engine([r],{basilicum:entry('basilicum')});
+ assert.equal(b.basketAmount(b.basketItems()[0]),'1 plantje');
 });

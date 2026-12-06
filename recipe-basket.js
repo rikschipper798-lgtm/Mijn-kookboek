@@ -19,7 +19,18 @@ function basketConversion(u){
  return {group:'eenheid:'+unit,unit:normalizedUnit(u),factor:1,sourceUnit:unit};
 }
 
-const SHOP_PIECE_WEIGHTS={paprika:160,courgette:300,ui:130,'rode ui':120,sjalot:45,tomaat:120,wortel:100,komkommer:350,'rode peper':20,ei:55};
+const SHOP_PIECE_WEIGHTS={paprika:160,courgette:300,ui:130,'gele ui':130,'rode ui':120,sjalot:45,tomaat:120,wortel:100,komkommer:350,'rode peper':20,ei:55};
+const BREAD_SLICE_GRAMS=35;
+function pieceEquivalent(item,n,aliases,format){
+ const raw=basketName(item.name),name=aliases[raw]||raw;
+ const weight=SHOP_PIECE_WEIGHTS[name];
+ if(!weight||name==='ei'||!Number.isFinite(n)||n<=0)return '';
+ const conversion=basketConversion(item.unit);
+ if(conversion.sourceUnit==='stuks')return 'ca. '+Math.max(1,Math.round(n*weight))+' g';
+ if(conversion.group!=='gewicht')return '';
+ const pieces=Math.max(0.1,Math.round(n*conversion.factor/weight*10)/10);
+ return 'ca. '+format(pieces,'stuks')+' '+(pieces<=1?'stuk':'stuks');
+}
 const SHOP_SPICES=new Set('chilipoeder|dille|gerookt paprikapoeder|gedroogde basilicum|knoflookpoeder|uienpoeder|komijn|komijnzaad|korianderblad|kaneel|kerrie|kurkuma|laurierblad|marjoraan|oregano|paprikapoeder|peterselie (gedroogd)|rozemarijn|tijm|zwarte peper|zout'.split('|'));
 
 // De maten zijn gangbare supermarktverpakkingen, geen exacte merkvoorschriften.
@@ -80,6 +91,7 @@ function basketSourceAmount(item,p){
  if(p.base==='freshHerbs'){
   if(c.group==='gewicht')return n*c.factor;
   if(u==='plantjes')return n*25;
+  if(u==='blaadjes')return n*0.5; // Richtgewicht per basilicumblaadje.
   if(u==='el')return n*4;
   if(u==='tl')return n*1.5;
   return n*25;
@@ -99,6 +111,7 @@ function basketSourceAmount(item,p){
   if(c.group==='gewicht')return n*c.factor; // Benadering: 1 g ~= 1 ml voor sauzen.
   return n;
  }
+ if(p.base==='sneetjes'&&p.id==='bruin brood'&&c.group==='gewicht')return n*c.factor/BREAD_SLICE_GRAMS;
  if(p.base==='sneetjes'||p.base==='plakken')return n;
  return n*c.factor;
 }
@@ -158,7 +171,7 @@ function basketItems(){
     const oldCombinedKey=basketName(ingredient.name)+'|'+basketConversion(ingredient.unit).group;
     if(!combined.has(key))combined.set(key,{
      key,name:p.name,pantryId:(SHOP_ALIASES[basketName(ingredient.name)]||basketName(ingredient.name)),unit:p.unit||p.base,qty:0,numeric:false,text:false,optional:true,
-     type:p.type,base:p.base,size:p.size,originalUnits:new Set(),legacyKeys:new Set(),legacyGroups:new Map()
+     type:p.type,base:p.base,size:p.size,grams:0,originalUnits:new Set(),legacyKeys:new Set(),legacyGroups:new Map()
     });
     const row=combined.get(key);
     row.legacyKeys.add(oldKey);row.legacyKeys.add(oldCombinedKey);row.legacyGroups.set(oldCombinedKey,oldKey);
@@ -168,7 +181,12 @@ function basketItems(){
     if(ingredient.qty===null||ingredient.qty===undefined){row.text=true;return}
     const scaled=ingredient.scaleRoundTo||ingredient.scaleFixed;
     const qty=basketSourceAmount(scaled?{...ingredient,qty:scaledIngredientQty(ingredient,mult)}:ingredient,p);
-    if(qty!==null){row.qty+=scaled?qty:qty*mult;row.numeric=true}
+    if(qty!==null){
+     row.qty+=scaled?qty:qty*mult;
+     const conversion=basketConversion(ingredient.unit);
+     if(conversion.group==='gewicht')row.grams+=scaledIngredientQty(ingredient,mult)*conversion.factor;
+     row.numeric=true;
+    }
     else row.text=true;
    });
   }
@@ -178,11 +196,26 @@ function basketItems(){
 function basketAmount(item){
  if(item.type==='pieces'){
   const n=item.numeric?Math.max(1,Math.ceil(item.qty-1e-8)):1;
-  return n+' '+(n===1?'stuk':'stuks');
+  const buy=n+' '+(n===1?'stuk':'stuks');
+  const grams=item.grams||0;
+  if(grams>0){
+   const pieces=item.qty-grams/SHOP_PIECE_WEIGHTS[item.pantryId];
+   const counted=pieces>1e-8?fmtQty(pieces,'stuks')+' '+(pieces<=1?'stuk':'stuks')+' + ':'';
+   return 'ca. '+buy+' ('+counted+fmtQty(grams,'g')+' g nodig)';
+  }
+  if(item.numeric&&Math.abs(n-item.qty)>1e-8)return buy+' ('+fmtQty(item.qty,'stuks')+' '+(item.qty<=1?'stuk':'stuks')+' nodig)';
+  return buy;
  }
  if(item.type==='pack'){
   const n=item.numeric?Math.max(1,Math.ceil(item.qty/item.size-1e-8)):1;
-  return n+' '+(n===1?item.unit:(SHOP_PLURALS[item.unit]||item.unit));
+  const buy=n+' '+(n===1?item.unit:(SHOP_PLURALS[item.unit]||item.unit));
+  if(item.base==='sneetjes'&&item.grams>0){
+   const slices=item.qty-item.grams/BREAD_SLICE_GRAMS;
+   const counted=slices>1e-8?fmtQty(slices,'sneetjes')+' '+(slices<=1?'snee':'sneetjes')+' + ':'';
+   return buy+' ('+counted+fmtQty(item.grams,'g')+' g nodig)';
+  }
+  if(item.grams>0&&[...item.originalUnits].every(u=>basketConversion(u).group==='gewicht'))return buy+' ('+fmtQty(item.grams,'g')+' g nodig)';
+  return buy;
  }
  if(!item.numeric)return item.text?(item.unit==='naar smaak'?'naar smaak':item.unit):'';
  if(item.type==='weight'||item.unit==='g'){
@@ -219,5 +252,5 @@ function alreadyHomeFromRecipes(){
 
  return {componentRecipe,componentMode,hasOptionalIngredients,basketIngredients,basketItems,basketAmount,alreadyHomeFromRecipes};
 }
-return {create,normalizedUnit,basketName,basketConversion};
+return {create,pieceEquivalent,normalizedUnit,basketName,basketConversion};
 });
