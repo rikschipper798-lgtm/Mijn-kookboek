@@ -228,9 +228,10 @@ function parseManual(value){
  const raw=m[3].trim().toLowerCase(),name=Object.prototype.hasOwnProperty.call(countAliases,raw)?countAliases[raw]:raw;
  if(!Ingredients.registeredName(name))return null;
  const canon=Ingredients.canonical(name);
+ if(['peper en zout','zout en peper'].includes(canon))return null;
  const unit=({kilogram:'kg',gram:'g',milliliter:'ml',liter:'l',stuk:'stuks',teentje:'teentjes'})[(m[2]||'').toLowerCase()]||(m[2]||'').toLowerCase()|| (Object.prototype.hasOwnProperty.call(SHOP_PIECE_WEIGHTS,canon)?'stuks':'');
  if(!unit)return null;
- const item={name,qty,unit,optional:false};
+ const item={name:name.charAt(0).toLocaleUpperCase('nl')+name.slice(1),qty,unit,optional:false};
  const profile= basketProfile(item);
  if(!profile||!Number.isFinite(basketSourceAmount(item,profile)))return null;
  return item;
