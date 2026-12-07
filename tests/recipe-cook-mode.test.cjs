@@ -141,3 +141,26 @@ test('Deeltimers, verpakking en nachtrijs hebben een afzonderlijke betekenis',()
  assert.equal(step('vlaamse-friet-kruidenzout-mayonaise',3).timers[0].perBatch,true);
  assert.equal(step('chocolade-lavacake-pure-chocolade',5).timers[0].seconds,540);
 });
+
+test('Timeroverzicht onderscheidt verlopen, actieve en gepauzeerde timers',()=>{
+ const entry=(id,seconds)=>({id,timer:C.actionSeconds(C.emptyTimer(),seconds,1000).timer});
+ const first=entry(1,30),second=entry(2,90),third=entry(3,60);
+ const paused={...third,timer:C.actionSeconds(third.timer,0,2000).timer};
+ const overview=C.timerOverview([second,first,paused],32000);
+ assert.deepEqual(overview.finished.map(e=>e.id),[1]);
+ assert.deepEqual(overview.running.map(e=>e.id),[2]);
+ assert.deepEqual(overview.paused.map(e=>e.id),[3]);
+ assert.equal(overview.next.id,2);
+ assert.equal(C.unfinishedTimers([first,second,paused],32000).length,2);
+ assert.equal(C.timerOverview([],0).next,null);
+});
+test('Herhaal een verlopen timer met de oorspronkelijke duur, onafhankelijk van verlengingen',()=>{
+ const initial=C.actionSeconds(C.emptyTimer(),30,1000).timer;
+ const ended=C.tick(initial,31000);
+ const extended=C.extendTimer(ended,60,32000);
+ const again=C.repeatTimer(C.tick(extended,92000),100000,30);
+ assert.equal(again.durationSec,30);
+ assert.equal(again.endsAt,130000);
+ assert.equal(again.finished,false);
+ assert.equal(C.repeatTimer(ended,100000).durationSec,30);
+});
