@@ -1946,6 +1946,7 @@ function resetIncreasedBasketChecks(before){
   if(!old||row.qty>old.qty+1e-8||row.manualQty>(old.manualQty||0)+1e-8||row.recipeQty>(old.recipeQty||0)+1e-8||(!old.text&&row.text)){
    if(window.CookbookBasket.savedStatus(row,next)===true||row.manualSources?.some(m=>m.checked))next[row.key]=false;
    if(window.CookbookBasket.savedStatus(row,next,'al-in-huis:')===true)next['al-in-huis:'+row.key]=false;
+   if(row.manualSources?.length)delete next['al-in-huis-met-extra:'+row.key];
   }
  }
  changeBasketChecks(next);
@@ -1955,6 +1956,7 @@ let basketHelpExpanded=false;
 function clearPantryBasketOverride(id){
  for(const row of basketItems())if(row.pantryId===window.CookbookPantry.canonical(id)){
   delete basketChecked[homeStockKey(row)];
+  delete basketChecked['al-in-huis-met-extra:'+row.key];
   for(const key of row.legacyShopGroups.keys())if(key)delete basketChecked['al-in-huis:'+key];
   for(const key of row.legacyKeys)delete basketChecked['al-in-huis:'+key];
  }
@@ -1971,7 +1973,7 @@ function basketItems(){return basketEngine().basketItems()}
 function rawBasketAmount(item){return basketEngine().basketAmount(item)}
 function pantryAssumption(item){
  const explicit=window.CookbookBasket.savedStatus(item,basketChecked,'al-in-huis:');
- return explicit===undefined&&pantry.isHome(item.pantryId||item.name);
+ return (explicit===undefined&&pantry.isHome(item.pantryId||item.name))||(explicit===true&&item.manualSources?.length&&!basketChecked['al-in-huis-met-extra:'+item.key]);
 }
 function purchaseRow(item){return window.CookbookBasket.purchaseRow(item,basketChecked,pantryAssumption(item))}
 function basketAmount(item){return rawBasketAmount(purchaseRow(item))}
@@ -1985,7 +1987,7 @@ function isBasketChecked(item){
 function homeStockKey(item){return 'al-in-huis:'+item.key}
 function isAlreadyHome(item){
  const explicit=window.CookbookBasket.savedStatus(item,basketChecked,'al-in-huis:');
- if(explicit===true)return true;
+ if(explicit===true&&(!item.manualSources?.length||basketChecked['al-in-huis-met-extra:'+item.key]))return true;
  const adjusted=purchaseRow(item);
  if(item.manualSources?.length&&item.text)return false;
  if(item.numeric&&!item.text&&(item.manualSources?.length||adjusted.adjustment))return adjusted.purchaseQty<=1e-8;
@@ -2118,7 +2120,7 @@ function renderBasket(){
  el('basket').querySelectorAll('[data-extra-remove]').forEach(button=>button.onclick=()=>{
   const source=button.dataset.extraRemove,next={...basketChecked};delete next[source];
   for(const row of products)if(row.manualSources?.some(m=>m.key===source)&&row.manualSources.length===1&&!row.recipeSources.size){
-   delete next[row.key];delete next[homeStockKey(row)];delete next[window.CookbookBasket.adjustmentKey(row)];
+   delete next[row.key];delete next[homeStockKey(row)];delete next['al-in-huis-met-extra:'+row.key];delete next[window.CookbookBasket.adjustmentKey(row)];
   }
   if(!changeBasketChecks(next)){status('Opslaan mislukt. Probeer opnieuw.');return;}
   basketCount();renderBasket();
@@ -2220,6 +2222,7 @@ function renderBasket(){
   const row=products.find(x=>x.key===button.dataset.house);
   const nowHome=row?!isAlreadyHome(row):!Boolean(basketChecked[key]);
   const next={...basketChecked,[key]:nowHome};
+  if(row?.manualSources?.length)next['al-in-huis-met-extra:'+row.key]=nowHome;
   if(nowHome)next[button.dataset.house]=false;
   else if(row&&purchaseRow(row).purchaseQty<=1e-8)delete next[window.CookbookBasket.adjustmentKey(row)];
   if(!changeBasketChecks(next)){status('Opslaan mislukt. Probeer opnieuw.');return;}
