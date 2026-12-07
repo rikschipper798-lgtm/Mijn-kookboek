@@ -342,8 +342,10 @@ async function testIntegratedJourney(page,width) {
   const home=page.locator('.basket-stock-list .basket-home-row').filter({hasText:/Knoflook —/});
   assert.match(await home.innerText(),/Standaardvoorraad/);
   await home.getByRole('button',{name:/Zet Knoflook terug/}).click();
+  await page.locator('#basketShop').click();
   assert.equal(await garlic.getByRole('checkbox').isChecked(),true);
   await page.reload();
+  await page.locator('#basketShop').click();
   assert.equal(await garlic.getByRole('checkbox').isChecked(),true);
   await page.goto(shared);
   await detail.waitFor();
