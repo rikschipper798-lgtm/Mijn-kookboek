@@ -2915,7 +2915,10 @@ function renderDetail(){
  document.title='Mijn Kookboek | '+title(view);
 }
 function route(){
- if(activeCook&&activeCook.routeHash!==location.hash&&!cookConfirmStop('naar een andere pagina gaan')){history.replaceState(null,'',activeCook.routeHash||location.pathname+location.search);return}
+ if(activeCook){
+  if(activeCook.routeHash===location.hash)return el(activeCook.phase==='finish'?'finishClose':'cookClose');
+  if(!cookConfirmStop('naar een andere pagina gaan')){history.replaceState(null,'',activeCook.routeHash||location.pathname+location.search);return el('cookClose');}
+ }
  if(el('chatHelp').open)el('chatHelp').close();
  if(el('swapDialog')?.open)el('swapDialog').close();
  closeCookMode(false);
