@@ -135,8 +135,8 @@ function timerResourceConflicts(timers,step,now){
 function unfinishedTimers(timers,now){
  return timers.filter(e=>!e.timer.finished&&currentSeconds(e.timer,now)>0);
 }
-function repeatTimer(timer,now){
- return actionSeconds(emptyTimer(),timer.durationSec,now).timer;
+function repeatTimer(timer,now,originalSeconds=timer.durationSec){
+ return actionSeconds(emptyTimer(),originalSeconds,now).timer;
 }
 function timerOverview(timers,now){
  const finished=timers.filter(e=>e.timer.finished||currentSeconds(e.timer,now)===0);
