@@ -348,6 +348,15 @@ async function testIntegratedJourney(page,width) {
   assert.equal(await page.evaluate(()=>window.__basketExports.at(-1)),plain);
   assert.equal(await page.locator('#basketNewAfterExport').isVisible(),true);
   assert.equal(await toothpaste.count(),1);
+  page.once('dialog',dialog=>dialog.dismiss());
+  await page.locator('#basketNewAfterExport').click();
+  assert.equal(await toothpaste.count(),1);
+  page.once('dialog',dialog=>dialog.accept());
+  await page.locator('#basketNewAfterExport').click();
+  assert.equal(await page.locator('.basket-primary .basket-product-row').count(),0);
+  await page.locator('#undoBasket').click();
+  assert.equal(await toothpaste.count(),1);
+  assert.equal(await page.locator('#basketExportFormat').inputValue(),'plain');
   await page.locator('#basketExportFormat').selectOption('categories');
   await page.locator('#basketExportPanel > summary').click();
   await toothpaste.locator('summary').click();
