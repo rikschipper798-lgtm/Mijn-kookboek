@@ -44,7 +44,15 @@ function validPersonal(payload,pantry){
   (value.variantId===undefined||typeof value.variantId==='string'&&value.variantId.length<=200)&&
   Number.isFinite(value.servings)&&value.servings>=1&&value.servings<=1000&&
   (value.includeOptional===undefined||typeof value.includeOptional==='boolean'),1000);
- const basketChecks=backupMap(data.basketChecks,'boodschappenstatussen',value=>typeof value==='boolean',5000);
+ const basketChecks=backupMap(data.basketChecks,'boodschappenstatussen',(value,key)=>{
+  if(typeof value==='boolean')return !key.startsWith('koop-aanpassing:');
+  if(!key.startsWith('koop-aanpassing:winkel:')||!backupObject(value))return false;
+  const validQty=n=>Number.isFinite(n)&&n>=0&&n<=1e9;
+  return typeof value.unit==='string'&&value.unit.length>0&&value.unit.length<=80&&
+   (value.stock!==undefined||value.fixed!==undefined)&&
+   (value.stock===undefined||validQty(value.stock))&&(value.fixed===undefined||validQty(value.fixed))&&
+   Object.keys(value).every(k=>['unit','stock','fixed'].includes(k));
+ },5000);
  const notes=backupMap(data.notes,'kooknotities',value=>
   backupObject(value)&&
   (value.notes===undefined||typeof value.notes==='string'&&value.notes.length<=5000)&&

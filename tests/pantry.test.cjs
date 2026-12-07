@@ -209,18 +209,18 @@ test('Tegenstrijdige oude aliasvoorraad leidt niet ongemerkt tot in huis',()=>{
 test('Boodschappen UX: losse boodschappen zonder recepten, kopiëren, delen en back-up',async()=>{
  const b=appBrowser();await b.ready();
  b.location.hash='#boodschappenlijst';b.api.route();
- b.el('basketExtra').value='1 liter melk';
+ b.el('basketExtra').value='Tandpasta';
  b.el('basketExtraForm').onsubmit({preventDefault(){}});
  assert.match(b.el('basket').innerHTML,/Extra boodschappen/);
- assert.match(b.el('basket').innerHTML,/1 liter melk/);
- assert.equal(b.api.backupData().basketChecks['extra-boodschap:1 liter melk'],false);
+ assert.match(b.el('basket').innerHTML,/Tandpasta/);
+ assert.equal(b.api.backupData().basketChecks['extra-boodschap:Tandpasta'],false);
  const valid=b.api.validBackup({app:'mijn-kookboek',version:1,exportedAt:new Date().toISOString(),data:b.api.backupData()});
- assert.equal(valid.data.basketChecks['extra-boodschap:1 liter melk'],false);
+ assert.equal(valid.data.basketChecks['extra-boodschap:Tandpasta'],false);
  await b.el('copyBasket').onclick();
- assert.equal(b.clipboard.at(-1),'EXTRA BOODSCHAPPEN\n1 liter melk');
+ assert.equal(b.clipboard.at(-1),'EXTRA BOODSCHAPPEN\nTandpasta');
  await b.el('shareBasket').onclick();
  assert.equal(b.shared.at(-1),b.clipboard.at(-1));
- b.el('basketExtra').value=' 1 LITER MELK ';
+ b.el('basketExtra').value=' TANDPASTA ';
  b.el('basketExtraForm').onsubmit({preventDefault(){}});
  assert.equal(Object.keys(b.api.backupData().basketChecks).filter(k=>k.startsWith('extra-boodschap:')).length,1);
  b.el('basketShop').onclick();
@@ -234,7 +234,7 @@ test('Boodschappen UX: losse boodschappen zonder recepten, kopiëren, delen en b
  b.el('clearBasket').onclick();
  assert.deepEqual(b.api.backupData().basketChecks,{});
  b.el('undoBasket').onclick();
- assert.equal(b.api.backupData().basketChecks['extra-boodschap:1 liter melk'],false);
+ assert.equal(b.api.backupData().basketChecks['extra-boodschap:Tandpasta'],false);
  b.el('basketPrepare').onclick();
  const [remove]=b.el('basket').querySelectorAll('[data-extra-remove]');
  remove.onclick();
@@ -263,4 +263,67 @@ test('Boodschappen UX: winkelafdelingen en compacte hoeveelheden',()=>{
  assert.equal(basket.compactAmount('300 g'),'300 g');
  assert.equal(basket.manualKey('',{}),null);
  assert.equal(basket.manualKey('a'.repeat(121),{}),null);
+});
+
+test('Boodschappenmotor: herkenbare toevoegingen delen de receptberekening en export',async()=>{
+ const b=appBrowser();await b.ready();b.add('bruschetta');
+ const original=b.api.basketItems().find(x=>x.pantryId==='tomaat');
+ assert.ok(original);
+ const add=text=>{b.el('basketExtra').value=text;b.el('basketExtraForm').onsubmit({preventDefault(){}});};
+ add('2 tomaten');
+ const row=b.api.basketItems().find(x=>x.pantryId==='tomaat');
+ assert.equal(row.qty,original.qty+2);assert.equal(row.manualQty,2);
+ assert.equal(row.recipeQty,original.qty);
+ add('500 ml melk');add('1 liter melk');
+ const milk=b.api.basketItems().filter(x=>x.pantryId==='melk');
+ assert.equal(milk.length,1);assert.equal(milk[0].qty,1500);
+ assert.equal(milk[0].manualSources.length,2);
+ await b.el('copyBasket').onclick();
+ assert.match(b.clipboard.at(-1),/Melk — 2 pakken/);
+ assert.doesNotMatch(b.clipboard.at(-1),/500 ml melk/);
+ assert.match(b.el('basket').innerHTML,/Handmatig toegevoegd/);
+});
+test('Boodschappenmotor: extra standaardvoorraad is een expliciete koopwens',async()=>{
+ const b=appBrowser();await b.ready();b.add('bruschetta');
+ const previous=b.row('Olijfolie');assert.equal(b.api.isAlreadyHome(previous),true);
+ b.el('basketExtra').value='500 ml olijfolie';
+ b.el('basketExtraForm').onsubmit({preventDefault(){}});
+ const row=b.row('Olijfolie');assert.equal(row.manualQty,500);
+ assert.equal(b.api.isAlreadyHome(row),false);
+ await b.el('copyBasket').onclick();
+ assert.match(b.clipboard.at(-1),/Olijfolie — 1 fles/);
+});
+test('Boodschappenmotor: voorraadcorrectie groeit mee, vaste koophoeveelheid niet',()=>{
+ const B=require('../recipe-basket.js');
+ const row={key:'winkel:ui',base:'pieces',type:'pieces',qty:4,recipeQty:4,manualQty:0,numeric:true,grams:0,recipeNeeds:new Map()};
+ const key=B.adjustmentKey(row);
+ const partial={[key]:{unit:'stuks',stock:1}};
+ assert.equal(B.purchaseRow(row,partial).purchaseQty,3);
+ assert.equal(B.purchaseRow({...row,qty:6,recipeQty:6},partial).purchaseQty,5);
+ assert.equal(B.purchaseRow({...row,qty:6,recipeQty:6},{[key]:{unit:'stuks',stock:1,fixed:2}}).purchaseQty,2);
+ assert.equal(B.purchaseRow({...row,qty:5,manualQty:1},{},true).purchaseQty,1);
+ assert.equal(B.purchaseRow(row,{[key]:{unit:'g',stock:1}}).purchaseQty,4);
+ assert.equal(B.purchaseRow(row,{[key]:{unit:'stuks',stock:10}}).purchaseQty,0);
+});
+test('Boodschappenmotor: onzekere tekst blijft apart en productidentiteit blijft specifiek',()=>{
+ const B=require('../recipe-basket.js'),I=require('../ingredients.js');
+ assert.equal(B.parseManual('Tandpasta'),null);
+ assert.equal(B.parseManual('een handje uien'),null);
+ assert.equal(B.parseManual('2 onbekende artikelen'),null);
+ assert.equal(B.parseManual('1/0 ui'),null);
+ assert.equal(B.parseManual('½ paprika').qty,.5);
+ assert.equal(B.parseManual('1,5 liter melk').qty,1.5);
+ const key=s=>{const i=B.parseManual(s);return I.shopKey(I.profile(i),i);};
+ assert.notEqual(key('200 g kipfilet'),key('200 g kipdijfilet'));
+ assert.notEqual(key('10 g verse basilicum'),key('10 g gedroogde basilicum'));
+});
+test('Boodschappenmotor: account en back-up valideren alleen begrensde correcties',async()=>{
+ const b=appBrowser();await b.ready();const data=b.api.backupData();
+ const key='koop-aanpassing:winkel:ui';
+ data.basketChecks[key]={unit:'stuks',stock:1,fixed:2};
+ const payload={app:'mijn-kookboek',version:1,exportedAt:new Date().toISOString(),data};
+ assert.deepEqual(b.api.validBackup(payload).data.basketChecks[key],data.basketChecks[key]);
+ for(const value of [{unit:'stuks',stock:-1},{unit:'stuks',stock:1,extra:true},{unit:'stuks',fixed:Infinity},true]){
+  data.basketChecks[key]=value;assert.throws(()=>b.api.validBackup(payload));
+ }
 });
