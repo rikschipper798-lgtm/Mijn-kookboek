@@ -327,7 +327,9 @@ async function testIntegratedJourney(page,width) {
   const courgette=page.locator('.basket-shop .basket-product-row').filter({hasText:/Courgette —/});
   assert.match(await courgette.innerText(),/500 g/);
   const garlic=page.locator('.basket-shop .basket-product-row').filter({hasText:/Knoflook —/});
+  await page.locator('#basketShop').click();
   await garlic.getByRole('checkbox').check();
+  await page.locator('#basketPrepare').click();
   await page.locator('#pantryPanel summary').click();
   await page.locator('#pantryNew').fill('Verse knoflook');
   await page.locator('#pantryAdd').click();
@@ -421,10 +423,13 @@ async function testIntegratedJourney(page,width) {
       await page.locator('#goBasket').click();
       const pastry = page.locator('.basket-product-row').filter({ hasText: 'Roomboterbladerdeeg' });
       assert.match(await pastry.innerText(), /8 plakjes/);
+      assert.equal(await pastry.locator('input[type="checkbox"]').isVisible(), false);
+      await page.locator('#basketShop').click();
       await pastry.locator('input[type="checkbox"]').check();
       await page.reload();
+      await page.locator('#basketShop').click();
       assert.equal(await pastry.locator('input[type="checkbox"]').isChecked(), true);
-      assert.match(await page.locator('#basketProgress').innerText(), /^1 van /);
+      assert.match(await page.locator('#basketProgress').innerText(), /· 1 afgevinkt$/);
 
       await page.locator('#recipesNav').click();
       await page.locator('#search').fill('saucijzen');
@@ -715,8 +720,10 @@ async function testIntegratedJourney(page,width) {
       assert.ok(garlic[0].qty>=2&&garlic[0].legacy.length>=2);
       const garlicRow=page.locator('.basket-product-row').filter({hasText:/Knoflook —/});
       assert.equal(await garlicRow.count(),1);
+      await page.locator('#basketShop').click();
       await garlicRow.getByRole('checkbox').check();
       await page.reload();
+      await page.locator('#basketShop').click();
       assert.equal(await garlicRow.getByRole('checkbox').isChecked(),true);
       await page.goto(newPartLink);
       await page.locator('#startCooking').click();
