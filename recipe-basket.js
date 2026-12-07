@@ -104,9 +104,10 @@ function basketItems(){
     const oldCombinedKey=basketName(ingredient.name)+'|'+basketConversion(ingredient.unit).group;
     if(!combined.has(key))combined.set(key,{
      key,name:p.name,pantryId:Ingredients.canonical(ingredient.name),unit:p.unit||p.base,qty:0,numeric:false,text:false,optional:true,
-     type:p.type,base:p.base,size:p.size,grams:0,originalUnits:new Set(),legacyKeys:new Set(),legacyGroups:new Map(),legacyShopGroups:new Map(),recipeNeeds:new Map(),approxWeight:false
+     type:p.type,base:p.base,size:p.size,grams:0,originalUnits:new Set(),legacyKeys:new Set(),legacyGroups:new Map(),legacyShopGroups:new Map(),recipeNeeds:new Map(),recipeSources:new Set(),approxWeight:false
     });
     const row=combined.get(key);
+    row.recipeSources.add(title(view));
     row.legacyKeys.add(oldKey);row.legacyKeys.add(oldCombinedKey);row.legacyGroups.set(oldCombinedKey,oldKey);
     const oldShop=legacyShopKey(ingredient);
     if(!row.legacyShopGroups.has(oldShop))row.legacyShopGroups.set(oldShop,new Map());
@@ -198,5 +199,43 @@ function alreadyHomeFromRecipes(){
 
  return {componentRecipe,componentMode,hasOptionalIngredients,basketIngredients,basketItems,basketAmount,alreadyHomeFromRecipes};
 }
-return {create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
+
+// Presentatie en export delen dezelfde winkelindeling; onbekende producten blijven zichtbaar.
+const departments=['Groente en fruit','Vlees en vis','Zuivel en eieren','Brood en bakkerij','Diepvries','Voorraad en overige','Extra boodschappen'];
+const manualPrefix='extra-boodschap:';
+function manualRows(checks){
+ return Object.entries(checks).filter(([key,value])=>key.startsWith(manualPrefix)&&key.length>manualPrefix.length&&typeof value==='boolean')
+  .map(([key,checked])=>({key,name:key.slice(manualPrefix.length),checked,manual:true}));
+}
+function manualKey(text,checks){
+ const name=String(text||'').trim().replace(/\s+/g,' ');
+ if(!name||name.length>120||/[\u0000-\u001f\u007f]/.test(name))return null;
+ const existing=manualRows(checks).find(row=>row.name.toLocaleLowerCase('nl')===name.toLocaleLowerCase('nl'));
+ return existing?existing.key:manualPrefix+name;
+}
+function department(item){
+ if(item.manual)return departments[6];
+ const n=String(item.pantryId||item.name||'').toLowerCase();
+ if(/diepvries|bladerdeeg|krulfriet|vanille-ijs|rustic fries/.test(n))return departments[4];
+ if(/^(kip(dij|filet|gyros|schnitzel|pen)|runder(gehakt|rib|stoof)|biefstuk|bavette|varkens|half-om-half|achterham|salami|rookworst|pangasius|zalm|gerookte spek|spek|complete glutenvrije rundercarpaccio)/.test(n)&&!/bouillon|saus/.test(n))return departments[1];
+ if(/^(ei$|eieren$|gepasteuriseerde eidooier|.*kaas|cheddar|mozzarella|feta|.*yoghurt|volle melk|melk$|slagroom|kookroom|.*roomboter|boter$|kruidenboter)/.test(n)&&!/chocolade|bladerdeeg/.test(n))return departments[2];
+ if(/brood|flatbread|platbrood|wraps|tortilla|brioche/.test(n)&&!/paneermeel|kruim/.test(n))return departments[3];
+ if(/^(.*aardappelen|.*aardappelschijfjes|krieltjes|paprika(?: \(rood\))?$|courgette|.*ui$|sjalot|tomaat$|cherrytomaten|wortel|komkommer|rode peper|knoflook$|.*champignons|verse (?!.*saus)|thaise basilicum|sla$|.*sla$|rucola|sperziebonen|citroen$|sinaasappel|frambozen|banaan|appel$|avocado|citroenrasp)/.test(n))return departments[0];
+ return departments[5];
+}
+function grouped(rows){
+ return departments.map(name=>({name,items:rows.filter(row=>department(row)===name)})).filter(group=>group.items.length);
+}
+function compactAmount(value){
+ return String(value||'').replace(/\s+\([^()]*\bnodig\)$/u,'');
+}
+function exportList(rows,amount,isChecked){
+ return grouped(rows.filter(row=>!isChecked(row))).map(group=>group.name.toLocaleUpperCase('nl')+'\n'+group.items.map(row=>{
+  if(row.manual)return row.name;
+  const quantity=compactAmount(amount(row));
+  return row.name+(quantity?' — '+quantity:'')+(row.optional?' (optioneel)':'');
+ }).join('\n')).join('\n\n');
+}
+
+return {departments,manualRows,manualKey,department,grouped,compactAmount,exportList,create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
 });
