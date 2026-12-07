@@ -81,6 +81,8 @@ function appBrowser(){
     if(children.has(selector))return children.get(selector);
     const patterns={
      '[data-house]':[/data-house="([^"]+)"/g,'house'],
+     '[data-basket-item]':[/data-basket-item="([^"]+)"/g,'basketItem'],
+     '[data-extra-remove]':[/data-extra-remove="([^"]+)"/g,'extraRemove'],
      '[data-pantry-id]':[/data-pantry-id="([^"]+)"/g,'pantryId'],
      '[data-pantry-remove]':[/data-pantry-remove="([^"]+)"/g,'pantryRemove']
     };
@@ -102,14 +104,14 @@ function appBrowser(){
   body:{classList:{add(){},remove(){}},appendChild(){}},
   createElement:()=>({click(){},remove(){}})
  };
- const location={hash:'',href:''},navigator={onLine:true};
+ const location={hash:'',href:''},clipboard=[],shared=[],navigator={onLine:true,clipboard:{writeText:async text=>clipboard.push(text)},share:async data=>shared.push(data.text)};
  const window={CookbookData:require('../account-data.js'),CookbookNutrition:require('../nutrition-entries.js'),CookbookScaling:require('../recipe-scaling.js'),CookbookSearch:require('../recipe-search.js'),CookbookBasket:require('../recipe-basket.js'),CookbookMode:require('../recipe-cook-mode.js'),location,navigator,CookbookPantry,isSecureContext:false,matchMedia:()=>({matches:false}),
   addEventListener(){},confirm:()=>true,scrollTo(){},print(){}};
  const script=new Function('document','window','navigator','localStorage','location','fetch','Option','setInterval','clearInterval','queueMicrotask','setTimeout',
   code+'\nreturn {refreshRecipeCollection,route,renderBasket,basketItems,isAlreadyHome,backupData,validBackup,getBasket:()=>basket,pantry};');
  const api=script(document,window,navigator,store,location,async()=>({ok:true,json:async()=>recipes}),
   function Option(t,v){this.text=t;this.value=v;},()=>0,()=>{},cb=>cb(),()=>0);
- return {api,el,store,location,
+ return {api,el,store,location,clipboard,shared,
   async ready(){await api.refreshRecipeCollection();},
   add(id){
    location.hash='#recept/'+id;api.route();el('addBasket').onclick();
@@ -202,4 +204,63 @@ test('Tegenstrijdige oude aliasvoorraad leidt niet ongemerkt tot in huis',()=>{
  const p=CookbookPantry.create(store,'mijn-kookboek-voorraad',CookbookPantry.canonical);
  assert.equal(p.isHome('knoflook'),false);
  p.set('verse knoflook',true);assert.ok(p.get().every(x=>x.have));
+});
+
+test('Boodschappen UX: losse boodschappen zonder recepten, kopiëren, delen en back-up',async()=>{
+ const b=appBrowser();await b.ready();
+ b.location.hash='#boodschappenlijst';b.api.route();
+ b.el('basketExtra').value='1 liter melk';
+ b.el('basketExtraForm').onsubmit({preventDefault(){}});
+ assert.match(b.el('basket').innerHTML,/Extra boodschappen/);
+ assert.match(b.el('basket').innerHTML,/1 liter melk/);
+ assert.equal(b.api.backupData().basketChecks['extra-boodschap:1 liter melk'],false);
+ const valid=b.api.validBackup({app:'mijn-kookboek',version:1,exportedAt:new Date().toISOString(),data:b.api.backupData()});
+ assert.equal(valid.data.basketChecks['extra-boodschap:1 liter melk'],false);
+ await b.el('copyBasket').onclick();
+ assert.equal(b.clipboard.at(-1),'EXTRA BOODSCHAPPEN\n1 liter melk');
+ await b.el('shareBasket').onclick();
+ assert.equal(b.shared.at(-1),b.clipboard.at(-1));
+ b.el('basketExtra').value=' 1 LITER MELK ';
+ b.el('basketExtraForm').onsubmit({preventDefault(){}});
+ assert.equal(Object.keys(b.api.backupData().basketChecks).filter(k=>k.startsWith('extra-boodschap:')).length,1);
+ b.el('basketShop').onclick();
+ assert.match(b.el('basket').innerHTML,/basket-shopping-mode/);
+ const [check]=b.el('basket').querySelectorAll('[data-basket-item]');
+ check.checked=true;check.onchange();
+ assert.equal(b.el('copyBasket').disabled,true);
+ await b.el('copyBasket').onclick();
+ assert.equal(b.clipboard.length,1);
+ check.checked=false;check.onchange();
+ b.el('clearBasket').onclick();
+ assert.deepEqual(b.api.backupData().basketChecks,{});
+ b.el('undoBasket').onclick();
+ assert.equal(b.api.backupData().basketChecks['extra-boodschap:1 liter melk'],false);
+ b.el('basketPrepare').onclick();
+ const [remove]=b.el('basket').querySelectorAll('[data-extra-remove]');
+ remove.onclick();
+ assert.deepEqual(b.api.backupData().basketChecks,{});
+});
+test('Boodschappen UX: recept en losse boodschappen delen één export, zonder voorraad',async()=>{
+ const b=appBrowser();await b.ready();b.add('bruschetta');
+ b.el('basketExtra').value='Tandpasta';
+ b.el('basketExtraForm').onsubmit({preventDefault(){}});
+ await b.el('copyBasket').onclick();
+ const text=b.clipboard.at(-1);
+ assert.match(text,/GROENTE EN FRUIT/);
+ assert.match(text,/EXTRA BOODSCHAPPEN\nTandpasta/);
+ assert.doesNotMatch(text,/Olijfolie/i);
+ assert.doesNotMatch(text,/\([^)]*nodig\)/);
+});
+test('Boodschappen UX: winkelafdelingen en compacte hoeveelheden',()=>{
+ const basket=require('../recipe-basket.js');
+ assert.equal(basket.department({pantryId:'paprikapoeder'}),'Voorraad en overige');
+ assert.equal(basket.department({pantryId:'paprika'}),'Groente en fruit');
+ assert.equal(basket.department({pantryId:'kipfilet'}),'Vlees en vis');
+ assert.equal(basket.department({pantryId:'volle melk'}),'Zuivel en eieren');
+ assert.equal(basket.department({pantryId:'roomboterbladerdeeg (diepvries)'}),'Diepvries');
+ assert.equal(basket.compactAmount('ca. 2 stuks (250 g nodig)'),'ca. 2 stuks');
+ assert.equal(basket.compactAmount('1 potje (3 tl nodig)'),'1 potje');
+ assert.equal(basket.compactAmount('300 g'),'300 g');
+ assert.equal(basket.manualKey('',{}),null);
+ assert.equal(basket.manualKey('a'.repeat(121),{}),null);
 });
