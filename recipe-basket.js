@@ -277,10 +277,16 @@ function remember(p,value){
  const key=basketName(value),existing=p.history.find(x=>basketName(x.text)===key);
  return {...p,history:[{text:value,count:Math.min(100000,(existing?.count||0)+1)},...p.history.filter(x=>basketName(x.text)!==key)].slice(0,60)};
 }
+const commonGroceries=['bananen','appels','peren','mandarijnen','druiven','aardbeien','blauwe bessen','kiwi','karnemelk','kwark','volkorenbrood','bolletjes','krentenbollen','croissants','tandpasta','toiletpapier','wasmiddel'];
+function manualCategoryName(value){
+ const parsed=parseManual(value);
+ if(parsed)return parsed.name;
+ const raw=basketName(value),stripped=raw.replace(/^\d+(?:[.,]\d+)?\s*(?:(?:kg|g|l|ml|liter|gram|stuks?|pak(?:ken)?|fles(?:sen)?|doos|zak(?:ken)?|bakje|potje)\s+)?/,'');
+ return Ingredients.registeredName(stripped)||commonGroceries.includes(stripped)?stripped:raw;
+}
 function categoryIdentity(item){
  if(item.pantryId)return 'product:'+item.pantryId;
- const parsed=parseManual(item.name);
- const name=parsed?.name||item.name;
+ const name=manualCategoryName(item.name);
  return Ingredients.registeredName(name)?'product:'+Ingredients.canonical(name):'tekst:'+basketName(name);
 }
 function department(item,prefs=defaultPrefs()){
@@ -289,7 +295,7 @@ function department(item,prefs=defaultPrefs()){
  if(item.manual){
   const id=categoryIdentity(item);
   if(id.startsWith('product:'))return department({pantryId:id.slice(8)},prefs);
-  const n=basketName(item.name).replace(/^\d+(?:[.,]\d+)?\s*(?:(?:kg|g|l|ml|liter|gram|stuks?)\s+)?/,'');
+  const n=manualCategoryName(item.name);
   if(/^(bananen?|appels?|peren?|mandarijnen?|druiven|aardbeien|blauwe bessen|kiwi'?s?)$/.test(n))return departments[0];
   if(/^(melk|karnemelk|kwark|yoghurt|boter|eieren|kaas)$/.test(n))return departments[2];
   if(/^(brood|volkorenbrood|bolletjes|krentenbollen|croissants)$/.test(n))return departments[3];
@@ -319,7 +325,7 @@ function suggestions(query,checks,limit=6){
  if(!q)return history.slice(0,limit);
  const match=q.match(/^(\d+(?:[.,]\d+)?\s*(?:(?:kg|g|ml|l|liter|gram|stuks?)\s+)?)?(.+)$/);
  const prefix=match?.[1]||'',term=match?.[2]||q;
- const names=Ingredients.registeredNames().filter(n=>basketName(n).startsWith(term)&&!['water','zout en peper','peper en zout'].includes(n)).sort((a,b)=>a.localeCompare(b,'nl'));
+ const names=[...new Set([...Ingredients.registeredNames(),...commonGroceries])].filter(n=>basketName(n).startsWith(term)&&!['water','zout en peper','peper en zout'].includes(n)).sort((a,b)=>a.localeCompare(b,'nl'));
  const values=[...history,...names.map(n=>prefix+n)].filter(available);
  return [...new Map(values.map(v=>[basketName(v),v])).values()].slice(0,limit);
 }
