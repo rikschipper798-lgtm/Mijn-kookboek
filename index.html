@@ -926,6 +926,7 @@ footer{color:#526454}
  <div class="browse-search-row">
   <label class="browse-label" for="search">Zoek een recept of ingrediënt</label>
   <input id="search" class="search" type="search" placeholder="Bijv. kip rijst, courgette of satésaus" autocomplete="off" aria-describedby="searchHint">
+  <label><input id="ingredientsOnly" type="checkbox"> Alleen zoeken in ingrediënten</label>
   <p class="browse-hint" id="searchHint">Zoek ook op keuken of trefwoord. Gebruik meerdere woorden om gerichter te zoeken.</p>
  </div>
  <a class="btn" href="#samenstellen">Stel je maaltijd samen</a>
@@ -1733,7 +1734,7 @@ function toggleFav(id,servings){
  }else if(focusDetail&&el('favorite'))el('favorite').focus({preventScroll:true});
 }
 function browseFilters(){
- return {search:el('search').value,category:el('category').value,time:el('timeFilter').value,sort:el('sortRecipes').value,
+ return {ingredientsOnly:el('ingredientsOnly').checked,search:el('search').value,category:el('category').value,time:el('timeFilter').value,sort:el('sortRecipes').value,
   favoriteOnly,cookedOnly,recipeTypeFilter,favorites};
 }
 function activeFilters(){
@@ -1778,15 +1779,26 @@ function renderCards(){
  const searchEngine=window.CookbookSearch.create({
   title,description,allIngredients,recipeTypeLabel,minutesFor:browseMinutes,latestRevisionDate,personalLastCooked,personalCardRating
  });
- const shown=searchEngine.select(collection,filters);
+ const terms=window.CookbookSearch.normalizeSearch(filters.search).replace(/['’]s\b/g,'').match(/[a-z0-9]+/g)||[];
+ const ingredientSearch=filters.ingredientsOnly&&terms.length>0;
+ el('searchHint').textContent=filters.ingredientsOnly?'Typ bijvoorbeeld “courgette paprika”. Je ziet welke recepten of varianten beide ingrediënten gebruiken.':'Zoek ook op keuken of trefwoord. Gebruik meerdere woorden om gerichter te zoeken.';
+ const candidates=ingredientSearch?collection.flatMap(recipe=>{
+  const variants=['klassiek',...(recipe.variants||[]).map(v=>v.id)];
+  return variants.flatMap(variant=>{
+   const view=viewFor(recipe,variant);
+   const matches=searchEngine.ingredientMatches(view,terms,window.CookbookIngredients.canonical);
+   return matches?[{...view,id:recipe.id,matchedVariant:variant,matchedIngredients:matches}]:[];
+  });
+ }):collection;
+ const shown=searchEngine.select(candidates,filters);
  const expandedCount=time==='30'&&recipeTypeFilter==='maaltijd'&&shown.length<=2
-  ?searchEngine.select(collection,{...filters,time:'40'}).length-shown.length:0;
+  ?searchEngine.select(candidates,{...filters,time:'40'}).length-shown.length:0;
  el('browseTimeGuidance').hidden=!time;
  el('browseTimeNote').textContent=time
   ?'Bereidingstijden zijn richttijden voor de standaardporties. Je tempo, apparatuur en porties kunnen de werkelijke tijd veranderen. '+(time==='30'?'De selectie gebruikt een richttijd van maximaal 30 minuten. ':'')+'Combinaties zonder betrouwbare totaaltijd worden bij tijdsfilters niet getoond.':'';
  el('extendTime').hidden=expandedCount<=0;
  el('extendTime').textContent=expandedCount>0?'Bekijk ook tot 40 min ('+expandedCount+' extra)':'Bekijk ook tot 40 min';
- el('count').textContent=shown.length+' van '+collection.length+' recepten'+(activeFilters()?' gevonden':'');
+ el('count').textContent=ingredientSearch?shown.length+' passende receptuitwerkingen':shown.length+' van '+collection.length+' recepten'+(activeFilters()?' gevonden':'');
  el('resetFilters').hidden=!activeFilters();
  el('tonight').setAttribute('aria-pressed',String(time==='30'&&recipeTypeFilter==='maaltijd'));
  el('quick').setAttribute('aria-pressed',time==='40');
@@ -1797,12 +1809,13 @@ function renderCards(){
   (r.image?'<div class="card-art with-photo"><img loading="lazy" decoding="async" src="'+safe(r.image)+'" alt="'+safe(title(r))+'">'+imageLabel(r)+'</div>':'<div class="card-art" aria-hidden="true">'+emoji(r)+'</div>')+
   '<div class="card-body"><div class="eyebrow">'+safe(r.category||'Recept')+' · '+safe(recipeTypeLabel(r))+'</div><h2>'+safe(title(r))+'</h2>'+
   '<p>'+safe(description(r))+'</p><div class="meta"><span class="tag">'+safe(portionsLabel(r,savedPortions(r)))+'</span>'+
-  (r.composed?'<span class="tag">'+safe(mealTimeLabel(r,savedPortions(r)))+'</span>':Number.isFinite(browseMinutes(r))?'<span class="tag">'+(timeInfo(r).estimated?'ca. ':'')+niceTime(browseMinutes(r))+'</span>':'')+
+  (r.composed?'<span class="tag">'+safe(mealTimeLabel(r,savedPortions(r)))+'</span>':Number.isFinite(browseMinutes(r))?'<span class="tag">'+(timeInfo(r).estimated?'ca. ':'')+niceTime(browseMinutes(r))+(timeInfo(r).active>0&&browseMinutes(r)-timeInfo(r).active>=10?' totaal · ca. '+niceTime(timeInfo(r).active)+' actief':'')+'</span>':'')+
   (r.nutrition?'<span class="tag">ca. '+safe(r.nutrition.kcal)+' kcal / portie</span>':'')+
   (r.cuisine?'<span class="tag card-cuisine">'+safe(r.cuisine)+'</span>':'')+'</div>'+
+  (r.matchedIngredients?'<div class="card-cooking-cue"><strong>Gebruikt:</strong> '+r.matchedIngredients.map(item=>safe(item.name)+(item.optional?' (optioneel)':'')).join(', ')+'</div>':'')+
   (r.cookingCue?'<div class="card-cooking-cue"><strong>Kookwerk:</strong> <span>'+safe(r.cookingCue)+'</span></div>':'')+
   ((time==='30'||time==='40')&&!r.composed&&timeInfo(r).estimated&&r.timeNote?'<p class="card-time-note"><strong>Tijdsaanname:</strong> '+safe(r.timeNote)+'</p>':'')+personalCardSummary(r)+
-  '<div class="card-actions"><a class="btn" href="#recept/'+encodeURIComponent(r.id)+'" aria-label="Bekijk recept: '+safe(title(r))+'">Bekijk recept</a>'+
+  '<div class="card-actions"><a class="btn" href="#recept/'+encodeURIComponent(r.id)+(r.matchedVariant?'?variant='+encodeURIComponent(r.matchedVariant):'')+'" aria-label="Bekijk recept: '+safe(title(r))+'">Bekijk recept</a>'+
   '<button type="button" class="fav '+(favorites.has(r.id)?'active':'')+'" aria-label="Favoriet: '+safe(title(r))+'" aria-pressed="'+favorites.has(r.id)+'" data-fav="'+safe(r.id)+'">'+(favorites.has(r.id)?'♥':'♡')+'</button></div></div></div>'
  ).join('')||
  '<div class="empty-results"><h3>Geen recepten gevonden</h3><p>Probeer een andere zoekterm of maak de filters minder specifiek.</p><button type="button" class="btn alt" id="resetEmpty">Wis filters</button></div>';
@@ -1814,7 +1827,7 @@ function renderCards(){
    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
    rememberBrowsePosition(card.dataset.recipe);
    if(event.target.closest('a'))return;
-   location.hash='#recept/'+encodeURIComponent(card.dataset.recipe);
+   location.hash=card.querySelector('a').hash;
   });
  });
  const resetEmpty=el('resetEmpty');
@@ -1822,6 +1835,7 @@ function renderCards(){
  basketCount();
 }
 function resetBrowse(){
+ el('ingredientsOnly').checked=false;
  el('search').value='';
  el('category').value='';
  el('timeFilter').value='';
@@ -3298,6 +3312,7 @@ el('recipesNav').addEventListener('click',event=>{
   event.preventDefault();location.hash='';
  }
 });
+el('ingredientsOnly').addEventListener('change',renderCards);
 el('search').addEventListener('input',renderCards);
 el('search').addEventListener('keydown',event=>{if(event.key==='Escape'&&el('search').value){el('search').value='';renderCards()}});
 el('category').addEventListener('change',renderCards);
@@ -3316,6 +3331,7 @@ el('extendTime').onclick=()=>{
 };
 el('resetFilters').onclick=resetBrowse;
 document.querySelectorAll('[data-search-term]').forEach(button=>button.addEventListener('click',()=>{
+ el('ingredientsOnly').checked=false;
  el('search').value=button.dataset.searchTerm;
  renderCards();
 }));

@@ -49,3 +49,12 @@ test('Actieve filters en lege catalogus werken onafhankelijk van het scherm',()=
  assert.deepEqual(search.select([],{}),[]);
  assert.deepEqual(search.select(catalog,{}).map(r=>r.id),catalog.map(r=>r.id));
 });
+test('Ingrediënten per variant onderscheiden verse paprika van poeder en benoemen optionele matches',()=>{
+ const {canonical}=require('../ingredients.js');
+ const match=(items,terms)=>search.ingredientMatches({ingredients:items},terms,canonical);
+ assert.equal(match([{name:'Gerookt paprikapoeder'}],['paprika']),null);
+ assert.equal(match([{name:'Zout voor de rode ui'}],['ui']),null);
+ const pepper={name:'Rode paprika (schoongemaakt)'},feta={name:'Feta',optional:true};
+ assert.deepEqual(match([pepper,feta],['rode','paprika','feta']),[pepper,feta]);
+ assert.equal(match([pepper],['courgette','paprika']),null);
+});

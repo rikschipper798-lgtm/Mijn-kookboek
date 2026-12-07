@@ -3744,7 +3744,7 @@
     "tips": "Braad het vlees in porties voor diepe smaak en laat de uien 8–10 minuten rustig kleuren. Verlaag het vuur vóór je paprikapoeder toevoegt en blus na 20–30 seconden af: verbrand paprikapoeder wordt bitter. Start met 450 ml bouillon; controleer tijdens het stoven geregeld en vul zo nodig met heet water aan. Voeg de tweede rode paprika pas circa 30 minuten vóór het einde toe voor wat beet. De totale tijd is een richtlijn (ongeveer 3 uur en 45 minuten); het soort stoofvlees bepaalt of het na 2½ uur al mals is of langer nodig heeft. Bij minder zacht vlees langer stoven, niet hoger verhitten.",
     "image": "images/goulash.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor rundergoulash met rijst",
-    "version": 7,
+    "version": 8,
     "updatedAt": "2026-12-07",
     "changeLog": [
       {
@@ -3776,10 +3776,16 @@
         "version": 7,
         "date": "2026-12-07",
         "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-07",
+        "description": "Actieve tijd geschat op circa 60 minuten voor voorbereiden, vlees aanbraden, groenten bakken en rijst en stoof afwerken."
       }
     ],
     "recipeType": "maaltijd",
-    "cookingCue": "2½–3 uur stoven"
+    "cookingCue": "2½–3 uur stoven",
+    "activeMinutes": 60
   },
   {
     "id": "arayes",
@@ -7458,7 +7464,7 @@
     "tips": "Braad de 550 g runderriblappen in twee porties goed bruin en bak de 250 g ui 20–25 minuten rustig goudbruin voor een diepe smaak. Gebruik eerst 50 ml van de 75 ml bouillon; houd 25 ml achter de hand en voeg tijdens het stoven zo nodig extra heet water toe. Laat de saus aan het einde zonder deksel inkoken wanneer het vlees al mals is. Balsamico en appelstroop zijn optioneel: proef eerst de balans tussen de bitterheid van het donkere bier, de zoetheid van de uien en de mosterd. Laat stoofvlees niet hard koken. Reken circa 4 uur en 15 minuten totaal, maar langer stoven kan nodig zijn. De friet en salade maak je pas tegen het einde.",
     "image": "images/vlaams-stoofvlees.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
-    "version": 7,
+    "version": 8,
     "updatedAt": "2026-12-07",
     "changeLog": [
       {
@@ -7490,10 +7496,16 @@
         "version": 7,
         "date": "2026-12-07",
         "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-07",
+        "description": "Actieve tijd geschat op circa 75 minuten voor voorbereiden, vlees en uien bakken en de salade, friet en saus afwerken."
       }
     ],
     "recipeType": "maaltijd",
-    "cookingCue": "2½–3½ uur stoven"
+    "cookingCue": "2½–3½ uur stoven",
+    "activeMinutes": 75
   },
   {
     "id": "zalm",
@@ -15732,7 +15744,7 @@
     ],
     "tips": "Snijd wortel dunner dan courgette: deze krijgt eerst 10 minuten oventijd. Rooster de groenten ruim uitgespreid zodat ze kleuren in plaats van stomen. Gebruik 5 g rode peper voor milder of maximaal 10 g voor pittiger; de basis gebruikt 7 g. De honing-citroenafwerking gaat pas na het roosteren erbij. Optioneel: 50 g feta voor een zoute, romige tegenhanger; deze is niet meegerekend in de voedingswaarden. Aanvullende boodschappen: courgette, paprika, gele ui, wortel, rode peper en verse knoflook; eventueel feta. De overige smaakmakers komen uit de standaardvoorraad. Voedingswaarden zijn schattingen per persoon, exclusief feta. Bewaar restjes afgedekt maximaal 2 dagen gekoeld en warm ze 8–10 minuten op in een hete oven.",
     "image": "images/kruidige-groentetraybake-courgette-paprika-wortel.avif",
-    "version": 7,
+    "version": 8,
     "updatedAt": "2026-12-07",
     "changeLog": [
       {
@@ -15764,6 +15776,11 @@
         "version": 7,
         "date": "2026-12-07",
         "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-07",
+        "description": "Actieve tijd geschat op circa 15 minuten voor snijden, kruiden, omscheppen en afwerken."
       }
     ],
     "recipeType": "onderdeel",
@@ -15851,7 +15868,8 @@
           "sourceMinutes": 40
         }
       }
-    ]
+    ],
+    "activeMinutes": 15
   },
   {
     "id": "romige-pasta-zalm-spinazie-zongedroogde-tomaat",
@@ -17252,7 +17270,7 @@
     },
     "image": "images/vlaams-stoofvlees-champignons-paprika.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
-    "version": 5,
+    "version": 6,
     "updatedAt": "2026-12-07",
     "changeLog": [
       {
@@ -17274,11 +17292,17 @@
         "version": 5,
         "date": "2026-12-07",
         "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      },
+      {
+        "version": 6,
+        "date": "2026-12-07",
+        "description": "Actieve tijd geschat op circa 60 minuten voor snijden, vlees en groenten in rondes bakken en de saus afwerken."
       }
     ],
     "cookingCue": "Vanaf 2½ uur stoven op gaarheid controleren",
     "timeNote": "Circa 4 uur voor vier personen; controleer de riblap vanaf 2½ uur zacht stoven. Afhankelijk van dikte, vlees en aantal bakrondes kan het langer duren. Bak de groenten tegen het einde van het stoven; reken 15–20 minuten meestoven. Optionele friet volgens verpakking.",
-    "totalTimeEstimated": true
+    "totalTimeEstimated": true,
+    "activeMinutes": 60
   },
   {
     "id": "roerbak-courgette-paprika-rode-ui-citroen",

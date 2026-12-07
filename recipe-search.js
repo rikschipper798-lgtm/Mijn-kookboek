@@ -11,6 +11,23 @@ function normalizeSearch(text){
 }
 
  function create({title,description,allIngredients,recipeTypeLabel,minutesFor,latestRevisionDate,personalLastCooked,personalCardRating}){
+function ingredientMatches(recipe,terms,canonical){
+ const ingredients=allIngredients(recipe).map(item=>{
+  const product=canonical(item.name);
+  const name=item.name.split(/\s+(?:voor|om te)\s+|\s*\(/i)[0];
+  const words=normalizeSearch(product+' '+name).match(/[a-z0-9]+/g)||[];
+  return {item,words:new Set(words)};
+ });
+ const matches=[];
+ for(const term of terms){
+  const key=normalizeSearch(canonical(term));
+  const options=ingredients.filter(({words})=>words.has(term)||words.has(key));
+  const match=options.find(({item})=>!item.optional)||options[0];
+  if(!match)return null;
+  if(!matches.includes(match.item))matches.push(match.item);
+ }
+ return matches;
+}
 function searchable(r){
  const parts=[title(r),description(r),r.category,r.cuisine,r.kind,r.heat,r.defaultVariantLabel||'',recipeTypeLabel(r),r.recipeType||'',...(r.tags||[]),...allIngredients(r).map(i=>i.name)];
  for(const variant of r.variants||[]){
@@ -28,7 +45,7 @@ function searchScore(r,terms){
   (ingredientsText.includes(term)?6:0)+(cuisine.includes(term)?3:0),0);
 }
 
- function select(recipes,{search='',category='',time='',sort='recommended',recipeTypeFilter='',favoriteOnly=false,cookedOnly=false,favorites=new Set()}={}){
+ function select(recipes,{ingredientsOnly=false,search='',category='',time='',sort='recommended',recipeTypeFilter='',favoriteOnly=false,cookedOnly=false,favorites=new Set()}={}){
   const terms=normalizeSearch(search).split(' ').filter(Boolean);
  const records=recipes.map((recipe,index)=>({recipe,index,minutes:minutesFor(recipe)}));
  const matched=records.filter(({recipe,minutes})=>{
@@ -39,6 +56,7 @@ function searchScore(r,terms){
   if(time&&!Number.isFinite(minutes))return false;
   if(time==='long'&&minutes<=60)return false;
   if(time!==''&&time!=='long'&&minutes>Number(time))return false;
+  if(ingredientsOnly&&terms.length)return Boolean(recipe.matchedIngredients);
   if(terms.length){const haystack=searchable(recipe);if(!terms.every(term=>haystack.includes(term)))return false;}
   return true;
  });
@@ -50,16 +68,20 @@ function searchScore(r,terms){
    if(sort==='my-rating')return personalCardRating(b.recipe)-personalCardRating(a.recipe)||byName(a,b);
    if(sort==='fastest')return a.minutes-b.minutes||byName(a,b);
   if(sort==='alphabetical')return byName(a,b)||a.index-b.index;
+  if(ingredientsOnly&&terms.length){
+   const optional=r=>r.recipe.matchedIngredients.filter(item=>item.optional).length;
+   return optional(a)-optional(b)||a.index-b.index;
+  }
   if(terms.length)return searchScore(b.recipe,terms)-searchScore(a.recipe,terms)||a.index-b.index;
   return a.index-b.index;
  });
  return matched.map(x=>x.recipe);
 
  }
- return {select,searchable,searchScore};
+ return {select,searchable,searchScore,ingredientMatches};
  }
- function hasActiveFilters({search='',category='',time='',sort='recommended',recipeTypeFilter='',favoriteOnly=false,cookedOnly=false}={}){
-  return Boolean(normalizeSearch(search)||category||time||favoriteOnly||cookedOnly||recipeTypeFilter||sort!=='recommended');
+ function hasActiveFilters({ingredientsOnly=false,search='',category='',time='',sort='recommended',recipeTypeFilter='',favoriteOnly=false,cookedOnly=false}={}){
+  return Boolean(ingredientsOnly||normalizeSearch(search)||category||time||favoriteOnly||cookedOnly||recipeTypeFilter||sort!=='recommended');
  }
  return {normalizeSearch,hasActiveFilters,create};
 });
