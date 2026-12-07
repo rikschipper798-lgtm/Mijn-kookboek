@@ -2066,7 +2066,7 @@ function renderBasket(){
    const extraSources=item.manualSources?.length?'<div class="basket-manual-sources"><small>Handmatig toegevoegd:</small>'+item.manualSources.map(m=>'<button type="button" class="btn alt" data-extra-remove="'+safe(m.key)+'" aria-label="Verwijder '+safe(m.name)+'">'+safe(m.name)+' ×</button>').join('')+'</div>':'';
    const actions='<div class="basket-row-actions"><button type="button" class="basket-house-btn" data-house="'+safe(item.key)+'" aria-label="Markeer '+safe(item.name)+' als al in huis">In huis</button>'+
     (item.manual?'<button type="button" class="btn alt" data-extra-remove="'+safe(item.key)+'" aria-label="Verwijder '+safe(item.name)+'">Verwijder</button>':'')+'</div>';
-   const detail='<details class="basket-product-detail"><summary aria-label="Bewerk '+safe(item.name)+'"><span class="basket-line-name">'+safe(item.name)+(item.optional?' (optioneel)':'')+'</span>'+
+   const detail='<details class="basket-product-detail"><summary aria-label="Bewerk '+safe(item.name)+(compact?', '+safe(compact):'')+'"><span class="basket-line-name">'+safe(item.name)+(item.optional?' (optioneel)':'')+'</span>'+
     (compact?'<span class="basket-line-qty"> — '+safe(compact)+'</span>':'')+'<span class="basket-line-chevron" aria-hidden="true">⌄</span></summary>'+
     '<div class="basket-product-actions">'+(full!==compact?'<small>'+safe(full)+'</small>':'')+(adjust?.adjusted?'<small>Oorspronkelijke behoefte: '+safe(rawBasketAmount(item))+'</small>':'')+
     (item.recipeSources?.size?'<small>Voor: '+safe([...item.recipeSources].join(', '))+'</small>':'')+adjustFields+extraSources+actions+'</div></details>';
@@ -2128,7 +2128,7 @@ function renderBasket(){
    '</details>'+
   '</div>';
  el('backBasket').onclick=()=>location.hash='';
- if(done.length)el('basketDonePanel').ontoggle=()=>{basketDoneExpanded=el('basketDonePanel').open;};
+ if(done.length)el('basketDonePanel').ontoggle=event=>{if(event.target.isConnected!==false)basketDoneExpanded=event.target.open;};
  else basketDoneExpanded=false;
  function status(message){el('basketExportStatus').textContent=message;}
  if(canUndoBasketRemoval())el('undoBasketRemoval').onclick=()=>{
@@ -2147,7 +2147,7 @@ function renderBasket(){
   const before=basketItems();
   if(!changeBasketChecks({...basketChecked,[key]:false})){status('Opslaan mislukt. Probeer opnieuw.');return;}
   resetIncreasedBasketChecks(before);
-  basketUndo=null;basketCount();renderBasket();el('basketExtra').focus();status('Boodschap toegevoegd.');
+  basketUndo=null;basketRemovalUndo=null;basketCount();renderBasket();el('basketExtra').focus();status('Boodschap toegevoegd.');
  };
  el('basket').querySelectorAll('[data-extra-remove]').forEach(button=>button.onclick=()=>{
   const before=basketSnapshot(),source=button.dataset.extraRemove,next={...basketChecked};delete next[source];delete next['al-in-huis:'+source];
@@ -2262,7 +2262,9 @@ function renderBasket(){
   renderBasket();
   const inputs=[...el('basket').querySelectorAll('[data-basket-item]')];
   if(input.checked){
-   const next=inputs.find(i=>!i.checked);if(next)next.focus?.();
+   const previousIndex=active.findIndex(i=>i.key===key);
+   const remaining=inputs.filter(i=>!i.checked);
+   const next=remaining[Math.min(Math.max(0,previousIndex),remaining.length-1)];if(next)next.focus?.({preventScroll:true});
    else el('basketDonePanel')?.querySelector?.('summary')?.focus?.();
    status('Boodschap afgevinkt.');
   }else{
@@ -3118,7 +3120,7 @@ function renderDetail(){
   }
   basket=next;
   resetIncreasedBasketChecks(before);
-  basketUndo=null;
+  basketUndo=null;basketRemovalUndo=null;
   basketCount();
   if(mode){
    const url=new URL(location.href);
