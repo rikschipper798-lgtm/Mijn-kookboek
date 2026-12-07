@@ -870,6 +870,7 @@ footer{color:#526454}
 .basket-product-detail small{display:block;overflow-wrap:anywhere}
 .basket-prepare-mode .basket-shop input[type="checkbox"]{display:none}
 .basket-is-checked .basket-product-main label span{text-decoration:line-through;color:#68776a}
+.basket-support-shopping{display:none}
 .basket-shopping-mode .basket-selected,.basket-shopping-mode .basket-add-extra,.basket-shopping-mode .basket-extras,.basket-shopping-mode .basket-product-detail,.basket-shopping-mode .basket-house-btn{display:none}
 .basket-export-bar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;background:#fff;padding:12px 0 calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #e0e9dd;margin-top:12px}
 .basket-export-bar .btn{flex:1;min-height:44px}
@@ -2062,7 +2063,7 @@ function renderBasket(){
    '<button class="btn alt" id="shareBasket" type="button"'+(!openCount?' disabled':'')+'>Delen</button>'+
    '<p id="basketExportStatus" role="status" aria-live="polite"></p></div>'+
   '<div class="basket-secondary-actions">'+(hasEntries?'<button class="btn alt" id="clearBasket" type="button">Lijst leegmaken</button>':basketUndo?'<button class="btn alt" id="undoBasket" type="button">Legen ongedaan maken</button>':'')+'</div>'+
-  '<div class="basket-support">'+
+  '<div class="basket-support'+(basketMode==='shop'?' basket-support-shopping':'')+'">'+
    pantry.html(safe,pantryExpanded)+
    '<details class="basket-fold basket-help" id="basketHelpPanel"'+(basketHelpExpanded?' open':'')+'>'+
     '<summary><strong>Hoe werkt deze lijst?</strong></summary>'+
@@ -2136,15 +2137,17 @@ function renderBasket(){
   if(!entry)return;
   const index=Number(select.dataset.componentIndex);
   if(!Number.isInteger(index))return;
-  entry.componentModes={...(entry.componentModes||{}),[index]:select.value==='buy'?'buy':'make'};
-  save(STORAGE.basket,basket);
-  renderBasket();
+  const before=basketItems(),key=select.dataset.componentKey;
+  const next={...basket,[key]:{...entry,componentModes:{...(entry.componentModes||{}),[index]:select.value==='buy'?'buy':'make'}}};
+  if(!save(STORAGE.basket,next)){renderBasket();status('Opslaan mislukt. Probeer opnieuw.');return;}
+  basket=next;resetIncreasedBasketChecks(before);basketRecipesExpanded=true;renderBasket();
  });
  el('basket').querySelectorAll('[data-optional]').forEach(input=>input.onchange=()=>{
   const entry=basket[input.dataset.optional];if(!entry)return;
-  entry.includeOptional=input.checked;
-  save(STORAGE.basket,basket);
-  renderBasket();
+  const before=basketItems(),key=input.dataset.optional;
+  const next={...basket,[key]:{...entry,includeOptional:input.checked}};
+  if(!save(STORAGE.basket,next)){renderBasket();status('Opslaan mislukt. Probeer opnieuw.');return;}
+  basket=next;resetIncreasedBasketChecks(before);basketRecipesExpanded=true;renderBasket();
  });
  el('basket').querySelectorAll('[data-basket-item]').forEach(input=>input.onchange=()=>{
   if(!changeBasketChecks({...basketChecked,[input.dataset.basketItem]:input.checked})){input.checked=!input.checked;status('Opslaan mislukt. Probeer opnieuw.');return;}
@@ -2983,6 +2986,7 @@ function renderDetail(){
  el('print').onclick=()=>window.print();
  const addButton=el('addBasket');
  function putMealInBasket(mode){
+  const before=basketItems();
   const next={...load(STORAGE.basket,basket)},key=listKey(r.id,variantId);
   const previous=next[key],originalEntry=originKey&&next[originKey];
   const combined=mode&&previous?previous.servings+current:current;
@@ -2998,6 +3002,7 @@ function renderDetail(){
    return;
   }
   basket=next;
+  resetIncreasedBasketChecks(before);
   basketUndo=null;
   basketCount();
   if(mode){
