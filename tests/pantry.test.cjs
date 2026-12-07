@@ -234,12 +234,12 @@ test('Boodschappen UX: losse boodschappen zonder recepten, kopiëren, delen en b
  const [checked]=b.el('basket').querySelectorAll('[data-basket-item]');
  checked.checked=false;checked.onchange();
  b.el('clearBasket').onclick();
- assert.deepEqual(b.api.backupData().basketChecks,{});
+ assert.deepEqual(Object.keys(b.api.backupData().basketChecks).filter(k=>k!=='boodschappen-voorkeuren'),[]);
  b.el('undoBasket').onclick();
  assert.equal(b.api.backupData().basketChecks['extra-boodschap:Tandpasta'],false);
  const [remove]=b.el('basket').querySelectorAll('[data-extra-remove]');
  remove.onclick();
- assert.deepEqual(b.api.backupData().basketChecks,{});
+ assert.deepEqual(Object.keys(b.api.backupData().basketChecks).filter(k=>k!=='boodschappen-voorkeuren'),[]);
  b.el('undoBasketRemoval').onclick();
  assert.equal(b.api.backupData().basketChecks['extra-boodschap:Tandpasta'],false);
 });
@@ -349,4 +349,51 @@ test('Boodschappen UX: ongedaan maken overschrijft geen latere wijzigingen',asyn
  add('Toiletpapier');oldUndo();
  assert.equal(b.api.backupData().basketChecks['extra-boodschap:Toiletpapier'],false);
  assert.equal(b.api.backupData().basketChecks['extra-boodschap:Tandpasta'],undefined);
+});
+
+test('Boodschappen verzamelen: bulk, historie en winkelvoorkeuren blijven bewaard',async()=>{
+ const b=appBrowser();await b.ready();b.location.hash='#boodschappenlijst';b.api.route();
+ b.el('basketExtra').value='2 tomaten\n500 ml melk\nTandpasta\n2 tomaten';
+ b.el('basketExtraForm').onsubmit({preventDefault(){}});
+ const B=require('../recipe-basket.js'),checks=b.api.backupData().basketChecks;
+ assert.equal(B.manualRows(checks).length,3);
+ assert.equal(B.preferences(checks).history.length,3);
+ assert.equal(b.api.basketItems().find(x=>x.pantryId==='tomaat').manualQty,2);
+ await b.el('copyBasket').onclick();
+ assert.match(b.clipboard.at(-1),/GROENTE EN FRUIT/);
+ assert.match(b.clipboard.at(-1),/ZUIVEL EN EIEREN/);
+ b.el('clearBasket').onclick();
+ const cleared=b.api.backupData().basketChecks;
+ assert.equal(B.manualRows(cleared).length,0);
+ assert.equal(B.preferences(cleared).history.length,3);
+ assert.ok(B.suggestions('',cleared).includes('2 tomaten'));
+ assert.deepEqual(b.api.validBackup({app:'mijn-kookboek',version:1,exportedAt:new Date().toISOString(),data:b.api.backupData()}).data.basketChecks,cleared);
+ b.el('undoBasket').onclick();
+ assert.equal(B.manualRows(b.api.backupData().basketChecks).length,3);
+});
+test('Boodschappen verzamelen: veilige bulk en lokale suggesties',()=>{
+ const B=require('../recipe-basket.js');
+ assert.deepEqual(B.bulkLines('GROENTE EN FRUIT\n- Tomaat — 2 stuks\n[ ] Tandpasta').lines,['2 stuks Tomaat','Tandpasta']);
+ assert.ok(B.bulkLines('melk\n'+'a'.repeat(121)).error);
+ assert.ok(B.bulkLines(Array(51).fill('melk').join('\n')).error);
+ assert.ok(B.suggestions('200 g kip',{}).some(s=>s==='200 g kipfilet'));
+ assert.equal(B.department({manual:true,name:'melk'}),'Zuivel en eieren');
+ assert.equal(B.department({manual:true,name:'5 bananen'}),'Groente en fruit');
+ assert.equal(B.department({manual:true,name:'Tandpasta'}),'Extra boodschappen');
+});
+test('Boodschappen verzamelen: categoriecorrectie en winkelvolgorde gelden ook voor export',()=>{
+ const B=require('../recipe-basket.js');
+ const rows=[{manual:true,name:'Tandpasta'},{manual:true,name:'5 bananen'}];
+ const p=B.preferences({});
+ const changed={...p,categories:{[B.categoryIdentity(rows[0])]:'Voorraad en overige'}};
+ let order=changed;
+ for(let i=0;i<5;i++)order=B.moveDepartment(order,'Voorraad en overige',-1);
+ assert.equal(B.grouped(rows,order)[0].name,'Voorraad en overige');
+ assert.equal(B.exportList(rows,()=>'',()=>false,order),'VOORRAAD EN OVERIGE\nTandpasta\n\nGROENTE EN FRUIT\n5 bananen');
+});
+test('Boodschappen verzamelen: ongeldige invoer maakt geen halve lijst',async()=>{
+ const b=appBrowser();await b.ready();b.location.hash='#boodschappenlijst';b.api.route();
+ b.el('basketExtra').value='Tandpasta\n'+'a'.repeat(121);
+ b.el('basketExtraForm').onsubmit({preventDefault(){}});
+ assert.deepEqual(b.api.backupData().basketChecks,{});
 });

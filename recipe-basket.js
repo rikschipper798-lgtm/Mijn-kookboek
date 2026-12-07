@@ -267,8 +267,40 @@ function manualKey(text,checks){
  const existing=manualRows(checks).find(row=>row.name.toLocaleLowerCase('nl')===name.toLocaleLowerCase('nl'));
  return existing?existing.key:manualPrefix+name;
 }
-function department(item){
- if(item.manual)return departments[6];
+const prefsKey='boodschappen-voorkeuren';
+const defaultPrefs=()=>({history:[],order:[...departments],categories:{}});
+function preferences(checks={}){
+ const p=checks[prefsKey];return p&&typeof p==='object'?{...defaultPrefs(),...p}:defaultPrefs();
+}
+function clearList(checks){return checks[prefsKey]?{[prefsKey]:checks[prefsKey]}:{}}
+function remember(p,value){
+ const key=basketName(value),existing=p.history.find(x=>basketName(x.text)===key);
+ return {...p,history:[{text:value,count:Math.min(100000,(existing?.count||0)+1)},...p.history.filter(x=>basketName(x.text)!==key)].slice(0,60)};
+}
+const commonGroceries=['bananen','appels','peren','mandarijnen','druiven','aardbeien','blauwe bessen','kiwi','karnemelk','kwark','volkorenbrood','bolletjes','krentenbollen','croissants','tandpasta','toiletpapier','wasmiddel'];
+function manualCategoryName(value){
+ const parsed=parseManual(value);
+ if(parsed)return parsed.name;
+ const raw=basketName(value),stripped=raw.replace(/^\d+(?:[.,]\d+)?\s*(?:(?:kg|g|l|ml|liter|gram|stuks?|pak(?:ken)?|fles(?:sen)?|doos|zak(?:ken)?|bakje|potje)\s+)?/,'');
+ return Ingredients.registeredName(stripped)||commonGroceries.includes(stripped)?stripped:raw;
+}
+function categoryIdentity(item){
+ if(item.pantryId)return 'product:'+item.pantryId;
+ const name=manualCategoryName(item.name);
+ return Ingredients.registeredName(name)?'product:'+Ingredients.canonical(name):'tekst:'+basketName(name);
+}
+function department(item,prefs=defaultPrefs()){
+ const override=prefs.categories[categoryIdentity(item)];
+ if(departments.includes(override))return override;
+ if(item.manual){
+  const id=categoryIdentity(item);
+  if(id.startsWith('product:'))return department({pantryId:id.slice(8)},prefs);
+  const n=manualCategoryName(item.name);
+  if(/^(bananen?|appels?|peren?|mandarijnen?|druiven|aardbeien|blauwe bessen|kiwi'?s?)$/.test(n))return departments[0];
+  if(/^(melk|karnemelk|kwark|yoghurt|boter|eieren|kaas)$/.test(n))return departments[2];
+  if(/^(brood|volkorenbrood|bolletjes|krentenbollen|croissants)$/.test(n))return departments[3];
+  return departments[6];
+ }
  const n=String(item.pantryId||item.name||'').toLowerCase();
  if(/diepvries|bladerdeeg|krulfriet|vanille-ijs|rustic fries/.test(n))return departments[4];
  if(/^(kip(dij|filet|gyros|schnitzel|pen)|runder(gehakt|rib|stoof)|biefstuk|bavette|varkens|half-om-half|achterham|salami|rookworst|pangasius|zalm|gerookte spek|spek|complete glutenvrije rundercarpaccio)/.test(n)&&!/bouillon|saus/.test(n))return departments[1];
@@ -277,19 +309,45 @@ function department(item){
  if(/^(.*aardappelen|.*aardappelschijfjes|krieltjes|paprika(?: \(rood\))?$|courgette|.*ui$|sjalot|tomaat$|cherrytomaten|wortel|komkommer|rode peper|knoflook$|.*champignons|verse (?!.*saus)|thaise basilicum|sla$|.*sla$|rucola|sperziebonen|citroen$|sinaasappel|frambozen|banaan|appel$|avocado|citroenrasp)/.test(n))return departments[0];
  return departments[5];
 }
-function grouped(rows){
- return departments.map(name=>({name,items:rows.filter(row=>department(row)===name)})).filter(group=>group.items.length);
+function grouped(rows,prefs=defaultPrefs()){
+ return prefs.order.map(name=>({name,items:rows.filter(row=>department(row,prefs)===name)})).filter(group=>group.items.length);
+}
+function moveDepartment(p,name,delta){
+ const order=[...p.order],i=order.indexOf(name),j=i+delta;
+ if(i<0||j<0||j>=order.length||![-1,1].includes(delta))return p;
+ [order[i],order[j]]=[order[j],order[i]];return {...p,order};
+}
+function suggestions(query,checks,limit=6){
+ const p=preferences(checks),q=basketName(query);
+ const existing=new Set(manualRows(checks).map(m=>basketName(m.name)));
+ const available=text=>!existing.has(basketName(text));
+ const history=p.history.filter(x=>available(x.text)&&(!q||basketName(x.text).includes(q))).sort((a,b)=>b.count-a.count).map(x=>x.text);
+ if(!q)return history.slice(0,limit);
+ const match=q.match(/^(\d+(?:[.,]\d+)?\s*(?:(?:kg|g|ml|l|liter|gram|stuks?)\s+)?)?(.+)$/);
+ const prefix=match?.[1]||'',term=match?.[2]||q;
+ const names=[...new Set([...Ingredients.registeredNames(),...commonGroceries])].filter(n=>basketName(n).startsWith(term)&&!['water','zout en peper','peper en zout'].includes(n)).sort((a,b)=>a.localeCompare(b,'nl'));
+ const values=[...history,...names.map(n=>prefix+n)].filter(available);
+ return [...new Map(values.map(v=>[basketName(v),v])).values()].slice(0,limit);
+}
+function bulkLines(value){
+ const raw=String(value||'');
+ if(raw.length>6000)return {error:'Maximaal 6000 tekens per invoer.'};
+ const lines=raw.split(/\r?\n/).map(s=>s.trim().replace(/^(?:[-•]\s+|\[[ xX]\]\s*)/,'').trim()).filter(Boolean)
+  .filter(s=>!departments.some(d=>s===d.toUpperCase()));
+ if(!lines.length)return {error:'Vul minimaal één boodschap in.'};
+ if(lines.length>50||lines.some(s=>!manualKey(s,{})))return {error:'Maximaal 50 boodschappen van elk 120 tekens. Er is niets toegevoegd.'};
+ return {lines:lines.map(s=>{const m=s.match(/^(.+?)\s+—\s+(.+)$/);return m&&parseManual(m[2]+' '+m[1])?m[2]+' '+m[1]:s})};
 }
 function compactAmount(value){
  return String(value||'').replace(/\s+\([^()]*\bnodig\)$/u,'');
 }
-function exportList(rows,amount,isChecked){
- return grouped(rows.filter(row=>!isChecked(row))).map(group=>group.name.toLocaleUpperCase('nl')+'\n'+group.items.map(row=>{
+function exportList(rows,amount,isChecked,prefs=defaultPrefs()){
+ return grouped(rows.filter(row=>!isChecked(row)),prefs).map(group=>group.name.toLocaleUpperCase('nl')+'\n'+group.items.map(row=>{
   if(row.manual)return row.name;
   const quantity=compactAmount(amount(row));
   return row.name+(quantity?' — '+quantity:'')+(row.optional?' (optioneel)':'');
  }).join('\n')).join('\n\n');
 }
 
-return {parseManual,adjustmentKey,adjustmentUnit,adjustment,purchaseRow,departments,manualRows,manualKey,department,grouped,compactAmount,exportList,create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
+return {prefsKey,preferences,clearList,remember,categoryIdentity,moveDepartment,suggestions,bulkLines,parseManual,adjustmentKey,adjustmentUnit,adjustment,purchaseRow,departments,manualRows,manualKey,department,grouped,compactAmount,exportList,create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
 });
