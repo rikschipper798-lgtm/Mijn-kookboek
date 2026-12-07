@@ -755,10 +755,15 @@ async function testIntegratedJourney(page,width) {
       await planToggle.press('Enter');
       assert.equal(await page.locator('.cook-plan[open]').count(),0);
       assert.match(await page.locator('.cook-step-number').innerText(),/1 van 9/);
-      assert.match(await page.locator('#cookTimerStart').innerText(),/pauz/i);
+      assert.match(await page.locator('#cookActiveTimers button[data-action="toggle"]').first().innerText(),/pauz/i);
       await page.locator('#cookNext').click();
       assert.match(await page.locator('.cook-step-number').innerText(),/2 van 9/);
-      assert.match(await page.locator('#cookTimerStart').innerText(),/pauz/i);
+      assert.match(await page.locator('#cookActiveTimers button[data-action="toggle"]').first().innerText(),/pauz/i);
+      await page.locator('#cookTimerStart').click();
+      assert.equal(await page.locator('#cookActiveTimers [data-timer-id]').count(),2);
+      await page.locator('#cookActiveTimers button[data-action="toggle"]').first().click();
+      assert.match(await page.locator('#cookActiveTimers button[data-action="toggle"]').first().innerText(),/hervat/i);
+      assert.match(await page.locator('#cookActiveTimers button[data-action="toggle"]').last().innerText(),/pauz/i);
       assert.deepEqual(errors,[]);
       await context.close();
       const isolated=await browser.newContext({viewport:{width,height:900},locale:'nl-NL',timezoneId:'Europe/Amsterdam',serviceWorkers:'block',reducedMotion:'reduce'});
