@@ -12,6 +12,7 @@ function cookSteps(view,mult,scaledStepBody){
   title:typeof step==='string'?'Stap '+(index+1):step.title||'Stap '+(index+1),
   duration:typeof step==='string'?'':step.duration||'',
   body:scaledStepBody(view,step,mult),
+  ...(Array.isArray(step?.timers)?{timers:step.timers}:{}),
   // Indices verwijzen naar de ingrediënten van de gekozen receptvariant.
   ingredientIndices:typeof step==='object'&&Array.isArray(step.ingredientIndices)?step.ingredientIndices:null
  }));
@@ -33,7 +34,7 @@ function durationRanges(text){
   return {seconds:Math.round(numeric(m[1])*factor),maxSeconds:Math.round(numeric(m[2]||m[1])*factor)};
  }).filter(r=>r.seconds>0&&r.seconds<=r.maxSeconds);
 }
-function cookStepTimerSuggestion(step){
+function inferStepTimerSuggestion(step){
  const duration=String(step?.duration||'').toLowerCase();
  const title=String(step?.title||'').toLowerCase();
  const body=String(step?.body||'').toLowerCase();
@@ -58,6 +59,19 @@ function cookStepTimerSuggestion(step){
  }else return null;
  const range=ranges[0];
  return range&&validSeconds(range.seconds)&&validSeconds(range.maxSeconds)?{...range,perSide:/per kant/.test(duration||body)}:null;
+}
+function validTimerSpec(spec){
+ if(!spec||typeof spec.label!=='string'||!spec.label.trim())return false;
+ if(spec.manual===true||spec.external===true)return !(spec.manual&&spec.external)&&spec.seconds===undefined&&spec.maxSeconds===undefined;
+ return validSeconds(spec.seconds)&&validSeconds(spec.maxSeconds)&&spec.maxSeconds>=spec.seconds;
+}
+function cookStepTimers(step){
+ if(Array.isArray(step?.timers))return step.timers.filter(validTimerSpec);
+ const inferred=inferStepTimerSuggestion(step);
+ return inferred?[{label:step.title||'Bereiding',...inferred}]:[];
+}
+function cookStepTimerSuggestion(step){
+ return cookStepTimers(step).find(t=>validSeconds(t.seconds))||null;
 }
 function cookStepTimerMinutes(step){
  const suggestion=cookStepTimerSuggestion(step);
@@ -112,7 +126,7 @@ function resumeIndex(count,state={}){
 // Compare the actual preparation and quantities, including composed steps.
  // Photos, notes and nutritional-only revisions do not invalidate cooking.
 function cookBasis(view,servings){
- const value=JSON.stringify([servings,view.servings,view.servingUnit,view.ingredients,view.herbs||[],view.steps,view.cookPlan||[],view.planning||null]);
+ const value=JSON.stringify([servings,view.servings,view.servingUnit,view.ingredients,view.herbs||[],view.steps?.map(step=>{if(typeof step!=='object'||!step)return step;const {timers,...rest}=step;return rest;}),view.cookPlan||[],view.planning||null]);
  let hash=14695981039346656037n;
  for(let i=0;i<value.length;i++)hash=BigInt.asUintN(64,(hash^BigInt(value.charCodeAt(i)))*1099511628211n);
  return hash.toString(16).padStart(16,'0');
@@ -125,5 +139,5 @@ function progress(index,done,basis){return {step:index,done:Boolean(done),...(ba
 function relevantIngredients(items,step,showAll){
  return showAll||step.ingredientIndices===null?items:step.ingredientIndices.map(index=>items[index]).filter(Boolean);
 }
-return {cookSteps,cookStepTimerMinutes,cookStepTimerSuggestion,durationRanges,cookTimerText,emptyTimer,currentSeconds,validMinutes,validSeconds,tick,action,actionSeconds,extendTimer,tickTimers,resumeIndex,resumeStatus,cookBasis,progress,relevantIngredients};
+return {cookSteps,cookStepTimerMinutes,cookStepTimerSuggestion,cookStepTimers,validTimerSpec,durationRanges,cookTimerText,emptyTimer,currentSeconds,validMinutes,validSeconds,tick,action,actionSeconds,extendTimer,tickTimers,resumeIndex,resumeStatus,cookBasis,progress,relevantIngredients};
 });
