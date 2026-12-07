@@ -101,3 +101,43 @@ test('Regressie: bekende gemiste timers in de actuele recepten',()=>{
   assert.ok(step,title);assert.equal(C.cookStepTimerSuggestion(step)?.seconds,seconds,title);
  }
 });
+
+test('Elke bestaande bereidingsstap heeft expliciet beoordeelde timergegevens',()=>{
+ const recipes=require('../recepten.json');
+ for(const view of recipes.flatMap(r=>[r,...(r.variants||[])]))for(const step of view.steps){
+  assert.ok(Array.isArray(step.timers),view.id+' '+step.title);
+  assert.ok(step.timers.every(C.validTimerSpec),view.id+' '+step.title);
+  assert.equal(new Set(step.timers.map(t=>t.label)).size,step.timers.length,step.title);
+ }
+});
+test('Expliciete timers gaan voor op tekstherkenning en worden niet geschaald',()=>{
+ const step={title:'Bakken',duration:'5 min',body:'100 g kip',timers:[]};
+ assert.equal(C.cookStepTimerSuggestion(step),null);
+ const timers=[{label:'Pasta',manual:true},{label:'Kip bakken',seconds:30,maxSeconds:45,perSide:true}];
+ const view={servings:2,steps:[{...step,timers}]};
+ const scaled=C.cookSteps(view,2,()=> '200 g kip')[0];
+ assert.deepEqual(C.cookStepTimers(scaled),timers);
+ assert.equal(C.cookStepTimerSuggestion(scaled).seconds,30);
+ assert.equal(C.validTimerSpec({label:'Te lang',seconds:14401,maxSeconds:14401}),false);
+ assert.equal(C.validTimerSpec({label:'Omgekeerd',seconds:60,maxSeconds:30}),false);
+});
+test('Timer-only wijzigingen laten kookvoortgang en samensteller-broncontrole intact',()=>{
+ const M=require('../meal-composer.js');
+ const recipe=require('../recepten.json').find(r=>r.id==='varkenshaas');
+ const stripped=JSON.parse(JSON.stringify(recipe),(key,value)=>key==='timers'?undefined:value);
+ assert.equal(C.cookBasis(recipe,2),C.cookBasis(stripped,2));
+ assert.equal(M.fingerprint(recipe),M.fingerprint(stripped));
+});
+test('Deeltimers, verpakking en nachtrijs hebben een afzonderlijke betekenis',()=>{
+ const recipes=require('../recepten.json');
+ const step=(id,index)=>recipes.find(r=>r.id===id).steps[index-1];
+ const cordon=step('klassieke-krokante-kip-cordon-bleu',5).timers;
+ assert.deepEqual(cordon.map(t=>t.seconds),[180,480,120]);
+ assert.equal(cordon[0].perSide,true);
+ const hutspot=step('hutspot-rookworst-spek-gebakken-ui',2).timers;
+ assert.deepEqual(hutspot.map(t=>t.seconds),[1200,360]);
+ assert.equal(step('aziatische-rundergehakt-rijstbowl',1).timers[0].manual,true);
+ assert.equal(step('stokbrood',4).timers[0].external,true);
+ assert.equal(step('vlaamse-friet-kruidenzout-mayonaise',3).timers[0].perBatch,true);
+ assert.equal(step('chocolade-lavacake-pure-chocolade',5).timers[0].seconds,540);
+});
