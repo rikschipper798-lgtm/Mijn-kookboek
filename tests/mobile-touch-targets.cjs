@@ -68,7 +68,13 @@ async function withPage(width,fn){
     await first.locator('.basket-product-detail>summary').click();
     await scan(page,'boodschappen-productbewerking',width);
     await first.locator('.basket-product-detail>summary').click();
-    await first.locator('input[type="checkbox"]').check();
+    const checkbox=first.locator('input[type="checkbox"]');
+    const key=await checkbox.getAttribute('data-basket-item');
+    const activeBefore=await page.locator('.basket-primary [data-basket-item]').count();
+    await checkbox.click();
+    const completed=page.locator('#basketDonePanel [data-basket-item]');
+    if(await completed.count()!==1||await completed.getAttribute('data-basket-item')!==key||!await completed.isChecked())throw Error('Het aangeklikte product moet afgevinkt naar Afgerond verhuizen');
+    if(await page.locator('.basket-primary [data-basket-item]').count()!==activeBefore-1)throw Error('Afvinken moet precies één actieve regel verwijderen');
     await page.locator('#basketDonePanel>summary').click();
     await scan(page,'boodschappen-afgerond',width);
     await page.locator('#basketDonePanel>summary').click();
