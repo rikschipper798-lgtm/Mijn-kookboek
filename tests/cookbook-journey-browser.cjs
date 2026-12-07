@@ -325,7 +325,11 @@ async function testIntegratedJourney(page,width) {
   await page.locator('#goBasket').click();
   await page.locator('#basketProgress').waitFor();
   const courgette=page.locator('.basket-shop .basket-product-row').filter({hasText:/Courgette —/});
-  assert.match(await courgette.innerText(),/500 g/);
+  assert.match(await courgette.innerText(),/ca\. 2 stuks/);
+  const courgetteDetails=courgette.locator('.basket-product-detail');
+  await courgetteDetails.locator('summary').click();
+  assert.match(await courgetteDetails.innerText(),/500 g nodig/);
+  await courgetteDetails.locator('summary').click();
   const garlic=page.locator('.basket-shop .basket-product-row').filter({hasText:/Knoflook —/});
   await page.locator('#basketShop').click();
   await garlic.getByRole('checkbox').check();
