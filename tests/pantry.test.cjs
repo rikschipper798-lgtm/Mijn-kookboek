@@ -99,7 +99,7 @@ function appBrowser(){
   entries.set(id,x);return x;
  }
  const document={
-  getElementById:el,querySelectorAll:()=>[],querySelector:()=>el('none'),addEventListener(){},
+  getElementById:el,querySelectorAll:()=>[],querySelector:()=>el('none'),addEventListener(type,fn){this['on'+type]=fn;},
   title:'',visibilityState:'visible',
   body:{classList:{add(){},remove(){}},appendChild(){}},
   createElement:()=>({click(){},remove(){}})
@@ -111,7 +111,7 @@ function appBrowser(){
   code+'\nreturn {refreshRecipeCollection,route,renderBasket,basketItems,isAlreadyHome,backupData,validBackup,getBasket:()=>basket,pantry};');
  const api=script(document,window,navigator,store,location,async()=>({ok:true,json:async()=>recipes}),
   function Option(t,v){this.text=t;this.value=v;},()=>0,()=>{},cb=>cb(),()=>0);
- return {api,el,store,location,clipboard,shared,
+ return {api,el,store,location,clipboard,shared,navigator,document,window,
   async ready(){await api.refreshRecipeCollection();},
   add(id){
    location.hash='#recept/'+id;api.route();el('addBasket').onclick();
@@ -396,4 +396,59 @@ test('Boodschappen verzamelen: ongeldige invoer maakt geen halve lijst',async()=
  b.el('basketExtra').value='Tandpasta\n'+'a'.repeat(121);
  b.el('basketExtraForm').onsubmit({preventDefault(){}});
  assert.deepEqual(b.api.backupData().basketChecks,{});
+});
+
+test('Boodschappen export: formaat blijft behouden, alleen open boodschappen, nieuwe lijst is expliciet',async()=>{
+ const b=appBrowser();await b.ready();b.location.hash='#boodschappenlijst';b.api.route();
+ b.el('basketExtra').value='Tandpasta\n2 tomaten';b.el('basketExtraForm').onsubmit({preventDefault(){}});
+ b.el('basketExportFormat').value='plain';b.el('basketExportFormat').onchange();
+ await b.el('copyBasket').onclick();
+ assert.equal(b.clipboard.at(-1),'Tomaat — 2 stuks\nTandpasta');
+ assert.equal(b.el('basketNewAfterExport').hidden,false);
+ const B=require('../recipe-basket.js');
+ assert.equal(B.manualRows(b.api.backupData().basketChecks).length,2);
+ const snapshot=b.api.backupData();
+ assert.equal(b.api.validBackup({app:'mijn-kookboek',version:1,exportedAt:new Date().toISOString(),data:snapshot}).data.basketChecks[B.prefsKey].exportFormat,'plain');
+ b.el('basketNewAfterExport').onclick();
+ assert.equal(B.manualRows(b.api.backupData().basketChecks).length,0);
+ assert.equal(B.preferences(b.api.backupData().basketChecks).exportFormat,'plain');
+ b.el('undoBasket').onclick();
+ assert.equal(B.manualRows(b.api.backupData().basketChecks).length,2);
+});
+test('Boodschappen export: oudere voorkeuren en nieuwe formaatvalidatie',async()=>{
+ const b=appBrowser();await b.ready();const B=require('../recipe-basket.js'),data=b.api.backupData();
+ const old={history:[],order:[...B.departments],categories:{}};
+ data.basketChecks[B.prefsKey]=old;
+ const backup={app:'mijn-kookboek',version:1,exportedAt:new Date().toISOString(),data};
+ assert.equal(B.preferences(b.api.validBackup(backup).data.basketChecks).exportFormat,'categories');
+ data.basketChecks[B.prefsKey]={...old,exportFormat:'unknown'};
+ assert.throws(()=>b.api.validBackup(backup));
+ const rows=[{manual:true,name:'Tandpasta'},{manual:true,name:'5 bananen'},{manual:true,name:'Melk'}];
+ assert.equal(B.exportList(rows,()=>'',r=>r.name==='Melk',{...B.preferences({}),exportFormat:'plain'}),'5 bananen\nTandpasta');
+});
+test('Boodschappen export: geweigerd klembord en geannuleerd delen wissen niets',async()=>{
+ const b=appBrowser();await b.ready();b.location.hash='#boodschappenlijst';b.api.route();
+ b.el('basketExtra').value='Tandpasta';b.el('basketExtraForm').onsubmit({preventDefault(){}});
+ b.navigator.clipboard.writeText=async()=>{throw Error('denied')};
+ b.navigator.share=async()=>{const e=Error('cancel');e.name='AbortError';throw e};
+ await b.el('shareBasket').onclick();
+ await b.el('copyBasket').onclick();
+ assert.match(b.el('basketExportStatus').textContent,/Automatisch kopiëren niet beschikbaar/);
+ assert.equal(b.el('basketExportPreview').value,'EXTRA BOODSCHAPPEN\nTandpasta');
+ assert.equal(b.api.backupData().basketChecks['extra-boodschap:Tandpasta'],false);
+});
+test('Boodschappen export: schermbeveiliging alleen op de lijst en release bij navigatie',async()=>{
+ const b=appBrowser();await b.ready();b.location.hash='#boodschappenlijst';b.api.route();
+ let released=0,requested=0;
+ b.navigator.wakeLock={request:async()=>{requested++;return {release:async()=>{released++},addEventListener(){}}}};
+ await b.el('basketStayAwake').onclick();
+ assert.equal(requested,1);
+ assert.match(b.el('basketWakeStatus').textContent,/Scherm blijft actief/);
+ b.location.hash='';b.api.route();await Promise.resolve();
+ assert.equal(released,1);
+ b.location.hash='#boodschappenlijst';b.api.route();
+ await b.el('basketStayAwake').onclick();
+ assert.equal(requested,2);
+ await b.el('basketStayAwake').onclick();await Promise.resolve();
+ assert.equal(released,2);
 });
