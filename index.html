@@ -2229,7 +2229,7 @@ function cookPlayAlarm(){
 }
 function cookTimerDraft(c){
  const options=window.CookbookMode.cookStepTimers(c.steps[c.index]);
- c.timerChoice=options.findIndex(t=>t.seconds&&!t.optional);
+ c.timerChoice=options.findIndex(t=>!t.external&&!t.optional);
  if(c.timerChoice<0)c.timerChoice=options.findIndex(t=>!t.external);
  c.timerDraft=options[c.timerChoice]?.seconds??0;
 }
@@ -2593,7 +2593,7 @@ function renderCookMode(focusTarget='cookNext'){
  '<div class="cook-wake-row"><button type="button" id="cookStayAwake" aria-pressed="false">Scherm aanhouden: uit</button>'+
  '<span id="cookWakeStatus" class="cook-wake-status"></span></div></div>'+
  '<section id="cookTools" class="cook-tools" aria-label="Keukentimers">'+
- '<div class="cook-timer-head"><strong>'+(suggestion?'Voorgestelde timer':'Handmatige timer')+'</strong><span class="cook-timer-readout" id="cookTimerReadout">00:00</span></div>'+
+ '<div class="cook-timer-head"><strong>'+(suggestion?.seconds?'Voorgestelde timer':'Handmatige timer')+'</strong><span class="cook-timer-readout" id="cookTimerReadout">00:00</span></div>'+
  (timerOptions.length?'<div class="cook-timer-options" role="group" aria-label="Timers voor deze stap">'+timerOptions.map((t,i)=>t.external?
   '<p class="cook-timer-status">'+safe(t.label)+'</p>':
   '<button type="button" class="btn alt" data-cook-timer-choice="'+i+'" aria-pressed="'+(i===c.timerChoice)+'">'+safe(t.label)+(t.manual?' · verpakking':(' · '+cookTimerText(t.seconds)+(t.maxSeconds>t.seconds?'–'+cookTimerText(t.maxSeconds):'')))+(t.perSide?' per kant':'')+(t.perBatch?' per portie':'')+(t.optional?' · optioneel':'')+'</button>').join('')+
@@ -2605,7 +2605,7 @@ function renderCookMode(focusTarget='cookNext'){
  '<button type="button" class="btn" id="cookTimerStart">Start timer</button></div>'+
  '<h4 id="cookActiveTimerHeading" hidden>Timers</h4><div id="cookActiveTimers"></div>'+
  '<p id="cookTimerStatus" class="cook-timer-status" role="status" aria-live="polite"></p>'+
- '<p class="cook-timer-note">Timers lopen door naar andere stappen. Controleer altijd de gaarheid. Maximaal 12 timers van 4 uur; geluid op de achtergrond is niet gegarandeerd. Bij sluiten of afronden stoppen alle timers.</p>'+
+ '<p class="cook-timer-note">Start elke timer pas bij de betreffende handeling. Timers lopen door naar andere stappen. Controleer altijd de gaarheid. Maximaal 12 timers van 4 uur; geluid op de achtergrond is niet gegarandeerd. Bij sluiten of afronden stoppen alle timers.</p>'+
  '</section>'+
  '<div class="cook-ingredients" id="cookIngredientList" aria-label="'+(c.showIngredients?'Alle ingrediënten':'Ingrediënten voor deze stap')+'">'+
  '<div class="cook-ingredients-label">'+(c.showIngredients?'Alle ingrediënten':'Ingrediënten voor deze stap')+'</div>'+
