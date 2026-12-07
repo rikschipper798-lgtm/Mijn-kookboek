@@ -744,6 +744,15 @@ async function testIntegratedJourney(page,width) {
       await cookPlan.locator('summary').click();
       assert.ok(await cookPlan.locator('li').count()>5);
       assert.match(await cookPlan.innerText(),/Richtplanning voor één kok/);
+      // Start de courgettebereiding en loop door naar de volgende koekenpanstap.
+      for(let i=0;i<20&&!(await page.locator('#cookOverlay h3').innerText()).includes('Courgette goudbruin bakken');i++)await page.locator('#cookNext').click();
+      assert.match(await page.locator('#cookOverlay h3').innerText(),/Courgette goudbruin bakken/);
+      await page.locator('#cookTimerStart').click();
+      assert.match(await page.locator('#cookActiveTimers').innerText(),/Courgetteroerbak.*koekenpan/s);
+      await page.locator('#cookNext').click();
+      assert.match(await page.locator('#cookTimerConflict').innerText(),/koekenpan.*Courgette eerste zijde/s);
+      await page.locator('#cookActiveTimers button[data-action="remove"]').first().click();
+      assert.equal(await page.locator('#cookTimerConflict').isVisible(),false);
       await page.keyboard.press('Escape');
       assert.deepEqual(errors,[]);
       await page.goto(url+'#recept/varkenshaas');
