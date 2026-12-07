@@ -17,7 +17,7 @@ test('Kookstappen behouden schaaltekst, volgorde en ingrediëntindices, ook bij 
 });
 test('Timersuggesties behouden bereiken, minuten, uren, seconden en bovengrens',()=>{
  for(const [title,duration,expected] of [
- ['Bakken','3–5 min per kant',5],['Stoven','2½ uur',150],['Bakken','90 seconden',2],
+ ['Bakken','3–5 min per kant',3],['Stoven','2½ uur',150],['Bakken','90 seconden',2],
  ['Rusten','12 uur',null],['Snijden','5 min',null],['Bakken','volgens verpakking',null],
  ['Bakken','laatste 2 minuten',null],['Bakken','',null]
  ])assert.equal(C.cookStepTimerMinutes({title,duration}),expected,title+' '+duration);
@@ -46,4 +46,58 @@ test('Ongeldige timerwaarden en bestaande voortgangsstructuur blijven gelijk',()
  assert.equal(C.resumeIndex(5,{step:3}),3);assert.equal(C.resumeIndex(5,{step:9}),4);
  assert.equal(C.resumeIndex(5,{step:-1}),0);assert.equal(C.resumeIndex(5,{step:4,done:true}),0);
  assert.deepEqual(C.progress(3,false),{step:3,done:false});assert.deepEqual(C.progress(4,true),{step:4,done:true});
+});
+
+test('Timers gebruiken het vroege controlemoment en exacte seconden',()=>{
+ for(const [title,duration,seconds,maxSeconds] of [
+  ['Arayes in de oven volledig garen','8–12 min',480,720],
+  ['Currypasta fruiten','1–2 min',60,120],
+  ['Courgette wokken','4–5 min',240,300],
+  ['Gehakt bruinen','5–6 min',300,360],
+  ['Flatbread opwarmen','30–60 sec per kant',30,60],
+  ['Bakken','1½ min',90,90]
+ ]) {
+  const suggestion=C.cookStepTimerSuggestion({title,duration});
+  assert.equal(suggestion.seconds,seconds,title);
+  assert.equal(suggestion.maxSeconds,maxSeconds,title);
+ }
+ assert.equal(C.cookStepTimerSuggestion({title:'Flatbread opwarmen',duration:'30–60 sec per kant'}).perSide,true);
+ assert.equal(C.cookStepTimerSuggestion({title:'Rijst koken',duration:'volgens verpakking'}),null);
+ assert.equal(C.cookStepTimerSuggestion({title:'Groenten snijden',duration:'5 min'}),null);
+ assert.equal(C.cookStepTimerSuggestion({title:'Krieltjes roosteren',body:'Rooster 30–35 minuten tot goudbruin.'}).seconds,1800);
+ assert.equal(C.cookStepTimerSuggestion({title:'Serveren',body:'Bewaar binnen 2 uur in de koelkast.'}),null);
+});
+test('Gelijktijdige timers lopen onafhankelijk, ook na een vertraagde tick',()=>{
+ const first=C.actionSeconds(C.emptyTimer(),30,1000).timer;
+ const second=C.actionSeconds(C.emptyTimer(),90,1000).timer;
+ const entries=[{id:1,timer:first},{id:2,timer:second}];
+ const next=C.tickTimers(entries,32000);
+ assert.equal(next.completed,1);
+ assert.equal(next.timers[0].timer.finished,true);
+ assert.equal(next.timers[1].timer.remainingSec,59);
+ assert.equal(C.tickTimers(next.timers,33000).completed,0);
+ const extended=C.extendTimer(next.timers[0].timer,60,32000);
+ assert.equal(extended.running,true);assert.equal(extended.endsAt,92000);
+ const paused=C.actionSeconds(next.timers[1].timer,0,32000).timer;
+ assert.equal(paused.running,false);
+ assert.equal(C.extendTimer(paused,60,32000).running,false);
+ assert.equal(C.actionSeconds(C.emptyTimer(),1,0).timer.durationSec,1);
+ assert.equal(C.actionSeconds(C.emptyTimer(),14401,0).kind,'invalid');
+});
+test('Regressie: bekende gemiste timers in de actuele recepten',()=>{
+ const recipes=require('../recepten.json');
+ const views=recipes.flatMap(r=>[r,...(r.variants||[])]);
+ const cases=[
+  ['Arayes in de oven volledig garen',480],['Zalm in de oven garen',720],
+  ['Curry zachtjes garen',720],['Currypasta fruiten',60],
+  ['Aardappelen starten',900],['Groenten bruinen',420],['Gehakt bruinen',300],
+  ['Komkommer inleggen',600],['Krieltjes kruiden en roosteren',1800],
+  ['Courgette afzonderlijk wokken',240],['Biersaus maken',900],
+  ['Paneermeel weken en kruiden toevoegen',300],['Chocolade en boter smelten',180],
+  ['Flatbreads opwarmen',30]
+ ];
+ for(const [title,seconds] of cases){
+  const step=views.flatMap(v=>v.steps||[]).find(s=>s.title===title);
+  assert.ok(step,title);assert.equal(C.cookStepTimerSuggestion(step)?.seconds,seconds,title);
+ }
 });
