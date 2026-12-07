@@ -66,6 +66,21 @@ async function withPage(width,fn){
     await page.locator('#basketExtra').fill('200 g kip');
     await page.locator('#basketSuggestions button').first().waitFor();
     await scan(page,'boodschappen',width);
+    async function assertExportVisible(){
+     const results=await page.evaluate(()=>['copyBasket','shareBasket','basketExportSettings'].map(id=>{
+      const button=document.getElementById(id),r=button.getBoundingClientRect();
+      return r.top>=0&&r.bottom<=innerHeight+1&&r.left>=0&&r.right<=innerWidth+1&&button.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+     }));
+     if(!results.every(Boolean))throw Error('Exportacties moeten binnen het scherm liggen en aanklikbaar zijn');
+    }
+    await page.evaluate(()=>window.scrollTo(0,0));await assertExportVisible();
+    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await assertExportVisible();
+    await page.locator('#basketExportSettings').click();
+    await scan(page,'boodschappen-exportinstellingen',width);
+    await page.locator('#basketExportPanel>summary').click();
+    await page.locator('#basketWakePanel>summary').click();
+    await scan(page,'boodschappen-scherm-aanhouden',width);
+    await page.locator('#basketWakePanel>summary').click();
     await page.locator('#basketExtra').fill('');
     await page.locator('#basketOrderPanel>summary').click();
     await scan(page,'boodschappen-winkelvolgorde',width);
@@ -105,6 +120,6 @@ async function withPage(width,fn){
   server.kill();
   fs.writeFileSync(output+'/metingen.json',JSON.stringify(steps,null,2));
   console.log('AUDIT '+steps.length+' schermen, totaal '+steps.reduce((n,s)=>n+s.small.length,0)+' kleine targets');
-  if(steps.length!==22||steps.some(s=>s.small.length||s.scroll.scrollWidth>s.scroll.width+2))process.exitCode=1;
+  if(steps.length!==26||steps.some(s=>s.small.length||s.scroll.scrollWidth>s.scroll.width+2))process.exitCode=1;
  }
 })().catch(e=>{console.log(e.stack);process.exitCode=2;server.kill();});
