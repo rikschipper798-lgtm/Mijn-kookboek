@@ -383,7 +383,7 @@
    const task=part?.activePlanning?.tasks[entry.position];
    let resource=task?.resource==='rosti'?equipment.rosti:task?.resource||null;
    if(completeSource===fishRecipe&&entry.key==='bonen'&&entry.sourceIndex===5)resource='tweede koekenpan';
-   return {key:entry.key,label:part.shortLabel,resource,mode:task?.mode||'unknown'};
+   return {key:entry.key,label:part.shortLabel,resource,mode:task?.mode||'unknown',...(entry.key==='zalm'&&entry.sourceIndex===4?{detachedTimers:['Zalm rusten']}:{})};
   });
   const total=planning.minutes;
   const timeReason=planning.kind;
