@@ -223,22 +223,25 @@ test('Boodschappen UX: losse boodschappen zonder recepten, kopiëren, delen en b
  b.el('basketExtra').value=' TANDPASTA ';
  b.el('basketExtraForm').onsubmit({preventDefault(){}});
  assert.equal(Object.keys(b.api.backupData().basketChecks).filter(k=>k.startsWith('extra-boodschap:')).length,1);
- b.el('basketShop').onclick();
- assert.match(b.el('basket').innerHTML,/basket-shopping-mode/);
+ assert.match(b.el('basket').innerHTML,/basket-unified/);
+ assert.doesNotMatch(b.el('basket').innerHTML,/id="basketShop"/);
  const [check]=b.el('basket').querySelectorAll('[data-basket-item]');
  check.checked=true;check.onchange();
- assert.equal(b.el('copyBasket').disabled,true);
+ assert.match(b.el('basket').innerHTML,/id="basketDonePanel"/);
+ assert.match(b.el('basket').innerHTML,/id="copyBasket" type="button" disabled/);
  await b.el('copyBasket').onclick();
  assert.equal(b.clipboard.length,1);
- check.checked=false;check.onchange();
+ const [checked]=b.el('basket').querySelectorAll('[data-basket-item]');
+ checked.checked=false;checked.onchange();
  b.el('clearBasket').onclick();
  assert.deepEqual(b.api.backupData().basketChecks,{});
  b.el('undoBasket').onclick();
  assert.equal(b.api.backupData().basketChecks['extra-boodschap:Tandpasta'],false);
- b.el('basketPrepare').onclick();
  const [remove]=b.el('basket').querySelectorAll('[data-extra-remove]');
  remove.onclick();
  assert.deepEqual(b.api.backupData().basketChecks,{});
+ b.el('undoBasketRemoval').onclick();
+ assert.equal(b.api.backupData().basketChecks['extra-boodschap:Tandpasta'],false);
 });
 test('Boodschappen UX: recept en losse boodschappen delen één export, zonder voorraad',async()=>{
  const b=appBrowser();await b.ready();b.add('bruschetta');
@@ -326,4 +329,24 @@ test('Boodschappenmotor: account en back-up valideren alleen begrensde correctie
  for(const value of [{unit:'stuks',stock:-1},{unit:'stuks',stock:1,extra:true},{unit:'stuks',fixed:Infinity},true]){
   data.basketChecks[key]=value;assert.throws(()=>b.api.validBackup(payload));
  }
+});
+
+test('Boodschappen UX: losse boodschap tijdelijk in huis en terug',async()=>{
+ const b=appBrowser();await b.ready();b.location.hash='#boodschappenlijst';b.api.route();
+ b.el('basketExtra').value='Tandpasta';b.el('basketExtraForm').onsubmit({preventDefault(){}});
+ let [house]=b.el('basket').querySelectorAll('[data-house]');house.onclick();
+ assert.equal(b.api.backupData().basketChecks['al-in-huis:extra-boodschap:Tandpasta'],true);
+ assert.match(b.el('basket').innerHTML,/id="basketHomePanel"/);
+ await b.el('copyBasket').onclick();assert.equal(b.clipboard.length,0);
+ [house]=b.el('basket').querySelectorAll('[data-house]');house.onclick();
+ await b.el('copyBasket').onclick();assert.equal(b.clipboard.at(-1),'EXTRA BOODSCHAPPEN\nTandpasta');
+});
+test('Boodschappen UX: ongedaan maken overschrijft geen latere wijzigingen',async()=>{
+ const b=appBrowser();await b.ready();b.location.hash='#boodschappenlijst';b.api.route();
+ const add=value=>{b.el('basketExtra').value=value;b.el('basketExtraForm').onsubmit({preventDefault(){}});};
+ add('Tandpasta');b.el('basket').querySelectorAll('[data-extra-remove]')[0].onclick();
+ const oldUndo=b.el('undoBasketRemoval').onclick;
+ add('Toiletpapier');oldUndo();
+ assert.equal(b.api.backupData().basketChecks['extra-boodschap:Toiletpapier'],false);
+ assert.equal(b.api.backupData().basketChecks['extra-boodschap:Tandpasta'],undefined);
 });
