@@ -431,7 +431,7 @@ body.cook-active{overflow:hidden}
 .cook-wake-row button{font-size:13px;border:1px solid #cbdac6;border-radius:9px;background:#fff;color:#2d5438;padding:10px 12px;font-weight:750;min-height:44px}
 .cook-wake-row button[aria-pressed=true]{background:#315a3d;border-color:#315a3d;color:#fff}
 .cook-wake-status{font-size:12px;color:#5e7462;line-height:1.4;flex:1;min-width:145px}
-.cook-timer-options{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.cook-timer-options .btn{font-size:13px;min-height:44px;padding:8px 12px;text-align:left}.cook-timer-options .btn[aria-pressed=true]{border:2px solid #48764b;background:#e1efdf}.cook-active-timer{margin-top:12px;padding:12px;border:1px solid #d8e4d4;border-radius:10px;background:#fff}.cook-active-timer.is-finished{border-color:#ba865b;background:#fff7eb}.cook-active-timer .cook-timer-head{margin-bottom:6px}.cook-active-timer .cook-timer-status{margin:2px 0 0}.cook-active-timer .cook-timer-form .btn{font-size:13px;padding:8px 10px}.cook-timer-note{font-size:12px;color:#6a7a6b;line-height:1.5;margin:11px 0 0}
+.cook-timer-options{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.cook-timer-options .btn{font-size:13px;min-height:44px;padding:8px 12px;text-align:left}.cook-timer-options .btn[aria-pressed=true]{border:2px solid #48764b;background:#e1efdf}.cook-active-timer{margin-top:12px;padding:12px;border:1px solid #d8e4d4;border-radius:10px;background:#fff}.cook-active-timer.is-finished{border-color:#ba865b;background:#fff7eb}.cook-active-timer .cook-timer-head{margin-bottom:6px}.cook-active-timer .cook-timer-status{margin:2px 0 0}.cook-active-timer .cook-timer-form .btn{font-size:13px;padding:8px 10px}.cook-timer-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 18px;border:0;border-bottom:1px solid #d8e4d4;background:#edf5eb;color:#254832;text-align:left;font-size:13px;font-weight:800;flex:none}.cook-timer-summary[hidden]{display:none}.cook-timer-summary.is-finished{background:#fff1df;color:#804b24}.cook-timer-summary span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.cook-close{min-width:44px;min-height:44px}.cook-dialog-footer{padding-bottom:max(15px,env(safe-area-inset-bottom))}@media(max-height:500px){.cook-dialog{min-height:0;max-height:100dvh}.cook-dialog-header{padding:10px 15px}.cook-dialog-body{min-height:0}.cook-dialog-footer{padding:8px 15px}}.cook-timer-note{font-size:12px;color:#6a7a6b;line-height:1.5;margin:11px 0 0}
 @media(max-width:650px){.cook-tools{padding:12px;margin-bottom:17px}.cook-timer-form .btn{flex:1}.cook-wake-row{align-items:flex-start}.cook-wake-status{min-width:100%}}
 
 /* De kookervaring afronden gebruikt de bestaande persoonlijke notities. */
@@ -1072,7 +1072,7 @@ let pendingBackup=null;
 let cookTimers=[],cookTimerSequence=0;
 let cookTimerInterval=null;
 let cookWakeLock=null,cookWakeWanted=false,cookWakeMessage='Scherm kan automatisch vergrendelen.';
-let cookAlarmAudio=null;
+let cookAlarmAudio=null,cookPendingAlarm=false,cookWakeRequest=null,cookWakeEpoch=0;
 function title(r){return r.title||'Onbekend recept'}
 function description(r){return r.description||r.subtitle||''}
 function portions(r){return number(r.servings||r.portions)||2}
@@ -2227,6 +2227,21 @@ function cookPlayAlarm(){
   }
  }catch(e){}
 }
+function cookSignalAlarm(){
+ if(document.visibilityState!=='visible'){cookPendingAlarm=true;return}
+ cookPendingAlarm=false;
+ cookPlayAlarm();
+ if(typeof navigator.vibrate==='function'){try{navigator.vibrate([130,100,130])}catch(e){}}
+}
+function cookHasUnfinishedTimers(){return window.CookbookMode.unfinishedTimers(cookTimers,Date.now()).length}
+function cookConfirmStop(action){
+ const n=cookHasUnfinishedTimers();
+ return !n||window.confirm('Er '+(n===1?'is nog 1 timer actief':'zijn nog '+n+' timers actief')+' (ook gepauzeerde timers). Wil je '+action+' en deze timers stoppen?');
+}
+function cookBeforeUnload(event){
+ if(!cookHasUnfinishedTimers())return;
+ event.preventDefault();event.returnValue='';
+}
 function cookTimerDraft(c){
  const options=window.CookbookMode.cookStepTimers(c.steps[c.index]);
  c.timerChoice=options.findIndex(t=>!t.external&&!t.optional);
@@ -2245,9 +2260,12 @@ function cookTimerInputUI(){
  if(!start||!readout)return;
  const value=cookTimerReadInput();
  start.disabled=!window.CookbookMode.validSeconds(value)||cookTimers.length>=12;
+ const limit=el('cookTimerLimit');if(limit)limit.hidden=cookTimers.length<12;
  readout.textContent=cookTimerText(value);
 }
 function cookTimerSchedule(){
+ window.removeEventListener('beforeunload',cookBeforeUnload);
+ if(cookHasUnfinishedTimers())window.addEventListener('beforeunload',cookBeforeUnload);
  if(cookTimers.some(e=>e.timer.running)){
   if(cookTimerInterval===null)cookTimerInterval=setInterval(cookTimerTick,500);
  }else cookStopInterval();
@@ -2261,10 +2279,19 @@ function cookTimerConflictUI(){
  if(status.textContent!==message)status.textContent=message;
  status.hidden=!message;
 }
+function cookTimerSummaryUI(){
+ const button=el('cookTimerSummary');if(!button)return;
+ const {finished,running,paused,next}=window.CookbookMode.timerOverview(cookTimers,Date.now());
+ button.hidden=!cookTimers.length;
+ const label=finished.length?finished.length+' afgelopen · '+finished[0].label:next?running.length+' actief · '+next.label+' '+cookTimerText(window.CookbookMode.currentSeconds(next.timer,Date.now())):paused.length+' gepauzeerd';
+ const text=el('cookTimerSummaryText');if(text&&text.textContent!==label)text.textContent=label;
+ button.classList.toggle('is-finished',finished.length>0);
+}
 function cookTimerUI(){
  const list=el('cookActiveTimers');
  if(!activeCook||!list)return;
  cookTimerConflictUI();
+ cookTimerSummaryUI();
  for(const entry of cookTimers){
   const readout=el('cookCountdown-'+entry.id);
   if(readout)readout.textContent=cookTimerText(window.CookbookMode.currentSeconds(entry.timer,Date.now()));
@@ -2279,6 +2306,7 @@ function cookRenderTimers(focusId){
    '<div class="cook-timer-head"><div><strong>'+safe(e.label)+'</strong>'+(e.context?'<div class="cook-timer-status">'+safe(e.context.label+(e.context.resource?' · '+e.context.resource:''))+'</div>':'')+'<div class="cook-timer-status">'+(t.finished?'Afgelopen – controleer de bereiding':t.running?'Loopt · stap '+(e.step+1):'Gepauzeerd · stap '+(e.step+1))+'</div></div>'+
    '<span id="cookCountdown-'+e.id+'" class="cook-timer-readout">'+cookTimerText(window.CookbookMode.currentSeconds(t,Date.now()))+'</span></div>'+
    '<div class="cook-timer-form">'+(t.finished?'':'<button type="button" class="btn alt" id="cookPause-'+e.id+'" data-action="toggle">'+(t.running?'Pauze':'Hervat')+'</button>')+
+   (t.finished?'<button type="button" class="btn alt" id="cookRepeat-'+e.id+'" data-action="repeat">'+(e.perSide?'Volgende kant':e.perBatch?'Volgende portie':'Opnieuw')+'</button>':'')+
    '<button type="button" class="btn alt" id="cookExtend-'+e.id+'" data-action="extend"'+(window.CookbookMode.currentSeconds(t,Date.now())>14340?' disabled':'')+'>+1 min</button>'+
    '<button type="button" class="btn alt" id="cookRemove-'+e.id+'" data-action="remove">'+(t.finished?'Gereed':'Stop')+'</button></div></div>';
  }).join('');
@@ -2288,6 +2316,7 @@ function cookRenderTimers(focusId){
   if(!entry)return;
   const now=Date.now(),action=button.dataset.action;
   if(action==='remove')cookTimers=cookTimers.filter(e=>e.id!==id);
+  else if(action==='repeat'){entry.timer=window.CookbookMode.repeatTimer(entry.timer,now);cookPrepareAlarm();}
   else if(action==='toggle'){
    const settled=window.CookbookMode.tick(entry.timer,now);
    entry.timer=settled.finished?settled:window.CookbookMode.actionSeconds(settled,0,now).timer;
@@ -2297,27 +2326,26 @@ function cookRenderTimers(focusId){
    cookPrepareAlarm();
   }
   cookTimerSchedule();
-  cookRenderTimers(action==='remove'?'cookTimerStart':button.id);
+  cookRenderTimers(action==='remove'?'cookTimerStart':action==='repeat'?'cookPause-'+id:button.id);
  });
+ const alarmStatus=el('cookTimerStatus');if(alarmStatus){const finished=cookTimers.filter(e=>e.timer.finished);const message=finished.length?finished.map(e=>e.label+' afgelopen').join('; ')+'. Controleer de bereiding.':'';if(alarmStatus.textContent!==message)alarmStatus.textContent=message;}
  const heading=el('cookActiveTimerHeading');
  if(heading){heading.hidden=!cookTimers.length;heading.textContent='Timers ('+cookTimers.length+')';}
  cookTimerInputUI();
  cookTimerConflictUI();
- if(focusId)el(focusId)?.focus();
+ cookTimerSummaryUI();
+ if(focusId)(el(focusId)||el('cookTimerStart'))?.focus();
 }
 function cookTimerTick(){
  if(!activeCook)return;
  const result=window.CookbookMode.tickTimers(cookTimers,Date.now());
  cookTimers=result.timers;
  if(result.completed){
-  cookPlayAlarm();
-  if(document.visibilityState==='visible'&&typeof navigator.vibrate==='function'){
-   try{navigator.vibrate([130,100,130])}catch(e){}
-  }
+  cookSignalAlarm();
   const status=el('cookTimerStatus');
   if(status)status.textContent=cookTimers.filter(e=>e.timer.finished).map(e=>e.label+' afgelopen').join('; ')+'. Controleer de bereiding.';
   const focusId=document.activeElement?.id;
-  cookRenderTimers(focusId&&/^cook(?:Pause|Extend|Remove)-/.test(focusId)?focusId:undefined);
+  cookRenderTimers(focusId&&/^cook(?:Pause|Extend|Remove|Repeat)-/.test(focusId)?focusId:undefined);
  }else cookTimerUI();
  cookTimerSchedule();
 }
@@ -2328,7 +2356,7 @@ function cookTimerAction(){
  const c=activeCook,step=c.steps[c.index],id=++cookTimerSequence;
  const chosen=window.CookbookMode.cookStepTimers(step)[c.timerChoice];
  const label=chosen?.label||step.title;
- cookTimers.push({id,step:c.index,context:window.CookbookMode.timerEntryContext(step,chosen),label:chosen?.perSide?label+' (per kant)':chosen?.perBatch?label+' (per portie)':label,timer:result.timer});
+ cookTimers.push({id,step:c.index,context:window.CookbookMode.timerEntryContext(step,chosen),perSide:!!chosen?.perSide,perBatch:!!chosen?.perBatch,label:chosen?.perSide?label+' (per kant)':chosen?.perBatch?label+' (per portie)':label,timer:result.timer});
  cookPrepareAlarm();
  cookTimerSchedule();
  cookRenderTimers('cookPause-'+id);
@@ -2342,7 +2370,7 @@ function cookWakeUI(){
  status.textContent=cookWakeMessage;
 }
 async function cookAcquireWakeLock(){
- if(!cookWakeWanted||!activeCook)return;
+ if(!cookWakeWanted||!activeCook||cookWakeLock||cookWakeRequest)return;
  if(!('wakeLock' in navigator)||typeof navigator.wakeLock.request!=='function'){
   cookWakeWanted=false;
   cookWakeMessage='Niet ondersteund door deze browser. Pas zo nodig je scherminstellingen aan.';
@@ -2350,9 +2378,12 @@ async function cookAcquireWakeLock(){
   return;
  }
  if(document.visibilityState==='hidden')return;
+ const epoch=cookWakeEpoch,session=activeCook;
+ const request=Promise.resolve().then(()=>navigator.wakeLock.request('screen'));
+ cookWakeRequest=request;
  try{
-  const lock=await navigator.wakeLock.request('screen');
-  if(!cookWakeWanted||!activeCook){
+  const lock=await request;
+  if(!cookWakeWanted||activeCook!==session||cookWakeEpoch!==epoch){
    await lock.release();
    return;
   }
@@ -2366,14 +2397,17 @@ async function cookAcquireWakeLock(){
    }
   });
  }catch(e){
-  cookWakeWanted=false;
-  cookWakeMessage='Aanhouden mislukt of geweigerd. Je scherm kan vergrendelen.';
+  if(activeCook===session&&cookWakeEpoch===epoch){cookWakeWanted=false;cookWakeMessage='Aanhouden mislukt of geweigerd. Je scherm kan vergrendelen.';}
+ }finally{
+  if(cookWakeRequest===request)cookWakeRequest=null;
+  if(cookWakeWanted&&activeCook&&!cookWakeLock&&cookWakeEpoch!==epoch)cookAcquireWakeLock();
  }
  cookWakeUI();
 }
 async function cookToggleWakeLock(){
  if(!activeCook)return;
  if(cookWakeWanted){
+  cookWakeEpoch++;
   cookWakeWanted=false;
   cookWakeMessage='Uitgeschakeld. Je scherm kan automatisch vergrendelen.';
   const lock=cookWakeLock;cookWakeLock=null;
@@ -2388,7 +2422,8 @@ async function cookToggleWakeLock(){
 }
 function cookStopTools(){
  cookStopInterval();
- cookTimers=[];
+ window.removeEventListener('beforeunload',cookBeforeUnload);
+ cookTimers=[];cookPendingAlarm=false;cookWakeEpoch++;
  cookWakeWanted=false;
  const lock=cookWakeLock;cookWakeLock=null;
  if(lock)Promise.resolve(lock.release()).catch(()=>{});
@@ -2400,6 +2435,7 @@ document.addEventListener('visibilitychange',()=>{
  if(!activeCook)return;
  if(document.visibilityState==='visible'){
   cookTimerTick(); // Date.now corrigeert vertraging door een inactief tabblad.
+  if(cookPendingAlarm)cookSignalAlarm();
   if(cookWakeWanted&&!cookWakeLock)cookAcquireWakeLock();
  }
 });
@@ -2414,7 +2450,7 @@ function openCookMode(recipe,view,variantId,servings,returnFocusId='startCooking
  const key=listKey(recipe.id,variantId),state=cookProgress[key]||{};
  const basis=window.CookbookMode.cookBasis(view,servings);
  const resume=window.CookbookMode.resumeStatus(steps.length,state,basis);
- activeCook={key,view,servings,steps,basis,resumeReset:resume.reset,returnFocusId,index:resume.index,showIngredients:false,timerDraft:''};
+ activeCook={key,view,servings,steps,basis,routeHash:location.hash,resumeReset:resume.reset,returnFocusId,index:resume.index,showIngredients:false,timerDraft:''};
  cookTimerDraft(activeCook);
  cookStopTools();
  el('cookOverlay').hidden=false;
@@ -2429,6 +2465,7 @@ function persistCookStep(done){
  if(activeCook.view.composed)cookProgress[activeCook.key].mealOrder=2;
  save(STORAGE.cook,cookProgress);
 }
+function requestCloseCookMode(){if(cookConfirmStop('de kookmodus sluiten'))closeCookMode()}
 function closeCookMode(restoreFocus=true){
  if(!activeCook)return;
  const returnFocusId=activeCook.returnFocusId||'startCooking';
@@ -2590,6 +2627,7 @@ function renderCookMode(focusTarget='cookNext'){
  '<p id="cookDialogDescription">'+safe(portionsLabel(c.view,c.servings))+' · '+(c.index+1)+' van '+count+' stappen</p></div>'+
  '<button class="cook-close" type="button" id="cookClose" aria-label="Sluit kookmodus">✕</button></div>'+
  '<div class="cook-progress" role="progressbar" aria-label="Kookvoortgang" aria-valuemin="0" aria-valuemax="'+count+'" aria-valuenow="'+(c.index+1)+'"><span style="width:'+((c.index+1)/count*100)+'%"></span></div>'+
+ '<button type="button" class="cook-timer-summary" id="cookTimerSummary" hidden aria-label="Bekijk actieve timers"><span id="cookTimerSummaryText"></span><span aria-hidden="true">↓</span></button>'+
  '<div class="cook-dialog-body">'+
  (c.resumeReset?'<p class="note" role="status" id="cookResumeNotice">De eerdere kookvoortgang hoort niet aantoonbaar bij deze bereiding of porties. We starten veilig bij stap 1.</p>':'')+
  (c.view.composed?mealPlanningMarkup(c.view,c.servings):c.view.cookPlan?.length?'<details class="cook-plan"><summary>Kookoverzicht</summary><ol>'+
@@ -2616,6 +2654,7 @@ function renderCookMode(focusTarget='cookNext'){
  '<label class="cook-minutes-field" for="cookTimerMinutes">Minuten<input type="number" id="cookTimerMinutes" min="0" max="240" step="1" inputmode="numeric" value="'+Math.floor(c.timerDraft/60)+'"></label>'+
  '<label class="cook-minutes-field" for="cookTimerSeconds">Seconden<input type="number" id="cookTimerSeconds" min="0" max="59" step="1" inputmode="numeric" value="'+c.timerDraft%60+'"></label>'+
  '<button type="button" class="btn" id="cookTimerStart">Start timer</button></div>'+
+ '<p id="cookTimerLimit" class="cook-timer-status" hidden>Maximaal 12 timers. Verwijder een afgelopen of ongebruikte timer om een nieuwe te starten.</p>'+
  '<p id="cookTimerConflict" class="cook-timer-status" role="status" hidden></p>'+
  '<h4 id="cookActiveTimerHeading" hidden>Timers</h4><div id="cookActiveTimers"></div>'+
  '<p id="cookTimerStatus" class="cook-timer-status" role="status" aria-live="polite"></p>'+
@@ -2633,11 +2672,13 @@ function renderCookMode(focusTarget='cookNext'){
  '<button type="button" id="cookNext" class="btn">'+(isLast?'Afronden':'Volgende stap')+'</button></div></div>'+
  '</div>';
  const overlay=el('cookOverlay');
- el('cookClose').onclick=()=>closeCookMode();
+ el('cookClose').onclick=requestCloseCookMode;
+ el('cookTimerSummary').onclick=()=>{el('cookTools').scrollIntoView({block:'start'});const target=el('cookActiveTimers').querySelector('button')||el('cookTimerStart');target?.focus({preventScroll:true})};
  el('cookChatHelp').onclick=()=>openChatHelp(c.view,c.servings/portions(c.view),step);
  el('cookPrev').onclick=()=>{if(c.index>0){c.index--;c.showIngredients=false;persistCookStep(false);cookTimerDraft(c);renderCookMode()}};
  el('cookNext').onclick=()=>{
   if(isLast){
+   if(!cookConfirmStop('afronden'))return;
    // Eerst de kookervaring tonen; de kookdatum volgt pas na expliciet bewaren.
    cookStopTools();
    c.phase='finish';
@@ -2646,7 +2687,7 @@ function renderCookMode(focusTarget='cookNext'){
   }
   c.index++;c.showIngredients=false;persistCookStep(false);cookTimerDraft(c);renderCookMode();
  };
- el('cookRestart').onclick=()=>{c.index=0;c.showIngredients=false;persistCookStep(false);cookTimerDraft(c);renderCookMode()};
+ el('cookRestart').onclick=()=>{if(!cookConfirmStop('opnieuw beginnen'))return;cookTimers=[];cookPendingAlarm=false;cookTimerSchedule();c.index=0;c.showIngredients=false;persistCookStep(false);cookTimerDraft(c);renderCookMode()};
  el('cookShowIngredients').onclick=()=>{c.showIngredients=!c.showIngredients;renderCookMode('cookShowIngredients')};
  overlay.querySelectorAll('[data-cook-timer-choice]').forEach(button=>button.onclick=()=>{
   c.timerChoice=Number(button.dataset.cookTimerChoice);
@@ -2666,7 +2707,7 @@ function renderCookMode(focusTarget='cookNext'){
 }
 document.addEventListener('keydown',event=>{
  if(!activeCook||el('chatHelp').open)return;
- if(event.key==='Escape'){event.preventDefault();if(activeCook.phase==='finish')finishWithoutSaving();else closeCookMode();return}
+ if(event.key==='Escape'){event.preventDefault();if(activeCook.phase==='finish')finishWithoutSaving();else requestCloseCookMode();return}
  // Houd tabfocus binnen het kookvenster voor toetsenbordgebruik.
  if(event.key==='Tab'){
   const targets=[...el('cookOverlay').querySelectorAll(
@@ -2678,7 +2719,7 @@ document.addEventListener('keydown',event=>{
   else if(!event.shiftKey&&(index===targets.length-1||index===-1)){event.preventDefault();targets[0].focus()}
  }
 });
-el('cookOverlay').addEventListener('click',event=>{if(event.target===el('cookOverlay')){if(activeCook?.phase==='finish')finishWithoutSaving();else closeCookMode()}});
+el('cookOverlay').addEventListener('click',event=>{if(event.target===el('cookOverlay')){if(activeCook?.phase==='finish')finishWithoutSaving();else requestCloseCookMode()}});
 function renderDetail(){
  const link=parseRecipeLink(location.hash),id=link?.id,r=id&&findRecipe(id);
  if(!r){location.hash='';return}
@@ -2873,6 +2914,7 @@ function renderDetail(){
  document.title='Mijn Kookboek | '+title(view);
 }
 function route(){
+ if(activeCook&&activeCook.routeHash!==location.hash&&!cookConfirmStop('naar een andere pagina gaan')){history.replaceState(null,'',activeCook.routeHash||location.pathname+location.search);return}
  if(el('chatHelp').open)el('chatHelp').close();
  if(el('swapDialog')?.open)el('swapDialog').close();
  closeCookMode(false);
