@@ -367,9 +367,9 @@ async function testIntegratedJourney(page,width) {
   const home=page.locator('.basket-stock-list .basket-home-row').filter({hasText:/Knoflook —/});
   assert.match(await home.innerText(),/Standaardvoorraad/);
   await home.getByRole('button',{name:/Zet Knoflook terug/}).click();
-  assert.equal(await garlic.getByRole('checkbox').isChecked(),true);
+  assert.equal(await garlic.locator('input[type="checkbox"]').isChecked(),true);
   await page.reload();
-  assert.equal(await garlic.getByRole('checkbox').isChecked(),true);
+  assert.equal(await garlic.locator('input[type="checkbox"]').isChecked(),true);
   await page.locator('#basketDonePanel > summary').click();
   await garlic.getByRole('checkbox').uncheck();
   assert.equal(await page.locator('.basket-primary .basket-product-row').filter({hasText:/Knoflook —/}).count(),1);
@@ -755,7 +755,7 @@ async function testIntegratedJourney(page,width) {
       assert.equal(await garlicRow.count(),1);
       await garlicRow.getByRole('checkbox').check();
       await page.reload();
-      assert.equal(await garlicRow.getByRole('checkbox').isChecked(),true);
+      assert.equal(await garlicRow.locator('input[type="checkbox"]').isChecked(),true);
       await page.goto(newPartLink);
       await page.locator('#startCooking').click();
       assert.ok(await page.locator('.cook-step-number').isVisible());
