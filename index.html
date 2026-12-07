@@ -2178,7 +2178,7 @@ function renderBasket(){
   el('basket').querySelectorAll('[data-suggestion]').forEach(button=>button.onclick=()=>addManualInput(button.dataset.suggestion));
  }
  el('basketExtra').oninput=renderSuggestions;
- el('basketExtra').onkeydown=event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();addManualInput(el('basketExtra').value);}};
+ el('basketExtra').onkeydown=event=>{if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)&&!event.isComposing){event.preventDefault();addManualInput(el('basketExtra').value);}};
  el('basketExtraForm').onsubmit=event=>{event.preventDefault();addManualInput(el('basketExtra').value);};
  renderSuggestions();
  el('basket').querySelectorAll('[data-category-key]').forEach(select=>select.onchange=()=>{
