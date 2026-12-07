@@ -47,7 +47,7 @@ function setIngredientCheck(items,mult,state,index,marked,scale){
  else entries.delete(keys[index]);
  return {format:2,entries:[...entries].map(([key,qty])=>({key,qty}))};
 }
-function create({aliases,recipes,findRecipe=id=>recipes.find(r=>r.id===id),basket,checked,allIngredients,viewFor,portions,listKey,scaledIngredientQty,fmtQty,amount,title,number}){
+function create({aliases,recipes,findRecipe=id=>recipes.find(r=>r.id===id),basket,checked,allIngredients,viewFor,portions,listKey,scaledIngredientQty,fmtQty,amount,title,number,manualChecks={}}){
 // Een basisrecept kan als kant-en-klaar product worden gekocht of worden
 // uitgesplitst in grondstoffen op basis van de werkelijke opbrengst.
 function componentRecipe(item){
@@ -88,12 +88,19 @@ function basketIngredients(entry,view,recipeId){
 }
 function basketItems(){
  const combined=new Map();
+ const inputs=[];
  for(const entry of Object.values(basket)){
   if(!entry||!entry.id)continue;
   const recipe=findRecipe(entry.id);
   if(!recipe)continue;
   const view=viewFor(recipe,entry.variantId);
-  for(const {item,mult} of basketIngredients(entry,view,recipe.id)){
+  for(const {item,mult} of basketIngredients(entry,view,recipe.id))inputs.push({item,mult,source:title(view)});
+ }
+ for(const manual of manualRows(manualChecks)){
+  const item=parseManual(manual.name);
+  if(item)inputs.push({item,mult:1,manual});
+ }
+ for(const {item,mult,source,manual} of inputs){
    const split=['peper en zout','zout en peper'].includes(basketName(item.name))
     ?[{...item,name:'Zout'},{...item,name:'Zwarte peper'}]:[item];
    split.forEach(ingredient=>{
@@ -104,10 +111,10 @@ function basketItems(){
     const oldCombinedKey=basketName(ingredient.name)+'|'+basketConversion(ingredient.unit).group;
     if(!combined.has(key))combined.set(key,{
      key,name:p.name,pantryId:Ingredients.canonical(ingredient.name),unit:p.unit||p.base,qty:0,numeric:false,text:false,optional:true,
-     type:p.type,base:p.base,size:p.size,grams:0,originalUnits:new Set(),legacyKeys:new Set(),legacyGroups:new Map(),legacyShopGroups:new Map(),recipeNeeds:new Map(),recipeSources:new Set(),approxWeight:false
+     type:p.type,base:p.base,size:p.size,grams:0,originalUnits:new Set(),legacyKeys:new Set(),legacyGroups:new Map(),legacyShopGroups:new Map(),recipeNeeds:new Map(),recipeSources:new Set(),manualSources:[],manualQty:0,recipeQty:0,approxWeight:false
     });
     const row=combined.get(key);
-    row.recipeSources.add(title(view));
+    if(manual)row.manualSources.push(manual);else row.recipeSources.add(source);
     row.legacyKeys.add(oldKey);row.legacyKeys.add(oldCombinedKey);row.legacyGroups.set(oldCombinedKey,oldKey);
     const oldShop=legacyShopKey(ingredient);
     if(!row.legacyShopGroups.has(oldShop))row.legacyShopGroups.set(oldShop,new Map());
@@ -126,13 +133,14 @@ function basketItems(){
     if(p.type==='weight'&&['tl','el'].includes(measure.sourceUnit))row.approxWeight=true;
     const qty=basketSourceAmount(scaled?{...ingredient,qty:scaledIngredientQty(ingredient,mult)}:ingredient,p);
     if(qty!==null){
-     row.qty+=scaled?qty:qty*mult;
+     const contribution=scaled?qty:qty*mult;
+     row.qty+=contribution;
+     if(manual)row.manualQty+=contribution;else row.recipeQty+=contribution;
      if(measure.group==='gewicht')row.grams+=needed*measure.factor;
      row.numeric=true;
     }
     else row.text=true;
    });
-  }
  }
  return [...combined.values()].sort((a,b)=>a.name.localeCompare(b.name,'nl'));
 }
@@ -207,6 +215,51 @@ function manualRows(checks){
  return Object.entries(checks).filter(([key,value])=>key.startsWith(manualPrefix)&&key.length>manualPrefix.length&&typeof value==='boolean')
   .map(([key,checked])=>({key,name:key.slice(manualPrefix.length),checked,manual:true}));
 }
+// Only explicit numeric units or unambiguous counted produce are parsed.
+ // Unknown names, ambiguous weights and mixed free text remain separate.
+const countAliases={"paprika's":"paprika","paprikas":"paprika","eieren":"ei","uien":"ui","tomaten":"tomaat","wortels":"wortel","courgettes":"courgette","komkommers":"komkommer","sjalotten":"sjalot"};
+function parseManual(value){
+ const text=String(value||'').trim();
+ const m=text.match(/^(\d+(?:[.,]\d+)?|[¼½¾]|\d+\/\d+)\s*(?:(kilogram|gram|milliliter|liter|stuks?|teentjes?|kg|ml|g|l)\s+)?(.+)$/iu);
+ if(!m)return null;
+ const n=m[1],fraction=n.split('/');
+ const qty=({'¼':.25,'½':.5,'¾':.75})[n]??(fraction.length===2?Number(fraction[0])/Number(fraction[1]):Number(n.replace(',','.')));
+ if(!Number.isFinite(qty)||qty<=0||qty>1000000)return null;
+ const raw=m[3].trim().toLowerCase(),name=Object.prototype.hasOwnProperty.call(countAliases,raw)?countAliases[raw]:raw;
+ if(!Ingredients.registeredName(name))return null;
+ const canon=Ingredients.canonical(name);
+ const unit=({kilogram:'kg',gram:'g',milliliter:'ml',liter:'l',stuk:'stuks',teentje:'teentjes'})[(m[2]||'').toLowerCase()]||(m[2]||'').toLowerCase()|| (Object.prototype.hasOwnProperty.call(SHOP_PIECE_WEIGHTS,canon)?'stuks':'');
+ if(!unit)return null;
+ const item={name,qty,unit,optional:false};
+ const profile= basketProfile(item);
+ if(!profile||!Number.isFinite(basketSourceAmount(item,profile)))return null;
+ return item;
+}
+const adjustmentPrefix='koop-aanpassing:';
+function adjustmentKey(row){return adjustmentPrefix+row.key}
+function adjustmentUnit(row){
+ if(row.type==='pieces')return 'stuks';
+ return ({pieces:'stuks',cloves:'teentjes',freshHerbs:'g',lettuce:'g'})[row.base]||row.base||row.unit;
+}
+function adjustment(row,checks){
+ const data=checks[adjustmentKey(row)];
+ if(!data||typeof data!=='object'||data.unit!==adjustmentUnit(row))return null;
+ return data;
+}
+function purchaseRow(row,checks,defaultHome=false){
+ const a=adjustment(row,checks);
+ if(!row.numeric||row.text)return {...row,adjustment:a,purchaseQty:row.qty};
+ // Explicit manual demand is a purchase request, not assumed pantry stock.
+ const assumed=defaultHome?row.recipeQty:0;
+ const stock=a?.stock??assumed;
+ const need=Math.max(0,row.qty-stock);
+ const qty=a?.fixed??need;
+ const changed=Math.abs(qty-row.qty)>1e-8;
+ return {...row,qty,purchaseQty:qty,stockQty:stock,adjustment:a,
+  adjusted:changed,grams:changed?0:row.grams,
+  recipeNeeds:changed?new Map([[adjustmentUnit(row),qty]]):row.recipeNeeds,
+  approxWeight:changed?false:row.approxWeight};
+}
 function manualKey(text,checks){
  const name=String(text||'').trim().replace(/\s+/g,' ');
  if(!name||name.length>120||/[\u0000-\u001f\u007f]/.test(name))return null;
@@ -237,5 +290,5 @@ function exportList(rows,amount,isChecked){
  }).join('\n')).join('\n\n');
 }
 
-return {departments,manualRows,manualKey,department,grouped,compactAmount,exportList,create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
+return {parseManual,adjustmentKey,adjustmentUnit,adjustment,purchaseRow,departments,manualRows,manualKey,department,grouped,compactAmount,exportList,create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
 });
