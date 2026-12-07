@@ -313,7 +313,8 @@ function moveDepartment(p,name,delta){
 }
 function suggestions(query,checks,limit=6){
  const p=preferences(checks),q=basketName(query);
- const available=text=>!manualRows(checks).some(m=>basketName(m.name)===basketName(text)&&!m.checked&&!checks['al-in-huis:'+m.key]);
+ const existing=new Set(manualRows(checks).map(m=>basketName(m.name)));
+ const available=text=>!existing.has(basketName(text));
  const history=p.history.filter(x=>available(x.text)&&(!q||basketName(x.text).includes(q))).sort((a,b)=>b.count-a.count).map(x=>x.text);
  if(!q)return history.slice(0,limit);
  const match=q.match(/^(\d+(?:[.,]\d+)?\s*(?:(?:kg|g|ml|l|liter|gram|stuks?)\s+)?)?(.+)$/);
