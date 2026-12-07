@@ -66,16 +66,29 @@ async function withPage(width,fn){
     await page.locator('#basketExtra').fill('200 g kip');
     await page.locator('#basketSuggestions button').first().waitFor();
     await scan(page,'boodschappen',width);
-    async function assertExportVisible(){
-     const results=await page.evaluate(()=>['copyBasket','shareBasket','basketExportSettings'].map(id=>{
+    // End text entry as a shopper would before scrolling the fixed toolbar.
+    await page.locator('#basketExtra').press('Tab');
+    const exportIds=['copyBasket','shareBasket','basketExportSettings'];
+    async function toolbarTargets(){
+     const results=await page.evaluate(ids=>ids.map(id=>{
       const button=document.getElementById(id),r=button.getBoundingClientRect();
-      return r.top>=0&&r.bottom<=innerHeight+1&&r.left>=0&&r.right<=innerWidth+1&&button.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
-     }));
-     if(!results.every(Boolean))throw Error('Exportacties moeten binnen het scherm liggen en aanklikbaar zijn');
+      const x=r.left+r.width/2,y=r.top+r.height/2,hit=document.elementFromPoint(x,y);
+      return {id,x,y,inside:r.top>=0&&r.bottom<=innerHeight+1&&r.left>=0&&r.right<=innerWidth+1,
+       hit:button.contains(hit),hitTag:hit?.tagName,hitId:hit?.id,
+       scrollY,viewport:{width:innerWidth,height:innerHeight,visualTop:visualViewport?.offsetTop,visualLeft:visualViewport?.offsetLeft,scale:visualViewport?.scale}};
+     }),exportIds);
+     if(!results.every(r=>r.inside&&r.hit))throw Error('Exportacties moeten binnen het scherm liggen en aanklikbaar zijn: '+JSON.stringify(results));
+     return results;
     }
-    await page.evaluate(()=>window.scrollTo(0,0));await assertExportVisible();
-    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await assertExportVisible();
-    await page.locator('#basketExportSettings').click();
+    await page.evaluate(()=>window.scrollTo(0,0));await toolbarTargets();
+    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await toolbarTargets();
+    // A real touchscreen action on the verified viewport coordinate avoids
+    // locator.click's automatic scrolling of fixed elements in mobile Chromium.
+    const settings=(await toolbarTargets()).find(r=>r.id==='basketExportSettings');
+    console.log('EXPORT-TIK '+JSON.stringify(settings));
+    await page.touchscreen.tap(settings.x,settings.y);
+    await page.waitForFunction(()=>document.getElementById('basketExportPanel').open===true,{},{timeout:5000});
+    if(!await page.locator('#basketExportFormat').isVisible())throw Error('Een tik op exportinstellingen moet de indeling openen.');
     await scan(page,'boodschappen-exportinstellingen',width);
     await page.locator('#basketExportPanel>summary').click();
     await page.locator('#basketWakePanel>summary').click();
