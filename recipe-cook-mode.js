@@ -132,6 +132,18 @@ function timerResourceConflicts(timers,step,now){
  if(!context?.resource)return [];
  return timers.filter(e=>e.step!==step.index&&e.context?.resource===context.resource&&currentSeconds(e.timer,now)>0&&!e.timer.finished);
 }
+function unfinishedTimers(timers,now){
+ return timers.filter(e=>!e.timer.finished&&currentSeconds(e.timer,now)>0);
+}
+function repeatTimer(timer,now){
+ return actionSeconds(emptyTimer(),timer.durationSec,now).timer;
+}
+function timerOverview(timers,now){
+ const finished=timers.filter(e=>e.timer.finished||currentSeconds(e.timer,now)===0);
+ const running=unfinishedTimers(timers,now).filter(e=>e.timer.running).sort((a,b)=>a.timer.endsAt-b.timer.endsAt);
+ const paused=unfinishedTimers(timers,now).filter(e=>!e.timer.running);
+ return {finished,running,paused,next:running[0]||null};
+}
 function resumeIndex(count,state={}){
  return state.done?0:Math.max(0,Math.min(count-1,Number(state.step)||0));
 }
@@ -151,5 +163,5 @@ function progress(index,done,basis){return {step:index,done:Boolean(done),...(ba
 function relevantIngredients(items,step,showAll){
  return showAll||step.ingredientIndices===null?items:step.ingredientIndices.map(index=>items[index]).filter(Boolean);
 }
-return {cookSteps,timerEntryContext,timerResourceConflicts,cookStepTimerMinutes,cookStepTimerSuggestion,cookStepTimers,validTimerSpec,durationRanges,cookTimerText,emptyTimer,currentSeconds,validMinutes,validSeconds,tick,action,actionSeconds,extendTimer,tickTimers,resumeIndex,resumeStatus,cookBasis,progress,relevantIngredients};
+return {cookSteps,unfinishedTimers,repeatTimer,timerOverview,timerEntryContext,timerResourceConflicts,cookStepTimerMinutes,cookStepTimerSuggestion,cookStepTimers,validTimerSpec,durationRanges,cookTimerText,emptyTimer,currentSeconds,validMinutes,validSeconds,tick,action,actionSeconds,extendTimer,tickTimers,resumeIndex,resumeStatus,cookBasis,progress,relevantIngredients};
 });
