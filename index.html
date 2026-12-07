@@ -2328,7 +2328,7 @@ function cookTimerAction(){
  const c=activeCook,step=c.steps[c.index],id=++cookTimerSequence;
  const chosen=window.CookbookMode.cookStepTimers(step)[c.timerChoice];
  const label=chosen?.label||step.title;
- cookTimers.push({id,step:c.index,context:step.timerContext||null,label:chosen?.perSide?label+' (per kant)':chosen?.perBatch?label+' (per portie)':label,timer:result.timer});
+ cookTimers.push({id,step:c.index,context:window.CookbookMode.timerEntryContext(step,chosen),label:chosen?.perSide?label+' (per kant)':chosen?.perBatch?label+' (per portie)':label,timer:result.timer});
  cookPrepareAlarm();
  cookTimerSchedule();
  cookRenderTimers('cookPause-'+id);
