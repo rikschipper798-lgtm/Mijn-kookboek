@@ -463,8 +463,8 @@
     "tips": "Panko is hier de standaard: de grotere kruimels geven een luchtiger, krokanter korstje. Marineer de rode ui tijdens het voorbereiden en laat hem goed uitlekken. Beperk komkommer en tomaat om een zompig broodje te voorkomen. Met brioche is extra honing in de saus niet nodig; bij minder zoete broodjes is ½ tl honing optioneel. Laat de kipschnitzel op een rooster uitlekken en beleg pas vlak voor het eten. Werk hygiënisch met rauwe kip en gebruik schone materialen bij het beleggen.",
     "image": "images/broodje-crispy-kipschnitzel-sriracha-mayo.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor het broodje crispy kipschnitzel met rode ui",
-    "version": 7,
-    "updatedAt": "2026-12-04",
+    "version": 8,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -495,6 +495,11 @@
         "version": 7,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Kip zelf paneren."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -795,8 +800,8 @@
     "tips": "Gebruik panko in plaats van gewoon paneermeel voor een luchtiger, krokanter korstje. De ½ tl gedroogde peterselie gaat in de panko; de overige kruiden worden verdeeld over de kip en de panko. Houd de pan op middelhoog vuur, zodat het korstje goudbruin wordt voordat de kip gaar is. Controleer de kerntemperatuur (74 °C). Laat uitlekken op een rooster in plaats van keukenpapier. Serveer met 1 tl citroensap voor een frisse afwerking en combineer eventueel met aardappeltjes en groenten voor een complete maaltijd.",
     "image": "images/gekruide-kipschnitzel.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor de krokante, kruidige kipschnitzel met aardappeltjes en salade",
-    "version": 9,
-    "updatedAt": "2026-12-06",
+    "version": 10,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -837,6 +842,11 @@
         "version": 9,
         "date": "2026-12-06",
         "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
+      },
+      {
+        "version": 10,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "onderdeel",
@@ -1647,8 +1657,8 @@
         "tips": "Bak de 250 g champignons op voldoende hoog vuur tot het vocht grotendeels verdampt is en ze goudbruin kleuren. Voeg de 100 ml kookroom pas toe nadat de saus is ingekookt. Minder gerookt paprikapoeder en slechts ⅛ tl nootmuskaat houden de tomaat, het gehakt en de Italiaanse kruiden in balans.",
         "image": "images/bolognese.webp",
         "image_source": "AI-afbeelding uit eerdere kookboekversie",
-        "version": 7,
-        "updatedAt": "2026-12-06",
+        "version": 8,
+        "updatedAt": "2026-12-07",
         "changeLog": [
           {
             "version": 2,
@@ -1679,14 +1689,19 @@
             "version": 7,
             "date": "2026-12-06",
             "description": "Eigen kookkenmerk toegevoegd op basis van de variantbereiding."
+          },
+          {
+            "version": 8,
+            "date": "2026-12-07",
+            "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
           }
         ],
         "cookingCue": "Veel groenten snijden en saus laten inkoken"
       }
     ],
     "image_source": "Herkomst afbeelding uit eerdere kookboekversie niet vastgelegd",
-    "version": 6,
-    "updatedAt": "2026-12-04",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -1712,6 +1727,11 @@
         "version": 6,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Veel groenten snijden."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -2134,8 +2154,8 @@
     "tips": "Bak de 1½ el tomatenpuree kort mee voor meer diepte en laat de verse tomaten 10–12 minuten zonder deksel inkoken: zo blijft de ovenschotel minder waterig. Laat de mozzarella goed uitlekken en dep droog. Kies bij voorkeur gnocchi die je volgens de verpakking kunt aanbakken; kookgnocchi kun je ook gebruiken mits goed uitgelekt. De kookroom blijft optioneel. Voeg alle verse basilicum pas na het bakken toe. Werk schoon met rauwe kip en controleer op 74 °C kerntemperatuur.",
     "image": "images/gnocchi.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
-    "version": 6,
-    "updatedAt": "2026-12-04",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -2161,6 +2181,11 @@
         "version": 6,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Eerst in de pan, dan in de oven."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -2630,8 +2655,8 @@
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
     "marinateTiming": "parallel",
     "timeNote": "De 10 minuten marineren vallen samen met het snijden van de groenten. Ze komen niet bovenop de totale bereidingstijd.",
-    "version": 6,
-    "updatedAt": "2026-12-05",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -2657,6 +2682,11 @@
         "version": 6,
         "date": "2026-12-05",
         "description": "Kookkenmerk toegevoegd: Kip marineren terwijl je groenten snijdt."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -2868,8 +2898,8 @@
     "image": "images/bruschetta.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
     "timeNote": "De totale tijd bevat circa 5 minuten speling voor voorverwarmen, het beleggen en het uitserveren van de bruschetta. Tomaten uitlekken en oven voorverwarmen kunnen tegelijk.",
-    "version": 7,
-    "updatedAt": "2026-12-05",
+    "version": 8,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -2900,6 +2930,11 @@
         "version": 7,
         "date": "2026-12-05",
         "description": "Kookkenmerk toegevoegd: Tomaten laten uitlekken."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "overig",
@@ -3152,8 +3187,8 @@
     "tips": "Door een kwart komkommer te raspen en goed uit te knijpen krijg je een dikkere, frisse saus met dille en knoflook; gebruik de andere kwart in plakjes op het flatbread. Een halve rode ui, een halve paprika en 150 g tomaat zijn voldoende voor vier goedgevulde flatbreads. Gebruik kant-en-klaar gekruide kipgyros zonder extra kruiden toe te voegen. Bak de kip op middelhoog tot hoog vuur in 1 el olijfolie en volg bij voorgegaarde gyros de verpakking. Voeg de koude toppings pas bij het serveren toe.",
     "image": "images/gyros.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
-    "version": 9,
-    "updatedAt": "2026-12-06",
+    "version": 10,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -3194,6 +3229,11 @@
         "version": 9,
         "date": "2026-12-06",
         "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
+      },
+      {
+        "version": 10,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -3704,8 +3744,8 @@
     "tips": "Braad het vlees in porties voor diepe smaak en laat de uien 8–10 minuten rustig kleuren. Verlaag het vuur vóór je paprikapoeder toevoegt en blus na 20–30 seconden af: verbrand paprikapoeder wordt bitter. Start met 450 ml bouillon; controleer tijdens het stoven geregeld en vul zo nodig met heet water aan. Voeg de tweede rode paprika pas circa 30 minuten vóór het einde toe voor wat beet. De totale tijd is een richtlijn (ongeveer 3 uur en 45 minuten); het soort stoofvlees bepaalt of het na 2½ uur al mals is of langer nodig heeft. Bij minder zacht vlees langer stoven, niet hoger verhitten.",
     "image": "images/goulash.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor rundergoulash met rijst",
-    "version": 6,
-    "updatedAt": "2026-12-04",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -3731,6 +3771,11 @@
         "version": 6,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: 2½–3 uur stoven."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -4155,8 +4200,8 @@
     "optionalWaitMinMinutes": 15,
     "optionalWaitMaxMinutes": 15,
     "optionalWaitType": "rusten",
-    "version": 9,
-    "updatedAt": "2026-12-05",
+    "version": 10,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -4197,6 +4242,11 @@
         "version": 9,
         "date": "2026-12-05",
         "description": "Kookkenmerk verduidelijkt: Pita’s aanbakken en in de oven nagaren."
+      },
+      {
+        "version": 10,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -4457,8 +4507,8 @@
     "optionalWaitMinMinutes": 15,
     "optionalWaitMaxMinutes": 30,
     "optionalWaitType": "rusten",
-    "version": 9,
-    "updatedAt": "2026-12-06",
+    "version": 10,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -4499,6 +4549,11 @@
         "version": 9,
         "date": "2026-12-06",
         "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
+      },
+      {
+        "version": 10,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "onderdeel",
@@ -5142,8 +5197,8 @@
     "marinateMinutes": 30,
     "marinateTiming": "included",
     "timeNote": "De 30 minuten marineren vallen binnen de 70 minuten totaaltijd. Maak de saus en snijd de groenten terwijl de kip in de koelkast marineert.",
-    "version": 11,
-    "updatedAt": "2026-12-06",
+    "version": 12,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -5194,6 +5249,11 @@
         "version": 11,
         "date": "2026-12-06",
         "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
+      },
+      {
+        "version": 12,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -5687,8 +5747,8 @@
     "tips": "Bak de gekruide kip op voldoende hoog vuur en schep haar eerst uit de wok, zodat de groenten kunnen kleuren zonder te stoven. Verwijder de natste zaadlijsten van de tomaten en laat het vocht verdampen voordat de soja en ketjap erbij gaan. De 1 el tomatenpuree ondersteunt nu de ketjap-sojasaus in plaats van te overheersen. De oregano is bewust weggelaten voor een duidelijke, kruidige ketjapsmaak. Voeg 1 tl citroensap pas na het bakken toe voor frisheid. Proef vóór je zout toevoegt; sojasaus is al zout.",
     "image": "images/kiprijst.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor kruidige kip met rijst en groenten",
-    "version": 9,
-    "updatedAt": "2026-12-06",
+    "version": 10,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -5729,6 +5789,11 @@
         "version": 9,
         "date": "2026-12-06",
         "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
+      },
+      {
+        "version": 10,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -6318,8 +6383,8 @@
     "tips": "De kipschnitzel is volledig gebaseerd op het aparte recept ‘Krokante, kruidige kipschnitzel’, inclusief dezelfde kruidenhoeveelheden en 60 g panko. Bak de rösti op een aparte bakplaat en volg daarvoor de verpakking. Wortel krijgt het langste oventijd; paprika en ui gaan later erbij, courgette nog later en tomaat alleen de laatste 8 minuten. Verdeel de dressing uitsluitend over de groenten. Voor het bakken van de schnitzels wordt dezelfde 4 el zonnebloemolie gebruikt als in het basisrecept; de 1 el olijfolie is alleen voor de groenten. Gebruik twee ovenniveaus en wissel de bakplaten zo nodig halverwege. Controleer kip op 74 °C en serveer zodra alles klaar is.",
     "image": "images/traybake.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor zelfgemaakte kipschnitzel met rösti en ovengroenten",
-    "version": 7,
-    "updatedAt": "2026-12-04",
+    "version": 8,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -6350,6 +6415,11 @@
         "version": 7,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Paneren terwijl de groenten roosteren."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -6848,8 +6918,8 @@
     "tips": "Kook de krieltjes 7–8 minuten voor, laat ze goed droogstomen en schud de pan zodat ze ruwe randjes krijgen. Verdeel de 1½ el olijfolie in 1 el voor de krieltjes en ½ el voor de wortels; voeg de 1 tl honing pas in de laatste 10 ovenminuten toe. Bak de champignons 5–7 minuten stevig bruin voordat je sjalot en knoflook toevoegt; laat de bouillon inkoken vóór de room erbij gaat. De balsamico is optioneel en gaat pas na het proeven in de saus. Gaar de varkenshaas tot 63–65 °C kerntemperatuur en laat minimaal 5 minuten rusten. Bereid vlees, saus en sperziebonen terwijl de krieltjes in de oven staan om binnen circa 60 minuten te blijven.",
     "image": "images/varkenshaas.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor varkenshaas met champignon-pepersaus, krieltjes, honingwortels en sperziebonen",
-    "version": 8,
-    "updatedAt": "2026-12-05",
+    "version": 9,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -6885,6 +6955,11 @@
         "version": 8,
         "date": "2026-12-05",
         "description": "Kookkenmerk verduidelijkt: Vlees en saus bereiden tijdens het roosteren."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -7383,8 +7458,8 @@
     "tips": "Braad de 550 g runderriblappen in twee porties goed bruin en bak de 250 g ui 20–25 minuten rustig goudbruin voor een diepe smaak. Gebruik eerst 50 ml van de 75 ml bouillon; houd 25 ml achter de hand en voeg tijdens het stoven zo nodig extra heet water toe. Laat de saus aan het einde zonder deksel inkoken wanneer het vlees al mals is. Balsamico en appelstroop zijn optioneel: proef eerst de balans tussen de bitterheid van het donkere bier, de zoetheid van de uien en de mosterd. Laat stoofvlees niet hard koken. Reken circa 4 uur en 15 minuten totaal, maar langer stoven kan nodig zijn. De friet en salade maak je pas tegen het einde.",
     "image": "images/vlaams-stoofvlees.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
-    "version": 6,
-    "updatedAt": "2026-12-04",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -7410,6 +7485,11 @@
         "version": 6,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: 2½–3½ uur stoven."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -7735,8 +7815,8 @@
     "tips": "Dep de zalm droog en gebruik slechts 2 tl olijfolie; de vis bevat van zichzelf al vet. Gebruik 1 tl gedroogde dille voor een duidelijke kruidensmaak. Controleer de gaarheid vanaf ongeveer 12 minuten, afhankelijk van de dikte, en houd voor een voedselveilige bereiding 63 °C kerntemperatuur aan. Voeg de 2 tl citroensap pas ná het bakken aan de zalm toe. Kook de wortels 6–8 minuten voor, laat uitlekken en glaceer ze kort in 10 g boter met 1 tl honing; de extra 1 tl citroensap hoort bij de wortels. Plan zalm en friet gelijktijdig en maak de wortels als laatste af.",
     "image": "images/zalm.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor ovenzalm met citroen en dille, rustieke friet en geglaceerde wortels",
-    "version": 8,
-    "updatedAt": "2026-12-06",
+    "version": 9,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -7772,6 +7852,11 @@
         "version": 8,
         "date": "2026-12-06",
         "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -8211,8 +8296,8 @@
     "coolMinutes": 25,
     "totalTimeEstimated": true,
     "benchRestMinutes": 15,
-    "version": 6,
-    "updatedAt": "2026-12-04",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -8238,6 +8323,11 @@
         "version": 6,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Deeg de avond ervoor maken."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "onderdeel",
@@ -8667,8 +8757,8 @@
     "tips": "Voor een evenwichtige smaak bevat de kip nu 1 tl gewoon paprikapoeder en ½ tl gerookt paprikapoeder; de overige kruiden blijven gelijk. Bak kip en courgette stevig aan en verwijder de natte zaadlijsten uit de tomaat, zodat de wrapvulling niet waterig wordt. Voeg de 25 ml water alleen toe als de saus te droog is. Houd de honing op ½ tl en voeg de 1 tl citroensap pas op het einde toe. Laat de saus voldoende inkoken en bak de gevouwen wraps circa 2 minuten per kant in een droge koekenpan.",
     "image": "images/kipwraps.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
-    "version": 6,
-    "updatedAt": "2026-12-06",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -8694,6 +8784,11 @@
         "version": 6,
         "date": "2026-12-06",
         "description": "Concreet kookkenmerk toegevoegd op basis van de bestaande bereiding."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -8922,8 +9017,8 @@
     "tips": "Dit recept gaat uit van ongezoet bakcacaopoeder. Gebruik je instant cacaodrankpoeder (bijvoorbeeld Nesquik), volg dan de aanwijzingen op de verpakking en voeg niet automatisch 16 g suiker toe. Een glad cacaopapje voorkomt klontjes. De slagroom is ongezoet, omdat de chocolademelk al suiker bevat; zo blijft het geheel in balans. Gebruik eventueel spuitslagroom als snelle vervanger voor de zelfgeklopte topping. Voor een rijkere chocoladesmaak kun je 20 g pure chocolade toevoegen.",
     "image": "images/chocolademelk.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor zelfgemaakte warme chocolademelk met slagroomtopping",
-    "version": 7,
-    "updatedAt": "2026-12-06",
+    "version": 8,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -8954,6 +9049,11 @@
         "version": 7,
         "date": "2026-12-06",
         "description": "Concreet kookkenmerk toegevoegd op basis van de bestaande bereiding."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "overig",
@@ -9130,8 +9230,8 @@
     "timeNote": "Direct klaar in 5 minuten zodra de boter zacht is. Voor meer smaak kun je de kruidenboter daarna optioneel 30 minuten in de koelkast laten rusten; dat is niet meegerekend.",
     "outputQty": 40,
     "outputUnit": "g",
-    "version": 9,
-    "updatedAt": "2026-12-06",
+    "version": 10,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -9172,6 +9272,11 @@
         "version": 9,
         "date": "2026-12-06",
         "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
+      },
+      {
+        "version": 10,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "onderdeel",
@@ -9779,8 +9884,8 @@
     "optionalWaitMinMinutes": 20,
     "optionalWaitMaxMinutes": 50,
     "optionalWaitType": "marineren",
-    "version": 8,
-    "updatedAt": "2026-12-04",
+    "version": 9,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -9816,6 +9921,11 @@
         "version": 8,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Groenten in porties wokken."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -10244,8 +10354,8 @@
     "tips": "Gebaseerd op het eerdere Mexicaanse wraprecept van 8 augustus 2026, waarin voor twee personen 350–400 g kipdij, paprika, ui, mais, sla, tomaat, geraspte kaas en een saus van yoghurt en mayonaise werden gebruikt. In deze versie is 375 g kip gekozen, is het gerookte paprikapoeder teruggebracht van 1 naar ½ tl en het komijnzaad verhoogd naar ¾ tl voor een beter evenwicht. Gebruik 1 tl citroensap in de knoflooksaus in plaats van de eerder genoemde limoen. Laat mais uitlekken en voeg vochtige ingrediënten pas na krokant bakken toe. Als je geen Griekse yoghurt hebt, kun je crème fraîche gebruiken; gebruik geen gezoete vanillekwark.",
     "image": "images/mexicaanse-kipwraps.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor Mexicaanse kipwraps met mais en knoflooksaus",
-    "version": 7,
-    "updatedAt": "2026-12-06",
+    "version": 8,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -10276,6 +10386,11 @@
         "version": 7,
         "date": "2026-12-06",
         "description": "Concreet kookkenmerk toegevoegd op basis van de bestaande bereiding."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -10568,8 +10683,8 @@
     "tips": "Deze hoeveelheden zijn bedoeld voor één groot Perzisch flatbread: één royale lunch of twee kleine porties. Bak het brood eerst kort voor voor een krokante bodem. Verwijder natte tomatenzaadlijsten en snijd champignons dun; door de kleine hoeveelheid van 35 g hoef je de champignons niet vooraf te bakken. Gebruik pesto met mate om een vette of zompige bodem te voorkomen. Kaas in twee lagen helpt het beleg bijeenhouden. Voeg geen extra zout toe: pesto, salami en kaas zijn al zout. Voeg verse basilicum pas na het bakken toe. Voor een mildere variant kun je circa 20 g salami vervangen door 25 g ham. Serveer bij gebruik als hoofdgerecht eventueel met een salade.",
     "image": "images/italiaanse-pesto-salamipizza-flatbread.webp",
     "image_source": "AI-gegenereerde afbeelding speciaal gemaakt voor deze pesto-salamipizza met champignons en verse basilicum",
-    "version": 6,
-    "updatedAt": "2026-12-04",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -10595,6 +10710,11 @@
         "version": 6,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Oven en bakplaat voorverwarmen. Totale tijd vanaf een koude oven opnieuw geschat op circa 30 minuten."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -10784,8 +10904,8 @@
     "tips": "De klassieke 3-2-1-verhouding geeft een goede balans tussen frisheid, bitterheid en zoetheid. Kies droge prosecco (Brut) om het drankje niet te zoet te maken. Gebruik royaal ijs om de cocktail koud te houden en verdunning te beperken. Voor een iets minder bittere variant gebruik je per glas 100 ml prosecco, 50 ml Aperol en 30 ml bruiswater. Sodawater kan het bruiswater vervangen; tonic geeft een duidelijk bitterdere smaak.",
     "image": "images/aperol-spritz.webp",
     "image_source": "AI-gegenereerde afbeelding speciaal gemaakt voor Aperol Spritz met twee glazen, sinaasappel en ijsblokjes",
-    "version": 7,
-    "updatedAt": "2026-12-06",
+    "version": 8,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -10816,6 +10936,11 @@
         "version": 7,
         "date": "2026-12-06",
         "description": "Concreet kookkenmerk toegevoegd op basis van de bestaande bereiding."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "overig",
@@ -11406,8 +11531,8 @@
           }
         ],
         "tips": "Omdat melkchocolade zoeter is, bevat deze variant slechts 10 g toegevoegde suiker en 8 g ongezoet cacaopoeder. Gebruik liever melkchocolade met een redelijk hoog cacaopercentage voor een vollere smaak. De baktijd is cruciaal: de randen stevig, het midden nog zacht. Verander de baktijd na de eerste proef met stappen van 1 minuut. Beslag kan afgedekt tot 24 uur in de koelkast worden bewaard; koud beslag heeft vaak 1–3 minuten extra oventijd nodig. De zachte kern is deels ongaar en bevat ei: gebruik bij voorkeur gepasteuriseerde eieren en serveer dit niet aan mensen die ongegaarde eieren moeten vermijden. Frambozen of vanille-ijs zijn optioneel.",
-        "version": 6,
-        "updatedAt": "2026-12-06",
+        "version": 7,
+        "updatedAt": "2026-12-07",
         "changeLog": [
           {
             "version": 2,
@@ -11433,6 +11558,11 @@
             "version": 6,
             "date": "2026-12-06",
             "description": "Eigen kookkenmerk toegevoegd op basis van de variantbereiding."
+          },
+          {
+            "version": 7,
+            "date": "2026-12-07",
+            "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
           }
         ],
         "cookingCue": "Kort bakken voor een vloeibare kern"
@@ -11441,8 +11571,8 @@
     "variantPrompt": "Kies je chocoladesoort",
     "image": "images/chocolade-lavacake.avif",
     "image_source": "AI-afbeelding speciaal gegenereerd voor de chocolade lavacake met vloeibare chocoladekern",
-    "version": 6,
-    "updatedAt": "2026-12-06",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -11468,6 +11598,11 @@
         "version": 6,
         "date": "2026-12-06",
         "description": "Concreet kookkenmerk toegevoegd op basis van de bestaande bereiding."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "overig",
@@ -11800,8 +11935,8 @@
     "tips": "Vouw de kaas zorgvuldig in de achterham, laat minimaal 1 cm ruimte tot de kipranden en sluit de kip goed om lekkage te beperken. Een mengsel van fijn paneermeel en panko geeft tegelijk een egale en luchtig krokante korst. Bak niet te heet: de korst mag niet verbranden voordat de kip gaar is. Bereid eventueel enkele uren vooraf voor en bewaar de ongegaarde, gepaneerde kip afgedekt in de koelkast. Gaar bereide restjes maximaal 2 dagen afgesloten gekoeld bewaren; opnieuw verwarmen in de oven op 170 °C boven- en onderwarmte tot door en door heet. Serveer bijvoorbeeld met geroosterde rozemarijnaardappeltjes en sperziebonen met wortel; bijgerechten vallen buiten de 45 minuten.",
     "image": "images/klassieke-krokante-kip-cordon-bleu.webp",
     "image_source": "AI-gegenereerde foto speciaal gemaakt voor klassieke krokante kip cordon bleu met ham, gesmolten kaas, aardappelpartjes, sperziebonen en wortel",
-    "version": 9,
-    "updatedAt": "2026-12-06",
+    "version": 10,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -11842,6 +11977,11 @@
         "version": 9,
         "date": "2026-12-06",
         "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
+      },
+      {
+        "version": 10,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "onderdeel",
@@ -12063,8 +12203,8 @@
     "tips": "Gebruik het bestaande basisrecept ‘Zelfgemaakte knoflook-kruidenboter (40 g)’ voor de vulling, of gebruik kant-en-klare kruidenboter. Met 30 g kaas blijft de kruidenboter de belangrijkste smaakmaker en ontstaat toch een licht krokant kaaskorstje. Laat de onderkant van het stokbrood heel zodat het gemakkelijk te delen is. Dit brood is direct uit de oven het lekkerst. Bewaar restjes maximaal 2 dagen afgedekt in de koelkast en warm ongeveer 5 minuten op bij 180 °C boven- en onderwarmte.",
     "image": "images/gevuld-kruidenboterstokbrood-kaas-oregano.avif",
     "image_source": "AI-afbeelding speciaal gemaakt voor het gevulde kruidenboterstokbrood met kaas en oregano",
-    "version": 6,
-    "updatedAt": "2026-12-06",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -12090,6 +12230,11 @@
         "version": 6,
         "date": "2026-12-06",
         "description": "Concreet kookkenmerk toegevoegd op basis van de bestaande bereiding."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "overig",
@@ -12562,8 +12707,8 @@
     "tips": "Gebruik niet te mager rundergehakt (circa 15% vet) voor sappige kofta's. Knijp geraspte ui goed uit en kneed het vlees slechts kort. Bak eerst bruin, daarna op middelhoog vuur volledig gaar tot 71 °C in de kern. Breng komkommer en tomaat pas vlak voor het serveren op smaak om het flatbread droog te houden. Als alternatief voor 1 tl gemalen komijn kun je 1¼ tl komijnzaad kort roosteren en fijnstampen. De gemalen koriander is optioneel. De voedingswaarden zijn grove schattingen op basis van gemiddeld rundergehakt, volle Griekse yoghurt en twee grote flatbreads; merk en broodformaat maken verschil. De kofta's kunnen maximaal één dag van tevoren afgedekt in de koelkast worden gevormd.",
     "image": "images/runderkofta-flatbread.webp",
     "image_source": "AI-gegenereerde fotorealistische afbeelding van runderkofta met flatbread, groenten en knoflook-yoghurtsaus.",
-    "version": 9,
-    "updatedAt": "2026-12-06",
+    "version": 10,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -12604,6 +12749,11 @@
         "version": 9,
         "date": "2026-12-06",
         "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
+      },
+      {
+        "version": 10,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -12993,8 +13143,8 @@
       }
     ],
     "tips": "Twee royale porties. Benodigd: kookpan, koekenpan, aardappelstamper en eventueel een aparte pan voor de rookworst. Reken op 40–45 minuten totaal; kook de groenten, bak de ui en verwarm de rookworst gelijktijdig. Voeg geen bouillon toe: spek, rookworst en mosterd geven al veel hartigheid en zout. De hoeveelheid benodigde melk hangt af van de aardappelen en hoeveel vocht na het afgieten achterblijft. Houd het spek apart tot het serveren zodat het knapperig blijft. Bij meer porties kan een grotere of tweede koekenpan nodig zijn om de ui goed te laten kleuren. Voedingswaarden zijn een schatting per persoon (de helft van het recept), met gewone varkensrookworst en halfvolle melk, zonder optionele extra melk, olie of mosterd. Alle vetten uit de ingrediënten zijn meegerekend; weggegooid spekvet kan de werkelijke hoeveelheid vet en calorieën verlagen. Merken en het type rookworst kunnen de waarden beïnvloeden.",
-    "version": 7,
-    "updatedAt": "2026-12-05",
+    "version": 8,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 1,
@@ -13030,6 +13180,11 @@
         "version": 7,
         "date": "2026-12-05",
         "description": "Kookkenmerk toegevoegd: Uien bakken terwijl de groenten koken."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "image": "images/hutspot-rookworst-spek.webp",
@@ -13323,8 +13478,8 @@
       }
     ],
     "tips": "De basishoeveelheid levert 4 saucijzenbroodjes op voor 2 personen als lunch. Totale tijd: 45–50 minuten, inclusief 5 minuten rusten; eventueel 10 minuten extra koeltijd als het bladerdeeg slap wordt. Benodigd: metalen bakplaat, bakpapier en bij voorkeur een keukenkwastje en kernthermometer. Half-om-halfgehakt houdt de vulling sappig; een ei door de vulling is bij deze verhouding niet nodig. Aanvullende boodschappen ten opzichte van de standaardvoorraad: bladerdeeg, half-om-halfgehakt, melk, mosterd en ei. Als lunch past een frisse salade van tomaat en komkommer erbij. Opwarmen: circa 10–12 minuten op 170 °C hetelucht, tot de vulling goed heet is. De magnetron maakt het bladerdeeg zacht. Voedingswaarden zijn grove schattingen per portie van 2 broodjes (de basishoeveelheid levert 4 broodjes). Berekend met 4 plakjes roomboterbladerdeeg van elk 45 g, half-om-halfgehakt met circa 20% vet, halfvolle melk en een half ei van circa 25 g voor het bestrijken. Alle vulling en het bakvet zijn meegerekend; eventuele vetverliezen tijdens het bakken niet. Exclusief bijgerechten en optionele extra chili. Merk, plakjesgewicht en vetgehalte kunnen de waarden veranderen.",
-    "version": 8,
-    "updatedAt": "2026-12-06",
+    "version": 9,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 1,
@@ -13365,6 +13520,11 @@
         "version": 8,
         "date": "2026-12-06",
         "description": "Kookkenmerk en tijdsverdeling inclusief rusten en optioneel koelen toegevoegd."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "defaultVariantLabel": "Klassiek",
@@ -13743,8 +13903,8 @@
           }
         ],
         "tips": "De basishoeveelheid levert 4 royale broodjes voor 2 personen als lunch. Reken op 60–70 minuten totaal: circa 20 minuten voorbereiding, 10–15 minuten afkoelen, 25–30 minuten bakken en 5 minuten rusten; eventueel 10 minuten extra koelen als het deeg slap wordt. Benodigd: koekenpan, metalen bakplaat, bakpapier, rooster en bij voorkeur een keukenkwastje en kernthermometer. Aanvullende boodschappen: bladerdeeg, gehakt, ui, paprika, melk, ei en zoet paprikapoeder. Komijnzaad uit de voorraad kun je fijnstampen; meet daarvan ⅛ tl af. Gebruik zoet paprikapoeder als basis: gerookt paprikapoeder geeft een duidelijk andere smaak. Voeg geen extra paneermeel toe zolang dat niet nodig is; goed drooggebakken groenten houden de vulling stevig en te veel paneermeel maakt haar broodachtig. Opwarmen: circa 10–12 minuten op 170 °C hetelucht, tot de vulling goed heet is. Vermijd de magnetron als je het bladerdeeg krokant wilt houden. Voedingswaarden zijn grove schattingen per portie van 2 broodjes (de basishoeveelheid levert 4 broodjes). Berekend met 4 plakjes roomboterbladerdeeg van elk 45 g, half-om-halfgehakt met circa 20% vet, halfvolle melk en een half ei van circa 25 g voor het bestrijken. Alle vulling en het bakvet zijn meegerekend; eventuele vetverliezen tijdens het bakken niet. Exclusief bijgerechten en optionele extra chili. Merk, plakjesgewicht en vetgehalte kunnen de waarden veranderen.",
-        "version": 7,
-        "updatedAt": "2026-12-06",
+        "version": 8,
+        "updatedAt": "2026-12-07",
         "changeLog": [
           {
             "version": 1,
@@ -13780,6 +13940,11 @@
             "version": 7,
             "date": "2026-12-06",
             "description": "Eigen kookkenmerk en tijdsverdeling inclusief afkoelen, rusten en optioneel koelen toegevoegd."
+          },
+          {
+            "version": 8,
+            "date": "2026-12-07",
+            "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
           }
         ],
         "image": "images/kruidige-poestabroodjes.webp",
@@ -13830,8 +13995,8 @@
     "heat": "Mild kruidig",
     "difficulty": "Gemiddeld (OFYR voor 18 personen; grotendeels ingekocht en voorbereid)",
     "date": "2026-11-11",
-    "updatedAt": "2026-12-06",
-    "version": 7,
+    "updatedAt": "2026-12-07",
+    "version": 8,
     "recipeType": "maaltijd",
     "featured": false,
     "tags": [
@@ -14563,6 +14728,11 @@
         "version": 7,
         "date": "2026-12-06",
         "description": "Ingrediëntnaam gelijkgetrokken voor het samenvoegen op de boodschappenlijst."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "nutrition": null,
@@ -14897,8 +15067,8 @@
       }
     ],
     "tips": "Gebruik bij voorkeur een koekenpan met antiaanbaklaag van 26–28 cm en een passend deksel. Een pan van 24 cm geeft een dikkere Kaiserschmarrn; bak dan op lager vuur en houd rekening met enkele minuten extra, of bak het beslag in twee porties. Klop het eiwit tot stevige pieken en spatel voorzichtig zodat het beslag luchtig blijft. Laat de eerste zijde langzaam garen om verbranden te voorkomen; controleer vooral het midden voordat je karamelliseert. Karamelliseer pas op het einde: zo blijft de binnenkant zacht en krijgen de stukjes een licht krokant randje. Rozijnen en rum zijn optioneel; zonder rozijnen is het recept ook klassiek. Appelmoes is de toegankelijke keuze, Oostenrijkse pruimencompote een traditioneel alternatief. Serveer direct; opgewarmde restjes verliezen wat luchtigheid en krokantheid. Als de bovenkant na 7 minuten nog te nat is om te keren, laat de pannenkoek dan op laag vuur 1–2 minuten langer garen, in plaats van het vuur hoger te zetten.",
-    "version": 5,
-    "updatedAt": "2026-12-04",
+    "version": 6,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 1,
@@ -14924,6 +15094,11 @@
         "version": 5,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Eiwitten apart opkloppen."
+      },
+      {
+        "version": 6,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "image": "images/kaiserschmarrn-koekenpan.avif",
@@ -15245,8 +15420,8 @@
       }
     ],
     "tips": "Gebruik bij voorkeur Bintje- of Agria-aardappelen en snijd de frieten circa 12 mm dik. Benodigd: hoge stevige pan met dikke bodem, frituurthermometer, schuimspaan, rooster, garde en kom. Houd de olie op 145–150 °C bij het voorbakken en op 175 °C bij het afbakken; kleine porties geven de beste structuur. Vul de pan nooit verder dan een derde met olie en blijf bij het frituren. Houd een passend deksel paraat; blus een oliebrand nooit met water. Het kruidenzout hoort pas na de tweede bakronde op de frieten. De mayonaise wordt gemaakt met gepasteuriseerde eidooier en citroensap, zonder wittewijnazijn; bewaar afgedekt bij maximaal 4 °C en gebruik bij voorkeur binnen 24 uur. Aanvullende boodschappen: Bintje- of Agria-aardappelen, gepasteuriseerde eidooier en Dijonmosterd; controleer of er voldoende zonnebloemolie is. De 1200 ml frituurolie is een vulhoeveelheid en geen geconsumeerde hoeveelheid. Voedingswaarden zijn een zeer grove schatting per persoon op basis van 400 g rauwe aardappelen, circa 30 g opgenomen frituurvet en 30 g mayonaise. De werkelijk opgenomen olie varieert flink; niet alle gemaakte mayonaise wordt meegeteld.",
-    "version": 4,
-    "updatedAt": "2026-12-04",
+    "version": 5,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -15262,6 +15437,11 @@
         "version": 4,
         "date": "2026-12-04",
         "description": "Kookkenmerk toegevoegd: Twee keer bakken met afkoeltijd."
+      },
+      {
+        "version": 5,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "image": "images/vlaamse-friet-kruidenzout.webp",
@@ -15552,8 +15732,8 @@
     ],
     "tips": "Snijd wortel dunner dan courgette: deze krijgt eerst 10 minuten oventijd. Rooster de groenten ruim uitgespreid zodat ze kleuren in plaats van stomen. Gebruik 5 g rode peper voor milder of maximaal 10 g voor pittiger; de basis gebruikt 7 g. De honing-citroenafwerking gaat pas na het roosteren erbij. Optioneel: 50 g feta voor een zoute, romige tegenhanger; deze is niet meegerekend in de voedingswaarden. Aanvullende boodschappen: courgette, paprika, gele ui, wortel, rode peper en verse knoflook; eventueel feta. De overige smaakmakers komen uit de standaardvoorraad. Voedingswaarden zijn schattingen per persoon, exclusief feta. Bewaar restjes afgedekt maximaal 2 dagen gekoeld en warm ze 8–10 minuten op in een hete oven.",
     "image": "images/kruidige-groentetraybake-courgette-paprika-wortel.avif",
-    "version": 6,
-    "updatedAt": "2026-12-06",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -15579,6 +15759,11 @@
         "version": 6,
         "date": "2026-12-06",
         "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "onderdeel",
@@ -16070,8 +16255,8 @@
     ],
     "image": "images/romige-pasta-zalm-spinazie-zongedroogde-tomaat.avif",
     "image_source": "AI-gegenereerde foodfoto van deze romige pasta met zalm, spinazie en zongedroogde tomaat, 19 november 2026.",
-    "version": 6,
-    "updatedAt": "2026-12-06",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -16097,6 +16282,11 @@
         "version": 6,
         "date": "2026-12-06",
         "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -16544,8 +16734,8 @@
       "Voedingswaarden zijn grof geschat per persoon en afhankelijk van de exacte AH-rösti en hoeveel bakvet achterblijft.",
       "Aanvullende boodschappen: naturel pangasius, sperziebonen, AH-rösti, verse knoflook en ongezouten roomboter indien niet aanwezig. Bloem, kruiden, zonnebloemolie en citroensap komen uit de standaardvoorraad."
     ],
-    "version": 6,
-    "updatedAt": "2026-12-06",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -16571,6 +16761,11 @@
         "version": 6,
         "date": "2026-12-06",
         "description": "Gecontroleerd tijdsprofiel per maaltijdonderdeel toegevoegd voor de geïntegreerde kookplanning."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "recipeType": "maaltijd",
@@ -17057,8 +17252,8 @@
     },
     "image": "images/vlaams-stoofvlees-champignons-paprika.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
-    "version": 4,
-    "updatedAt": "2026-12-06",
+    "version": 5,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -17074,6 +17269,11 @@
         "version": 4,
         "date": "2026-12-06",
         "description": "Voedingswaarden per portie berekend, exclusief optionele friet; stooftijd en stapduur verduidelijkt."
+      },
+      {
+        "version": 5,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "cookingCue": "Vanaf 2½ uur stoven op gaarheid controleren",
@@ -17096,8 +17296,8 @@
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
     "date": "2026-12-05",
-    "version": 6,
-    "updatedAt": "2026-12-06",
+    "version": 7,
+    "updatedAt": "2026-12-07",
     "changeLog": [
       {
         "version": 2,
@@ -17123,6 +17323,11 @@
         "version": 6,
         "date": "2026-12-06",
         "description": "Voedingswaarden per portie berekend; tijdsindicatie, stapduur en kookprofiel gecontroleerd."
+      },
+      {
+        "version": 7,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
       }
     ],
     "nutrition": {
@@ -17632,9 +17837,15 @@
     ],
     "image": "images/aziatische-rundergehakt-rijstbowl.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
-    "version": 1,
-    "updatedAt": null,
-    "changeLog": [],
+    "version": 2,
+    "updatedAt": "2026-12-07",
+    "changeLog": [
+      {
+        "version": 2,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      }
+    ],
     "nutrition": {
       "per": "portie",
       "kcal": 665,
@@ -17896,9 +18107,15 @@
     ],
     "image": "images/romige-tagliatelle-kip-champignons-spinazie.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
-    "version": 1,
-    "updatedAt": null,
-    "changeLog": [],
+    "version": 2,
+    "updatedAt": "2026-12-07",
+    "changeLog": [
+      {
+        "version": 2,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      }
+    ],
     "nutrition": {
       "per": "portie",
       "kcal": 725,
@@ -18149,9 +18366,15 @@
     ],
     "image": "images/varkenshaas-mosterdroom-krieltjes-sperziebonen.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
-    "version": 1,
-    "updatedAt": null,
-    "changeLog": [],
+    "version": 2,
+    "updatedAt": "2026-12-07",
+    "changeLog": [
+      {
+        "version": 2,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      }
+    ],
     "nutrition": {
       "per": "portie",
       "kcal": 555,
@@ -18428,9 +18651,15 @@
     ],
     "image": "images/woknoedels-biefstuk-knapperige-groenten.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
-    "version": 1,
-    "updatedAt": null,
-    "changeLog": [],
+    "version": 2,
+    "updatedAt": "2026-12-07",
+    "changeLog": [
+      {
+        "version": 2,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      }
+    ],
     "nutrition": {
       "per": "portie",
       "kcal": 670,
@@ -18723,9 +18952,15 @@
     ],
     "image": "images/mexicaanse-quesadillas-kip-kaas-frisse-salade.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
-    "version": 1,
-    "updatedAt": null,
-    "changeLog": [],
+    "version": 2,
+    "updatedAt": "2026-12-07",
+    "changeLog": [
+      {
+        "version": 2,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      }
+    ],
     "nutrition": {
       "per": "portie",
       "kcal": 695,
@@ -18957,9 +19192,15 @@
     ],
     "image": "images/boerenpannetje-aardappel-spek-ei.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
-    "version": 1,
-    "updatedAt": null,
-    "changeLog": [],
+    "version": 2,
+    "updatedAt": "2026-12-07",
+    "changeLog": [
+      {
+        "version": 2,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      }
+    ],
     "nutrition": {
       "per": "portie",
       "kcal": 575,
@@ -19199,9 +19440,15 @@
     ],
     "image": "images/thaise-rode-curry-kip-groenten.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
-    "version": 1,
-    "updatedAt": null,
-    "changeLog": [],
+    "version": 2,
+    "updatedAt": "2026-12-07",
+    "changeLog": [
+      {
+        "version": 2,
+        "date": "2026-12-07",
+        "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      }
+    ],
     "nutrition": {
       "per": "portie",
       "kcal": 720,
