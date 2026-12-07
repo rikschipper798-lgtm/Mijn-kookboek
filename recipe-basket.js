@@ -268,7 +268,7 @@ function manualKey(text,checks){
  return existing?existing.key:manualPrefix+name;
 }
 const prefsKey='boodschappen-voorkeuren';
-const defaultPrefs=()=>({history:[],order:[...departments],categories:{}});
+const defaultPrefs=()=>({history:[],order:[...departments],categories:{},exportFormat:'categories'});
 function preferences(checks={}){
  const p=checks[prefsKey];return p&&typeof p==='object'?{...defaultPrefs(),...p}:defaultPrefs();
 }
@@ -342,11 +342,14 @@ function compactAmount(value){
  return String(value||'').replace(/\s+\([^()]*\bnodig\)$/u,'');
 }
 function exportList(rows,amount,isChecked,prefs=defaultPrefs()){
- return grouped(rows.filter(row=>!isChecked(row)),prefs).map(group=>group.name.toLocaleUpperCase('nl')+'\n'+group.items.map(row=>{
+ const groups=grouped(rows.filter(row=>!isChecked(row)),prefs);
+ const line=row=>{
   if(row.manual)return row.name;
   const quantity=compactAmount(amount(row));
   return row.name+(quantity?' — '+quantity:'')+(row.optional?' (optioneel)':'');
- }).join('\n')).join('\n\n');
+ };
+ if(prefs.exportFormat==='plain')return groups.flatMap(group=>group.items.map(line)).join('\n');
+ return groups.map(group=>group.name.toLocaleUpperCase('nl')+'\n'+group.items.map(line).join('\n')).join('\n\n');
 }
 
 return {prefsKey,preferences,clearList,remember,categoryIdentity,moveDepartment,suggestions,bulkLines,parseManual,adjustmentKey,adjustmentUnit,adjustment,purchaseRow,departments,manualRows,manualKey,department,grouped,compactAmount,exportList,create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
