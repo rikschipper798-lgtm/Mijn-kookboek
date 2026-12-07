@@ -431,7 +431,7 @@ body.cook-active{overflow:hidden}
 .cook-wake-row button{font-size:13px;border:1px solid #cbdac6;border-radius:9px;background:#fff;color:#2d5438;padding:10px 12px;font-weight:750;min-height:44px}
 .cook-wake-row button[aria-pressed=true]{background:#315a3d;border-color:#315a3d;color:#fff}
 .cook-wake-status{font-size:12px;color:#5e7462;line-height:1.4;flex:1;min-width:145px}
-.cook-active-timer{margin-top:12px;padding:12px;border:1px solid #d8e4d4;border-radius:10px;background:#fff}.cook-active-timer.is-finished{border-color:#ba865b;background:#fff7eb}.cook-active-timer .cook-timer-head{margin-bottom:6px}.cook-active-timer .cook-timer-status{margin:2px 0 0}.cook-active-timer .cook-timer-form .btn{font-size:13px;padding:8px 10px}.cook-timer-note{font-size:12px;color:#6a7a6b;line-height:1.5;margin:11px 0 0}
+.cook-timer-options{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.cook-timer-options .btn{font-size:13px;min-height:44px;padding:8px 12px;text-align:left}.cook-timer-options .btn[aria-pressed=true]{border:2px solid #48764b;background:#e1efdf}.cook-active-timer{margin-top:12px;padding:12px;border:1px solid #d8e4d4;border-radius:10px;background:#fff}.cook-active-timer.is-finished{border-color:#ba865b;background:#fff7eb}.cook-active-timer .cook-timer-head{margin-bottom:6px}.cook-active-timer .cook-timer-status{margin:2px 0 0}.cook-active-timer .cook-timer-form .btn{font-size:13px;padding:8px 10px}.cook-timer-note{font-size:12px;color:#6a7a6b;line-height:1.5;margin:11px 0 0}
 @media(max-width:650px){.cook-tools{padding:12px;margin-bottom:17px}.cook-timer-form .btn{flex:1}.cook-wake-row{align-items:flex-start}.cook-wake-status{min-width:100%}}
 
 /* De kookervaring afronden gebruikt de bestaande persoonlijke notities. */
@@ -2228,8 +2228,10 @@ function cookPlayAlarm(){
  }catch(e){}
 }
 function cookTimerDraft(c){
- const suggestion=cookStepTimerSuggestion(c.steps[c.index]);
- c.timerDraft=suggestion?.seconds??0;
+ const options=window.CookbookMode.cookStepTimers(c.steps[c.index]);
+ c.timerChoice=options.findIndex(t=>t.seconds&&!t.optional);
+ if(c.timerChoice<0)c.timerChoice=options.findIndex(t=>!t.external);
+ c.timerDraft=options[c.timerChoice]?.seconds??0;
 }
 function cookTimerReadInput(){
  const minutes=el('cookTimerMinutes'),seconds=el('cookTimerSeconds');
@@ -2313,7 +2315,9 @@ function cookTimerAction(){
  const duration=cookTimerReadInput(),result=window.CookbookMode.actionSeconds(window.CookbookMode.emptyTimer(),duration,Date.now());
  if(result.kind!=='start')return;
  const c=activeCook,step=c.steps[c.index],id=++cookTimerSequence;
- cookTimers.push({id,step:c.index,label:step.title,timer:result.timer});
+ const chosen=window.CookbookMode.cookStepTimers(step)[c.timerChoice];
+ const label=chosen?.label||step.title;
+ cookTimers.push({id,step:c.index,label:chosen?.perSide?label+' (per kant)':chosen?.perBatch?label+' (per portie)':label,timer:result.timer});
  cookPrepareAlarm();
  cookTimerSchedule();
  cookRenderTimers('cookPause-'+id);
@@ -2562,7 +2566,7 @@ function renderCookMode(focusTarget='cookNext'){
  const c=activeCook;
  if(!c)return;
  const count=c.steps.length,step=c.steps[c.index],isLast=c.index===count-1;
- const suggestion=cookStepTimerSuggestion(step);
+ const timerOptions=window.CookbookMode.cookStepTimers(step),suggestion=timerOptions[c.timerChoice];
  const items=allIngredients(c.view);
  // Oude recepten zonder koppeling vallen terug op de volledige ingrediëntenlijst.
  const shown=window.CookbookMode.relevantIngredients(items,step,c.showIngredients);
@@ -2590,7 +2594,11 @@ function renderCookMode(focusTarget='cookNext'){
  '<span id="cookWakeStatus" class="cook-wake-status"></span></div></div>'+
  '<section id="cookTools" class="cook-tools" aria-label="Keukentimers">'+
  '<div class="cook-timer-head"><strong>'+(suggestion?'Voorgestelde timer':'Handmatige timer')+'</strong><span class="cook-timer-readout" id="cookTimerReadout">00:00</span></div>'+
- (suggestion?'<p class="cook-timer-status">Controleer na '+safe(cookTimerText(suggestion.seconds))+(suggestion.maxSeconds>suggestion.seconds?' · richttijd tot '+safe(cookTimerText(suggestion.maxSeconds)):'')+(suggestion.perSide?' per kant':'')+'.</p>':'')+
+ (timerOptions.length?'<div class="cook-timer-options" role="group" aria-label="Timers voor deze stap">'+timerOptions.map((t,i)=>t.external?
+  '<p class="cook-timer-status">'+safe(t.label)+'</p>':
+  '<button type="button" class="btn alt" data-cook-timer-choice="'+i+'" aria-pressed="'+(i===c.timerChoice)+'">'+safe(t.label)+(t.manual?' · verpakking':(' · '+cookTimerText(t.seconds)+(t.maxSeconds>t.seconds?'–'+cookTimerText(t.maxSeconds):'')))+(t.perSide?' per kant':'')+(t.perBatch?' per portie':'')+(t.optional?' · optioneel':'')+'</button>').join('')+
+  '<button type="button" class="btn alt" data-cook-timer-choice="-1" aria-pressed="'+(c.timerChoice===-1)+'">Eigen timer</button></div>':'')+
+ (suggestion?.seconds?'<p class="cook-timer-status">Controleer na '+safe(cookTimerText(suggestion.seconds))+(suggestion.maxSeconds>suggestion.seconds?' · richttijd tot '+safe(cookTimerText(suggestion.maxSeconds)):'')+(suggestion.perSide?' per kant':'')+'.</p>':suggestion?.manual?'<p class="cook-timer-status">Vul de tijd van de verpakking in. Start pas bij deze handeling.</p>':'')+
  '<div class="cook-timer-form">'+
  '<label class="cook-minutes-field" for="cookTimerMinutes">Minuten<input type="number" id="cookTimerMinutes" min="0" max="240" step="1" inputmode="numeric" value="'+Math.floor(c.timerDraft/60)+'"></label>'+
  '<label class="cook-minutes-field" for="cookTimerSeconds">Seconden<input type="number" id="cookTimerSeconds" min="0" max="59" step="1" inputmode="numeric" value="'+c.timerDraft%60+'"></label>'+
@@ -2626,6 +2634,11 @@ function renderCookMode(focusTarget='cookNext'){
  };
  el('cookRestart').onclick=()=>{c.index=0;c.showIngredients=false;persistCookStep(false);cookTimerDraft(c);renderCookMode()};
  el('cookShowIngredients').onclick=()=>{c.showIngredients=!c.showIngredients;renderCookMode('cookShowIngredients')};
+ overlay.querySelectorAll('[data-cook-timer-choice]').forEach(button=>button.onclick=()=>{
+  c.timerChoice=Number(button.dataset.cookTimerChoice);
+  c.timerDraft=timerOptions[c.timerChoice]?.seconds??0;
+  renderCookMode('cookTimerMinutes');
+ });
  const onTimerInput=()=>{c.timerDraft=cookTimerReadInput();cookTimerInputUI()};
  el('cookTimerMinutes').oninput=onTimerInput;
  el('cookTimerSeconds').oninput=onTimerInput;
