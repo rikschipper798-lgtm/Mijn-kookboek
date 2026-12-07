@@ -439,3 +439,7 @@ Deze controleert alle recepten en varianten voor 1, 2, 3, 4 en 6 porties en beva
 vaste verwachte uitkomsten voor onder meer saucijzenbroodjes, kofta, verdeelde
 melk en boter, cocktails, paneerborden, stoomwater en lavacake-eieren.
 
+
+### Timers in de kookmodus
+
+Leg bij iedere bereidingsstap een `timers`-array vast. Gebruik `[]` wanneer geen timer nuttig is; alleen oudere of nog niet beoordeelde stappen zonder veld gebruiken tekstherkenning. Een concrete timer bevat `label`, `seconds` (eerste controlemoment) en `maxSeconds` (bovenkant richttijd, gelijk aan seconds bij vaste duur). Optionele booleans: `optional`, `perSide`, `perBatch`. Gebruik `{ "label": "Rijst", "manual": true }` wanneer de verpakking leidend is; gebruik `external: true` voor een verwijzing naar een extern alarm buiten het bereik van vier uur. Zet geen tijden voor opslag, voorbereiding of serveren om in kooktimers. Bij meerdere handelingen: aparte labels, start de timer pas wanneer de betreffende handeling begint. De kookmodus schaalt geen bereidingstijden met porties. Timer-only wijzigingen wijzigen de bronfingerprint van de maaltijd samensteller of hervatbasis niet.

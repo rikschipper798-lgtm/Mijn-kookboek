@@ -12,33 +12,71 @@ function cookSteps(view,mult,scaledStepBody){
   title:typeof step==='string'?'Stap '+(index+1):step.title||'Stap '+(index+1),
   duration:typeof step==='string'?'':step.duration||'',
   body:scaledStepBody(view,step,mult),
+  ...(Array.isArray(step?.timers)?{timers:step.timers}:{}),
+  ...(view.timerContexts?.[index]?{timerContext:view.timerContexts[index]}:{}),
   // Indices verwijzen naar de ingrediënten van de gekozen receptvariant.
   ingredientIndices:typeof step==='object'&&Array.isArray(step.ingredientIndices)?step.ingredientIndices:null
  }));
 }
 
 
-/* Toon de keukentimer alleen bij een bereiding met echte bak-/wachttijd.
-   De timer is beperkt tot 4 uur; voor nachtrijs gebruik je beter een alarm. */
-function cookStepTimerMinutes(step){
- const duration=String(step?.duration||'').toLocaleLowerCase('nl-NL');
- const title=String(step?.title||'').toLocaleLowerCase('nl-NL');
- if(!duration||/\b(?:laatste|tijdens|volgens)\b/.test(duration))return null;
- if(!/(?:bak|aanbra|rooster|verwarm|voorkook|koken|gaar|stoof|stov|pruttel|inkook|karamell|marineer|marineren|narijz|nachtrijz|rust|uitlek|opstijf|koel|glaceer|binden|bindt|voorverwarm|\bbereiden\b)/.test(title+" "+duration))return null;
- const fractions={'¼':.25,'½':.5,'¾':.75,'⅛':.125,'⅜':.375,'⅝':.625,'⅞':.875};
+/* Suggesties zijn controlemomenten, geen garantie op gaarheid.
+   Bij ontbrekende of dubbelzinnige tijden blijft de handmatige timer beschikbaar. */
+const timedAction=/(?:bak(?:ken|t)?|aanbra|braad|braden|bruin(?:en)?|rooster|verwarm|opwarm|voorkoo|kook|koken|gaar|gar(?:en|ing)|stoof|stov|pruttel|inkoo|karamell|marineer|marineren|rijz|rust|uitlek|opstij|koel|glaceer|glaceren|bind(?:en|t)?|wok|fruit|smelt|slink|week|weken|inleg|ontdooi|grill|frituur|airfryer)/i;
+const fractions={'¼':.25,'½':.5,'¾':.75,'⅛':.125,'⅜':.375,'⅝':.625,'⅞':.875};
+function durationRanges(text){
  const numeric=value=>{
   const m=String(value).match(/^([0-9]+(?:[.,][0-9]+)?)([¼½¾⅛⅜⅝⅞]?)$/);
   return m?Number(m[1].replace(',','.'))+(fractions[m[2]]||0):NaN;
  };
- const values=[];
- const rx=/(\d+(?:[.,]\d+)?[¼½¾⅛⅜⅝⅞]?)(?:\s*[–-]\s*(\d+(?:[.,]\d+)?[¼½¾⅛⅜⅝⅞]?))?\s*(uur|minuten|min|seconden|sec)\b/g;
- for(const m of duration.matchAll(rx)){
-  const n=numeric(m[2]||m[1]);
-  const minutes=m[3]==='uur'?n*60:(m[3]==='sec'||m[3]==='seconden'?n/60:n);
-  if(Number.isFinite(minutes))values.push(Math.ceil(minutes));
- }
- const suggestion=values.length?Math.max(...values):null;
- return suggestion!==null&&suggestion>=1&&suggestion<=240?suggestion:null;
+ const rx=/(\d+(?:[.,]\d+)?[¼½¾⅛⅜⅝⅞]?)(?:\s*(?:[–—-]|tot)\s*(\d+(?:[.,]\d+)?[¼½¾⅛⅜⅝⅞]?))?\s*(uur|uren|minuten|minuut|min|seconden|seconde|sec)\b/gi;
+ return [...String(text||'').matchAll(rx)].map(m=>{
+  const unit=m[3].toLowerCase(),factor=/^u/.test(unit)?3600:/^s/.test(unit)?1:60;
+  return {seconds:Math.round(numeric(m[1])*factor),maxSeconds:Math.round(numeric(m[2]||m[1])*factor)};
+ }).filter(r=>r.seconds>0&&r.seconds<=r.maxSeconds);
+}
+function inferStepTimerSuggestion(step){
+ const duration=String(step?.duration||'').toLowerCase();
+ const title=String(step?.title||'').toLowerCase();
+ const body=String(step?.body||'').toLowerCase();
+ // Geen relatieve eindtijd, verpakkingstijd of samengestelde deelduur raden.
+ if(/^(?:tijdens|laatste|volgens)\b/.test(duration)||/\bvolgens\b/.test(duration))return null;
+ let ranges=durationRanges(duration);
+ if(ranges.length===1){
+  const beforeParallel=duration.split(/\b(?:tijdens|tegelijk|parallel aan|samen met)\b/)[0];
+  const bodyRelevant=timedAction.test(body)&&!/\b(?:serveren|opdienen|afwerken en serveren|voorbereiden)\b/.test(title);
+  if(!timedAction.test(title+' '+beforeParallel)&&!bodyRelevant)return null;
+  // Een begeleidende taak (bijvoorbeeld saus maken tijdens ovenbakken) is geen oventijd.
+  if(!timedAction.test(title+' '+beforeParallel)&&/\b(?:tegelijk|tijdens)\b/.test(duration))return null;
+  // Een verpakkingsduur in een gecombineerde voorbereidingsstap niet invullen.
+  if(/\b(?:voorbereiden|snijden)\b/.test(title)&&/\bvolgens (?:de |aanwijzingen op de )?verpakking\b/.test(body)&&!/\b(?:bak|rooster|airfryer)/.test(title))return null;
+ }else if(!duration){
+  // Alleen een eenduidige actieve/wachttijd uit een concrete bereidingszin.
+  if(!timedAction.test(title))return null;
+  const sentences=body.split(/(?<=[.!?])\s+/);
+  const candidates=sentences.filter(line=>timedAction.test(line)&&!/\b(?:laatste|voordat|vóór|binnen|bewaar|koelkast bewaren|volgens|optioneel|zo nodig)\b/.test(line)&&!/\d[.:]\d{2}\s*uur/.test(line)).flatMap(durationRanges);
+  if(candidates.length!==1)return null;
+  ranges=candidates;
+ }else return null;
+ const range=ranges[0];
+ return range&&validSeconds(range.seconds)&&validSeconds(range.maxSeconds)?{...range,perSide:/per kant/.test(duration||body)}:null;
+}
+function validTimerSpec(spec){
+ if(!spec||typeof spec.label!=='string'||!spec.label.trim())return false;
+ if(spec.manual===true||spec.external===true)return !(spec.manual&&spec.external)&&spec.seconds===undefined&&spec.maxSeconds===undefined;
+ return validSeconds(spec.seconds)&&validSeconds(spec.maxSeconds)&&spec.maxSeconds>=spec.seconds;
+}
+function cookStepTimers(step){
+ if(Array.isArray(step?.timers))return step.timers.filter(validTimerSpec);
+ const inferred=inferStepTimerSuggestion(step);
+ return inferred?[{label:step.title||'Bereiding',...inferred}]:[];
+}
+function cookStepTimerSuggestion(step){
+ return cookStepTimers(step).find(t=>validSeconds(t.seconds))||null;
+}
+function cookStepTimerMinutes(step){
+ const suggestion=cookStepTimerSuggestion(step);
+ return suggestion?Math.ceil(suggestion.seconds/60):null;
 }
 function cookTimerText(seconds){
  const total=Math.max(0,Math.ceil(seconds));
@@ -50,17 +88,61 @@ function currentSeconds(timer,now){
  return timer.running?Math.max(0,Math.ceil((timer.endsAt-now)/1000)):timer.remainingSec;
 }
 function validMinutes(value){return Number.isInteger(value)&&value>=1&&value<=240}
+function validSeconds(value){return Number.isInteger(value)&&value>=1&&value<=14400}
 function tick(timer,now){
  if(!timer.running)return timer;
  const remainingSec=currentSeconds(timer,now);
  return {...timer,remainingSec,running:remainingSec>0,finished:remainingSec<=0};
 }
 function action(timer,value,now){
+ return actionSeconds(timer,validMinutes(value)?value*60:NaN,now);
+}
+function actionSeconds(timer,value,now){
+ timer=tick(timer,now);
  if(timer.running)return {kind:'pause',timer:{...timer,remainingSec:currentSeconds(timer,now),running:false}};
  if(timer.durationSec&&!timer.finished)return {kind:'resume',timer:{...timer,endsAt:now+timer.remainingSec*1000,running:true}};
- if(!validMinutes(value))return {kind:'invalid',timer};
- const durationSec=value*60;
+ if(!validSeconds(value))return {kind:'invalid',timer};
+ const durationSec=value;
  return {kind:'start',timer:{durationSec,remainingSec:durationSec,running:true,endsAt:now+durationSec*1000,finished:false}};
+}
+function extendTimer(timer,seconds,now){
+ const current=tick(timer,now);
+ if(!validSeconds(seconds)||!current.durationSec)return current;
+ const remaining=currentSeconds(current,now)+seconds;
+ if(!validSeconds(remaining))return current;
+ return {...current,durationSec:Math.max(current.durationSec,remaining),remainingSec:remaining,finished:false,running:current.running||current.finished,endsAt:now+remaining*1000};
+}
+function tickTimers(timers,now){
+ let completed=0;
+ const next=timers.map(entry=>{
+  const timer=tick(entry.timer,now);
+  if(!entry.timer.finished&&timer.finished)completed++;
+  return {...entry,timer};
+ });
+ return {timers:next,completed};
+}
+// Een timer is een herinnering, geen bewijs van een afgeronde bereiding.
+function timerEntryContext(step,spec){
+ const context=step?.timerContext;
+ if(!context)return null;
+ return {...context,resource:context.detachedTimers?.includes(spec?.label)?null:context.resource};
+}
+function timerResourceConflicts(timers,step,now){
+ const context=step?.timerContext;
+ if(!context?.resource)return [];
+ return timers.filter(e=>e.step!==step.index&&e.context?.resource===context.resource&&currentSeconds(e.timer,now)>0&&!e.timer.finished);
+}
+function unfinishedTimers(timers,now){
+ return timers.filter(e=>!e.timer.finished&&currentSeconds(e.timer,now)>0);
+}
+function repeatTimer(timer,now,originalSeconds=timer.durationSec){
+ return actionSeconds(emptyTimer(),originalSeconds,now).timer;
+}
+function timerOverview(timers,now){
+ const finished=timers.filter(e=>e.timer.finished||currentSeconds(e.timer,now)===0);
+ const running=unfinishedTimers(timers,now).filter(e=>e.timer.running).sort((a,b)=>a.timer.endsAt-b.timer.endsAt);
+ const paused=unfinishedTimers(timers,now).filter(e=>!e.timer.running);
+ return {finished,running,paused,next:running[0]||null};
 }
 function resumeIndex(count,state={}){
  return state.done?0:Math.max(0,Math.min(count-1,Number(state.step)||0));
@@ -68,7 +150,7 @@ function resumeIndex(count,state={}){
 // Compare the actual preparation and quantities, including composed steps.
  // Photos, notes and nutritional-only revisions do not invalidate cooking.
 function cookBasis(view,servings){
- const value=JSON.stringify([servings,view.servings,view.servingUnit,view.ingredients,view.herbs||[],view.steps,view.cookPlan||[],view.planning||null]);
+ const value=JSON.stringify([servings,view.servings,view.servingUnit,view.ingredients,view.herbs||[],view.steps?.map(step=>{if(typeof step!=='object'||!step)return step;const {timers,...rest}=step;return rest;}),view.cookPlan||[],view.planning||null]);
  let hash=14695981039346656037n;
  for(let i=0;i<value.length;i++)hash=BigInt.asUintN(64,(hash^BigInt(value.charCodeAt(i)))*1099511628211n);
  return hash.toString(16).padStart(16,'0');
@@ -81,5 +163,5 @@ function progress(index,done,basis){return {step:index,done:Boolean(done),...(ba
 function relevantIngredients(items,step,showAll){
  return showAll||step.ingredientIndices===null?items:step.ingredientIndices.map(index=>items[index]).filter(Boolean);
 }
-return {cookSteps,cookStepTimerMinutes,cookTimerText,emptyTimer,currentSeconds,validMinutes,tick,action,resumeIndex,resumeStatus,cookBasis,progress,relevantIngredients};
+return {cookSteps,unfinishedTimers,repeatTimer,timerOverview,timerEntryContext,timerResourceConflicts,cookStepTimerMinutes,cookStepTimerSuggestion,cookStepTimers,validTimerSpec,durationRanges,cookTimerText,emptyTimer,currentSeconds,validMinutes,validSeconds,tick,action,actionSeconds,extendTimer,tickTimers,resumeIndex,resumeStatus,cookBasis,progress,relevantIngredients};
 });

@@ -8,7 +8,7 @@
  const stable=value=>Array.isArray(value)?value.map(stable):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,stable(value[key])])):value;
  // Review guard, not a security hash. Ignores title/photo/version-only revisions.
  function fingerprint(recipe){
-  const value=JSON.stringify(stable({servings:recipe.servings,servingUnit:recipe.servingUnit,ingredients:recipe.ingredients,herbs:recipe.herbs||[],steps:recipe.steps,nutrition:recipe.nutrition}));
+  const value=JSON.stringify(stable({servings:recipe.servings,servingUnit:recipe.servingUnit,ingredients:recipe.ingredients,herbs:recipe.herbs||[],steps:recipe.steps?.map(step=>{if(typeof step!=='object'||!step)return step;const {timers,...rest}=step;return rest;}),nutrition:recipe.nutrition}));
   let hash=2166136261;
   for(let i=0;i<value.length;i++)hash=Math.imul(hash^value.charCodeAt(i),16777619);
   return (hash>>>0).toString(16).padStart(8,'0');
@@ -271,7 +271,8 @@
    duration='3 minuten';
   }
   if(part.key==='bonen'&&index===7)body=body.split(' Verdeel de vis')[0];
-  return {...step,title,body,duration};
+  // De losse pasta gebruikt altijd de verpakking; de bronstap kan andere tijden hebben.
+  return {...step,title,body,duration,...(part.key==='pasta'?{timers:[{label:'Pasta',manual:true}]}:{})};
  }
  // Lagere stapvolgordes beginnen eerder; volgorde binnen een onderdeel blijft intact.
  function resolve(id,recipes){
@@ -324,7 +325,7 @@
       mapped.body='Haal de groenten uit de oven en houd ze afgedekt warm. Verlaag de oven naar 190 °C hetelucht. Zet een ovenschaal klaar.';
      }
     }
-    planned.push({order,step:mapped,key:part.key,position:position-1});
+    planned.push({order,step:mapped,key:part.key,position:position-1,sourceIndex:index});
    }
 
   }
@@ -372,9 +373,21 @@
   if(planning.kind==='planning'&&!completeSource){
    steps=planning.tasks.map(task=>planned[task.sequence].step);
   }
+  // Context is afgeleid, niet onderdeel van receptinhoud of hervatbasis.
+  // Koppel via de feitelijke stapvolgorde, niet via de volgorde van de catalogus.
+  const entries=completeSource?steps.map((step,index)=>planned.find(e=>e.sourceIndex===index)):
+   steps.map(step=>planned.find(e=>e.step===step));
+  const timerContexts=entries.map((entry,index)=>{
+   if(!entry)return null;
+   const part=chosen.find(p=>p.key===entry.key);
+   const task=part?.activePlanning?.tasks[entry.position];
+   let resource=task?.resource==='rosti'?equipment.rosti:task?.resource||null;
+   if(completeSource===fishRecipe&&entry.key==='bonen'&&entry.sourceIndex===5)resource='tweede koekenpan';
+   return {key:entry.key,label:part.shortLabel,resource,mode:task?.mode||'unknown',...(entry.key==='zalm'&&entry.sourceIndex===4?{detachedTimers:['Zalm rusten']}:{})};
+  });
   const total=planning.minutes;
   const timeReason=planning.kind;
-  return {id,rostiMethod:method,equipment,plannedMinutes:total,timeReason,planning,cookPlan:planning.phases,nutrition:mealNutrition(chosen,split,vegetableCount),nutritionNote:chosen.some(p=>!p.nutrition)?'Nog niet berekend voor alle gekozen onderdelen.':undefined,version:[...new Map(chosen.map(p=>[p.source,p.sourceVersion])).values()].reduce((a,b)=>a+b,0),sourceVersions:Object.fromEntries(chosen.map(p=>[p.source,p.sourceVersion])),partKeys:chosen.map(part=>part.key),divideVegetables:split,title:chosen.map(p=>p.key==='rosti'&&method!=='auto'?p.label+' ('+method+')':p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
+  return {id,rostiMethod:method,equipment,timerContexts,plannedMinutes:total,timeReason,planning,cookPlan:planning.phases,nutrition:mealNutrition(chosen,split,vegetableCount),nutritionNote:chosen.some(p=>!p.nutrition)?'Nog niet berekend voor alle gekozen onderdelen.':undefined,version:[...new Map(chosen.map(p=>[p.source,p.sourceVersion])).values()].reduce((a,b)=>a+b,0),sourceVersions:Object.fromEntries(chosen.map(p=>[p.source,p.sourceVersion])),partKeys:chosen.map(part=>part.key),divideVegetables:split,title:chosen.map(p=>p.key==='rosti'&&method!=='auto'?p.label+' ('+method+')':p.label).join(' + ')+(split?' (groenteportie verdeeld)':''),subtitle,ingredients,steps,servings:2,recipeType:'maaltijd',category:'Eigen combinatie',composed:true};
  }
  // Eén tijdsbeslissing voor samensteller, receptdetails, favorieten en filters.
  function timeEstimate(meal,servings=meal?.servings){
