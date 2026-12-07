@@ -748,6 +748,12 @@ async function testIntegratedJourney(page,width) {
       assert.deepEqual(errors,[]);
       await page.goto(url+'#recept/varkenshaas');
       await page.locator('#startCooking').click();
+      assert.equal(await page.locator('[data-cook-timer-choice="0"]').count(),1);
+      assert.equal(await page.locator('[data-cook-timer-choice="1"]').count(),1);
+      await page.locator('[data-cook-timer-choice="1"]').click();
+      assert.equal(await page.locator('#cookTimerMinutes').inputValue(),'2');
+      await page.locator('[data-cook-timer-choice="0"]').click();
+      assert.equal(await page.locator('#cookTimerMinutes').inputValue(),'7');
       await page.locator('#cookTimerStart').click();
       const planToggle=page.locator('.cook-plan summary');
       await planToggle.press('Enter');
