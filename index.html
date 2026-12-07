@@ -2283,7 +2283,7 @@ function cookTimerSummaryUI(){
  const button=el('cookTimerSummary');if(!button)return;
  const {finished,running,paused,next}=window.CookbookMode.timerOverview(cookTimers,Date.now());
  button.hidden=!cookTimers.length;
- const label=finished.length?finished.length+' afgelopen · '+finished[0].label:next?running.length+' actief · '+next.label+' '+cookTimerText(window.CookbookMode.currentSeconds(next.timer,Date.now())):paused.length+' gepauzeerd';
+ const label=finished.length?finished.length+' afgelopen'+(running.length?' · '+running.length+' actief':'')+' · '+finished[0].label:next?running.length+' actief · '+next.label+' '+cookTimerText(window.CookbookMode.currentSeconds(next.timer,Date.now())):paused.length+' gepauzeerd';
  const text=el('cookTimerSummaryText');if(text&&text.textContent!==label)text.textContent=label;
  button.classList.toggle('is-finished',finished.length>0);
 }
@@ -2316,7 +2316,7 @@ function cookRenderTimers(focusId){
   if(!entry)return;
   const now=Date.now(),action=button.dataset.action;
   if(action==='remove')cookTimers=cookTimers.filter(e=>e.id!==id);
-  else if(action==='repeat'){entry.timer=window.CookbookMode.repeatTimer(entry.timer,now);cookPrepareAlarm();}
+  else if(action==='repeat'){entry.timer=window.CookbookMode.repeatTimer(entry.timer,now,entry.initialSeconds);cookPrepareAlarm();}
   else if(action==='toggle'){
    const settled=window.CookbookMode.tick(entry.timer,now);
    entry.timer=settled.finished?settled:window.CookbookMode.actionSeconds(settled,0,now).timer;
@@ -2345,7 +2345,8 @@ function cookTimerTick(){
   const status=el('cookTimerStatus');
   if(status)status.textContent=cookTimers.filter(e=>e.timer.finished).map(e=>e.label+' afgelopen').join('; ')+'. Controleer de bereiding.';
   const focusId=document.activeElement?.id;
-  cookRenderTimers(focusId&&/^cook(?:Pause|Extend|Remove|Repeat)-/.test(focusId)?focusId:undefined);
+  const restored=focusId?.startsWith('cookPause-')&&cookTimers.some(e=>'cookPause-'+e.id===focusId&&e.timer.finished)?focusId.replace('cookPause-','cookRepeat-'):focusId;
+  cookRenderTimers(restored&&/^cook(?:Pause|Extend|Remove|Repeat)-/.test(restored)?restored:undefined);
  }else cookTimerUI();
  cookTimerSchedule();
 }
@@ -2356,7 +2357,7 @@ function cookTimerAction(){
  const c=activeCook,step=c.steps[c.index],id=++cookTimerSequence;
  const chosen=window.CookbookMode.cookStepTimers(step)[c.timerChoice];
  const label=chosen?.label||step.title;
- cookTimers.push({id,step:c.index,context:window.CookbookMode.timerEntryContext(step,chosen),perSide:!!chosen?.perSide,perBatch:!!chosen?.perBatch,label:chosen?.perSide?label+' (per kant)':chosen?.perBatch?label+' (per portie)':label,timer:result.timer});
+ cookTimers.push({id,step:c.index,context:window.CookbookMode.timerEntryContext(step,chosen),perSide:!!chosen?.perSide,perBatch:!!chosen?.perBatch,initialSeconds:duration,label:chosen?.perSide?label+' (per kant)':chosen?.perBatch?label+' (per portie)':label,timer:result.timer});
  cookPrepareAlarm();
  cookTimerSchedule();
  cookRenderTimers('cookPause-'+id);
