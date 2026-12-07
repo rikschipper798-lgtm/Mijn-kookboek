@@ -122,6 +122,11 @@ function tickTimers(timers,now){
  return {timers:next,completed};
 }
 // Een timer is een herinnering, geen bewijs van een afgeronde bereiding.
+function timerEntryContext(step,spec){
+ const context=step?.timerContext;
+ if(!context)return null;
+ return {...context,resource:context.detachedTimers?.includes(spec?.label)?null:context.resource};
+}
 function timerResourceConflicts(timers,step,now){
  const context=step?.timerContext;
  if(!context?.resource)return [];
@@ -146,5 +151,5 @@ function progress(index,done,basis){return {step:index,done:Boolean(done),...(ba
 function relevantIngredients(items,step,showAll){
  return showAll||step.ingredientIndices===null?items:step.ingredientIndices.map(index=>items[index]).filter(Boolean);
 }
-return {cookSteps,timerResourceConflicts,cookStepTimerMinutes,cookStepTimerSuggestion,cookStepTimers,validTimerSpec,durationRanges,cookTimerText,emptyTimer,currentSeconds,validMinutes,validSeconds,tick,action,actionSeconds,extendTimer,tickTimers,resumeIndex,resumeStatus,cookBasis,progress,relevantIngredients};
+return {cookSteps,timerEntryContext,timerResourceConflicts,cookStepTimerMinutes,cookStepTimerSuggestion,cookStepTimers,validTimerSpec,durationRanges,cookTimerText,emptyTimer,currentSeconds,validMinutes,validSeconds,tick,action,actionSeconds,extendTimer,tickTimers,resumeIndex,resumeStatus,cookBasis,progress,relevantIngredients};
 });
