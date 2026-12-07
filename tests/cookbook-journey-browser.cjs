@@ -795,8 +795,15 @@ async function testIntegratedJourney(page,width) {
       await page.locator('#cookClose').click();
       await page.goto(url+'#recept/gekruide-kipschnitzel');
       await page.locator('#startCooking').click();
+      await page.locator('#cookRestart').click();
       for(let i=0;i<6&&!(await page.locator('#cookOverlay h3').innerText()).includes('Schnitzels bakken');i++)await page.locator('#cookNext').click();
       assert.match(await page.locator('#cookOverlay h3').innerText(),/Schnitzels bakken/);
+      // Simuleer een verborgen tabblad, zonder een fysiek mobiel alarm te claimen.
+      await page.evaluate(()=>{
+       window.__timerVisibility='hidden';window.__timerVibrations=0;
+       Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>window.__timerVisibility});
+       Object.defineProperty(navigator,'vibrate',{configurable:true,value:()=>{window.__timerVibrations++;return true}});
+      });
       await page.locator('#cookTimerMinutes').fill('0');
       await page.locator('#cookTimerSeconds').fill('1');
       await page.locator('#cookTimerStart').click();
@@ -804,6 +811,10 @@ async function testIntegratedJourney(page,width) {
       await repeat.waitFor({state:'visible'});
       assert.match(await repeat.innerText(),/Volgende kant/);
       assert.match(await page.locator('#cookTimerSummaryText').innerText(),/afgelopen/);
+      assert.equal(await page.evaluate(()=>window.__timerVibrations),0);
+      await page.evaluate(()=>{window.__timerVisibility='visible';document.dispatchEvent(new Event('visibilitychange'));document.dispatchEvent(new Event('visibilitychange'));});
+      assert.equal(await page.evaluate(()=>window.__timerVibrations),1);
+      await page.evaluate(()=>{delete document.visibilityState;delete navigator.vibrate;delete window.__timerVisibility;delete window.__timerVibrations;});
       await repeat.click();
       assert.equal(await page.locator('#cookActiveTimers [data-timer-id]').count(),1);
       await repeat.waitFor({state:'visible'});
@@ -816,6 +827,20 @@ async function testIntegratedJourney(page,width) {
       await page.locator('#cookNext').click();
       assert.equal(await page.locator('#finishSave').isVisible(),true);
       await page.locator('#finishSkip').click();
+      await page.locator('#startCooking').click();
+      // Een vertraagd wake-lock verzoek mag na uitschakelen geen lock achterlaten.
+      await page.evaluate(()=>{
+       window.__wakeReleased=0;
+       Object.defineProperty(navigator,'wakeLock',{configurable:true,value:{request:()=>new Promise(resolve=>{window.__resolveWake=()=>resolve({release:async()=>{window.__wakeReleased++},addEventListener:()=>{}})})}});
+      });
+      await page.locator('#cookStayAwake').click();
+      await page.waitForFunction(()=>typeof window.__resolveWake==='function');
+      await page.locator('#cookStayAwake').click();
+      await page.evaluate(()=>window.__resolveWake());
+      await page.waitForFunction(()=>window.__wakeReleased===1);
+      assert.equal(await page.locator('#cookStayAwake').getAttribute('aria-pressed'),'false');
+      await page.evaluate(()=>{delete navigator.wakeLock;delete window.__resolveWake;delete window.__wakeReleased});
+      await page.locator('#cookClose').click();
       assert.deepEqual(errors,[]);
       await context.close();
       const isolated=await browser.newContext({viewport:{width,height:900},locale:'nl-NL',timezoneId:'Europe/Amsterdam',serviceWorkers:'block',reducedMotion:'reduce'});
