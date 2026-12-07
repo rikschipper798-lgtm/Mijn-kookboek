@@ -8,7 +8,7 @@
  const stable=value=>Array.isArray(value)?value.map(stable):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,stable(value[key])])):value;
  // Review guard, not a security hash. Ignores title/photo/version-only revisions.
  function fingerprint(recipe){
-  const value=JSON.stringify(stable({servings:recipe.servings,servingUnit:recipe.servingUnit,ingredients:recipe.ingredients,herbs:recipe.herbs||[],steps:recipe.steps,nutrition:recipe.nutrition}));
+  const value=JSON.stringify(stable({servings:recipe.servings,servingUnit:recipe.servingUnit,ingredients:recipe.ingredients,herbs:recipe.herbs||[],steps:recipe.steps?.map(step=>{if(typeof step!=='object'||!step)return step;const {timers,...rest}=step;return rest;}),nutrition:recipe.nutrition}));
   let hash=2166136261;
   for(let i=0;i<value.length;i++)hash=Math.imul(hash^value.charCodeAt(i),16777619);
   return (hash>>>0).toString(16).padStart(8,'0');
@@ -271,7 +271,8 @@
    duration='3 minuten';
   }
   if(part.key==='bonen'&&index===7)body=body.split(' Verdeel de vis')[0];
-  return {...step,title,body,duration};
+  // De losse pasta gebruikt altijd de verpakking; de bronstap kan andere tijden hebben.
+  return {...step,title,body,duration,...(part.key==='pasta'?{timers:[{label:'Pasta',manual:true}]}:{})};
  }
  // Lagere stapvolgordes beginnen eerder; volgorde binnen een onderdeel blijft intact.
  function resolve(id,recipes){
