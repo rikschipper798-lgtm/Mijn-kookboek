@@ -259,3 +259,74 @@ test('Gewijzigde bron met verouderd tijdsprofiel levert geen schijnprecisie',()=
  assert.equal(meal.planning.kind,'profiel');
  assert.equal(meal.plannedMinutes,null);
 });
+
+test('Timercontext volgt alle enkelvoudige, dubbele en drievoudige maaltijdcombinaties, apparaten en groenteverdeling',()=>{
+ const C=require('../recipe-cook-mode.js');
+ const selections=[];
+ for(let i=0;i<parts.length;i++){
+  selections.push([parts[i]]);
+  for(let j=i+1;j<parts.length;j++){
+   selections.push([parts[i],parts[j]]);
+   for(let k=j+1;k<parts.length;k++)selections.push([parts[i],parts[j],parts[k]]);
+  }
+ }
+ const extras=parts.filter(p=>p.type!=='main');
+ for(const main of parts.filter(p=>p.type==='main'))selections.push([main,...extras]);
+ selections.push(extras);
+ let count=0;
+ for(const chosen of selections){
+  if(chosen.filter(p=>p.type==='main').length>1)continue;
+  for(const divide of chosen.filter(p=>p.type==='veg').length>1?[false,true]:[false])
+   for(const method of chosen.some(p=>p.key==='rosti')?['auto','oven','airfryer']:['auto']){
+    const id=combinationId(chosen.map(p=>p.key),divide,method),meal=resolve(id,catalog);
+    assert.ok(meal,id);
+    assert.equal(meal.timerContexts.length,meal.steps.length,id);
+    for(const [i,step] of meal.steps.entries()){
+     const context=meal.timerContexts[i];
+     assert.ok(context&&chosen.some(p=>p.key===context.key),id+' / '+step.title);
+     assert.ok(Array.isArray(step.timers)&&step.timers.every(C.validTimerSpec),id+' / '+step.title);
+     if(context.key==='rosti')assert.equal(context.resource,meal.equipment.rosti,id);
+     if(context.mode==='package')assert.ok(step.timers.length,id);
+    }
+    if(meal.planning.kind==='planning')assert.ok(meal.planning.tasks.every((t,i)=>t.key===meal.timerContexts[i].key),id);
+    const scaled=C.cookSteps(meal,2,(r,s,m)=>renderStep(r,s,m));
+    assert.deepEqual(scaled.map(s=>s.timers),meal.steps.map(s=>s.timers),id);
+    assert.deepEqual(scaled.map(s=>s.timerContext),meal.timerContexts,id);
+    count++;
+   }
+ }
+ assert.ok(count>=1000);
+});
+test('Samengestelde timers volgen bronhandelingen, inclusief verpakking, aparte pan en rust buiten oven',()=>{
+ const C=require('../recipe-cook-mode.js');
+ const pasta=resolve('combi-pasta',catalog);
+ assert.deepEqual(pasta.steps[0].timers,[{label:'Pasta',manual:true}]);
+ const fish=resolve('combi-pangasius-bonen-rosti-airfryer',catalog);
+ assert.equal(fish.timerContexts[0].resource,'airfryer');
+ assert.equal(fish.timerContexts[5].resource,'tweede koekenpan');
+ const separate=resolve('combi-bonen',catalog);
+ assert.equal(separate.timerContexts[1].resource,'kookpan');
+ const full=resolve('combi-zalm-wortels-friet',catalog);
+ assert.deepEqual(full.steps.map(s=>s.timers),catalog.find(r=>r.id==='zalm').steps.map(s=>s.timers));
+ const steps=C.cookSteps(full,1,(r,s)=>s.body);
+ assert.equal(C.timerEntryContext(steps[4],steps[4].timers[0]).resource,'oven');
+ assert.equal(C.timerEntryContext(steps[4],steps[4].timers[1]).resource,null);
+ const oven=resolve(combinationId(['traybake','zalm']),catalog);
+ assert.ok(oven.steps.findIndex(s=>s.title.includes('Fris afwerken'))<oven.steps.findIndex(s=>s.body.includes('Verlaag de oven naar 190')));
+ const shared=resolve(combinationId(['rosti','friet'],false,'airfryer'),catalog);
+ assert.equal(shared.timerContexts[0].resource,'airfryer');
+ assert.equal(shared.timerContexts[1].resource,'airfryer');
+ assert.match(shared.steps[1].body,/Haal eerst de gare rösti uit de airfryer/);
+});
+test('Apparaatwaarschuwing gebruikt werkelijke timerstatus, niet de theoretische planning',()=>{
+ const C=require('../recipe-cook-mode.js');
+ const step={index:1,timerContext:{key:'friet',resource:'airfryer'}};
+ const entry={id:1,step:0,context:{key:'rosti',resource:'airfryer'},timer:C.actionSeconds(C.emptyTimer(),60,1000).timer};
+ const other={...entry,id:2,context:{key:'zalm',resource:'oven'}};
+ const sameStep={...entry,id:3,step:1};
+ assert.deepEqual(C.timerResourceConflicts([entry,other,sameStep],step,1000),[entry]);
+ assert.deepEqual(C.timerResourceConflicts([entry],step,61000),[]);
+ const paused={...entry,timer:C.actionSeconds(entry.timer,0,2000).timer};
+ assert.deepEqual(C.timerResourceConflicts([paused],step,100000),[paused]);
+ assert.deepEqual(C.timerResourceConflicts([entry],{index:1},1000),[]);
+});
