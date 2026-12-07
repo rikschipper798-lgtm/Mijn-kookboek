@@ -431,7 +431,7 @@ body.cook-active{overflow:hidden}
 .cook-wake-row button{font-size:13px;border:1px solid #cbdac6;border-radius:9px;background:#fff;color:#2d5438;padding:10px 12px;font-weight:750;min-height:44px}
 .cook-wake-row button[aria-pressed=true]{background:#315a3d;border-color:#315a3d;color:#fff}
 .cook-wake-status{font-size:12px;color:#5e7462;line-height:1.4;flex:1;min-width:145px}
-.cook-timer-note{font-size:12px;color:#6a7a6b;line-height:1.5;margin:11px 0 0}
+.cook-active-timer{margin-top:12px;padding:12px;border:1px solid #d8e4d4;border-radius:10px;background:#fff}.cook-active-timer.is-finished{border-color:#ba865b;background:#fff7eb}.cook-active-timer .cook-timer-head{margin-bottom:6px}.cook-active-timer .cook-timer-status{margin:2px 0 0}.cook-active-timer .cook-timer-form .btn{font-size:13px;padding:8px 10px}.cook-timer-note{font-size:12px;color:#6a7a6b;line-height:1.5;margin:11px 0 0}
 @media(max-width:650px){.cook-tools{padding:12px;margin-bottom:17px}.cook-timer-form .btn{flex:1}.cook-wake-row{align-items:flex-start}.cook-wake-status{min-width:100%}}
 
 /* De kookervaring afronden gebruikt de bestaande persoonlijke notities. */
@@ -1069,7 +1069,7 @@ function migrateLavacakeVariant(){
 }
 migrateLavacakeVariant();
 let pendingBackup=null;
-let cookTimer=window.CookbookMode.emptyTimer();
+let cookTimers=[],cookTimerSequence=0;
 let cookTimerInterval=null;
 let cookWakeLock=null,cookWakeWanted=false,cookWakeMessage='Scherm kan automatisch vergrendelen.';
 let cookAlarmAudio=null;
@@ -2191,8 +2191,8 @@ function savePersonalNote(key){
 }
 function cookSteps(view,mult){return window.CookbookMode.cookSteps(view,mult,scaledStepBody)}
 
-/* Toon de keukentimer alleen bij een bereiding met echte bak-/wachttijd. */
-function cookStepTimerMinutes(step){return window.CookbookMode.cookStepTimerMinutes(step)}
+/* Toon de keukentimer met een optionele suggestie bij iedere stap. */
+function cookStepTimerSuggestion(step){return window.CookbookMode.cookStepTimerSuggestion(step)}
 function cookTimerText(seconds){return window.CookbookMode.cookTimerText(seconds)}
 function cookStopInterval(){
  if(cookTimerInterval!==null){clearInterval(cookTimerInterval);cookTimerInterval=null}
@@ -2227,58 +2227,96 @@ function cookPlayAlarm(){
   }
  }catch(e){}
 }
-function cookCurrentSeconds(){return window.CookbookMode.currentSeconds(cookTimer,Date.now())}
+function cookTimerDraft(c){
+ const suggestion=cookStepTimerSuggestion(c.steps[c.index]);
+ c.timerDraft=suggestion?.seconds??0;
+}
+function cookTimerReadInput(){
+ const minutes=el('cookTimerMinutes'),seconds=el('cookTimerSeconds');
+ if(!minutes||!seconds)return 0;
+ const m=Number(minutes.value),s=Number(seconds.value);
+ return Number.isInteger(m)&&m>=0&&m<=240&&Number.isInteger(s)&&s>=0&&s<=59?m*60+s:0;
+}
+function cookTimerInputUI(){
+ if(!activeCook)return;
+ const start=el('cookTimerStart'),readout=el('cookTimerReadout');
+ if(!start||!readout)return;
+ const value=cookTimerReadInput();
+ start.disabled=!window.CookbookMode.validSeconds(value)||cookTimers.length>=12;
+ readout.textContent=cookTimerText(value);
+}
+function cookTimerSchedule(){
+ if(cookTimers.some(e=>e.timer.running)){
+  if(cookTimerInterval===null)cookTimerInterval=setInterval(cookTimerTick,500);
+ }else cookStopInterval();
+}
+function cookTimerUI(){
+ const list=el('cookActiveTimers');
+ if(!activeCook||!list)return;
+ for(const entry of cookTimers){
+  const readout=el('cookCountdown-'+entry.id);
+  if(readout)readout.textContent=cookTimerText(window.CookbookMode.currentSeconds(entry.timer,Date.now()));
+ }
+}
+function cookRenderTimers(focusId){
+ const list=el('cookActiveTimers');
+ if(!activeCook||!list)return;
+ list.innerHTML=cookTimers.map(e=>{
+  const t=e.timer;
+  return '<div class="cook-active-timer'+(t.finished?' is-finished':'')+'" data-timer-id="'+e.id+'">'+
+   '<div class="cook-timer-head"><div><strong>'+safe(e.label)+'</strong><div class="cook-timer-status">'+(t.finished?'Afgelopen – controleer de bereiding':t.running?'Loopt · stap '+(e.step+1):'Gepauzeerd · stap '+(e.step+1))+'</div></div>'+
+   '<span id="cookCountdown-'+e.id+'" class="cook-timer-readout">'+cookTimerText(window.CookbookMode.currentSeconds(t,Date.now()))+'</span></div>'+
+   '<div class="cook-timer-form">'+(t.finished?'':'<button type="button" class="btn alt" id="cookPause-'+e.id+'" data-action="toggle">'+(t.running?'Pauze':'Hervat')+'</button>')+
+   '<button type="button" class="btn alt" id="cookExtend-'+e.id+'" data-action="extend"'+(window.CookbookMode.currentSeconds(t,Date.now())>14340?' disabled':'')+'>+1 min</button>'+
+   '<button type="button" class="btn alt" id="cookRemove-'+e.id+'" data-action="remove">'+(t.finished?'Gereed':'Stop')+'</button></div></div>';
+ }).join('');
+ list.querySelectorAll('button[data-action]').forEach(button=>button.onclick=()=>{
+  const id=Number(button.closest('[data-timer-id]').dataset.timerId);
+  const entry=cookTimers.find(e=>e.id===id);
+  if(!entry)return;
+  const now=Date.now(),action=button.dataset.action;
+  if(action==='remove')cookTimers=cookTimers.filter(e=>e.id!==id);
+  else if(action==='toggle'){
+   const settled=window.CookbookMode.tick(entry.timer,now);
+   entry.timer=settled.finished?settled:window.CookbookMode.actionSeconds(settled,0,now).timer;
+   cookPrepareAlarm();
+  }else if(action==='extend'){
+   entry.timer=window.CookbookMode.extendTimer(entry.timer,60,now);
+   cookPrepareAlarm();
+  }
+  cookTimerSchedule();
+  cookRenderTimers(action==='remove'?'cookTimerStart':button.id);
+ });
+ const heading=el('cookActiveTimerHeading');
+ if(heading){heading.hidden=!cookTimers.length;heading.textContent='Timers ('+cookTimers.length+')';}
+ cookTimerInputUI();
+ if(focusId)el(focusId)?.focus();
+}
 function cookTimerTick(){
- if(!activeCook||!cookTimer.running)return;
- cookTimer=window.CookbookMode.tick(cookTimer,Date.now());
- if(cookTimer.finished){
-  cookStopInterval();
+ if(!activeCook)return;
+ const result=window.CookbookMode.tickTimers(cookTimers,Date.now());
+ cookTimers=result.timers;
+ if(result.completed){
   cookPlayAlarm();
   if(document.visibilityState==='visible'&&typeof navigator.vibrate==='function'){
    try{navigator.vibrate([130,100,130])}catch(e){}
   }
- }
- cookTimerUI();
-}
-function cookResetTimer(resetDraft=true){
- cookStopInterval();
- cookTimer=window.CookbookMode.emptyTimer();
- if(resetDraft&&activeCook)activeCook.timerDraft=cookStepTimerMinutes(activeCook.steps[activeCook.index])??'';
- cookTimerUI();
-}
-function cookTimerUI(){
- if(!activeCook)return;
- const readout=el('cookTimerReadout'),minutes=el('cookTimerMinutes'),start=el('cookTimerStart'),reset=el('cookTimerReset'),status=el('cookTimerStatus'),box=el('cookTools');
- if(!readout||!minutes||!start||!reset||!status||!box)return;
- const ongoing=cookTimer.durationSec>0&&!cookTimer.finished;
- const remaining=cookCurrentSeconds();
- readout.textContent=cookTimerText(cookTimer.durationSec?remaining:(Number(activeCook.timerDraft)||0)*60);
- minutes.disabled=ongoing;
- if(!ongoing&&document.activeElement!==minutes)minutes.value=activeCook.timerDraft??'';
- start.textContent=cookTimer.finished?'Start opnieuw':cookTimer.running?'Pauze':ongoing?'Hervat':'Start timer';
- start.disabled=!ongoing&&!window.CookbookMode.validMinutes(Number(minutes.value));
- reset.disabled=!cookTimer.durationSec;
- status.textContent=cookTimer.finished?'De timer is afgelopen. Controleer de bereiding.':
-  cookTimer.running?'De timer loopt door terwijl je andere stappen bekijkt.':
-  ongoing?'Timer gepauzeerd. Je kunt verdergaan of opnieuw instellen.':
-  'Stel 1–240 minuten in. Een voorgestelde staptijd is een richtlijn.';
- box.classList.toggle('is-finished',cookTimer.finished);
+  const status=el('cookTimerStatus');
+  if(status)status.textContent=cookTimers.filter(e=>e.timer.finished).map(e=>e.label+' afgelopen').join('; ')+'. Controleer de bereiding.';
+  const focusId=document.activeElement?.id;
+  cookRenderTimers(focusId&&/^cook(?:Pause|Extend|Remove)-/.test(focusId)?focusId:undefined);
+ }else cookTimerUI();
+ cookTimerSchedule();
 }
 function cookTimerAction(){
- if(!activeCook)return;
- const result=window.CookbookMode.action(cookTimer,Number(el('cookTimerMinutes').value),Date.now());
- if(result.kind==='invalid'){cookTimerUI();return}
- if(result.kind==='pause')cookStopInterval();
- if(result.kind==='start'){
-  activeCook.timerDraft=result.timer.durationSec/60;
-  cookPrepareAlarm();
- }
- cookTimer=result.timer;
- if(cookTimer.running){
-  cookStopInterval();
-  cookTimerInterval=setInterval(cookTimerTick,500);
- }
- cookTimerUI();
+ if(!activeCook||cookTimers.length>=12)return;
+ const duration=cookTimerReadInput(),result=window.CookbookMode.actionSeconds(window.CookbookMode.emptyTimer(),duration,Date.now());
+ if(result.kind!=='start')return;
+ const c=activeCook,step=c.steps[c.index],id=++cookTimerSequence;
+ cookTimers.push({id,step:c.index,label:step.title,timer:result.timer});
+ cookPrepareAlarm();
+ cookTimerSchedule();
+ cookRenderTimers('cookPause-'+id);
 }
 function cookWakeUI(){
  if(!activeCook)return;
@@ -2335,7 +2373,7 @@ async function cookToggleWakeLock(){
 }
 function cookStopTools(){
  cookStopInterval();
- cookTimer=window.CookbookMode.emptyTimer();
+ cookTimers=[];
  cookWakeWanted=false;
  const lock=cookWakeLock;cookWakeLock=null;
  if(lock)Promise.resolve(lock.release()).catch(()=>{});
@@ -2362,7 +2400,7 @@ function openCookMode(recipe,view,variantId,servings,returnFocusId='startCooking
  const basis=window.CookbookMode.cookBasis(view,servings);
  const resume=window.CookbookMode.resumeStatus(steps.length,state,basis);
  activeCook={key,view,servings,steps,basis,resumeReset:resume.reset,returnFocusId,index:resume.index,showIngredients:false,timerDraft:''};
- activeCook.timerDraft=cookStepTimerMinutes(steps[activeCook.index])??'';
+ cookTimerDraft(activeCook);
  cookStopTools();
  el('cookOverlay').hidden=false;
  setCookModalBackgroundInert(true);
@@ -2524,8 +2562,7 @@ function renderCookMode(focusTarget='cookNext'){
  const c=activeCook;
  if(!c)return;
  const count=c.steps.length,step=c.steps[c.index],isLast=c.index===count-1;
- const stepTimerMinutes=cookStepTimerMinutes(step);
- const showTimer=stepTimerMinutes!==null||cookTimer.durationSec>0;
+ const suggestion=cookStepTimerSuggestion(step);
  const items=allIngredients(c.view);
  // Oude recepten zonder koppeling vallen terug op de volledige ingrediëntenlijst.
  const shown=window.CookbookMode.relevantIngredients(items,step,c.showIngredients);
@@ -2551,15 +2588,17 @@ function renderCookMode(focusTarget='cookNext'){
  '<div class="cook-wake-panel" role="group" aria-label="Scherm aanhouden">'+
  '<div class="cook-wake-row"><button type="button" id="cookStayAwake" aria-pressed="false">Scherm aanhouden: uit</button>'+
  '<span id="cookWakeStatus" class="cook-wake-status"></span></div></div>'+
- (showTimer?'<section id="cookTools" class="cook-tools" aria-label="Keukentimer">'+
- '<div class="cook-timer-head"><strong>'+(stepTimerMinutes===null?'Lopende timer':'Keukentimer')+'</strong><span class="cook-timer-readout" id="cookTimerReadout" aria-label="Resterende tijd">00:00</span></div>'+
+ '<section id="cookTools" class="cook-tools" aria-label="Keukentimers">'+
+ '<div class="cook-timer-head"><strong>'+(suggestion?'Voorgestelde timer':'Handmatige timer')+'</strong><span class="cook-timer-readout" id="cookTimerReadout">00:00</span></div>'+
+ (suggestion?'<p class="cook-timer-status">Controleer na '+safe(cookTimerText(suggestion.seconds))+(suggestion.maxSeconds>suggestion.seconds?' · richttijd tot '+safe(cookTimerText(suggestion.maxSeconds)):'')+(suggestion.perSide?' per kant':'')+'.</p>':'')+
  '<div class="cook-timer-form">'+
- '<label class="cook-minutes-field" for="cookTimerMinutes">Minuten<input type="number" id="cookTimerMinutes" min="1" max="240" step="1" inputmode="numeric" value="'+safe(c.timerDraft??'')+'"></label>'+
- '<button type="button" class="btn" id="cookTimerStart">Start timer</button>'+
- '<button type="button" class="btn alt" id="cookTimerReset">Stop / reset</button></div>'+
+ '<label class="cook-minutes-field" for="cookTimerMinutes">Minuten<input type="number" id="cookTimerMinutes" min="0" max="240" step="1" inputmode="numeric" value="'+Math.floor(c.timerDraft/60)+'"></label>'+
+ '<label class="cook-minutes-field" for="cookTimerSeconds">Seconden<input type="number" id="cookTimerSeconds" min="0" max="59" step="1" inputmode="numeric" value="'+c.timerDraft%60+'"></label>'+
+ '<button type="button" class="btn" id="cookTimerStart">Start timer</button></div>'+
+ '<h4 id="cookActiveTimerHeading" hidden>Timers</h4><div id="cookActiveTimers"></div>'+
  '<p id="cookTimerStatus" class="cook-timer-status" role="status" aria-live="polite"></p>'+
- '<p class="cook-timer-note">Tijden zijn richtlijnen. Bij bakken per kant geldt de timer voor één kant. Het geluidssignaal is afhankelijk van je browser; op de achtergrond zijn meldingen niet gegarandeerd. De timer stopt als je de kookmodus sluit.</p>'+
- '</section>':'')+
+ '<p class="cook-timer-note">Timers lopen door naar andere stappen. Controleer altijd de gaarheid. Maximaal 12 timers van 4 uur; geluid op de achtergrond is niet gegarandeerd. Bij sluiten of afronden stoppen alle timers.</p>'+
+ '</section>'+
  '<div class="cook-ingredients" id="cookIngredientList" aria-label="'+(c.showIngredients?'Alle ingrediënten':'Ingrediënten voor deze stap')+'">'+
  '<div class="cook-ingredients-label">'+(c.showIngredients?'Alle ingrediënten':'Ingrediënten voor deze stap')+'</div>'+
  (materials?'<ul>'+materials+'</ul>':'<p class="cook-ingredients-empty">Voor deze stap zijn geen nieuwe ingrediënten nodig.</p>')+
@@ -2574,7 +2613,7 @@ function renderCookMode(focusTarget='cookNext'){
  const overlay=el('cookOverlay');
  el('cookClose').onclick=()=>closeCookMode();
  el('cookChatHelp').onclick=()=>openChatHelp(c.view,c.servings/portions(c.view),step);
- el('cookPrev').onclick=()=>{if(c.index>0){c.index--;c.showIngredients=false;persistCookStep(false);if(!cookTimer.durationSec)c.timerDraft=cookStepTimerMinutes(c.steps[c.index])??'';renderCookMode()}};
+ el('cookPrev').onclick=()=>{if(c.index>0){c.index--;c.showIngredients=false;persistCookStep(false);cookTimerDraft(c);renderCookMode()}};
  el('cookNext').onclick=()=>{
   if(isLast){
    // Eerst de kookervaring tonen; de kookdatum volgt pas na expliciet bewaren.
@@ -2583,23 +2622,15 @@ function renderCookMode(focusTarget='cookNext'){
    renderCookCompletion();
    return;
   }
-  c.index++;c.showIngredients=false;persistCookStep(false);if(!cookTimer.durationSec)c.timerDraft=cookStepTimerMinutes(c.steps[c.index])??'';renderCookMode();
+  c.index++;c.showIngredients=false;persistCookStep(false);cookTimerDraft(c);renderCookMode();
  };
- el('cookRestart').onclick=()=>{c.index=0;c.showIngredients=false;persistCookStep(false);if(!cookTimer.durationSec)c.timerDraft=cookStepTimerMinutes(c.steps[c.index])??'';renderCookMode()};
+ el('cookRestart').onclick=()=>{c.index=0;c.showIngredients=false;persistCookStep(false);cookTimerDraft(c);renderCookMode()};
  el('cookShowIngredients').onclick=()=>{c.showIngredients=!c.showIngredients;renderCookMode('cookShowIngredients')};
- if(showTimer){
-  el('cookTimerMinutes').oninput=()=>{
-   const value=el('cookTimerMinutes').value;
-   c.timerDraft=value===''?'':Number(value);
-   cookTimerUI();
-  };
-  el('cookTimerStart').onclick=cookTimerAction;
-  el('cookTimerReset').onclick=()=>{
-   cookResetTimer();
-   if(stepTimerMinutes===null)renderCookMode('cookStayAwake');
-  };
-  cookTimerUI();
- }
+ const onTimerInput=()=>{c.timerDraft=cookTimerReadInput();cookTimerInputUI()};
+ el('cookTimerMinutes').oninput=onTimerInput;
+ el('cookTimerSeconds').oninput=onTimerInput;
+ el('cookTimerStart').onclick=cookTimerAction;
+ cookRenderTimers();
  // Optie B: het scherm kan tijdens elke stap actief gehouden worden.
  el('cookStayAwake').onclick=cookToggleWakeLock;
  cookWakeUI();
