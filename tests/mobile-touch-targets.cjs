@@ -64,6 +64,20 @@ async function withPage(width,fn){
     await page.locator('#goBasket').click();
     await page.locator('#basket .basket-product-row').first().waitFor();
     await scan(page,'boodschappen',width);
+    const first=page.locator('.basket-primary .basket-product-row').first();
+    await first.locator('.basket-product-detail>summary').click();
+    await scan(page,'boodschappen-productbewerking',width);
+    await first.locator('.basket-product-detail>summary').click();
+    const checkbox=first.locator('input[type="checkbox"]');
+    const key=await checkbox.getAttribute('data-basket-item');
+    const activeBefore=await page.locator('.basket-primary [data-basket-item]').count();
+    await checkbox.click();
+    const completed=page.locator('#basketDonePanel [data-basket-item]');
+    if(await completed.count()!==1||await completed.getAttribute('data-basket-item')!==key||!await completed.isChecked())throw Error('Het aangeklikte product moet afgevinkt naar Afgerond verhuizen');
+    if(await page.locator('.basket-primary [data-basket-item]').count()!==activeBefore-1)throw Error('Afvinken moet precies één actieve regel verwijderen');
+    await page.locator('#basketDonePanel>summary').click();
+    await scan(page,'boodschappen-afgerond',width);
+    await page.locator('#basketDonePanel>summary').click();
     await page.locator('#pantryPanel>summary').click();
     await scan(page,'voorraad',width);
    });
@@ -85,6 +99,6 @@ async function withPage(width,fn){
   server.kill();
   fs.writeFileSync(output+'/metingen.json',JSON.stringify(steps,null,2));
   console.log('AUDIT '+steps.length+' schermen, totaal '+steps.reduce((n,s)=>n+s.small.length,0)+' kleine targets');
-  if(steps.length!==16||steps.some(s=>s.small.length||s.scroll.scrollWidth>s.scroll.width+2))process.exitCode=1;
+  if(steps.length!==20||steps.some(s=>s.small.length||s.scroll.scrollWidth>s.scroll.width+2))process.exitCode=1;
  }
 })().catch(e=>{console.log(e.stack);process.exitCode=2;server.kill();});

@@ -851,9 +851,6 @@ footer{color:#526454}
 #chatHelp .recipe-primary-actions{flex-wrap:wrap}
 
 /* Exportgerichte boodschappen-UX: een compacte voorbereiding en een rustige winkelmodus. */
-.basket-mode{display:flex;gap:8px;margin:0 0 14px}
-.basket-mode button{flex:1;min-height:44px}
-.basket-mode button[aria-pressed="true"]{background:#365b40;color:#fff;border-color:#365b40}
 .basket-layout{display:grid;gap:12px}
 .basket-layout .basket-extras{margin-top:0}
 .basket-portions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
@@ -873,17 +870,33 @@ footer{color:#526454}
 .basket-shop .basket-adjust-form input[type="number"]{display:block;width:100%;height:auto;min-width:44px;min-height:44px;margin:0;padding:8px;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid #c9d6c6;border-radius:8px}
 .basket-adjust-form button,.basket-manual-sources button{min-height:44px;white-space:normal}
 .basket-manual-sources{display:grid;gap:5px}
-.basket-prepare-mode .basket-shop input[type="checkbox"]{display:none}
-.basket-is-checked .basket-product-main label span{text-decoration:line-through;color:#68776a}
-.basket-support-shopping{display:none}
-.basket-shopping-mode .basket-selected,.basket-shopping-mode .basket-add-extra,.basket-shopping-mode .basket-extras,.basket-shopping-mode .basket-product-detail,.basket-shopping-mode .basket-house-btn{display:none}
+.basket-unified .basket-shop .basket-product-row{padding:0;gap:0}
+.basket-unified .basket-product-main{position:relative;width:100%}
+.basket-unified .basket-shop .basket-product-row .basket-check-target{position:absolute;left:0;top:0;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;z-index:1}
+.basket-unified .basket-check-target input[type="checkbox"]{margin:0;cursor:pointer}
+.basket-unified .basket-product-detail{margin:0}
+.basket-unified .basket-product-detail>summary{display:flex;align-items:center;gap:6px;min-height:44px;width:100%;padding:8px 0 8px 48px;list-style:none;font-size:14px;color:#294735}
+.basket-unified .basket-product-detail>summary::-webkit-details-marker{display:none}
+.basket-unified .basket-line-name{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.basket-unified .basket-line-qty{flex:0 1 auto;max-width:48%;text-align:right;color:#536558;overflow-wrap:anywhere}
+.basket-unified .basket-line-chevron{flex:none;font-size:17px}
+.basket-unified .basket-product-detail[open] .basket-line-chevron{transform:rotate(180deg)}
+.basket-unified .basket-product-actions{padding:10px 10px 12px 12px;margin:0 0 8px;background:#f4f7f2;border-radius:8px;display:grid;gap:8px}
+.basket-unified .basket-product-detail:not([open]) .basket-product-actions{display:none}
+.basket-unified .basket-is-checked .basket-line-name,.basket-unified .basket-is-checked .basket-line-qty{text-decoration:line-through;color:#68776a}
+.basket-row-actions,.basket-qty-stepper,.basket-undo-notice{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.basket-row-actions button,.basket-qty-stepper button,.basket-undo-notice button{min-width:44px;min-height:44px}
+.basket-qty-stepper small,.basket-undo-notice span{flex:1}
+.basket-undo-notice{padding:8px;background:#f4f7f2;border-radius:8px}
+@media print{.basket-unified .basket-product-detail>summary{padding-left:0}.basket-unified .basket-product-detail{display:block!important}.basket-product-actions,.basket-check-target,.basket-line-chevron,.basket-undo-notice{display:none!important}}
+
 .basket-export-bar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;background:#fff;padding:12px 0 calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #e0e9dd;margin-top:12px}
 .basket-export-bar .btn{flex:1;min-height:44px}
 .basket-export-bar .btn:disabled{opacity:.5;cursor:default}
 .basket-export-bar p{flex-basis:100%;margin:0;color:#365b40;font-size:13px}
 .basket-export-bar p:empty{display:none}
 .basket-secondary-actions{margin-top:10px}
-@media print{.basket-export-bar,.basket-mode,.basket-add-extra,.basket-selected,.basket-product-detail,.basket-secondary-actions{display:none!important}}
+@media print{.basket-export-bar,.basket-add-extra,.basket-selected,.basket-secondary-actions,#basketDonePanel{display:none!important}}
 </style>
 <link rel="stylesheet" href="./account.css">
 </head>
@@ -1931,7 +1944,14 @@ const pantry=window.CookbookPantry.create(localStorage,STORAGE.pantry,
  ()=>{if(window.CookbookPersonalCloud?.enabled)window.CookbookPersonalCloud.changed();});
 let pantryExpanded=false;
 let basketRecipesExpanded=false;
-let basketMode='prepare',basketUndo=null;
+let basketUndo=null,basketRemovalUndo=null,basketDoneExpanded=false;
+function basketSnapshot(){return {basket:{...basket},checks:{...basketChecked}}}
+function rememberBasketRemoval(before,label){
+ basketRemovalUndo={before,label,after:JSON.stringify([basket,basketChecked])};
+}
+function canUndoBasketRemoval(){
+ return basketRemovalUndo&&basketRemovalUndo.after===JSON.stringify([basket,basketChecked]);
+}
 function manualBasketRows(){return window.CookbookBasket.manualRows(basketChecked)}
 function hasBasketEntries(){return Object.keys(basket).length>0||manualBasketRows().length>0}
 function changeBasketChecks(next){
@@ -2027,10 +2047,11 @@ function renderBasket(){
  const shoppingList=products.filter(item=>!isAlreadyHome(item));
  const storedAtHome=products.filter(isAlreadyHome);
  const recipeAtHome=engine.alreadyHomeFromRecipes();
- const allShopping=[...shoppingList,...manual];
+ const manualHome=manual.filter(item=>basketChecked['al-in-huis:'+item.key]===true);
+ const allShopping=[...shoppingList,...manual.filter(item=>!manualHome.includes(item))];
  const checkedRow=item=>item.manual?Boolean(basketChecked[item.key]):isBasketChecked(item);
- const shopping=window.CookbookBasket.grouped(allShopping).map(group=>
-  '<section class="basket-department"><h4>'+safe(group.name)+'</h4>'+group.items.map(item=>{
+ const active=allShopping.filter(item=>!checkedRow(item)),done=allShopping.filter(checkedRow);
+ function productMarkup(item){
    const full=item.manual?'':basketAmount(item),compact=window.CookbookBasket.compactAmount(full);
    const adjust=item.manual?null:purchaseRow(item),unit=item.manual?'':window.CookbookBasket.adjustmentUnit(item);
    const a=adjust?.adjustment;
@@ -2038,27 +2059,32 @@ function renderBasket(){
    const adjustFields=editable?'<form class="basket-adjust-form" data-adjust-key="'+safe(item.key)+'"><small>Totale behoefte: '+safe(fmtQty(item.qty,unit)+' '+unit)+'</small>'+
     '<label>In huis ('+safe(unit)+')<input inputmode="decimal" type="number" min="0" max="1000000000" step="any" name="stock" value="'+safe(a?.stock??adjust.stockQty??0)+'"></label>'+
     '<label>Vaste koophoeveelheid ('+safe(unit)+', optioneel)<input inputmode="decimal" type="number" min="0" max="1000000000" step="any" name="fixed" placeholder="Automatisch" value="'+safe(a?.fixed??'')+'"></label>'+
+    '<div class="basket-qty-stepper"><button type="button" class="btn alt" data-qty-step="-1" aria-label="Minder kopen">−</button><small>Stap: '+safe((['g','ml'].includes(unit)?50:1)+' '+unit)+'</small><button type="button" class="btn alt" data-qty-step="1" aria-label="Meer kopen">+</button></div>'+
     '<small>Verpakkingen worden waar nodig afgerond. Een vaste hoeveelheid blijft gelden bij gewijzigde recepten.'+(a?.fixed!==undefined&&a.fixed<Math.max(0,item.qty-(a.stock||0))?' Let op: je koopt minder dan de berekende resterende behoefte.':'')+'</small>'+
     '<button type="submit" class="btn alt">Opslaan</button>'+
     (a?'<button type="button" class="btn alt" data-adjust-reset="'+safe(item.key)+'">Automatische hoeveelheid herstellen</button>':'')+'</form>':'';
    const extraSources=item.manualSources?.length?'<div class="basket-manual-sources"><small>Handmatig toegevoegd:</small>'+item.manualSources.map(m=>'<button type="button" class="btn alt" data-extra-remove="'+safe(m.key)+'" aria-label="Verwijder '+safe(m.name)+'">'+safe(m.name)+' ×</button>').join('')+'</div>':'';
-   const detail=!item.manual&&(full!==compact||item.recipeSources?.size||editable||extraSources)?
-    '<details class="basket-product-detail"><summary>Details</summary>'+(full!==compact?'<small>'+safe(full)+'</small>':'')+(adjust?.adjusted?'<small>Oorspronkelijke behoefte: '+safe(rawBasketAmount(item))+'</small>':'')+(item.recipeSources?.size?'<small>Voor: '+safe([...item.recipeSources].join(', '))+'</small>':'')+adjustFields+extraSources+'</details>':'';
-   return '<div class="basket-product-row'+(checkedRow(item)?' basket-is-checked':'')+'"><div class="basket-product-main"><label><input type="checkbox" data-basket-item="'+safe(item.key)+'"'+(checkedRow(item)?' checked':'')+'>'+
-    '<span>'+safe(item.name)+(item.optional?' (optioneel)':'')+(compact?' — '+safe(compact):'')+'</span></label>'+detail+'</div>'+
-    (item.manual?'<button type="button" class="basket-house-btn" data-extra-remove="'+safe(item.key)+'" aria-label="Verwijder '+safe(item.name)+'">Verwijder</button>':
-    '<button type="button" class="basket-house-btn" data-house="'+safe(item.key)+'" aria-label="Markeer '+safe(item.name)+' als al in huis">In huis</button>')+'</div>';
-  }).join('')+'</section>'
+   const actions='<div class="basket-row-actions"><button type="button" class="basket-house-btn" data-house="'+safe(item.key)+'" aria-label="Markeer '+safe(item.name)+' als al in huis">In huis</button>'+
+    (item.manual?'<button type="button" class="btn alt" data-extra-remove="'+safe(item.key)+'" aria-label="Verwijder '+safe(item.name)+'">Verwijder</button>':'')+'</div>';
+   const detail='<details class="basket-product-detail"><summary aria-label="Bewerk '+safe(item.name)+(compact?', '+safe(compact):'')+'"><span class="basket-line-name">'+safe(item.name)+(item.optional?' (optioneel)':'')+'</span>'+
+    (compact?'<span class="basket-line-qty"> — '+safe(compact)+'</span>':'')+'<span class="basket-line-chevron" aria-hidden="true">⌄</span></summary>'+
+    '<div class="basket-product-actions">'+(full!==compact?'<small>'+safe(full)+'</small>':'')+(adjust?.adjusted?'<small>Oorspronkelijke behoefte: '+safe(rawBasketAmount(item))+'</small>':'')+
+    (item.recipeSources?.size?'<small>Voor: '+safe([...item.recipeSources].join(', '))+'</small>':'')+adjustFields+extraSources+actions+'</div></details>';
+   return '<div class="basket-product-row'+(checkedRow(item)?' basket-is-checked':'')+'"><div class="basket-product-main">'+
+    '<label class="basket-check-target"><input type="checkbox" aria-label="'+safe(item.name)+' afvinken" data-basket-item="'+safe(item.key)+'"'+(checkedRow(item)?' checked':'')+'></label>'+detail+'</div></div>';
+ }
+ const shopping=window.CookbookBasket.grouped(active).map(group=>
+  '<section class="basket-department"><h4>'+safe(group.name)+'</h4>'+group.items.map(productMarkup).join('')+'</section>'
  ).join('');
  const homeList=storedAtHome.map(item=>
   '<div class="basket-product-row basket-home-row"><span class="basket-house-name">'+safe(item.name)+' — '+safe(rawBasketAmount(item))+(pantry.isHome(item.pantryId||item.name)?'<small class="pantry-auto-label">Standaardvoorraad · controleer hoeveelheid</small>':'')+'</span>'+
   '<button type="button" class="basket-house-btn" data-house="'+safe(item.key)+'" aria-label="Zet '+safe(item.name)+' terug op boodschappenlijst">Toch kopen</button></div>'
- ).join('');
+ ).join('')+manualHome.map(item=>'<div class="basket-product-row basket-home-row"><span class="basket-house-name">'+safe(item.name)+'</span><button type="button" class="basket-house-btn" data-house="'+safe(item.key)+'" aria-label="Zet '+safe(item.name)+' terug op boodschappenlijst">Toch kopen</button></div>').join('');
  const fromRecipes=recipeAtHome.map(item=>
   '<div class="basket-recipe-owned"><span>'+safe(item.name)+' — '+safe(item.quantity)+'</span>'+
   '<small>Al afgevinkt bij '+safe(item.recipe)+'</small></div>'
  ).join('');
- const homeCount=storedAtHome.length+recipeAtHome.length;
+ const homeCount=storedAtHome.length+recipeAtHome.length+manualHome.length;
  const checkedCount=allShopping.filter(checkedRow).length;
  const openCount=allShopping.length-checkedCount;
  const recipeCount=Object.keys(basket).length;
@@ -2066,24 +2092,23 @@ function renderBasket(){
   '<button class="back" id="backBasket">← Alle recepten</button>'+
   '<div class="basket-page-heading"><div><h2>Boodschappenlijst</h2>'+
    '<p class="basket-progress" id="basketProgress" role="status" aria-live="polite">'+(hasEntries?openCount+' te kopen · '+checkedCount+' afgevinkt':'Voeg recepten of losse boodschappen toe.')+'</p></div></div>'+
-  '<div class="basket-mode" role="group" aria-label="Boodschappenmodus">'+
-   '<button type="button" class="btn alt" id="basketPrepare" aria-pressed="'+(basketMode==='prepare')+'">Lijst voorbereiden</button>'+
-   '<button type="button" class="btn alt" id="basketShop" aria-pressed="'+(basketMode==='shop')+'">Winkelen</button></div>'+
-  '<div class="basket-layout'+(basketMode==='shop'?' basket-shopping-mode':' basket-prepare-mode')+'">'+
+  '<div class="basket-layout basket-unified">'+
   (selected?'<details class="basket-fold basket-selected" id="basketRecipesPanel"'+(basketRecipesExpanded?' open':'')+'>'+
    '<summary><strong>Gekozen recepten</strong><span>'+recipeCount+' '+(recipeCount===1?'recept':'recepten')+'</span></summary>'+
    '<div class="basket-fold-content">'+selected+'</div></details>':'')+
   '<form class="basket-add-extra" id="basketExtraForm"><label for="basketExtra">Extra boodschap toevoegen</label><div><input id="basketExtra" type="text" maxlength="120" placeholder="Bijv. 1 liter melk" autocomplete="off"><button type="submit" class="btn alt">Toevoegen</button></div></form>'+
+  (canUndoBasketRemoval()?'<div class="basket-undo-notice" role="status"><span>'+safe(basketRemovalUndo.label)+' verwijderd</span><button type="button" class="btn alt" id="undoBasketRemoval">Ongedaan maken</button></div>':'')+
   (hasEntries?
     '<section class="basket-primary" aria-labelledby="basketShoppingTitle">'+
-     '<h3 id="basketShoppingTitle">Boodschappen <span class="basket-heading-count">('+allShopping.length+')</span></h3>'+
-     (allShopping.length?'<div class="shop basket-shop">'+shopping+'</div>':'<p class="basket-empty-note">Alles staat bij ‘Al in huis’. Je hebt niets meer op je boodschappenlijst.</p>')+
+     '<h3 id="basketShoppingTitle">Te kopen <span class="basket-heading-count">('+active.length+')</span></h3>'+
+     (active.length?'<div class="shop basket-shop">'+shopping+'</div>':'<p class="basket-empty-note">'+(done.length?'Alles afgevinkt!':'Alles staat bij ‘Al in huis’. Je hebt niets meer op je boodschappenlijst.')+'</p>')+
     '</section>'+
     '<div class="basket-extras" aria-label="Extra boodschappenfuncties">'+
+     (done.length?'<details class="basket-fold" id="basketDonePanel"'+(basketDoneExpanded?' open':'')+'><summary><strong>Afgerond</strong><span>'+done.length+'</span></summary><div class="basket-fold-content shop basket-shop basket-done-list">'+done.map(productMarkup).join('')+'</div></details>':'')+
      (homeCount?'<details class="basket-fold" id="basketHomePanel"'+(basketHomeExpanded?' open':'')+'>'+
       '<summary><strong>Al in huis</strong><span>'+homeCount+' '+(homeCount===1?'product':'producten')+'</span></summary>'+
       '<div class="basket-fold-content basket-home-content">'+
-       (storedAtHome.length?'<div class="basket-stock-list">'+homeList+'</div>':'')+
+       (storedAtHome.length||manualHome.length?'<div class="basket-stock-list">'+homeList+'</div>':'')+
        (recipeAtHome.length?'<div class="basket-recipe-home-list">'+fromRecipes+'</div>':'')+
       '</div></details>':'')+
     '</div>'
@@ -2094,18 +2119,25 @@ function renderBasket(){
    '<button class="btn alt" id="shareBasket" type="button"'+(!openCount?' disabled':'')+'>Delen</button>'+
    '<p id="basketExportStatus" role="status" aria-live="polite"></p></div>'+
   '<div class="basket-secondary-actions">'+(hasEntries?'<button class="btn alt" id="clearBasket" type="button">Lijst leegmaken</button>':basketUndo?'<button class="btn alt" id="undoBasket" type="button">Legen ongedaan maken</button>':'')+'</div>'+
-  '<div class="basket-support'+(basketMode==='shop'?' basket-support-shopping':'')+'">'+
+  '<div class="basket-support">'+
    pantry.html(safe,pantryExpanded)+
    '<details class="basket-fold basket-help" id="basketHelpPanel"'+(basketHelpExpanded?' open':'')+'>'+
     '<summary><strong>Hoe werkt deze lijst?</strong></summary>'+
     '<div class="basket-fold-content"><p>Ingrediënten uit je gekozen recepten worden samengevoegd tot praktische koophoeveelheden. Verpakkingen en afrondingen zijn indicatief; in de recepten blijven de exacte hoeveelheden staan.</p>'+
-    '<p>Vink gekochte producten af. Kies <strong>In huis</strong> als je ze niet hoeft te kopen; met <strong>Toch kopen</strong> zet je ze terug. Onder <strong>Gekozen recepten</strong> kun je optionele ingrediënten en zelf maken of kant-en-klaar kopen aanpassen.</p></div>'+
+    '<p>Vink gekochte producten af; je vindt ze terug onder Afgerond. Tik op een product of hoeveelheid voor details en aanpassingen. Kies <strong>In huis</strong> als je ze niet hoeft te kopen; met <strong>Toch kopen</strong> zet je ze terug. Onder <strong>Gekozen recepten</strong> kun je optionele ingrediënten en zelf maken of kant-en-klaar kopen aanpassen.</p></div>'+
    '</details>'+
   '</div>';
  el('backBasket').onclick=()=>location.hash='';
- el('basketPrepare').onclick=()=>{basketMode='prepare';renderBasket();el('basketPrepare').focus();};
- el('basketShop').onclick=()=>{basketMode='shop';renderBasket();el('basketShop').focus();};
+ if(done.length)el('basketDonePanel').ontoggle=event=>{if(event.target.isConnected!==false)basketDoneExpanded=event.target.open;};
+ else basketDoneExpanded=false;
  function status(message){el('basketExportStatus').textContent=message;}
+ if(canUndoBasketRemoval())el('undoBasketRemoval').onclick=()=>{
+  if(!canUndoBasketRemoval()){renderBasket();return;}
+  const snapshot=basketRemovalUndo.before;
+  if(!save(STORAGE.basket,snapshot.basket)){status('Herstellen mislukt. Probeer opnieuw.');return;}
+  if(!changeBasketChecks(snapshot.checks)){save(STORAGE.basket,basket);status('Herstellen mislukt. Probeer opnieuw.');return;}
+  basket=snapshot.basket;basketRemovalUndo=null;basketCount();renderBasket();status('Verwijdering ongedaan gemaakt.');
+ };
  el('basketExtraForm').onsubmit=event=>{
   event.preventDefault();
   const key=window.CookbookBasket.manualKey(el('basketExtra').value,basketChecked);
@@ -2115,15 +2147,15 @@ function renderBasket(){
   const before=basketItems();
   if(!changeBasketChecks({...basketChecked,[key]:false})){status('Opslaan mislukt. Probeer opnieuw.');return;}
   resetIncreasedBasketChecks(before);
-  basketUndo=null;basketCount();renderBasket();el('basketExtra').focus();status('Boodschap toegevoegd.');
+  basketUndo=null;basketRemovalUndo=null;basketCount();renderBasket();el('basketExtra').focus();status('Boodschap toegevoegd.');
  };
  el('basket').querySelectorAll('[data-extra-remove]').forEach(button=>button.onclick=()=>{
-  const source=button.dataset.extraRemove,next={...basketChecked};delete next[source];
+  const before=basketSnapshot(),source=button.dataset.extraRemove,next={...basketChecked};delete next[source];delete next['al-in-huis:'+source];
   for(const row of products)if(row.manualSources?.some(m=>m.key===source)&&row.manualSources.length===1&&!row.recipeSources.size){
    delete next[row.key];delete next[homeStockKey(row)];delete next['al-in-huis-met-extra:'+row.key];delete next[window.CookbookBasket.adjustmentKey(row)];
   }
   if(!changeBasketChecks(next)){status('Opslaan mislukt. Probeer opnieuw.');return;}
-  basketCount();renderBasket();
+  rememberBasketRemoval(before,source.slice('extra-boodschap:'.length));basketCount();renderBasket();
  });
  el('basket').querySelectorAll('[data-adjust-key]').forEach(form=>form.onsubmit=event=>{
   event.preventDefault();
@@ -2139,6 +2171,14 @@ function renderBasket(){
   if(window.CookbookBasket.purchaseRow(row,next,pantryAssumption(row)).purchaseQty>previous+1e-8)next[row.key]=false;
   if(!changeBasketChecks(next)){status('Opslaan mislukt. Probeer opnieuw.');return;}
   renderBasket();status('Hoeveelheid bijgewerkt.');
+ });
+ el('basket').querySelectorAll('[data-qty-step]').forEach(button=>button.onclick=()=>{
+  const form=button.closest('form'),row=products.find(x=>x.key===form?.dataset.adjustKey);if(!row)return;
+  const field=form.querySelector('[name="fixed"]'),stock=Number(form.querySelector('[name="stock"]').value);
+  const unit=window.CookbookBasket.adjustmentUnit(row),step=['g','ml'].includes(unit)?50:1;
+  const base=field.value.trim()===''?Math.max(0,row.qty-(Number.isFinite(stock)?stock:0)):Number(field.value);
+  if(!Number.isFinite(base))return;
+  field.value=String(Math.min(1e9,Math.max(0,Math.round((base+Number(button.dataset.qtyStep)*step)*1e6)/1e6)));
  });
  el('basket').querySelectorAll('[data-adjust-reset]').forEach(button=>button.onclick=()=>{
   const row=products.find(x=>x.key===button.dataset.adjustReset);if(!row)return;
@@ -2189,7 +2229,13 @@ function renderBasket(){
   for(const id of pantry.reset())clearPantryBasketOverride(id);
   pantryExpanded=true;renderBasket();el('pantryStatus').textContent='Beginvoorraad hersteld.';
  };
- el('basket').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{delete basket[b.dataset.remove];save(STORAGE.basket,basket);basketCount();renderBasket()});
+ el('basket').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
+  const entry=basket[b.dataset.remove];if(!entry)return;
+  const before=basketSnapshot(),next={...basket};delete next[b.dataset.remove];
+  if(!save(STORAGE.basket,next)){status('Opslaan mislukt. Probeer opnieuw.');return;}
+  basket=next;const recipe=findRecipe(entry.id);
+  rememberBasketRemoval(before,recipe?title(viewFor(recipe,entry.variantId)):'Recept');basketRecipesExpanded=true;basketCount();renderBasket();
+ });
  el('basket').querySelectorAll('[data-component-key]').forEach(select=>select.onchange=()=>{
   const entry=basket[select.dataset.componentKey];
   if(!entry)return;
@@ -2212,10 +2258,18 @@ function renderBasket(){
   const row=products.find(x=>x.key===input.dataset.basketItem);
   for(const m of row?.manualSources||[])next[m.key]=input.checked;
   if(!changeBasketChecks(next)){input.checked=!input.checked;status('Opslaan mislukt. Probeer opnieuw.');return;}
-  const count=allShopping.filter(checkedRow).length;
-  el('basketProgress').textContent=(allShopping.length-count)+' te kopen · '+count+' afgevinkt';
-  el('copyBasket').disabled=el('shareBasket').disabled=count===allShopping.length;
-  input.closest?.('.basket-product-row')?.classList.toggle('basket-is-checked',input.checked);
+  const key=input.dataset.basketItem;
+  renderBasket();
+  const inputs=[...el('basket').querySelectorAll('[data-basket-item]')];
+  if(input.checked){
+   const previousIndex=active.findIndex(i=>i.key===key);
+   const remaining=inputs.filter(i=>!i.checked);
+   const next=remaining[Math.min(Math.max(0,previousIndex),remaining.length-1)];if(next)next.focus?.({preventScroll:true});
+   else el('basketDonePanel')?.querySelector?.('summary')?.focus?.();
+   status('Boodschap afgevinkt.');
+  }else{
+   inputs.find(i=>i.dataset.basketItem===key)?.focus?.();status('Boodschap teruggezet.');
+  }
  });
  el('basket').querySelectorAll('[data-house]').forEach(button=>button.onclick=()=>{
   const key='al-in-huis:'+button.dataset.house;
@@ -2246,14 +2300,14 @@ function renderBasket(){
   const snapshot={basket:{...basket},checks:{...basketChecked}};
   if(!save(STORAGE.basket,{})){status('Opslaan mislukt. Probeer opnieuw.');return;}
   if(!changeBasketChecks({})){save(STORAGE.basket,basket);status('Opslaan mislukt. Probeer opnieuw.');return;}
-  basket={};basketUndo=snapshot;basketCount();renderBasket();status('Lijst leeggemaakt. Je kunt dit ongedaan maken.');
+  basket={};basketUndo=snapshot;basketRemovalUndo=null;basketCount();renderBasket();status('Lijst leeggemaakt. Je kunt dit ongedaan maken.');
  };
  if(!hasEntries&&basketUndo)el('undoBasket').onclick=()=>{
   const snapshot=basketUndo;
   if(!snapshot||hasBasketEntries())return;
   if(!save(STORAGE.basket,snapshot.basket)){status('Herstellen mislukt. Probeer opnieuw.');return;}
   if(!changeBasketChecks(snapshot.checks)){save(STORAGE.basket,basket);status('Herstellen mislukt. Probeer opnieuw.');return;}
-  basket=snapshot.basket;basketUndo=null;basketCount();renderBasket();status('Lijst hersteld.');
+  basket=snapshot.basket;basketUndo=null;basketRemovalUndo=null;basketCount();renderBasket();status('Lijst hersteld.');
  };
 }
 // Persoonlijke gegevens worden uitsluitend op dit apparaat bewaard, niet in recepten.json.
@@ -3066,7 +3120,7 @@ function renderDetail(){
   }
   basket=next;
   resetIncreasedBasketChecks(before);
-  basketUndo=null;
+  basketUndo=null;basketRemovalUndo=null;
   basketCount();
   if(mode){
    const url=new URL(location.href);
@@ -3258,7 +3312,7 @@ function restorePersonalBackup(){
  checked=data.ingredientChecks;
  basket=data.basket;
  basketChecked=data.basketChecks;
- basketUndo=null;
+ basketUndo=null;basketRemovalUndo=null;
  personalNotes=data.notes;
  cookProgress=data.cookProgress;
  if(data.pantry!==null)pantry.restore(data.pantry);
@@ -3295,7 +3349,7 @@ function applyPersonalCloudData(data){
  checked=checkedData.ingredientChecks;
  basket=checkedData.basket;
  basketChecked=checkedData.basketChecks;
- basketUndo=null;
+ basketUndo=null;basketRemovalUndo=null;
  personalNotes=checkedData.notes;
  cookProgress=checkedData.cookProgress;
  pantry.restore(checkedData.pantry);
