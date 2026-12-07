@@ -2252,9 +2252,19 @@ function cookTimerSchedule(){
   if(cookTimerInterval===null)cookTimerInterval=setInterval(cookTimerTick,500);
  }else cookStopInterval();
 }
+function cookTimerConflictUI(){
+ const status=el('cookTimerConflict');
+ if(!activeCook||!status)return;
+ const step=activeCook.steps[activeCook.index];
+ const conflicts=window.CookbookMode.timerResourceConflicts(cookTimers,step,Date.now());
+ const message=conflicts.length?'Let op: '+step.timerContext.resource+' heeft nog een lopende of gepauzeerde timer: '+conflicts.map(e=>e.label).join('; ')+'. Controleer eerst of de vorige bereiding klaar is, of gebruik een apart apparaat als dat veilig en passend is.':'';
+ if(status.textContent!==message)status.textContent=message;
+ status.hidden=!message;
+}
 function cookTimerUI(){
  const list=el('cookActiveTimers');
  if(!activeCook||!list)return;
+ cookTimerConflictUI();
  for(const entry of cookTimers){
   const readout=el('cookCountdown-'+entry.id);
   if(readout)readout.textContent=cookTimerText(window.CookbookMode.currentSeconds(entry.timer,Date.now()));
@@ -2266,7 +2276,7 @@ function cookRenderTimers(focusId){
  list.innerHTML=cookTimers.map(e=>{
   const t=e.timer;
   return '<div class="cook-active-timer'+(t.finished?' is-finished':'')+'" data-timer-id="'+e.id+'">'+
-   '<div class="cook-timer-head"><div><strong>'+safe(e.label)+'</strong><div class="cook-timer-status">'+(t.finished?'Afgelopen – controleer de bereiding':t.running?'Loopt · stap '+(e.step+1):'Gepauzeerd · stap '+(e.step+1))+'</div></div>'+
+   '<div class="cook-timer-head"><div><strong>'+safe(e.label)+'</strong>'+(e.context?'<div class="cook-timer-status">'+safe(e.context.label+(e.context.resource?' · '+e.context.resource:''))+'</div>':'')+'<div class="cook-timer-status">'+(t.finished?'Afgelopen – controleer de bereiding':t.running?'Loopt · stap '+(e.step+1):'Gepauzeerd · stap '+(e.step+1))+'</div></div>'+
    '<span id="cookCountdown-'+e.id+'" class="cook-timer-readout">'+cookTimerText(window.CookbookMode.currentSeconds(t,Date.now()))+'</span></div>'+
    '<div class="cook-timer-form">'+(t.finished?'':'<button type="button" class="btn alt" id="cookPause-'+e.id+'" data-action="toggle">'+(t.running?'Pauze':'Hervat')+'</button>')+
    '<button type="button" class="btn alt" id="cookExtend-'+e.id+'" data-action="extend"'+(window.CookbookMode.currentSeconds(t,Date.now())>14340?' disabled':'')+'>+1 min</button>'+
@@ -2292,6 +2302,7 @@ function cookRenderTimers(focusId){
  const heading=el('cookActiveTimerHeading');
  if(heading){heading.hidden=!cookTimers.length;heading.textContent='Timers ('+cookTimers.length+')';}
  cookTimerInputUI();
+ cookTimerConflictUI();
  if(focusId)el(focusId)?.focus();
 }
 function cookTimerTick(){
@@ -2317,7 +2328,7 @@ function cookTimerAction(){
  const c=activeCook,step=c.steps[c.index],id=++cookTimerSequence;
  const chosen=window.CookbookMode.cookStepTimers(step)[c.timerChoice];
  const label=chosen?.label||step.title;
- cookTimers.push({id,step:c.index,label:chosen?.perSide?label+' (per kant)':chosen?.perBatch?label+' (per portie)':label,timer:result.timer});
+ cookTimers.push({id,step:c.index,context:step.timerContext||null,label:chosen?.perSide?label+' (per kant)':chosen?.perBatch?label+' (per portie)':label,timer:result.timer});
  cookPrepareAlarm();
  cookTimerSchedule();
  cookRenderTimers('cookPause-'+id);
@@ -2560,6 +2571,7 @@ function mealStepPlanningHint(c){
  if(task.mode==='wait')parts.push('Wachttaak: start de bereiding en blijf in de buurt. Ga alleen door naar een parallelle stap als dat veilig kan; controleer en beëindig deze taak op tijd.');
  if(ongoing.length)parts.push('Controleer tussendoor: '+ongoing.map(t=>t.title).join('; ')+'.');
  if(preceding)parts.push('Controleer vóór deze stap of de vorige wachttaak van dit onderdeel volledig klaar is.');
+ if(task.mode==='wait'&&!window.CookbookMode.cookStepTimers(c.steps[c.index]).length)parts.push('Gebruik de apparaatindicator (bijvoorbeeld bij voorverwarmen) of stel zelf een timer in; de planningstijd is geen bereidingstimer.');
  return parts.map(p=>'<p class="ingredient-helper">'+safe(p)+'</p>').join('');
 }
 function renderCookMode(focusTarget='cookNext'){
@@ -2598,11 +2610,13 @@ function renderCookMode(focusTarget='cookNext'){
   '<p class="cook-timer-status">'+safe(t.label)+'</p>':
   '<button type="button" class="btn alt" data-cook-timer-choice="'+i+'" aria-pressed="'+(i===c.timerChoice)+'">'+safe(t.label)+(t.manual?' · verpakking':(' · '+cookTimerText(t.seconds)+(t.maxSeconds>t.seconds?'–'+cookTimerText(t.maxSeconds):'')))+(t.perSide?' per kant':'')+(t.perBatch?' per portie':'')+(t.optional?' · optioneel':'')+'</button>').join('')+
   '<button type="button" class="btn alt" data-cook-timer-choice="-1" aria-pressed="'+(c.timerChoice===-1)+'">Eigen timer</button></div>':'')+
+ (step.timerContext?'<p class="cook-timer-status">'+safe(step.timerContext.label+(step.timerContext.resource?' · '+step.timerContext.resource:''))+'</p>':'')+
  (suggestion?.seconds?'<p class="cook-timer-status">Controleer na '+safe(cookTimerText(suggestion.seconds))+(suggestion.maxSeconds>suggestion.seconds?' · richttijd tot '+safe(cookTimerText(suggestion.maxSeconds)):'')+(suggestion.perSide?' per kant':'')+'.</p>':suggestion?.manual?'<p class="cook-timer-status">Vul de tijd van de verpakking in. Start pas bij deze handeling.</p>':'')+
  '<div class="cook-timer-form">'+
  '<label class="cook-minutes-field" for="cookTimerMinutes">Minuten<input type="number" id="cookTimerMinutes" min="0" max="240" step="1" inputmode="numeric" value="'+Math.floor(c.timerDraft/60)+'"></label>'+
  '<label class="cook-minutes-field" for="cookTimerSeconds">Seconden<input type="number" id="cookTimerSeconds" min="0" max="59" step="1" inputmode="numeric" value="'+c.timerDraft%60+'"></label>'+
  '<button type="button" class="btn" id="cookTimerStart">Start timer</button></div>'+
+ '<p id="cookTimerConflict" class="cook-timer-status" role="status" hidden></p>'+
  '<h4 id="cookActiveTimerHeading" hidden>Timers</h4><div id="cookActiveTimers"></div>'+
  '<p id="cookTimerStatus" class="cook-timer-status" role="status" aria-live="polite"></p>'+
  '<p class="cook-timer-note">Start elke timer pas bij de betreffende handeling. Timers lopen door naar andere stappen. Controleer altijd de gaarheid. Maximaal 12 timers van 4 uur; geluid op de achtergrond is niet gegarandeerd. Bij sluiten of afronden stoppen alle timers.</p>'+
