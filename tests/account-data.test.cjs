@@ -50,3 +50,22 @@ test('Nieuwe receptbevestigingen en kookbasis blijven behouden in gezamenlijke b
  assert.throws(()=>D.parseBackup(dup,validate,pantry),/ingrediëntstatussen/);
  p.cookProgress.new.basis='invalid';assert.throws(()=>D.parseBackup(value,validate,pantry),/kookvoortgang/);
 });
+test('Weekmenu neemt oudere dagen van dezelfde eigenaar mee in account en back-up',()=>{
+ const s=store();
+ s.key=i=>[...s.data.keys()][i];Object.defineProperty(s,'length',{get:()=>s.data.size});
+ const day='2026-12-08',entry={recipe:'klassieke-saucijzenbroodjes:poesta',servings:4};
+ s.setItem('mijn-kookboek-weekmenu-'+day+':lokaal',JSON.stringify(entry));
+ s.setItem('mijn-kookboek-weekmenu-2026-12-09:iemand-anders',JSON.stringify(entry));
+ const data=D.readPersonal(s,pantry);
+ assert.deepEqual(data.weekPlan,{[day]:entry});
+ const backup=joint();backup.data.personal=data;
+ const oldBackup=joint();delete oldBackup.data.personal.weekPlan;
+ assert.deepEqual(D.parseBackup(oldBackup,validate,pantry,s).personal.weekPlan,data.weekPlan);
+ const restored=D.parseBackup(backup,validate,pantry,s).personal;
+ const target=store();D.writeAtomic(target,D.personalWrites(restored));
+ assert.deepEqual(D.readPlan(target),data.weekPlan);
+ D.writeAtomic(s,D.personalWrites({...data,weekPlan:{}}));
+ assert.deepEqual(D.readPlan(s),{});
+ for(const plan of [{'2026-02-31':entry},{[day]:{...entry,servings:0}},{[day]:{...entry,recipe:''}}])
+  assert.throws(()=>D.personal({...data,weekPlan:plan},pantry),/weekplanning/);
+});

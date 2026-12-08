@@ -5,7 +5,7 @@ const PORT=8782,BASE='http://127.0.0.1:'+PORT+'/',OUT='account-testresultaten';
 const root=path.resolve(__dirname,'..','_site'),D=require('../account-data.js');
 const DATE='2026-11-17',clone=x=>JSON.parse(JSON.stringify(x));
 const diary=title=>({goals:{kcal:2300,proteinG:160,carbsG:246,fatG:75,fiberG:37.5},days:{[DATE]:[{id:'lunch',source:'manual',title,nutrition:{kcal:500,proteinG:30,carbsG:50,fatG:20,fiberG:5}}]},weekdayPresets:{},weekdayApplied:{},quickMeals:[]});
-const personal=name=>({favorites:[name],ingredientChecks:{},basket:{},basketChecks:{},notes:{gerecht:{notes:'Meer knoflook',rating:4}},cookProgress:{},pantry:[{id:'rijst',name:'Rijst',group:'Droge voorraad en basisproducten',have:true}]});
+const personal=name=>({favorites:[name],ingredientChecks:{},basket:{},basketChecks:{},notes:{gerecht:{notes:'Meer knoflook',rating:4}},cookProgress:{},pantry:[{id:'rijst',name:'Rijst',group:'Droge voorraad en basisproducten',have:true}],weekPlan:{[DATE]:{recipe:name+':klassiek',servings:3}}});
 const seed=()=>({diary:diary('Oorspronkelijke lunch'),personal:personal('bruschetta')});
 const backup=data=>({app:'mijn-kookboek-alle-gegevens',version:1,exportedAt:new Date().toISOString(),data});
 const rows=new Map(),offline=new Set(),blockedTables=new Set(),results=[];let browser,activePage,serial=0;
@@ -31,6 +31,7 @@ async function device(width=390,cloud=true){
  await context.addInitScript(({account,id,data,storage,cloud})=>{
   if(!localStorage.getItem('account-test-seeded')){
    for(const [field,key] of Object.entries(storage))localStorage.setItem(key,JSON.stringify(data.personal[field]));
+   localStorage.setItem('mijn-kookboek-weekplanning:'+account,JSON.stringify(data.personal.weekPlan));
    if(!cloud)localStorage.setItem('mijn-kookboek-voedingsdagboek',JSON.stringify(data.diary));
    localStorage.setItem('mijn-kookboek-persoonlijk-account-v1',JSON.stringify({userId:account,revision:1,version:1}));
    localStorage.setItem('account-test-seeded','yes');

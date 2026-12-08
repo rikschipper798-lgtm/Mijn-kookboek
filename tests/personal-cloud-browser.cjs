@@ -84,6 +84,16 @@ async function run(name,fn){
     await a.page.locator('#personalConflictReview [data-choice="local"]').click();
     const row=await awaitRow('user-a',r=>r.revision===1,'eerste upload');
     assert.deepEqual(row.data.favorites,['bruschetta']);
+    await a.page.goto(host+'/index.html#recept/klassieke-saucijzenbroodjes?variant=poesta&porties=4');
+    await a.page.locator('.plan-detail summary').click();
+    await a.page.locator('#planSave').click();
+    const day=await a.page.locator('#planDate').inputValue();
+    const planned=await awaitRow('user-a',r=>r.data.weekPlan?.[day]?.servings===4,'dagplan naar account');
+    assert.equal(planned.data.weekPlan[day].recipe,'klassieke-saucijzenbroodjes:poesta');
+    await a.page.locator('#shoppingNav').click();
+    await a.page.locator('#weeklyPlanner summary').click();
+    await a.page.locator('#applyWeek').click();
+    await awaitRow('user-a',r=>Object.values(r.data.basket).some(entry=>entry.variantId==='poesta'&&entry.servings===4),'ingeplande boodschappen');
     assert.equal(row.data.pantry.length,36);
     return {uploaded:true,favorites:row.data.favorites.length,pantry:row.data.pantry.length};
    }finally{await a.close();}
@@ -97,6 +107,11 @@ async function run(name,fn){
     await a.page.locator('#personalConflictReview [data-choice="cloud"]').click();
     await a.page.waitForFunction(()=>favorites.has('bruschetta'));
     assert.equal(await a.page.locator('#personalCloudShort').textContent(),'Persoonlijke gegevens: account gekoppeld');
+    assert.match(await a.page.locator('#todayPlan').innerText(),/poestabroodjes.*4 porties/i);
+    await a.page.locator('#todayPlan a').click();
+    await a.page.locator('#cookNext').waitFor();
+    assert.match(a.page.url(),/variant=poesta&porties=4/);
+    assert.equal(await a.page.locator('#detail').getAttribute('data-current-servings'),'4');
     return {downloaded:true};
    }finally{await a.close();}
   });

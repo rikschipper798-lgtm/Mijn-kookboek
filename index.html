@@ -851,7 +851,7 @@ footer{color:#526454}
 #chatHelp .recipe-primary-actions{flex-wrap:wrap}
 
 /* Exportgerichte boodschappen-UX: een compacte voorbereiding en een rustige winkelmodus. */
-.plan-day{display:grid;grid-template-columns:minmax(0,1fr) 5rem;gap:8px;margin:12px 0}.plan-day label{min-width:0;display:grid;gap:4px}.plan-day input,.plan-day select{min-width:0;width:100%;min-height:44px;font:inherit}.plan-nav{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+.plan-detail summary,.plan-open{min-height:44px;display:inline-flex;align-items:center}.plan-open[hidden]{display:none}.plan-detail input{min-height:44px;font:inherit}.plan-detail[open] label{display:block;margin:8px 0}.plan-day{display:grid;grid-template-columns:minmax(0,1fr) 5rem;gap:8px;margin:12px 0}.plan-day label{min-width:0;display:grid;gap:4px}.plan-day input,.plan-day select{min-width:0;width:100%;min-height:44px;font:inherit}.plan-nav{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
 .basket-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .basket-layout .basket-extras{margin-top:0}
 .basket-portions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
@@ -942,6 +942,7 @@ body:has(#basket:not([hidden])){padding-bottom:calc(170px + env(safe-area-inset-
 </div></header>
 <main class="wrap">
 <section id="overview">
+<div class="note" id="todayPlan" hidden></div>
 <div class="intro"><div><span class="section-label">DE COLLECTIE</span><h2>Wat zet je vandaag op tafel?</h2></div><p>Zoek een gerecht, kies je porties en verzamel je boodschappen.</p></div>
 <div class="browse-panel" role="search" aria-label="Recepten zoeken en filteren">
  <div class="browse-search-row">
@@ -1042,7 +1043,7 @@ body:has(#basket:not([hidden])){padding-bottom:calc(170px + env(safe-area-inset-
   <p><a class="btn" href="./voeding.html#account">Mijn account en gegevens</a> — bekijk beide synchronisatiestatussen en maak één gezamenlijke back-up. Hieronder blijven de losse kookboekopties beschikbaar.</p>
   <section id="personalCloudPanel" class="personal-cloud-panel" aria-labelledby="personalCloudTitle">
    <h3 id="personalCloudTitle">Persoonlijke gegevens op al je apparaten</h3>
-   <p>Favorieten, boodschappen, afvinkstatussen, standaardvoorraad, kooknotities en kookvoortgang kun je via je account synchroniseren. Je voedingsdagboek blijft afzonderlijk bewaard.</p>
+   <p>Favorieten, boodschappen, afvinkstatussen, standaardvoorraad, weekmenu, kooknotities en kookvoortgang kun je via je account synchroniseren. Je voedingsdagboek blijft afzonderlijk bewaard.</p>
    <p id="personalCloudAccount" class="muted">Account controleren…</p>
    <p id="personalCloudStatus" class="backup-status" role="status" aria-live="polite">De verbinding wordt gecontroleerd. Lokale gegevens blijven beschikbaar.</p>
    <p id="personalCloudSignIn" hidden>Je kunt <a href="./voeding.html#account">inloggen via Mijn account en gegevens</a> en daarna terugkeren naar deze pagina.</p>
@@ -1100,7 +1101,7 @@ const el=id=>document.getElementById(id);
 const safe=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const number=x=>Number(x)||0;
 const fmt=n=>new Intl.NumberFormat('nl-NL',{maximumFractionDigits:3}).format(n);
-const STORAGE={fav:'mijn-kookboek-favorieten',checked:'mijn-kookboek-receptchecks',basket:'mijn-kookboek-boodschappen',basketChecked:'mijn-kookboek-boodschappenchecks',pantry:'mijn-kookboek-voorraad',notes:'mijn-kookboek-persoonlijke-notities',cook:'mijn-kookboek-kookvoortgang'};
+const STORAGE={fav:'mijn-kookboek-favorieten',checked:'mijn-kookboek-receptchecks',basket:'mijn-kookboek-boodschappen',basketChecked:'mijn-kookboek-boodschappenchecks',pantry:'mijn-kookboek-voorraad',notes:'mijn-kookboek-persoonlijke-notities',cook:'mijn-kookboek-kookvoortgang',get weekPlan(){return window.CookbookData.planKey();}};
 function load(k,defaultValue){try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:defaultValue}catch(e){return defaultValue}}
 function save(k,v){
  try{
@@ -1788,6 +1789,7 @@ function browseMinutes(recipe){
  return Number.isFinite(minutes)&&minutes>0?minutes:Infinity;
 }
 function renderCards(){
+ renderTodayPlan();
  const filters=browseFilters(),time=filters.time;
  const collection=recipes.concat(savedMeals());
  const counts=collection.reduce((total,recipe)=>(total[recipe.recipeType]=(total[recipe.recipeType]||0)+1,total),{});
@@ -2128,35 +2130,60 @@ function moveDay(day,offset){
 }
 const todayForPlan=new Date();
 let plannerMonday=moveDay(localDay(todayForPlan),-((todayForPlan.getDay()+6)%7));
-function plannerStorageKey(name){
- const account=window.CookbookPersonalCloud?.snapshot?.();
- return 'mijn-kookboek-'+name+':'+(account?.userId||account?.boundUserId||'lokaal');
+function currentPlan(){return window.CookbookData.readPlan(localStorage)||{};}
+function setPlanDay(day,recipe,servings){
+ try{
+  const plan=currentPlan();
+  if(recipe)plan[day]={recipe,servings};else delete plan[day];
+  window.CookbookData.validatePlan(plan);
+  return save(window.CookbookData.planKey(),plan);
+ }catch{return false;}
 }
-function storePlannerValue(key,value){
- try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}
+function plannedRecipe(entry){
+ if(!entry)return null;
+ const [id,variant]=entry.recipe.split(':');
+ const recipe=findRecipe(id);
+ if(!recipe||(variant!=='klassiek'&&!recipe.variants?.some(v=>v.id===variant)))return null;
+ const view=viewFor(recipe,variant);
+ return {label:title(view),href:'#recept/'+encodeURIComponent(id)+'?variant='+encodeURIComponent(variant)+'&porties='+entry.servings};
 }
+function renderTodayPlan(){
+ const panel=el('todayPlan');
+ let entry;
+ try{entry=currentPlan()[localDay(new Date())];}catch{panel.hidden=true;return;}
+ const planned=plannedRecipe(entry);
+ panel.hidden=!planned;
+ if(!planned)return;
+ panel.innerHTML='<strong>Vandaag · '+safe(planned.label)+'</strong> · '+entry.servings+' porties <a class="btn" href="'+safe(planned.href)+'">Start koken</a>';
+ panel.querySelector('a').onclick=event=>{if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)plannedCookHash=planned.href;};
+}
+let plannedCookHash=null,lastPlanOwner=null;
 function weeklyPlanner(){
  const choices=new Map();
- for(const recipe of recipes.concat(savedMeals())){
+ let plan;
+ try{plan=currentPlan();}catch{plan={};}
+ const plannedMeals=Object.values(plan).map(entry=>entry.recipe.split(':')[0]).filter(id=>id.startsWith('combi-')).map(findRecipe).filter(Boolean);
+ for(const recipe of recipes.concat(savedMeals(),plannedMeals)){
   for(const variant of ['klassiek',...(recipe.variants||[]).map(v=>v.id)]){
-   choices.set(listKey(recipe.id,variant),{id:recipe.id,variantId:variant,label:title(viewFor(recipe,variant))});
+   choices.set(listKey(recipe.id,variant),{id:recipe.id,variantId:variant,meal:recipe.composed||recipe.recipeType==='maaltijd',label:title(viewFor(recipe,variant))});
   }
  }
  const days=Array.from({length:7},(_,i)=>moveDay(plannerMonday,i));
- const readDay=day=>load(plannerStorageKey('weekmenu-'+day),{});
+ const readDay=day=>plan[day]||{};
  const dateLabel=(day,options)=>new Date(day+'T12:00:00').toLocaleDateString('nl-NL',options);
  const weekLabel=dateLabel(days[0],{day:'numeric',month:'short'})+' – '+dateLabel(days[6],{day:'numeric',month:'short',year:'numeric'});
- const ordered=[...choices.entries()].sort((a,b)=>a[1].label.localeCompare(b[1].label,'nl'));
+ const ordered=[...choices.entries()].sort((a,b)=>Number(!!b[1].meal)-Number(!!a[1].meal)||a[1].label.localeCompare(b[1].label,'nl'));
  const rows=days.map(day=>{
   const entry=readDay(day),label=dateLabel(day,{weekday:'long',day:'numeric',month:'short'});
   const options=ordered.map(([key,choice])=>'<option value="'+safe(key)+'"'+(entry.recipe===key?' selected':'')+'>'+safe(choice.label)+'</option>').join('');
   const missing=entry.recipe&&!choices.has(entry.recipe)?'<option selected disabled>Recept niet meer beschikbaar</option>':'';
+  const planned=plannedRecipe(entry.recipe?entry:null);
   return '<div class="plan-day" data-plan-day="'+day+'"><label>'+safe(label)+'<select class="plan-recipe"><option value="">Geen recept gepland</option>'+missing+options+'</select></label>'+
-   '<label>Porties<input type="number" class="plan-portions" min="1" max="1000" value="'+safe(entry.servings||2)+'"'+(choices.has(entry.recipe)?'':' disabled')+'></label></div>';
+   '<label>Porties<input type="number" class="plan-portions" min="1" max="1000" value="'+safe(entry.servings||2)+'"'+(choices.has(entry.recipe)?'':' disabled')+'></label><a class="plan-open"'+(planned?' href="'+safe(planned.href)+'"':' hidden')+'>Open recept</a></div>';
  }).join('');
  const html='<details class="basket-fold" id="weeklyPlanner"'+(plannerOpen?' open':'')+'><summary><strong>Weekmenu</strong><span>'+safe(weekLabel)+'</span></summary>'+
   '<div class="basket-fold-content"><div class="plan-nav"><button type="button" class="btn alt" data-week="-7">Vorige week</button><button type="button" class="btn alt" data-week="7">Volgende week</button></div>'+rows+
-  '<p>Je menu blijft op dit apparaat bewaard. Werk de lijst bij na het plannen. Dit vervangt de eerdere weekmenurecepten op je lijst en behoudt je losse toevoegingen.</p>'+
+  '<p>Met een gekoppeld kookboekaccount gaat je weekmenu mee naar je andere apparaten. Werk de lijst bij na het plannen. Dit vervangt de eerdere weekmenurecepten op je lijst en behoudt je losse toevoegingen.</p>'+
   '<button class="btn" type="button" id="applyWeek">Boodschappenlijst bijwerken</button><span id="weekPlanStatus" role="status"></span></div></details>';
  function bind(){
   const status=message=>{el('weekPlanStatus').textContent=message;};
@@ -2169,17 +2196,23 @@ function weeklyPlanner(){
    const select=row.querySelector('select'),input=row.querySelector('input');
    input.disabled=!select.value;
    if(select.value&&!input.reportValidity())return;
-   const key=plannerStorageKey('weekmenu-'+row.dataset.planDay);
-   if(!storePlannerValue(key,{recipe:select.value,servings:Number(input.value)||2})){
-    renderBasket();status('Weekmenu opslaan mislukt.');
+   const day=row.dataset.planDay,servings=Number(input.value)||2;
+   if(!setPlanDay(day,select.value,servings)){
+    renderBasket();status('Weekmenu opslaan mislukt.');return;
    }
+   plan[day]={recipe:select.value,servings};
+   const link=row.querySelector('.plan-open'),planned=plannedRecipe(select.value?plan[day]:null);
+   link.hidden=!planned;
+   if(planned)link.href=planned.href;else link.removeAttribute('href');
   };
   el('applyWeek').onclick=()=>{
    const invalid=el('weeklyPlanner').querySelector('input:invalid');
    if(invalid){invalid.reportValidity();return;}
    const totals=new Map();
+   let latest;
+   try{latest=currentPlan();}catch{status('Weekmenu laden mislukt.');return;}
    for(const day of days){
-    const entry=readDay(day);
+    const entry=latest[day]||{};
     if(!entry.recipe)continue;
     if(!choices.has(entry.recipe)){status('Vervang eerst het ontbrekende recept in je weekmenu.');return;}
     const total=(totals.get(entry.recipe)||0)+entry.servings;
@@ -3267,6 +3300,7 @@ function renderDetail(){
   (originMeal?'&vanMaaltijd='+encodeURIComponent(originId):''):'';
  const actions='<div class="recipe-primary-actions" aria-label="Belangrijkste acties">'+
  '<button type="button" class="btn cook-start-button" id="startCooking">Start met koken</button>'+
+ '<details class="plan-detail"><summary class="btn alt">Plan op dag</summary><label>Dag <input type="date" id="planDate" required value="'+localDay(new Date())+'"></label> <button type="button" class="btn" id="planSave">Inplannen</button><span id="planResult" role="status"></span></details>'+
  '<button type="button" class="btn alt" id="addBasket">Voeg toe aan boodschappenlijst</button>'+
  (r.composed?'<a class="btn alt" id="editMeal" href="'+safe(editMealUrl)+'">Pas maaltijd aan</a>':'')+'</div>'+
  (originMeal?'<section id="mealBasketChoice" class="note" aria-labelledby="mealBasketQuestion" hidden>'+
@@ -3323,6 +3357,15 @@ function renderDetail(){
  notesPanel(key);
  el('back').onclick=()=>location.hash=editMealUrl;
  el('favorite').onclick=()=>toggleFav(r.id,current);
+ el('planSave').onclick=()=>{
+  const day=el('planDate').value,result=el('planResult');
+  if(!el('planDate').reportValidity()||!window.CookbookData.validPlanDate(day))return;
+  const recipeKey=listKey(r.id,variantId);
+  let old;
+  try{old=currentPlan()[day];}catch{result.textContent='Weekmenu laden mislukt.';return;}
+  if(old&&old.recipe!==recipeKey&&!window.confirm('Het geplande gerecht voor deze dag vervangen?'))return;
+  result.textContent=setPlanDay(day,recipeKey,current)?'Ingepland voor '+new Date(day+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})+' · '+portionsLabel(view,current)+'.':'Weekmenu opslaan mislukt.';
+ };
  el('startCooking').onclick=()=>openCookMode(r,view,variantId,current);
   updateExperienceOverview(key);
  for(const field of ['noteText','feedbackText','recipeRating']){
@@ -3444,7 +3487,10 @@ function route(){
  document.querySelector('.top').classList.toggle('is-subpage',composing||location.hash.startsWith('#recept/')||location.hash==='#boodschappenlijst');
  if(composing)renderComposer(true);
  else if(location.hash==='#boodschappenlijst')renderBasket();
- else if(location.hash.startsWith('#recept/'))renderDetail();
+ else if(location.hash.startsWith('#recept/')){
+  renderDetail();
+  if(plannedCookHash===location.hash){plannedCookHash=null;el('startCooking').click();return el('cookNext');}
+ }
  else{el('detail').hidden=true;el('basket').hidden=true;el('detail').dataset.recipeId='';el('detail').dataset.routeId='';el('overview').hidden=false;document.title='Mijn Kookboek';renderCards()}
  if(returning){
   window.scrollTo(0,browseScroll);
@@ -3497,6 +3543,7 @@ function backupStatus(message,isError=false){
  status.classList.toggle('is-error',isError);
 }
 function backupData(){
+ const weekPlan=window.CookbookData.readPlan(localStorage);
  return {
   favorites:[...favorites],
   ingredientChecks:checked,
@@ -3504,12 +3551,13 @@ function backupData(){
   basketChecks:basketChecked,
   notes:personalNotes,
   pantry:pantry.get(),
-  cookProgress:cookProgress
+  cookProgress:cookProgress,
+  ...(weekPlan===undefined?{}:{weekPlan})
  };
 }
 function downloadPersonalBackup(){
  try{
-  const payload={app:BACKUP_APP,version:BACKUP_VERSION,exportedAt:new Date().toISOString(),data:backupData()};
+  const payload={app:BACKUP_APP,version:BACKUP_VERSION,exportedAt:new Date().toISOString(),data:{weekPlan:{},...backupData()}};
   const json=JSON.stringify(payload,null,2)+'\n';
   if(new Blob([json]).size>BACKUP_MAX_BYTES)throw Error('De gegevens zijn te groot voor een back-upbestand.');
   const blob=new Blob([json],{type:'application/json;charset=utf-8'});
@@ -3544,6 +3592,7 @@ async function readBackupFile(file){
    Object.keys(d.notes).length+' kooknotities · '+Object.keys(d.basket).length+' recepten op boodschappenlijst · '+
    Object.keys(d.ingredientChecks).length+' recepten met afvinkstatus · '+
    Object.keys(d.cookProgress).length+' kookvoortgangen · '+
+   (d.weekPlan===undefined?'bestaande weekplanning blijft behouden':Object.keys(d.weekPlan).length+' geplande dagen')+' · '+
    (d.pantry===null?'bestaande voorraad blijft behouden':d.pantry.filter(x=>x.have).length+' producten in de voorraad.');
   el('backupPreview').hidden=false;
   backupStatus('Back-up gecontroleerd. Er is nog niets gewijzigd.');
@@ -3560,6 +3609,7 @@ function restorePersonalBackup(){
   fav:data.favorites,checked:data.ingredientChecks,basket:data.basket,
   basketChecked:data.basketChecks,notes:data.notes,cook:data.cookProgress
  };
+ if(data.weekPlan!==undefined)changes.weekPlan=data.weekPlan;
  if(data.pantry!==null)changes.pantry=data.pantry;
  const originals={};
  try{
@@ -3600,6 +3650,7 @@ function applyPersonalCloudData(data){
   basket:checkedData.basket,basketChecked:checkedData.basketChecks,
   notes:checkedData.notes,cook:checkedData.cookProgress,pantry:checkedData.pantry
  };
+ if(checkedData.weekPlan!==undefined)changes.weekPlan=checkedData.weekPlan;
  const previous={};
  try{
   for(const name of Object.keys(changes))previous[name]=localStorage.getItem(STORAGE[name]);
@@ -3833,10 +3884,15 @@ async function refreshRecipeCollection(initial=false){
  }
 }
 document.addEventListener('visibilitychange',()=>{
- if(document.visibilityState==='visible')refreshRecipeCollection();
+ if(document.visibilityState==='visible'){if(!el('overview').hidden)renderTodayPlan();refreshRecipeCollection();}
+});
+window.addEventListener('storage',event=>{
+ if(event.key!==window.CookbookData.planKey())return;
+ if(!el('overview').hidden)renderTodayPlan();
+ else if(!el('basket').hidden&&!recipeEditorFocused())renderBasket();
 });
 window.addEventListener('focus',()=>{
- if(document.visibilityState==='visible')refreshRecipeCollection();
+ if(document.visibilityState==='visible'){if(!el('overview').hidden)renderTodayPlan();refreshRecipeCollection();}
 });
 window.addEventListener('pageshow',event=>{
  if(event.persisted)refreshRecipeCollection();
@@ -3850,6 +3906,12 @@ document.addEventListener('focusout',event=>{
 });
 if(window.CookbookPersonalCloud?.enabled){
  window.CookbookPersonalCloud.start({
+  onStatus(snapshot){
+   const owner=snapshot.userId||snapshot.boundUserId||'lokaal';
+   if(owner===lastPlanOwner)return;
+   lastPlanOwner=owner;
+   if(recipes.length){if(!el('overview').hidden)renderTodayPlan();else if(!el('basket').hidden)renderBasket();}
+  },
   getLocal:backupData,
   validate(data){return validBackup({app:BACKUP_APP,version:BACKUP_VERSION,exportedAt:new Date().toISOString(),data}).data;},
   apply:applyPersonalCloudData,

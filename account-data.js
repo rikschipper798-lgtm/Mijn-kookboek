@@ -19,6 +19,42 @@ function backupMap(value,label,validate,maximum=2000){
  // Object.fromEntries houdt ook bijzondere namen als gewone eigen sleutels.
  return Object.fromEntries(entries);
 }
+function validPlanDate(day){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return false;
+ const date=new Date(day+'T12:00:00Z');
+ return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===day;
+}
+function validatePlan(plan){
+ return backupMap(plan,'weekplanning',(entry,day)=>validPlanDate(day)&&backupObject(entry)&&
+  typeof entry.recipe==='string'&&entry.recipe.length<=500&&/^[a-z0-9-]+:[a-z0-9-]+$/.test(entry.recipe)&&
+  Number.isInteger(entry.servings)&&entry.servings>=1&&entry.servings<=1000);
+}
+function planOwner(){const account=root.CookbookPersonalCloud?.snapshot?.();return account?.userId||account?.boundUserId||'lokaal';}
+function planKey(owner=planOwner()){return 'mijn-kookboek-weekplanning:'+owner;}
+function readOwnerPlan(storage,owner){
+ const raw=storage.getItem(planKey(owner));
+ if(raw!==null)return validatePlan(JSON.parse(raw));
+ // De vorige planner bewaarde één sleutel per dag en gebruiker. Lees alleen deze eigenaar.
+ const legacy={};
+ for(let i=0;i<storage.length;i++){
+  const key=storage.key(i),match=/^mijn-kookboek-weekmenu-(\d{4}-\d{2}-\d{2}):(.+)$/.exec(key);
+  if(match?.[2]!==owner)continue;
+  const entry=JSON.parse(storage.getItem(key));
+  if(entry?.recipe)legacy[match[1]]=entry;
+ }
+ return Object.keys(legacy).length?validatePlan(legacy):undefined;
+}
+function readPlan(storage){
+ const owner=planOwner(),own=readOwnerPlan(storage,owner);
+ const account=root.CookbookPersonalCloud?.snapshot?.();
+ if(owner==='lokaal'||account?.boundUserId||storage.getItem(planKey(owner))!==null)return own;
+ // Bij de eerste koppeling zijn zowel de oude lokale dagen als eventuele accountdagen beschikbaar.
+ const local=readOwnerPlan(storage,'lokaal');
+ if(!local)return own;
+ const merged=validatePlan({...local,...own});
+ storage.setItem(planKey(owner),JSON.stringify(merged));
+ return merged;
+}
 function validPersonal(payload,pantry){
  if(!backupObject(payload)||payload.app!==BACKUP_APP||payload.version!==BACKUP_VERSION||
     !backupObject(payload.data)||typeof payload.exportedAt!=='string'||!Number.isFinite(Date.parse(payload.exportedAt))) {
@@ -73,7 +109,7 @@ function validPersonal(payload,pantry){
  const pantryData=data.pantry===undefined?null:pantry.validate(data.pantry);
  return {
   exportedAt:payload.exportedAt,
-  data:{favorites:favoritesList,ingredientChecks,basket:basketData,basketChecks,notes,cookProgress:cookProgressData,pantry:pantryData}
+  data:{favorites:favoritesList,ingredientChecks,basket:basketData,basketChecks,notes,cookProgress:cookProgressData,pantry:pantryData,...(data.weekPlan===undefined?{}:{weekPlan:validatePlan(data.weekPlan)})}
  };
 }
 
@@ -89,9 +125,12 @@ function readPersonal(storage,pantry){
   const raw=storage.getItem(key);
   data[field]=raw===null?(field==='favorites'?[]:field==='pantry'?pantry.defaults():{}):JSON.parse(raw);
  }
+ data.weekPlan=readPlan(storage);
  return personal(data,pantry);
 }
-function personalWrites(data){return Object.entries(STORAGE).map(([field,key])=>({key,value:JSON.stringify(data[field])}));}
+function personalWrites(data){const writes=Object.entries(STORAGE).map(([field,key])=>({key,value:JSON.stringify(data[field])}));
+ if(data.weekPlan!==undefined)writes.push({key:planKey(),value:JSON.stringify(data.weekPlan)});
+ return writes;}
 // Cloud journals participate in the same synchronous local transaction.
 // No upload is scheduled before every browser write has succeeded.
 function writeAtomic(storage,writes){
@@ -123,6 +162,11 @@ function parseBackup(payload,validateDiary,pantry,storage=root.localStorage){
   if(personalData.pantry===null)personalData.pantry=readPersonal(storage,pantry).pantry;
   personalData=personal(personalData,pantry);
  }else throw Error('Dit bestand bevat geen ondersteunde kookboek- of dagboekback-up.');
+ // Oudere bestanden hadden geen planner. Ook het hersteljournal krijgt de behouden dagen mee.
+ if(personalData&&personalData.weekPlan===undefined&&storage){
+  const existing=readPlan(storage);
+  if(existing!==undefined)personalData.weekPlan=existing;
+ }
  if(diary&&new TextEncoder().encode(JSON.stringify(diary)).length>1800000)throw Error('Het dagboek is te groot.');
  return {diary,personal:personalData};
 }
@@ -131,7 +175,7 @@ function stable(value){
  if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+stable(value[k])).join(',')+'}';
  return JSON.stringify(value);
 }
-const api={STORAGE,validPersonal,personal,readPersonal,personalWrites,writeAtomic,parseBackup,stable};
+const api={STORAGE,validPlanDate,validatePlan,planKey,readPlan,validPersonal,personal,readPersonal,personalWrites,writeAtomic,parseBackup,stable};
 root.CookbookData=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

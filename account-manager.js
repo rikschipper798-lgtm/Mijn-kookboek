@@ -30,7 +30,7 @@
    const complete=ready('diary')&&ready('personal');
    el('diaryCompare').hidden=!hooks.cloudMode;el('diaryCompare').disabled=!ready('diary');
    el('allBackupDownload').disabled=!complete;el('allBackupEncrypted').disabled=!complete;
-   el('allBackupHint').textContent=complete?'Bevat je dagboek, doelen, vaste maaltijden, favorieten, boodschappen, voorraad, notities en kookvoortgang. Recepten zelf blijven in de gedeelde collectie.':
+   el('allBackupHint').textContent=complete?'Bevat je dagboek, doelen, vaste maaltijden, favorieten, weekmenu, boodschappen, voorraad, notities en kookvoortgang. Recepten zelf blijven in de gedeelde collectie.':
     'Log in en koppel hieronder je kookboekgegevens om beide onderdelen in één bestand te bewaren. Beide onderdelen moeten beschikbaar zijn voor een volledige back-up.';
    if(preview&&preview.owner!==owner())clear();
   }
@@ -38,7 +38,7 @@
   function payload(){
    if(!ready('diary')||!ready('personal'))throw Error('Log in en koppel eerst beide gegevensonderdelen.');
    const diary=hooks.validateDiary(hooks.getDiary());
-   const result={app:'mijn-kookboek-alle-gegevens',version:1,exportedAt:new Date().toISOString(),data:{diary,personal:personal()}};
+   const result={app:'mijn-kookboek-alle-gegevens',version:1,exportedAt:new Date().toISOString(),data:{diary,personal:{weekPlan:{},...personal()}}};
    D.parseBackup(result,hooks.validateDiary,pantry);return result;
   }
   function download(data,name){
@@ -61,7 +61,7 @@
    preview={data,owner:owner(),original:capture()};
    const parts=[];
    if(data.diary)parts.push(Object.values(data.diary.days).reduce((n,entries)=>n+entries.length,0)+' maaltijdregistraties, voedingsdoelen en vaste maaltijden');
-   if(data.personal)parts.push(data.personal.favorites.length+' favorieten, '+Object.keys(data.personal.basket).length+' boodschappenrecepten, '+Object.keys(data.personal.notes).length+' kooknotities en '+data.personal.pantry.length+' voorraadproducten');
+   if(data.personal)parts.push(data.personal.favorites.length+' favorieten, '+Object.keys(data.personal.basket).length+' boodschappenrecepten, '+Object.keys(data.personal.notes).length+' kooknotities en '+data.personal.pantry.length+' voorraadproducten en '+Object.keys(data.personal.weekPlan||{}).length+' geplande dagen');
    el('allBackupSummary').textContent=parts.join(' · ')+'.';
    el('allBackupScope').textContent=data.diary&&data.personal?'Dit vervangt je volledige dagboek en je persoonlijke kookboekgegevens.':data.diary?'Dit oude bestand vervangt alleen je dagboek. Je kookboekgegevens blijven behouden.':'Dit oude bestand vervangt alleen je kookboekgegevens. Je dagboek blijft behouden.';
    el('allBackupPreview').hidden=false;message('Bestand volledig gecontroleerd. Er is nog niets gewijzigd.');
