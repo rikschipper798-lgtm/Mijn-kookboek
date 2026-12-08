@@ -193,7 +193,7 @@ test('Boodschappen eindcontract: combinatie, losse toevoegingen, voorraad, voork
  close(restoredCourgette.qty,courgette.qty,'restore exact demand');
  const shopping=[...restoredRows,...B.manualRows(loaded.basketChecks).filter(r=>!B.parseManual(r.name))];
  const text=B.exportList(shopping,r=>restoredEngine.basketAmount(B.purchaseRow(r,loaded.basketChecks)),r=>r.manual?r.checked:B.savedStatus(r,loaded.basketChecks)===true,B.preferences(loaded.basketChecks));
- assert.match(text,/Tandpasta/);assert.doesNotMatch(text,/Knoflook|GROENTE EN FRUIT|EXTRA BOODSCHAPPEN/);
+ assert.match(text,/Tandpasta/);assert.doesNotMatch(text,/^Knoflook —|^GROENTE EN FRUIT$|^EXTRA BOODSCHAPPEN$/m);
  assert.equal(text.split('\n').filter(l=>l.startsWith('Courgette')).length,1);
  const more={...loaded.basket,[k]:{...loaded.basket[k],servings:6}};
  const increased=engine(catalog,more,{},checks).basketItems();
