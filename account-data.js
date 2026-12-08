@@ -47,7 +47,8 @@ function validPersonal(payload,pantry){
  const basketChecks=backupMap(data.basketChecks,'boodschappenstatussen',(value,key)=>{
   if(key==='boodschappen-voorkeuren'){
    const departments=['Groente en fruit','Vlees en vis','Zuivel en eieren','Brood en bakkerij','Diepvries','Voorraad en overige','Extra boodschappen'];
-   return backupObject(value)&&Object.keys(value).every(k=>['history','order','categories'].includes(k))&&
+   return backupObject(value)&&Object.keys(value).every(k=>['history','order','categories','exportFormat'].includes(k))&&
+    (value.exportFormat===undefined||['categories','plain'].includes(value.exportFormat))&&
     Array.isArray(value.history)&&value.history.length<=60&&value.history.every(r=>backupObject(r)&&Object.keys(r).every(k=>['text','count'].includes(k))&&typeof r.text==='string'&&r.text.trim().length>0&&r.text.length<=120&&!/[\u0000-\u001f\u007f]/.test(r.text)&&Number.isInteger(r.count)&&r.count>0&&r.count<=100000)&&
     Array.isArray(value.order)&&value.order.length===departments.length&&new Set(value.order).size===departments.length&&value.order.every(d=>departments.includes(d))&&
     backupObject(value.categories)&&Object.keys(value.categories).length<=300&&Object.entries(value.categories).every(([k,v])=>backupKey(k)&&/^(product|tekst):.+/.test(k)&&departments.includes(v));

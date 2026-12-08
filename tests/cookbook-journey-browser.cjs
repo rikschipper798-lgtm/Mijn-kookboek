@@ -332,6 +332,33 @@ async function testIntegratedJourney(page,width) {
   const bananas=page.locator('.basket-primary .basket-product-row').filter({hasText:'5 bananen'});
   assert.equal(await toothpaste.count(),1);
   assert.equal(await bananas.count(),1);
+  // Real export actions, without reliance on OS clipboard permissions.
+  await page.evaluate(()=>{
+   window.__basketExports=[];
+   Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__basketExports.push(text)}}});
+   Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.__basketExports.push(data.text)}});
+  });
+  await page.locator('#basketExportSettings').click();
+  await page.locator('#basketExportFormat').selectOption('plain');
+  await page.locator('#copyBasket').click();
+  const plain=await page.evaluate(()=>window.__basketExports.at(-1));
+  assert.match(plain,/Tandpasta/);
+  assert.doesNotMatch(plain,/GROENTE EN FRUIT|EXTRA BOODSCHAPPEN/);
+  await page.locator('#shareBasket').click();
+  assert.equal(await page.evaluate(()=>window.__basketExports.at(-1)),plain);
+  assert.equal(await page.locator('#basketNewAfterExport').isVisible(),true);
+  assert.equal(await toothpaste.count(),1);
+  page.once('dialog',dialog=>dialog.dismiss());
+  await page.locator('#basketNewAfterExport').click();
+  assert.equal(await toothpaste.count(),1);
+  page.once('dialog',dialog=>dialog.accept());
+  await page.locator('#basketNewAfterExport').click();
+  assert.equal(await page.locator('.basket-primary .basket-product-row').count(),0);
+  await page.locator('#undoBasket').click();
+  assert.equal(await toothpaste.count(),1);
+  assert.equal(await page.locator('#basketExportFormat').inputValue(),'plain');
+  await page.locator('#basketExportFormat').selectOption('categories');
+  await page.locator('#basketExportPanel > summary').click();
   await toothpaste.locator('summary').click();
   await toothpaste.locator('[data-category-key]').selectOption('Voorraad en overige');
   assert.match(await toothpaste.locator('xpath=ancestor::section[1]').locator('h4').innerText(),/Voorraad en overige/i);
