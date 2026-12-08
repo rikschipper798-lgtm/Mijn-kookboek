@@ -2026,37 +2026,41 @@ function canUndoBasketRemoval(){
 }
 function manualBasketRows(){return window.CookbookBasket.manualRows(basketChecked)}
 function hasBasketEntries(){return Object.keys(basket).length>0||manualBasketRows().length>0}
-function changeBasketChecks(next){
- if(!save(STORAGE.basketChecked,next))return false;
- basketChecked=next;return true;
-}
-function resetIncreasedBasketChecks(before){
- const previous=new Map(before.map(row=>[row.key,row]));
- const next={...basketChecked};
- for(const row of basketItems()){
-  const old=previous.get(row.key);
-  if(!old||row.qty>old.qty+1e-8||row.manualQty>(old.manualQty||0)+1e-8||row.recipeQty>(old.recipeQty||0)+1e-8||(!old.text&&row.text)){
-   if(window.CookbookBasket.savedStatus(row,next)===true||row.manualSources?.some(m=>m.checked))next[row.key]=false;
-   if(window.CookbookBasket.savedStatus(row,next,'al-in-huis:')===true)next['al-in-huis:'+row.key]=false;
-   if(row.manualSources?.length)delete next['al-in-huis-met-extra:'+row.key];
-  }
+// Persist related data together, then publish the same complete snapshot to
+// account sync. Do not notify on failed writes or on an unchanged state.
+function commitBasketState(nextBasket=basket,nextChecks=basketChecked,nextIngredients=checked){
+ const writes=[];
+ for(const [key,previous,next] of [[STORAGE.basket,basket,nextBasket],[STORAGE.basketChecked,basketChecked,nextChecks],[STORAGE.checked,checked,nextIngredients]]){
+  if(window.CookbookData.stable(previous)!==window.CookbookData.stable(next))writes.push({key,value:JSON.stringify(next)});
  }
- changeBasketChecks(next);
+ if(!writes.length)return true;
+ try{window.CookbookData.writeAtomic(localStorage,writes);}
+ catch(error){console.warn('Boodschappen opslaan',error);return false;}
+ basket=nextBasket;basketChecked=nextChecks;checked=nextIngredients;
+ if(window.CookbookPersonalCloud?.enabled)window.CookbookPersonalCloud.changed();
+ return true;
+}
+function changeBasketChecks(next){return commitBasketState(basket,next);}
+function commitBasketDemand(nextBasket=basket,nextChecks=basketChecked,nextIngredients=checked){
+ const after=basketEngine(nextBasket,nextChecks,nextIngredients).basketItems();
+ const revised=window.CookbookBasket.revalidateChecks(basketItems(),after,nextChecks);
+ return commitBasketState(nextBasket,revised,nextIngredients);
 }
 let basketHomeExpanded=false;
 let basketHelpExpanded=false;
 function clearPantryBasketOverride(id){
+ const next={...basketChecked};
  for(const row of basketItems())if(row.pantryId===window.CookbookPantry.canonical(id)){
-  delete basketChecked[homeStockKey(row)];
-  delete basketChecked['al-in-huis-met-extra:'+row.key];
-  for(const key of row.legacyShopGroups.keys())if(key)delete basketChecked['al-in-huis:'+key];
-  for(const key of row.legacyKeys)delete basketChecked['al-in-huis:'+key];
+  delete next[homeStockKey(row)];
+  delete next['al-in-huis-met-extra:'+row.key];
+  for(const key of row.legacyShopGroups.keys())if(key)delete next['al-in-huis:'+key];
+  for(const key of row.legacyKeys)delete next['al-in-huis:'+key];
  }
- save(STORAGE.basketChecked,basketChecked);
+ return changeBasketChecks(next);
 }
-function basketEngine(){
- return window.CookbookBasket.create({aliases:window.CookbookPantry.aliases,recipes,basket,checked,findRecipe,
-  allIngredients,viewFor,portions,listKey,scaledIngredientQty,fmtQty,amount,title,number,manualChecks:basketChecked});
+function basketEngine(entries=basket,checks=basketChecked,ingredientChecks=checked){
+ return window.CookbookBasket.create({aliases:window.CookbookPantry.aliases,recipes,basket:entries,checked:ingredientChecks,findRecipe,
+  allIngredients,viewFor,portions,listKey,scaledIngredientQty,fmtQty,amount,title,number,manualChecks:checks});
 }
 function componentRecipe(item){return basketEngine().componentRecipe(item)}
 function componentMode(entry,index){return basketEngine().componentMode(entry,index)}
@@ -2228,14 +2232,13 @@ function renderBasket(){
  if(canUndoBasketRemoval())el('undoBasketRemoval').onclick=()=>{
   if(!canUndoBasketRemoval()){renderBasket();return;}
   const snapshot=basketRemovalUndo.before;
-  if(!save(STORAGE.basket,snapshot.basket)){status('Herstellen mislukt. Probeer opnieuw.');return;}
-  if(!changeBasketChecks(snapshot.checks)){save(STORAGE.basket,basket);status('Herstellen mislukt. Probeer opnieuw.');return;}
-  basket=snapshot.basket;basketRemovalUndo=null;basketCount();renderBasket();status('Verwijdering ongedaan gemaakt.');
+  if(!commitBasketState(snapshot.basket,snapshot.checks)){status('Herstellen mislukt. Probeer opnieuw.');return;}
+  basketRemovalUndo=null;basketCount();renderBasket();status('Verwijdering ongedaan gemaakt.');
  };
  function addManualInput(value){
   const parsed=B.bulkLines(value);
   if(parsed.error){status(parsed.error);return false;}
-  const before=basketItems(),next={...basketChecked};let p=B.preferences(next),added=0,duplicates=0;
+  const next={...basketChecked};let p=B.preferences(next),added=0,duplicates=0;
   for(const line of parsed.lines){
    const key=B.manualKey(line,next);
    if(!key){status('Ongeldige boodschap. Er is niets toegevoegd.');return false;}
@@ -2245,8 +2248,7 @@ function renderBasket(){
   if(!added){status(duplicates===1?'Deze extra boodschap staat al op de lijst.':'Deze boodschappen staan al op de lijst.');return false;}
   next[B.prefsKey]=p;
   if(Object.keys(next).length>4990){status('Je lijst is vol. Er is niets toegevoegd.');return false;}
-  if(!changeBasketChecks(next)){status('Opslaan mislukt. Probeer opnieuw.');return false;}
-  resetIncreasedBasketChecks(before);
+  if(!commitBasketDemand(basket,next)){status('Opslaan mislukt. Probeer opnieuw.');return false;}
   basketUndo=null;basketRemovalUndo=null;basketCount();renderBasket();el('basketExtra').focus();
   status(added+' '+(added===1?'boodschap toegevoegd':'boodschappen toegevoegd')+(duplicates?' · '+duplicates+' al op lijst':'')+'.');return true;
  }
@@ -2322,10 +2324,8 @@ function renderBasket(){
   if(!entry||![-1,1].includes(delta))return;
   const servings=Math.max(1,Math.min(1000,entry.servings+delta));
   if(servings===entry.servings)return;
-  const before=basketItems(),next={...basket,[key]:{...entry,servings}};
-  if(!save(STORAGE.basket,next)){status('Opslaan mislukt. Probeer opnieuw.');return;}
-  basket=next;
-  if(delta>0)resetIncreasedBasketChecks(before);
+  const next={...basket,[key]:{...entry,servings}};
+  if(!commitBasketDemand(next)){status('Opslaan mislukt. Probeer opnieuw.');return;}
   basketRecipesExpanded=true;renderBasket();
   const buttons=[...el('basket').querySelectorAll('[data-portion-key]')];
   (buttons.find(b=>b.dataset.portionKey===key&&b.dataset.portionChange===String(delta)&&!b.disabled)||buttons.find(b=>b.dataset.portionKey===key&&!b.disabled))?.focus();
@@ -2362,8 +2362,8 @@ function renderBasket(){
  el('basket').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
   const entry=basket[b.dataset.remove];if(!entry)return;
   const before=basketSnapshot(),next={...basket};delete next[b.dataset.remove];
-  if(!save(STORAGE.basket,next)){status('Opslaan mislukt. Probeer opnieuw.');return;}
-  basket=next;const recipe=findRecipe(entry.id);
+  if(!commitBasketState(next)){status('Opslaan mislukt. Probeer opnieuw.');return;}
+  const recipe=findRecipe(entry.id);
   rememberBasketRemoval(before,recipe?title(viewFor(recipe,entry.variantId)):'Recept');basketRecipesExpanded=true;basketCount();renderBasket();
  });
  el('basket').querySelectorAll('[data-component-key]').forEach(select=>select.onchange=()=>{
@@ -2371,17 +2371,17 @@ function renderBasket(){
   if(!entry)return;
   const index=Number(select.dataset.componentIndex);
   if(!Number.isInteger(index))return;
-  const before=basketItems(),key=select.dataset.componentKey;
+  const key=select.dataset.componentKey;
   const next={...basket,[key]:{...entry,componentModes:{...(entry.componentModes||{}),[index]:select.value==='buy'?'buy':'make'}}};
-  if(!save(STORAGE.basket,next)){renderBasket();status('Opslaan mislukt. Probeer opnieuw.');return;}
-  basket=next;resetIncreasedBasketChecks(before);basketRecipesExpanded=true;renderBasket();
+  if(!commitBasketDemand(next)){renderBasket();status('Opslaan mislukt. Probeer opnieuw.');return;}
+  basketRecipesExpanded=true;renderBasket();
  });
  el('basket').querySelectorAll('[data-optional]').forEach(input=>input.onchange=()=>{
   const entry=basket[input.dataset.optional];if(!entry)return;
-  const before=basketItems(),key=input.dataset.optional;
+  const key=input.dataset.optional;
   const next={...basket,[key]:{...entry,includeOptional:input.checked}};
-  if(!save(STORAGE.basket,next)){renderBasket();status('Opslaan mislukt. Probeer opnieuw.');return;}
-  basket=next;resetIncreasedBasketChecks(before);basketRecipesExpanded=true;renderBasket();
+  if(!commitBasketDemand(next)){renderBasket();status('Opslaan mislukt. Probeer opnieuw.');return;}
+  basketRecipesExpanded=true;renderBasket();
  });
  el('basket').querySelectorAll('[data-basket-item]').forEach(input=>input.onchange=()=>{
   const next={...basketChecked,[input.dataset.basketItem]:input.checked};
@@ -2445,17 +2445,15 @@ function renderBasket(){
  function clearCurrentBasket(){
   if(!hasBasketEntries()||!window.confirm('Een nieuwe lijst starten? Alle gekozen recepten en losse boodschappen worden verwijderd. Je voorkeuren blijven behouden.'))return;
   const snapshot={basket:{...basket},checks:{...basketChecked}};
-  if(!save(STORAGE.basket,{})){status('Opslaan mislukt. Probeer opnieuw.');return;}
-  if(!changeBasketChecks(B.clearList(basketChecked))){save(STORAGE.basket,basket);status('Opslaan mislukt. Probeer opnieuw.');return;}
-  basket={};basketUndo=snapshot;basketRemovalUndo=null;basketCount();renderBasket();status('Nieuwe lege lijst. Je kunt dit ongedaan maken.');
+  if(!commitBasketState({},B.clearList(basketChecked))){status('Opslaan mislukt. Probeer opnieuw.');return;}
+  basketUndo=snapshot;basketRemovalUndo=null;basketCount();renderBasket();status('Nieuwe lege lijst. Je kunt dit ongedaan maken.');
  }
  if(hasEntries)el('clearBasket').onclick=clearCurrentBasket;
  if(!hasEntries&&basketUndo)el('undoBasket').onclick=()=>{
   const snapshot=basketUndo;
   if(!snapshot||hasBasketEntries())return;
-  if(!save(STORAGE.basket,snapshot.basket)){status('Herstellen mislukt. Probeer opnieuw.');return;}
-  if(!changeBasketChecks({...snapshot.checks,...B.clearList(basketChecked)})){save(STORAGE.basket,basket);status('Herstellen mislukt. Probeer opnieuw.');return;}
-  basket=snapshot.basket;basketUndo=null;basketRemovalUndo=null;basketCount();renderBasket();status('Lijst hersteld.');
+  if(!commitBasketState(snapshot.basket,{...snapshot.checks,...B.clearList(basketChecked)})){status('Herstellen mislukt. Probeer opnieuw.');return;}
+  basketUndo=null;basketRemovalUndo=null;basketCount();renderBasket();status('Lijst hersteld.');
  };
 }
 // Persoonlijke gegevens worden uitsluitend op dit apparaat bewaard, niet in recepten.json.
@@ -3228,10 +3226,9 @@ function renderDetail(){
  });
  el('detail').querySelectorAll('[data-item]').forEach(b=>b.onchange=()=>{
   const previous=checked[key],idx=number(b.dataset.item);
-  checked[key]=window.CookbookBasket.setIngredientCheck(items,mult,previous,idx,b.checked,scaledIngredientQty);
+  const next={...checked,[key]:window.CookbookBasket.setIngredientCheck(items,mult,previous,idx,b.checked,scaledIngredientQty)};
   const review=el('ingredientCheckReview');
-  if(!save(STORAGE.checked,checked)){
-   if(previous===undefined)delete checked[key];else checked[key]=previous;
+  if(!commitBasketDemand(basket,basketChecked,next)){
    b.checked=!b.checked;
    review.textContent='Opslaan is mislukt. Probeer het opnieuw.';review.hidden=false;return;
   }
@@ -3251,8 +3248,7 @@ function renderDetail(){
  el('print').onclick=()=>window.print();
  const addButton=el('addBasket');
  function putMealInBasket(mode){
-  const before=basketItems();
-  const next={...load(STORAGE.basket,basket)},key=listKey(r.id,variantId);
+  const next={...basket},key=listKey(r.id,variantId);
   const previous=next[key],originalEntry=originKey&&next[originKey];
   const combined=mode&&previous?previous.servings+current:current;
   if(combined>1000){
@@ -3261,13 +3257,11 @@ function renderDetail(){
   }
   const options=previous||(mode==='replace'&&originalEntry);
   next[key]={...previous,id:r.id,variantId,servings:combined,includeOptional:options?options.includeOptional!==false:false};
-  if(mode==='replace'&&originalEntry)delete next[originKey];
-  if(!save(STORAGE.basket,next)){
+  if(mode==='replace'&&originalEntry&&originKey!==key)delete next[originKey];
+  if(!commitBasketDemand(next)){
    addButton.textContent='Opslaan mislukt · probeer opnieuw';
    return;
   }
-  basket=next;
-  resetIncreasedBasketChecks(before);
   basketUndo=null;basketRemovalUndo=null;
   basketCount();
   if(mode){
@@ -3621,7 +3615,7 @@ let recipeLastCheckAt=0;
 let deferredRecipeUpdate=null;
 function recipeEditorFocused(){
  const field=document.activeElement;
- return Boolean(field&&el('detail').contains(field)&&
+ return Boolean(field&&(el('detail').contains(field)||el('basket').contains(field))&&
   (field.tagName==='INPUT'||field.tagName==='TEXTAREA'||field.tagName==='SELECT'));
 }
 function setRecipeSyncStatus(message){
@@ -3646,11 +3640,19 @@ function applyRecipeUpdate(data,signature){
  if(signature===recipeSignature){deferredRecipeUpdate=null;return false}
  if(activeCook||recipeEditorFocused()){
   deferredRecipeUpdate={data,signature};
-  setRecipeSyncStatus('Nieuwe receptgegevens ontvangen. Ze verschijnen na het koken of bewerken van notities.');
+  setRecipeSyncStatus('Nieuwe receptgegevens ontvangen. Ze verschijnen na het koken of bewerken van je gegevens.');
   return false;
  }
  const wasLoaded=recipeSignature!==null;
+ const previousRecipes=recipes,before=wasLoaded?basketItems():[];
  recipes=data;
+ if(wasLoaded){
+  const revised=window.CookbookBasket.revalidateChecks(before,basketItems(),basketChecked);
+  if(!changeBasketChecks(revised)){
+   recipes=previousRecipes;deferredRecipeUpdate={data,signature};
+   setRecipeSyncStatus('Receptupdate uitgesteld: boodschappenstatus kon niet veilig worden opgeslagen.');return false;
+  }
+ }
  recipeSignature=signature;
  deferredRecipeUpdate=null;
  el('heroTotal').textContent=data.length;
@@ -3717,7 +3719,7 @@ window.addEventListener('pageshow',event=>{
 window.addEventListener('online',()=>refreshRecipeCollection());
 // Bij focusverlies van de notitievelden kunnen uitgestelde wijzigingen door.
 document.addEventListener('focusout',event=>{
- if(deferredRecipeUpdate&&el('detail').contains(event.target)){
+ if(deferredRecipeUpdate&&(el('detail').contains(event.target)||el('basket').contains(event.target))){
   setTimeout(applyDeferredRecipeUpdate,0);
  }
 });
