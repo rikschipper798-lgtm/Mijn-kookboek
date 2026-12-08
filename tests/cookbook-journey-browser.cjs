@@ -25,6 +25,52 @@ async function ready() {
 }
 
 // Verify the combined quick-choice and cooking-cue experience in a real browser.
+async function testWeekAndVariant(page){
+  await page.goto(url);
+  const search=page.locator('#search');
+  await page.locator('#cards .card').first().waitFor();
+  await page.locator('#ingredientsOnly').check();
+  await search.fill('kip rijst');
+  assert.ok(await page.locator('#cards .card').count()>0);
+  await page.locator('#ingredientsOnly').uncheck();
+  await search.fill('poesta');
+  const link=page.locator('#cards .card a.btn');
+  assert.equal(await link.count(),1);
+  assert.match(await link.getAttribute('href'),/variant=poesta$/);
+  assert.match(await page.locator('#cards .meta').innerText(),/1 uur 10 min/);
+  await page.locator('#timeFilter').selectOption('60');
+  assert.equal(await link.count(),0);
+  await page.locator('#shoppingNav').click();
+  await page.locator('#basketExtra').fill('Keukenrol');
+  await page.locator('#basketExtraForm button[type=submit]').click();
+  const snapshot=()=>page.evaluate(()=>['mijn-kookboek-boodschappen','mijn-kookboek-boodschappenchecks'].map(key=>localStorage.getItem(key)));
+  await page.locator('#weeklyPlanner summary').click();
+  const select=page.locator('.plan-recipe').first(),apply=page.locator('#applyWeek');
+  await select.selectOption('arayes:klassiek');
+  await apply.click();
+  const original=await snapshot();
+  await apply.click();
+  assert.deepEqual(await snapshot(),original);
+  await page.locator('[data-week="7"]').click();
+  await apply.click();
+  assert.match(await page.locator('#weekPlanStatus').innerText(),/week is leeg/);
+  assert.deepEqual(await snapshot(),original);
+  await select.selectOption('gyros:klassiek');
+  page.once('dialog',dialog=>dialog.dismiss());
+  await apply.click();
+  assert.deepEqual(await snapshot(),original);
+  let preview='';
+  page.once('dialog',dialog=>{preview=dialog.message();return dialog.accept();});
+  await apply.click();
+  assert.match(preview,/Arayes/);
+  const [basket,checks]=await snapshot();
+  assert.match(basket,/gyros/);
+  assert.doesNotMatch(basket,/arayes/);
+  assert.match(checks,/keukenrol/i);
+  await page.locator('#undoBasketRemoval').click();
+  assert.deepEqual(await snapshot(),original);
+}
+
 async function testBrowseJourney(page, width) {
   const cards = page.locator('#cards .card[data-recipe]');
   const ids = () => cards.evaluateAll(nodes => nodes.map(node => node.dataset.recipe));
@@ -487,6 +533,10 @@ async function testIntegratedJourney(page,width) {
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
 
+      await page.goto(url);
+      await page.locator('#cards .card').last().waitFor();
+      await testWeekAndVariant(page);
+      await page.evaluate(()=>localStorage.clear());
       await page.goto(url);
       await page.locator('#cards .card').last().waitFor();
       await testBrowseJourney(page, width);

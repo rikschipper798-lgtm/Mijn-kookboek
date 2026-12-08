@@ -58,3 +58,12 @@ test('Ingrediënten per variant onderscheiden verse paprika van poeder en benoem
  assert.deepEqual(match([pepper,feta],['rode','paprika','feta']),[pepper,feta]);
  assert.equal(match([pepper],['courgette','paprika']),null);
 });
+test('Brede ingrediënttermen vinden vleessoorten en rijstsoorten zonder bijproducten',()=>{
+ const {canonical}=require('../ingredients.js');
+ const match=(name,term)=>Boolean(search.ingredientMatches({ingredients:[{name}]},[term],canonical));
+ for(const name of ['Kipfilet','Kipdijfilet'])assert.ok(match(name,'kip'));
+ for(const name of ['Jasmijnrijst','Basmatirijst'])assert.ok(match(name,'rijst'));
+ assert.equal(match('Kippenbouillon','kip'),false);
+ assert.equal(match('Rijstazijn','rijst'),false);
+ assert.equal(match('Kipdijfilet','kipfilet'),false);
+});

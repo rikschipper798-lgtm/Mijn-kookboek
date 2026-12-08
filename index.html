@@ -1810,10 +1810,20 @@ function renderCards(){
    const matches=searchEngine.ingredientMatches(view,terms,window.CookbookIngredients.canonical);
    return matches?[{...view,id:recipe.id,matchedVariant:variant,matchedIngredients:matches}]:[];
   });
- }):collection;
- const shown=searchEngine.select(candidates,filters);
+ }):terms.length?collection.flatMap(recipe=>searchEngine.textCandidates(recipe,terms,viewFor)):collection;
+ function selectCards(options){
+  const results=searchEngine.select(candidates,options);
+  if(!terms.length||ingredientSearch)return results;
+  const seen=new Set();
+  return results.filter(recipe=>{
+   if(seen.has(recipe.id))return false;
+   seen.add(recipe.id);
+   return true;
+  });
+ }
+ const shown=selectCards(filters);
  const expandedCount=time==='30'&&recipeTypeFilter==='maaltijd'&&shown.length<=2
-  ?searchEngine.select(candidates,{...filters,time:'40'}).length-shown.length:0;
+  ?selectCards({...filters,time:'40'}).length-shown.length:0;
  el('browseTimeGuidance').hidden=!time;
  el('browseTimeNote').textContent=time
   ?'Bereidingstijden zijn richttijden voor de standaardporties. Je tempo, apparatuur en porties kunnen de werkelijke tijd veranderen. '+(time==='30'?'De selectie gebruikt een richttijd van maximaal 30 minuten. ':'')+'Combinaties zonder betrouwbare totaaltijd worden bij tijdsfilters niet getoond.':'';
@@ -2033,8 +2043,8 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('pagehide',basketReleaseWakeLock);
 window.addEventListener('pageshow',()=>{if(basketWakeWanted)basketAcquireWakeLock();});
 function basketSnapshot(){return {basket:{...basket},checks:{...basketChecked}}}
-function rememberBasketRemoval(before,label){
- basketRemovalUndo={before,label,after:JSON.stringify([basket,basketChecked])};
+function rememberBasketChange(before,message){
+ basketRemovalUndo={before,message,after:JSON.stringify([basket,basketChecked])};
 }
 function canUndoBasketRemoval(){
  return basketRemovalUndo&&basketRemovalUndo.after===JSON.stringify([basket,basketChecked]);
@@ -2147,8 +2157,9 @@ function weeklyPlanner(){
  const html='<details class="basket-fold" id="weeklyPlanner"'+(plannerOpen?' open':'')+'><summary><strong>Weekmenu</strong><span>'+safe(weekLabel)+'</span></summary>'+
   '<div class="basket-fold-content"><div class="plan-nav"><button type="button" class="btn alt" data-week="-7">Vorige week</button><button type="button" class="btn alt" data-week="7">Volgende week</button></div>'+rows+
   '<p>Je menu blijft op dit apparaat bewaard. Werk de lijst bij na het plannen. Dit vervangt de eerdere weekmenurecepten op je lijst en behoudt je losse toevoegingen.</p>'+
-  '<button class="btn" type="button" id="applyWeek">Boodschappenlijst bijwerken</button></div></details>';
- function bind(status){
+  '<button class="btn" type="button" id="applyWeek">Boodschappenlijst bijwerken</button><span id="weekPlanStatus" role="status"></span></div></details>';
+ function bind(){
+  const status=message=>{el('weekPlanStatus').textContent=message;};
   el('weeklyPlanner').ontoggle=event=>{if(event.target.isConnected!==false)plannerOpen=event.target.open;};
   for(const button of el('weeklyPlanner').querySelectorAll('[data-week]'))button.onclick=()=>{
    plannerMonday=moveDay(plannerMonday,Number(button.dataset.week));plannerOpen=true;renderBasket();
@@ -2175,7 +2186,17 @@ function weeklyPlanner(){
     if(!Number.isInteger(total)||total<1||total>1000){status('Kies maximaal 1000 porties per recept per week.');return;}
     totals.set(entry.recipe,total);
    }
+   if(!totals.size){status('Deze week is leeg. Plan eerst een gerecht om de boodschappenlijst bij te werken.');return;}
    const current=basket;
+   const previousWeek=Object.entries(current).filter(([key])=>key.startsWith('weekmenu:')&&!key.startsWith('weekmenu:'+plannerMonday+':'));
+   if(previousWeek.length){
+    const removed=previousWeek.map(([,entry])=>{
+     const recipe=findRecipe(entry.id);
+     return '• '+(recipe?title(viewFor(recipe,entry.variantId)):entry.id)+' ('+entry.servings+' porties)';
+    });
+    if(!window.confirm('Boodschappen vervangen voor '+weekLabel+'? Deze gerechten van de eerdere week verdwijnen van de lijst:\n'+removed.join('\n')+'\nLos toegevoegde boodschappen blijven staan.'))return;
+   }
+   const snapshot=basketSnapshot();
    const next=Object.fromEntries(Object.entries(current).filter(([key])=>!key.startsWith('weekmenu:')));
    for(const [recipeKey,servings] of totals){
     const key='weekmenu:'+plannerMonday+':'+recipeKey,{id,variantId}=choices.get(recipeKey);
@@ -2184,7 +2205,8 @@ function weeklyPlanner(){
    const retained=Object.fromEntries(Object.entries(current).filter(([key])=>!key.startsWith('weekmenu:')||key.startsWith('weekmenu:'+plannerMonday+':')));
    const before=basketEngine(retained).basketItems();
    if(!commitBasketDemand(next,basketChecked,checked,before)){status('Lijst bijwerken mislukt.');return;}
-   basketUndo=null;basketRemovalUndo=null;basketCount();renderBasket();
+   if(previousWeek.length)rememberBasketChange(snapshot,'Weekmenu op de lijst vervangen');
+   basketUndo=null;basketCount();renderBasket();
    status('Boodschappenlijst bijgewerkt voor '+weekLabel+'.');
   };
  }
@@ -2277,7 +2299,7 @@ function renderBasket(){
   '<form class="basket-add-extra" id="basketExtraForm"><label for="basketExtra">Boodschappen toevoegen</label><div><textarea id="basketExtra" rows="1" maxlength="6000" placeholder="Bijv. 1 liter melk" autocomplete="off" aria-describedby="basketInputHint"></textarea><button type="submit" class="btn alt">Toevoegen</button></div><small id="basketInputHint">Eén boodschap per regel; je kunt ook een lijst plakken.</small></form>'+
   '<div id="basketSuggestions" class="basket-suggestions" aria-label="Boodschappensuggesties"></div>'+
 
-  (canUndoBasketRemoval()?'<div class="basket-undo-notice" role="status"><span>'+safe(basketRemovalUndo.label)+' verwijderd</span><button type="button" class="btn alt" id="undoBasketRemoval">Ongedaan maken</button></div>':'')+
+  (canUndoBasketRemoval()?'<div class="basket-undo-notice" role="status"><span>'+safe(basketRemovalUndo.message)+'</span><button type="button" class="btn alt" id="undoBasketRemoval">Ongedaan maken</button></div>':'')+
   (hasEntries?
     '<section class="basket-primary" aria-labelledby="basketShoppingTitle">'+
      '<h3 id="basketShoppingTitle">Te kopen <span class="basket-heading-count">('+active.length+')</span></h3>'+
@@ -2334,9 +2356,9 @@ function renderBasket(){
   if(!canUndoBasketRemoval()){renderBasket();return;}
   const snapshot=basketRemovalUndo.before;
   if(!commitBasketState(snapshot.basket,snapshot.checks)){status('Herstellen mislukt. Probeer opnieuw.');return;}
-  basketRemovalUndo=null;basketCount();renderBasket();status('Verwijdering ongedaan gemaakt.');
+  basketRemovalUndo=null;basketCount();renderBasket();status('Boodschappenlijst hersteld.');
  };
- planner.bind(status);
+ planner.bind();
  function addManualInput(value){
   const parsed=B.bulkLines(value);
   if(parsed.error){status(parsed.error);return false;}
@@ -2389,7 +2411,7 @@ function renderBasket(){
    delete next[row.key];delete next[homeStockKey(row)];delete next['al-in-huis-met-extra:'+row.key];delete next[window.CookbookBasket.adjustmentKey(row)];
   }
   if(!changeBasketChecks(next)){status('Opslaan mislukt. Probeer opnieuw.');return;}
-  rememberBasketRemoval(before,source.slice('extra-boodschap:'.length));basketCount();renderBasket();
+  rememberBasketChange(before,source.slice('extra-boodschap:'.length)+' verwijderd');basketCount();renderBasket();
  });
  el('basket').querySelectorAll('[data-adjust-key]').forEach(form=>form.onsubmit=event=>{
   event.preventDefault();
@@ -2465,7 +2487,7 @@ function renderBasket(){
   const before=basketSnapshot(),next={...basket};delete next[b.dataset.remove];
   if(!commitBasketState(next)){status('Opslaan mislukt. Probeer opnieuw.');return;}
   const recipe=findRecipe(entry.id);
-  rememberBasketRemoval(before,recipe?title(viewFor(recipe,entry.variantId)):'Recept');basketRecipesExpanded=true;basketCount();renderBasket();
+  rememberBasketChange(before,(recipe?title(viewFor(recipe,entry.variantId)):'Recept')+' verwijderd');basketRecipesExpanded=true;basketCount();renderBasket();
  });
  el('basket').querySelectorAll('[data-component-key]').forEach(select=>select.onchange=()=>{
   const entry=basket[select.dataset.componentKey];
