@@ -520,3 +520,20 @@ test('Boodschappen keten: receptupdate verhoogt behoefte zonder handmatige voorr
  assert.equal(b.api.isBasketChecked(b.api.basketItems().find(r=>r.pantryId==='tomaat')),false);
  assert.deepEqual(b.api.backupData().basketChecks[key],adjustment);
 });
+
+test('Boodschappen keten: voorraad en lijstuitzondering worden samen opgeslagen of samen teruggedraaid',async()=>{
+ const b=appBrowser();await b.ready();b.add('bruschetta');
+ const row=b.row('Olijfolie'),key='al-in-huis:'+row.key;
+ assert.equal(b.api.commitBasketState(b.api.getBasket(),{[key]:false}),true);
+ assert.equal(b.api.isAlreadyHome(row),false);
+ const before=JSON.parse(JSON.stringify(b.api.backupData())),snapshots=[];
+ b.window.CookbookPersonalCloud={enabled:true,changed(){snapshots.push(JSON.parse(JSON.stringify(b.api.backupData())));}};
+ const set=b.store.setItem;let fail=true;
+ b.store.setItem=(k,v)=>{if(k==='mijn-kookboek-boodschappenchecks'&&fail){fail=false;throw Error('test quota');}set(k,v);};
+ assert.equal(b.api.pantry.set('olijfolie',false),false);
+ assert.deepEqual(b.api.backupData(),before);assert.equal(snapshots.length,0);
+ assert.equal(b.api.pantry.set('olijfolie',true),true);
+ assert.equal(b.api.isAlreadyHome(row),true);
+ assert.equal(snapshots.length,1);assert.equal(snapshots[0].basketChecks[key],undefined);
+ assert.ok(snapshots[0].pantry.find(x=>x.id==='olijfolie').have);
+});
