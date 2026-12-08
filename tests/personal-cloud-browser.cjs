@@ -155,7 +155,7 @@ async function run(name,fn){
     await a.page.locator('#personalCloudUpload').click();
     await a.page.locator('#personalConflictReview [data-choice="local"]').click();
     await awaitRow(account,r=>r.revision===1,'initial shopping snapshot');
-    await a.page.evaluate(()=>{location.hash='#recept/bruschetta'});
+    await a.page.evaluate(()=>{location.hash='#recept/bruschetta?porties=2'});
     await a.page.locator('#addBasket').click();
     await awaitRow(account,r=>r.data.basket['bruschetta:klassiek']?.servings===2,'recipe addition');
     await a.page.locator('#goBasket').click();
