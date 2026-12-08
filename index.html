@@ -1962,7 +1962,7 @@ function setupRecipeSharing(recipe,view,variantId,current){
 // Herken namen vanuit de receptregels: eenzelfde product kan meerdere schrijfwijzen hebben.
 const pantry=window.CookbookPantry.create(localStorage,STORAGE.pantry,
  window.CookbookPantry.canonical,
- ()=>{if(window.CookbookPersonalCloud?.enabled)window.CookbookPersonalCloud.changed();});
+ ()=>{if(window.CookbookPersonalCloud?.enabled)window.CookbookPersonalCloud.changed();},persistPantryAndBasket);
 let pantryExpanded=false;
 let basketRecipesExpanded=false;
 let basketUndo=null,basketRemovalUndo=null,basketDoneExpanded=false,basketOrderExpanded=false,basketExportExpanded=false,basketWakeExpanded=false;
@@ -2048,15 +2048,19 @@ function commitBasketDemand(nextBasket=basket,nextChecks=basketChecked,nextIngre
 }
 let basketHomeExpanded=false;
 let basketHelpExpanded=false;
-function clearPantryBasketOverride(id){
- const next={...basketChecked};
- for(const row of basketItems())if(row.pantryId===window.CookbookPantry.canonical(id)){
+function persistPantryAndBasket(nextPantry,affected){
+ const next={...basketChecked},ids=new Set(affected);
+ for(const row of basketItems())if(ids.has(row.pantryId)){
   delete next[homeStockKey(row)];
   delete next['al-in-huis-met-extra:'+row.key];
   for(const key of row.legacyShopGroups.keys())if(key)delete next['al-in-huis:'+key];
   for(const key of row.legacyKeys)delete next['al-in-huis:'+key];
  }
- return changeBasketChecks(next);
+ const writes=[{key:STORAGE.pantry,value:JSON.stringify(nextPantry)}];
+ if(window.CookbookData.stable(next)!==window.CookbookData.stable(basketChecked))writes.push({key:STORAGE.basketChecked,value:JSON.stringify(next)});
+ window.CookbookData.writeAtomic(localStorage,writes);
+ basketChecked=next;
+ // Pantry updates its in-memory state before calling the shared sync hook.
 }
 function basketEngine(entries=basket,checks=basketChecked,ingredientChecks=checked){
  return window.CookbookBasket.create({aliases:window.CookbookPantry.aliases,recipes,basket:entries,checked:ingredientChecks,findRecipe,
@@ -2338,17 +2342,16 @@ function renderBasket(){
  panel.ontoggle=()=>{pantryExpanded=panel.open;};
  el('basket').querySelectorAll('[data-pantry-id]').forEach(input=>input.onchange=()=>{
   const id=input.dataset.pantryId;
-  if(pantry.set(id,input.checked))clearPantryBasketOverride(id);
-  pantryExpanded=true;renderBasket();
+  const ok=pantry.set(id,input.checked);
+  pantryExpanded=true;renderBasket();if(!ok)el('pantryStatus').textContent='Opslaan mislukt. De voorraad is niet gewijzigd.';
  });
  el('basket').querySelectorAll('[data-pantry-remove]').forEach(button=>button.onclick=()=>{
   const id=button.dataset.pantryRemove;
-  if(pantry.remove(id))clearPantryBasketOverride(id);
-  pantryExpanded=true;renderBasket();
+  const ok=pantry.remove(id);
+  pantryExpanded=true;renderBasket();if(!ok)el('pantryStatus').textContent='Verwijderen mislukt. De voorraad is niet gewijzigd.';
  });
  function addPantryFromInput(){
   const result=pantry.add(el('pantryNew').value);
-  if(result.ok)clearPantryBasketOverride(result.id);
   pantryExpanded=true;renderBasket();
   el('pantryStatus').textContent=result.message;
  }
@@ -2356,8 +2359,8 @@ function renderBasket(){
  el('pantryNew').onkeydown=event=>{if(event.key==='Enter'){event.preventDefault();addPantryFromInput()}};
  el('pantryReset').onclick=()=>{
   if(!window.confirm('Standaardvoorraad herstellen uit het keukenprofiel? Zelf toegevoegde producten verdwijnen.'))return;
-  for(const id of pantry.reset())clearPantryBasketOverride(id);
-  pantryExpanded=true;renderBasket();el('pantryStatus').textContent='Beginvoorraad hersteld.';
+  const restored=pantry.reset();
+  pantryExpanded=true;renderBasket();el('pantryStatus').textContent=restored.length?'Beginvoorraad hersteld.':'Herstellen mislukt. De voorraad is niet gewijzigd.';
  };
  el('basket').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
   const entry=basket[b.dataset.remove];if(!entry)return;
@@ -3458,7 +3461,7 @@ function restorePersonalBackup(){
  basketUndo=null;basketRemovalUndo=null;
  personalNotes=data.notes;
  cookProgress=data.cookProgress;
- if(data.pantry!==null)pantry.restore(data.pantry);
+ if(data.pantry!==null)pantry.restore(data.pantry,true);
  cancelBackupImport();
  route();
  backupStatus('Gegevens hersteld op dit apparaat. Je favorieten, notities en boodschappen zijn bijgewerkt.'+
@@ -3495,7 +3498,7 @@ function applyPersonalCloudData(data){
  basketUndo=null;basketRemovalUndo=null;
  personalNotes=checkedData.notes;
  cookProgress=checkedData.cookProgress;
- pantry.restore(checkedData.pantry);
+ pantry.restore(checkedData.pantry,true);
  route();
 }
 el('downloadBackup').addEventListener('click',downloadPersonalBackup);
