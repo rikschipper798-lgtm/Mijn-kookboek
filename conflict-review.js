@@ -1,6 +1,6 @@
 'use strict';
 (function(root){
- const labels={ingredientChecks:'Afgevinkte ingrediënten',basket:'Boodschappenrecept',basketChecks:'Boodschappen afgevinkt',notes:'Kooknotitie',cookProgress:'Kookvoortgang',weekdayPresets:'Vaste maaltijd',weekdayApplied:'Vaste maaltijden verwerkt',title:'Maaltijd',nutrition:'Voedingswaarde',kcal:'kcal',proteinG:'Eiwitten (g)',carbsG:'Koolhydraten (g)',fatG:'Vetten (g)',fiberG:'Vezels (g)',feedback:'Feedback',rating:'Beoordeling',lastCookedOn:'Laatst gekookt',servings:'Porties',includeOptional:'Optionele ingrediënten',step:'Stap',done:'Afgerond',have:'In huis',quantity:'Aantal',label:'Portie',portion:'Portiegegevens',enabled:'Actief',startDate:'Vanaf',id:'Kenmerk',source:'Bron',recipe:'Receptgegevens',version:'Receptversie',baseVersion:'Basisversie',variantId:'Variant',name:'Product',group:'Groep'};
+ const labels={weekPlan:'Geplande maaltijd',ingredientChecks:'Afgevinkte ingrediënten',basket:'Boodschappenrecept',basketChecks:'Boodschappen afgevinkt',notes:'Kooknotitie',cookProgress:'Kookvoortgang',weekdayPresets:'Vaste maaltijd',weekdayApplied:'Vaste maaltijden verwerkt',title:'Maaltijd',nutrition:'Voedingswaarde',kcal:'kcal',proteinG:'Eiwitten (g)',carbsG:'Koolhydraten (g)',fatG:'Vetten (g)',fiberG:'Vezels (g)',feedback:'Feedback',rating:'Beoordeling',lastCookedOn:'Laatst gekookt',servings:'Porties',includeOptional:'Optionele ingrediënten',step:'Stap',done:'Afgerond',have:'In huis',quantity:'Aantal',label:'Portie',portion:'Portiegegevens',enabled:'Actief',startDate:'Vanaf',id:'Kenmerk',source:'Bron',recipe:'Receptgegevens',version:'Receptversie',baseVersion:'Basisversie',variantId:'Variant',name:'Product',group:'Groep'};
  let titles={};
  const same=(a,b)=>root.CookbookData.stable(a)===root.CookbookData.stable(b);
  const name=key=>titles[key]||String(key).replace(/[-_]/g,' ');
@@ -20,7 +20,7 @@
   }else{
    const f=list=>Object.fromEntries((list||[]).map(x=>[x,'Bewaard']));
    map('Favoriet',f(local?.favorites),f(cloud?.favorites));
-   for(const field of ['ingredientChecks','basket','basketChecks','notes','cookProgress'])map(labels[field],local?.[field],cloud?.[field]);
+   for(const field of ['ingredientChecks','basket','basketChecks','notes','cookProgress','weekPlan'])map(labels[field],local?.[field],cloud?.[field]);
    map('Voorraad',keyed(local?.pantry,'id'),keyed(cloud?.pantry,'id'));
   }
   return result;

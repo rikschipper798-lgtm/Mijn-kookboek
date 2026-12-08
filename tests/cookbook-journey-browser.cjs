@@ -46,7 +46,15 @@ async function testWeekAndVariant(page){
   const snapshot=()=>page.evaluate(()=>['mijn-kookboek-boodschappen','mijn-kookboek-boodschappenchecks'].map(key=>localStorage.getItem(key)));
   await page.locator('#weeklyPlanner summary').click();
   const select=page.locator('.plan-recipe').first(),apply=page.locator('#applyWeek');
+  const firstChoice=await select.locator('option').nth(1).innerText();
+  assert.notEqual(firstChoice,'Aperol Spritz');
   await select.selectOption('arayes:klassiek');
+  const open=page.locator('.plan-open').first();
+  assert.match(await open.getAttribute('href'),/#recept\/arayes\?variant=klassiek&porties=2$/);
+  await open.click();
+  await page.locator('#startCooking').waitFor();
+  assert.equal(await page.locator('#detail').getAttribute('data-current-servings'),'2');
+  await page.locator('#shoppingNav').click();
   await apply.click();
   const original=await snapshot();
   await apply.click();
