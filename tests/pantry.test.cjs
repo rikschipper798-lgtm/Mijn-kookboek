@@ -77,9 +77,10 @@ function appBrowser(){
    add(){},addEventListener(type,fn){this['on'+type]=fn;},setAttribute(){},removeAttribute(){},
    contains(y){return y===this;},focus(){},scrollIntoView(){},
    querySelectorAll(selector){
-    if(id!=='basket')return [];
+    if(id!=='basket'&&id!=='detail')return [];
     if(children.has(selector))return children.get(selector);
     const patterns={
+     '[data-item]':[/data-item="([^"]+)"/g,'item'],
      '[data-house]':[/data-house="([^"]+)"/g,'house'],
      '[data-basket-item]':[/data-basket-item="([^"]+)"/g,'basketItem'],
      '[data-extra-remove]':[/data-extra-remove="([^"]+)"/g,'extraRemove'],
@@ -108,7 +109,7 @@ function appBrowser(){
  const window={CookbookData:require('../account-data.js'),CookbookNutrition:require('../nutrition-entries.js'),CookbookScaling:require('../recipe-scaling.js'),CookbookSearch:require('../recipe-search.js'),CookbookBasket:require('../recipe-basket.js'),CookbookMode:require('../recipe-cook-mode.js'),location,navigator,CookbookPantry,isSecureContext:false,matchMedia:()=>({matches:false}),
   addEventListener(){},confirm:()=>true,scrollTo(){},print(){}};
  const script=new Function('document','window','navigator','localStorage','location','fetch','Option','setInterval','clearInterval','queueMicrotask','setTimeout',
-  code+'\nreturn {refreshRecipeCollection,route,renderBasket,basketItems,isAlreadyHome,backupData,validBackup,getBasket:()=>basket,pantry};');
+  code+'\nreturn {refreshRecipeCollection,route,renderBasket,basketItems,isAlreadyHome,backupData,validBackup,getBasket:()=>basket,pantry,commitBasketState,commitBasketDemand,applyRecipeUpdate,isBasketChecked};');
  const api=script(document,window,navigator,store,location,async()=>({ok:true,json:async()=>recipes}),
   function Option(t,v){this.text=t;this.value=v;},()=>0,()=>{},cb=>cb(),()=>0);
  return {api,el,store,location,clipboard,shared,navigator,document,window,
@@ -451,4 +452,88 @@ test('Boodschappen export: schermbeveiliging alleen op de lijst en release bij n
  assert.equal(requested,2);
  await b.el('basketStayAwake').onclick();await Promise.resolve();
  assert.equal(released,2);
+});
+
+test('Boodschappen keten: één mutatie levert meteen de actuele accountmomentopname',async()=>{
+ const b=appBrowser();await b.ready();const snapshots=[];
+ b.window.CookbookPersonalCloud={enabled:true,changed(){snapshots.push(JSON.parse(JSON.stringify(b.api.backupData())));}};
+ b.add('bruschetta');
+ assert.equal(snapshots.length,1);
+ assert.equal(snapshots[0].basket['bruschetta:klassiek'].servings,recipes.find(r=>r.id==='bruschetta').servings);
+ b.el('basketExtra').value='2 tomaten';b.el('basketExtraForm').onsubmit({preventDefault(){}});
+ assert.equal(snapshots.length,2);
+ assert.equal(snapshots.at(-1).basketChecks['extra-boodschap:2 tomaten'],false);
+ b.el('basketExportFormat').value='plain';b.el('basketExportFormat').onchange();
+ assert.equal(snapshots.length,3);
+ assert.equal(snapshots.at(-1).basketChecks['boodschappen-voorkeuren'].exportFormat,'plain');
+ b.el('clearBasket').onclick();
+ assert.equal(snapshots.length,4);
+ assert.deepEqual(snapshots.at(-1).basket,{});
+ assert.equal(snapshots.at(-1).basketChecks['extra-boodschap:2 tomaten'],undefined);
+ b.el('undoBasket').onclick();
+ assert.equal(snapshots.length,5);
+ assert.equal(snapshots.at(-1).basket['bruschetta:klassiek'].servings,recipes.find(r=>r.id==='bruschetta').servings);
+ assert.equal(snapshots.at(-1).basketChecks['extra-boodschap:2 tomaten'],false);
+});
+test('Boodschappen keten: tweede opslagstap faalt, volledige mutatie wordt teruggedraaid',async()=>{
+ const b=appBrowser();await b.ready();b.add('bruschetta');
+ b.el('basketExtra').value='2 tomaten';b.el('basketExtraForm').onsubmit({preventDefault(){}});
+ const before=JSON.parse(JSON.stringify(b.api.backupData()));
+ const oldBasket=b.store.getItem('mijn-kookboek-boodschappen'),oldChecks=b.store.getItem('mijn-kookboek-boodschappenchecks');
+ let notices=0,failed=false;
+ b.window.CookbookPersonalCloud={enabled:true,changed(){notices++;}};
+ const set=b.store.setItem;
+ b.store.setItem=(key,value)=>{
+  if(key==='mijn-kookboek-boodschappenchecks'&&!failed){failed=true;throw Error('test quota');}
+  set(key,value);
+ };
+ assert.equal(b.api.commitBasketState({},{}),false);
+ assert.equal(failed,true);
+ assert.equal(notices,0);
+ assert.deepEqual(b.api.backupData(),before);
+ assert.equal(b.store.getItem('mijn-kookboek-boodschappen'),oldBasket);
+ assert.equal(b.store.getItem('mijn-kookboek-boodschappenchecks'),oldChecks);
+});
+test('Boodschappen keten: receptvoorraad terugzetten heropent eerder afgevinkte koopvraag',async()=>{
+ const b=appBrowser();await b.ready();b.add('bruschetta');
+ const recipe=recipes.find(r=>r.id==='bruschetta'),items=[...recipe.ingredients,...(recipe.herbs||[])];
+ const idx=items.findIndex(i=>/tomat|tomaat/i.test(i.name));
+ assert.ok(idx>=0);
+ const B=require('../recipe-basket.js'),S=require('../recipe-scaling.js'),key='bruschetta:klassiek';
+ const row=b.api.basketItems().find(r=>r.pantryId==='tomaat');assert.ok(row);
+ assert.equal(b.api.commitBasketState(b.api.getBasket(),{[row.key]:true}),true);
+ const confirmed=B.setIngredientCheck(items,b.api.getBasket()[key].servings/recipe.servings,undefined,idx,true,S.ingredientQty);
+ assert.equal(b.api.commitBasketDemand(b.api.getBasket(),b.api.backupData().basketChecks,{[key]:confirmed}),true);
+ const undone=B.setIngredientCheck(items,b.api.getBasket()[key].servings/recipe.servings,confirmed,idx,false,S.ingredientQty);
+ assert.equal(b.api.commitBasketDemand(b.api.getBasket(),b.api.backupData().basketChecks,{[key]:undone}),true);
+ assert.equal(b.api.isBasketChecked(b.api.basketItems().find(r=>r.pantryId==='tomaat')),false);
+});
+test('Boodschappen keten: receptupdate verhoogt behoefte zonder handmatige voorraadcorrectie te verliezen',async()=>{
+ const b=appBrowser();await b.ready();b.add('bruschetta');
+ const B=require('../recipe-basket.js'),row=b.api.basketItems().find(r=>r.pantryId==='tomaat');
+ const key=B.adjustmentKey(row),adjustment={unit:B.adjustmentUnit(row),stock:1};
+ assert.equal(b.api.commitBasketState(b.api.getBasket(),{[row.key]:true,[key]:adjustment}),true);
+ const next=JSON.parse(JSON.stringify(recipes)),recipe=next.find(r=>r.id==='bruschetta');
+ const ingredient=recipe.ingredients.find(i=>/tomat|tomaat/i.test(i.name));
+ ingredient.qty*=2;
+ assert.equal(b.api.applyRecipeUpdate(next,JSON.stringify(next)),true);
+ assert.equal(b.api.isBasketChecked(b.api.basketItems().find(r=>r.pantryId==='tomaat')),false);
+ assert.deepEqual(b.api.backupData().basketChecks[key],adjustment);
+});
+
+test('Boodschappen keten: voorraad en lijstuitzondering worden samen opgeslagen of samen teruggedraaid',async()=>{
+ const b=appBrowser();await b.ready();b.add('bruschetta');
+ const row=b.row('Olijfolie'),key='al-in-huis:'+row.key;
+ assert.equal(b.api.commitBasketState(b.api.getBasket(),{[key]:false}),true);
+ assert.equal(b.api.isAlreadyHome(row),false);
+ const before=JSON.parse(JSON.stringify(b.api.backupData())),snapshots=[];
+ b.window.CookbookPersonalCloud={enabled:true,changed(){snapshots.push(JSON.parse(JSON.stringify(b.api.backupData())));}};
+ const set=b.store.setItem;let fail=true;
+ b.store.setItem=(k,v)=>{if(k==='mijn-kookboek-boodschappenchecks'&&fail){fail=false;throw Error('test quota');}set(k,v);};
+ assert.equal(b.api.pantry.set('olijfolie',false),false);
+ assert.deepEqual(b.api.backupData(),before);assert.equal(snapshots.length,0);
+ assert.equal(b.api.pantry.set('olijfolie',true),true);
+ assert.equal(b.api.isAlreadyHome(row),true);
+ assert.equal(snapshots.length,1);assert.equal(snapshots[0].basketChecks[key],undefined);
+ assert.ok(snapshots[0].pantry.find(x=>x.id==='olijfolie').have);
 });

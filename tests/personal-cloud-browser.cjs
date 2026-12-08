@@ -148,6 +148,41 @@ async function run(name,fn){
     return {noSilentOverwrite:true,journalKept:true};
    }finally{await a.close();await b.close();}
   });
+  await run('6. Boodschappeninterface synchroniseert iedere zelfstandige mutatie direct',async()=>{
+   const account='shopping-integratie',a=await device(account,'shopping-first',['bruschetta']);
+   try{
+    await a.page.evaluate(()=>{window.confirm=()=>true});
+    await a.page.locator('#personalCloudUpload').click();
+    await a.page.locator('#personalConflictReview [data-choice="local"]').click();
+    await awaitRow(account,r=>r.revision===1,'initial shopping snapshot');
+    await a.page.evaluate(()=>{location.hash='#recept/bruschetta?porties=2'});
+    await a.page.locator('#addBasket').click();
+    await awaitRow(account,r=>r.data.basket['bruschetta:klassiek']?.servings===2,'recipe addition');
+    await a.page.locator('#goBasket').click();
+    await a.page.locator('#basketExtra').fill('Tandpasta\n2 tomaten');
+    await a.page.locator('#basketExtraForm button').click();
+    await awaitRow(account,r=>r.data.basketChecks['extra-boodschap:Tandpasta']===false&&r.data.basketChecks['extra-boodschap:2 tomaten']===false,'manual additions');
+    await a.page.locator('#basketExportSettings').click();
+    await a.page.locator('#basketExportFormat').selectOption('plain');
+    await awaitRow(account,r=>r.data.basketChecks['boodschappen-voorkeuren']?.exportFormat==='plain','format preference');
+    const manual=a.page.locator('.basket-primary .basket-product-row').filter({hasText:'Tandpasta'});
+    await manual.locator('input[type="checkbox"]').click();
+    await awaitRow(account,r=>r.data.basketChecks['extra-boodschap:Tandpasta']===true,'checked manual item');
+    const b=await device(account,'shopping-second');
+    try{
+     await b.page.locator('#personalCloudLoad').click();
+     await b.page.locator('#personalConflictReview [data-choice="cloud"]').click();
+     await b.page.waitForFunction(()=>basketChecked['extra-boodschap:Tandpasta']===true);
+     assert.equal(await b.page.evaluate(()=>basketChecked['boodschappen-voorkeuren'].exportFormat),'plain');
+     assert.equal(await b.page.evaluate(()=>basket['bruschetta:klassiek'].servings),2);
+    }finally{await b.close();}
+    await a.page.locator('#clearBasket').click();
+    await awaitRow(account,r=>Object.keys(r.data.basket).length===0&&!('extra-boodschap:Tandpasta' in r.data.basketChecks),'clear list');
+    await a.page.locator('#undoBasket').click();
+    await awaitRow(account,r=>r.data.basket['bruschetta:klassiek']?.servings===2&&r.data.basketChecks['extra-boodschap:Tandpasta']===true,'undo clear');
+    return {snapshotPerAction:true,secondDevice:true,clearUndo:true};
+   }finally{await a.close();}
+  });
   await run('5. Ander account kan de gegevens van eerste account niet laden',async()=>{
    const b=await device('user-b','separate-user',['eigen-favoriet']);
    try{
@@ -162,6 +197,6 @@ async function run(name,fn){
   server.kill();
   fs.writeFileSync(dir+'/resultaten.json',JSON.stringify(results,null,2));
   console.log('PERSOONLIJKE CLOUD BROWSER '+results.filter(x=>x.passed).length+'/'+results.length+' geslaagd');
-  if(results.length!==5||results.some(x=>!x.passed))process.exitCode=1;
+  if(results.length!==6||results.some(x=>!x.passed))process.exitCode=1;
  }
 })().catch(e=>{console.log(e.stack);process.exitCode=2;server.kill();});
