@@ -459,7 +459,7 @@ test('Boodschappen keten: één mutatie levert meteen de actuele accountmomentop
  b.window.CookbookPersonalCloud={enabled:true,changed(){snapshots.push(JSON.parse(JSON.stringify(b.api.backupData())));}};
  b.add('bruschetta');
  assert.equal(snapshots.length,1);
- assert.equal(snapshots[0].basket['bruschetta:klassiek'].servings,2);
+ assert.equal(snapshots[0].basket['bruschetta:klassiek'].servings,recipes.find(r=>r.id==='bruschetta').servings);
  b.el('basketExtra').value='2 tomaten';b.el('basketExtraForm').onsubmit({preventDefault(){}});
  assert.equal(snapshots.length,2);
  assert.equal(snapshots.at(-1).basketChecks['extra-boodschap:2 tomaten'],false);
@@ -472,7 +472,7 @@ test('Boodschappen keten: één mutatie levert meteen de actuele accountmomentop
  assert.equal(snapshots.at(-1).basketChecks['extra-boodschap:2 tomaten'],undefined);
  b.el('undoBasket').onclick();
  assert.equal(snapshots.length,5);
- assert.equal(snapshots.at(-1).basket['bruschetta:klassiek'].servings,2);
+ assert.equal(snapshots.at(-1).basket['bruschetta:klassiek'].servings,recipes.find(r=>r.id==='bruschetta').servings);
  assert.equal(snapshots.at(-1).basketChecks['extra-boodschap:2 tomaten'],false);
 });
 test('Boodschappen keten: tweede opslagstap faalt, volledige mutatie wordt teruggedraaid',async()=>{
@@ -497,14 +497,14 @@ test('Boodschappen keten: tweede opslagstap faalt, volledige mutatie wordt terug
 test('Boodschappen keten: receptvoorraad terugzetten heropent eerder afgevinkte koopvraag',async()=>{
  const b=appBrowser();await b.ready();b.add('bruschetta');
  const recipe=recipes.find(r=>r.id==='bruschetta'),items=[...recipe.ingredients,...(recipe.herbs||[])];
- const idx=items.findIndex(i=>i.name.toLowerCase().includes('tomaat'));
+ const idx=items.findIndex(i=>/tomat|tomaat/i.test(i.name));
  assert.ok(idx>=0);
  const B=require('../recipe-basket.js'),S=require('../recipe-scaling.js'),key='bruschetta:klassiek';
  const row=b.api.basketItems().find(r=>r.pantryId==='tomaat');assert.ok(row);
  assert.equal(b.api.commitBasketState(b.api.getBasket(),{[row.key]:true}),true);
- const confirmed=B.setIngredientCheck(items,2/recipe.servings,undefined,idx,true,S.ingredientQty);
+ const confirmed=B.setIngredientCheck(items,b.api.getBasket()[key].servings/recipe.servings,undefined,idx,true,S.ingredientQty);
  assert.equal(b.api.commitBasketDemand(b.api.getBasket(),b.api.backupData().basketChecks,{[key]:confirmed}),true);
- const undone=B.setIngredientCheck(items,2/recipe.servings,confirmed,idx,false,S.ingredientQty);
+ const undone=B.setIngredientCheck(items,b.api.getBasket()[key].servings/recipe.servings,confirmed,idx,false,S.ingredientQty);
  assert.equal(b.api.commitBasketDemand(b.api.getBasket(),b.api.backupData().basketChecks,{[key]:undone}),true);
  assert.equal(b.api.isBasketChecked(b.api.basketItems().find(r=>r.pantryId==='tomaat')),false);
 });
@@ -514,7 +514,7 @@ test('Boodschappen keten: receptupdate verhoogt behoefte zonder handmatige voorr
  const key=B.adjustmentKey(row),adjustment={unit:B.adjustmentUnit(row),stock:1};
  assert.equal(b.api.commitBasketState(b.api.getBasket(),{[row.key]:true,[key]:adjustment}),true);
  const next=JSON.parse(JSON.stringify(recipes)),recipe=next.find(r=>r.id==='bruschetta');
- const ingredient=recipe.ingredients.find(i=>i.name.toLowerCase().includes('tomaat'));
+ const ingredient=recipe.ingredients.find(i=>/tomat|tomaat/i.test(i.name));
  ingredient.qty*=2;
  assert.equal(b.api.applyRecipeUpdate(next,JSON.stringify(next)),true);
  assert.equal(b.api.isBasketChecked(b.api.basketItems().find(r=>r.pantryId==='tomaat')),false);
