@@ -149,13 +149,13 @@ async function run(name,fn){
    }finally{await a.close();await b.close();}
   });
   await run('6. Boodschappeninterface synchroniseert iedere zelfstandige mutatie direct',async()=>{
-   const account='shopping-integratie',a=await device(account,'shopping-first');
+   const account='shopping-integratie',a=await device(account,'shopping-first',['bruschetta']);
    try{
     await a.page.evaluate(()=>{window.confirm=()=>true});
     await a.page.locator('#personalCloudUpload').click();
     await a.page.locator('#personalConflictReview [data-choice="local"]').click();
     await awaitRow(account,r=>r.revision===1,'initial shopping snapshot');
-    await a.page.goto(host+'/index.html#recept/bruschetta');
+    await a.page.evaluate(()=>{location.hash='#recept/bruschetta'});
     await a.page.locator('#addBasket').click();
     await awaitRow(account,r=>r.data.basket['bruschetta:klassiek']?.servings===2,'recipe addition');
     await a.page.locator('#goBasket').click();
