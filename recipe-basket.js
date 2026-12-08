@@ -261,6 +261,20 @@ function purchaseRow(row,checks,defaultHome=false){
   recipeNeeds:changed?new Map([[adjustmentUnit(row),qty]]):row.recipeNeeds,
   approxWeight:changed?false:row.approxWeight};
 }
+// Revalidate on increases regardless of the originating module. Preserve
+// explicit partial stock, fixed purchase quantities and other preferences.
+function revalidateChecks(before,after,checks){
+ const previous=new Map(before.map(row=>[row.key,row])),next={...checks};
+ for(const row of after){
+  const old=previous.get(row.key);
+  if(old&&row.qty<=old.qty+1e-8&&row.manualQty<=(old.manualQty||0)+1e-8&&row.recipeQty<=(old.recipeQty||0)+1e-8&&(old.text||!row.text))continue;
+  if(savedStatus(row,next)===true||row.manualSources?.some(m=>m.checked))next[row.key]=false;
+  for(const manual of row.manualSources||[])if(next[manual.key]===true)next[manual.key]=false;
+  if(savedStatus(row,next,'al-in-huis:')===true)next['al-in-huis:'+row.key]=false;
+  if(row.manualSources?.length)delete next['al-in-huis-met-extra:'+row.key];
+ }
+ return next;
+}
 function manualKey(text,checks){
  const name=String(text||'').trim().replace(/\s+/g,' ');
  if(!name||name.length>120||/[\u0000-\u001f\u007f]/.test(name))return null;
@@ -352,5 +366,5 @@ function exportList(rows,amount,isChecked,prefs=defaultPrefs()){
  return groups.map(group=>group.name.toLocaleUpperCase('nl')+'\n'+group.items.map(line).join('\n')).join('\n\n');
 }
 
-return {prefsKey,preferences,clearList,remember,categoryIdentity,moveDepartment,suggestions,bulkLines,parseManual,adjustmentKey,adjustmentUnit,adjustment,purchaseRow,departments,manualRows,manualKey,department,grouped,compactAmount,exportList,create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
+return {revalidateChecks,prefsKey,preferences,clearList,remember,categoryIdentity,moveDepartment,suggestions,bulkLines,parseManual,adjustmentKey,adjustmentUnit,adjustment,purchaseRow,departments,manualRows,manualKey,department,grouped,compactAmount,exportList,create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
 });

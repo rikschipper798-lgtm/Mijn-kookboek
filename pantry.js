@@ -10,7 +10,7 @@ const Ingredients=typeof module==='object'&&module.exports?require('./ingredient
  ];
  const allowedGroups=new Set([...groups.map(g=>g[0]),'Zelf toegevoegd']);
  const reserved=new Set(['__proto__','constructor','prototype']);
- function create(storage,key,canonical,onChange){
+ function create(storage,key,canonical,onChange,writeTransaction){
   const canonicalId=name=>canonical(String(name||'').trim());
   function defaults(){
    return groups.flatMap(([group,names])=>names.map(name=>({id:canonicalId(name),name,group,have:true})));
@@ -35,20 +35,22 @@ const Ingredients=typeof module==='object'&&module.exports?require('./ingredient
    }catch(e){return defaults();}
   }
   let items=load();
-  function persist(){
+  function persist(next,affected=[]){
    try{
-    storage.setItem(key,JSON.stringify(items));
-    if(typeof onChange==='function')onChange();
-    return true;
+    if(typeof writeTransaction==='function')writeTransaction(next,affected);
+    else storage.setItem(key,JSON.stringify(next));
    }catch(e){return false;}
+   items=next;
+   if(typeof onChange==='function')onChange();
+   return true;
   }
   function get(){return items.map(p=>({...p}));}
   function isHome(name){const id=canonicalId(name);const matches=items.filter(p=>canonicalId(p.name)===id);return matches.length>0&&matches.every(p=>p.have);}
   function set(id,have){
    const p=items.find(p=>p.id===id);
    if(!p)return false;
-   for(const item of items)if(canonicalId(item.name)===canonicalId(p.name))item.have=!!have;
-   persist();return true;
+   const next=items.map(item=>canonicalId(item.name)===canonicalId(p.name)?{...item,have:!!have}:item);
+   return persist(next,[canonicalId(p.name)]);
   }
   function add(value){
    const name=String(value||'').trim().replace(/\s+/g,' ');
@@ -56,20 +58,22 @@ const Ingredients=typeof module==='object'&&module.exports?require('./ingredient
    if(name.length<2||name.length>100||id.length>100||reserved.has(id))
     return {ok:false,message:'Vul een geldige productnaam van 2 tot 100 tekens in.'};
    const existing=items.find(x=>canonicalId(x.name)===id);
-   if(existing){set(existing.id,true);return {ok:true,id:existing.id,message:name+' is weer als in huis gemarkeerd.'};}
+   if(existing){return set(existing.id,true)?{ok:true,id:existing.id,message:name+' is weer als in huis gemarkeerd.'}:{ok:false,message:'Opslaan is mislukt. De voorraad is niet gewijzigd.'};}
    if(items.length>=200)return {ok:false,message:'De voorraad kan maximaal 200 producten bevatten.'};
-   items.push({id,name,group:'Zelf toegevoegd',have:true});persist();
+   if(!persist([...items,{id,name,group:'Zelf toegevoegd',have:true}],[id]))return {ok:false,message:'Opslaan is mislukt. De voorraad is niet gewijzigd.'};
    return {ok:true,id,message:name+' is toegevoegd aan je voorraad.'};
   }
   function remove(id){
    if(!items.some(x=>x.id===id&&x.group==='Zelf toegevoegd'))return false;
-   items=items.filter(x=>x.id!==id);persist();return true;
+   const removed=items.find(x=>x.id===id);
+   return persist(items.filter(x=>x.id!==id),[canonicalId(removed.name)]);
   }
   function reset(){
-   const ids=[...new Set([...items,...defaults()].map(p=>p.id))];
-   items=defaults();persist();return ids;
+   const next=defaults(),ids=[...new Set([...items,...next].map(p=>p.id))];
+   return persist(next,[...new Set([...items,...next].map(p=>canonicalId(p.name)))])?ids:[];
   }
-  function restore(data){items=validate(data);persist();}
+  // Account/backup restore can hydrate from an already committed transaction.
+  function restore(data,alreadyStored=false){const next=validate(data);if(alreadyStored){items=next;return true;}return persist(next);}
   function html(escape,expanded=false){
    const enabled=items.filter(x=>x.have).length;
    const categories=[...groups.map(g=>g[0]),'Zelf toegevoegd'].map(group=>{
