@@ -485,5 +485,5 @@ function legacyProfile(item){
   });
   return states.includes(false)?false:states.length&&states.every(v=>v===true)?true:undefined;
  }
- return {aliases,legacyAliases,canonical,legacyCanonical,registeredName,supportedUnits,normalizedUnit,basketName,basketConversion,conversion,profile,sourceAmount,legacyShopKey,shopKey,pieceEquivalent,savedStatus,PIECE_WEIGHTS,BREAD_SLICE_GRAMS,SHOP_PLURALS};
+ return {aliases,legacyAliases,canonical,legacyCanonical,registeredNames:()=>[...registered],registeredName,supportedUnits,normalizedUnit,basketName,basketConversion,conversion,profile,sourceAmount,legacyShopKey,shopKey,pieceEquivalent,savedStatus,PIECE_WEIGHTS,BREAD_SLICE_GRAMS,SHOP_PLURALS};
 });

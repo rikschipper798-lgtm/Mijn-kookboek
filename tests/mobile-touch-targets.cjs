@@ -9,7 +9,7 @@ const server=spawn('python3',['-m','http.server','8777','--bind','127.0.0.1'],{s
 let browser;
 async function scan(page,label,viewport){
  const items=await page.evaluate(()=>{
-  const selectors='button, header a, a.btn, a.primary-nav-link, .pill, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select, summary, .shop label, .basket-product-row label, .pantry-product label, .recipe-ingredient-list label';
+  const selectors='button, header a, a.btn, a.primary-nav-link, .pill, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), textarea, select, summary, .shop label, .basket-product-row label, .pantry-product label, .recipe-ingredient-list label';
   const nodes=[...new Set([...document.querySelectorAll(selectors)])];
   return nodes.filter(e=>{
    const s=getComputedStyle(e),r=e.getBoundingClientRect();
@@ -63,7 +63,41 @@ async function withPage(width,fn){
     await page.locator('#addBasket').click();
     await page.locator('#goBasket').click();
     await page.locator('#basket .basket-product-row').first().waitFor();
+    await page.locator('#basketExtra').fill('200 g kip');
+    await page.locator('#basketSuggestions button').first().waitFor();
     await scan(page,'boodschappen',width);
+    // End text entry as a shopper would before scrolling the fixed toolbar.
+    await page.locator('#basketExtra').press('Tab');
+    const exportIds=['copyBasket','shareBasket','basketExportSettings'];
+    async function toolbarTargets(){
+     const results=await page.evaluate(ids=>ids.map(id=>{
+      const button=document.getElementById(id),r=button.getBoundingClientRect();
+      const x=r.left+r.width/2,y=r.top+r.height/2,hit=document.elementFromPoint(x,y);
+      return {id,x,y,inside:r.top>=0&&r.bottom<=innerHeight+1&&r.left>=0&&r.right<=innerWidth+1,
+       hit:button.contains(hit),hitTag:hit?.tagName,hitId:hit?.id,
+       scrollY,viewport:{width:innerWidth,height:innerHeight,visualTop:visualViewport?.offsetTop,visualLeft:visualViewport?.offsetLeft,scale:visualViewport?.scale}};
+     }),exportIds);
+     if(!results.every(r=>r.inside&&r.hit))throw Error('Exportacties moeten binnen het scherm liggen en aanklikbaar zijn: '+JSON.stringify(results));
+     return results;
+    }
+    await page.evaluate(()=>window.scrollTo(0,0));await toolbarTargets();
+    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await toolbarTargets();
+    // A real touchscreen action on the verified viewport coordinate avoids
+    // locator.click's automatic scrolling of fixed elements in mobile Chromium.
+    const settings=(await toolbarTargets()).find(r=>r.id==='basketExportSettings');
+    console.log('EXPORT-TIK '+JSON.stringify(settings));
+    await page.touchscreen.tap(settings.x,settings.y);
+    await page.waitForFunction(()=>document.getElementById('basketExportPanel').open===true,{},{timeout:5000});
+    if(!await page.locator('#basketExportFormat').isVisible())throw Error('Een tik op exportinstellingen moet de indeling openen.');
+    await scan(page,'boodschappen-exportinstellingen',width);
+    await page.locator('#basketExportPanel>summary').click();
+    await page.locator('#basketWakePanel>summary').click();
+    await scan(page,'boodschappen-scherm-aanhouden',width);
+    await page.locator('#basketWakePanel>summary').click();
+    await page.locator('#basketExtra').fill('');
+    await page.locator('#basketOrderPanel>summary').click();
+    await scan(page,'boodschappen-winkelvolgorde',width);
+    await page.locator('#basketOrderPanel>summary').click();
     const first=page.locator('.basket-primary .basket-product-row').first();
     await first.locator('.basket-product-detail>summary').click();
     await scan(page,'boodschappen-productbewerking',width);
@@ -99,6 +133,6 @@ async function withPage(width,fn){
   server.kill();
   fs.writeFileSync(output+'/metingen.json',JSON.stringify(steps,null,2));
   console.log('AUDIT '+steps.length+' schermen, totaal '+steps.reduce((n,s)=>n+s.small.length,0)+' kleine targets');
-  if(steps.length!==20||steps.some(s=>s.small.length||s.scroll.scrollWidth>s.scroll.width+2))process.exitCode=1;
+  if(steps.length!==26||steps.some(s=>s.small.length||s.scroll.scrollWidth>s.scroll.width+2))process.exitCode=1;
  }
 })().catch(e=>{console.log(e.stack);process.exitCode=2;server.kill();});
