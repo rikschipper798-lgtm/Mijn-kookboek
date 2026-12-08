@@ -10,6 +10,11 @@ function normalizeSearch(text){
  return String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('nl-NL').replace(/[-_/]+/g,' ').replace(/\s+/g,' ').trim();
 }
 
+// Alleen zoekbegrippen voor de collectie. Winkelproducten behouden hun eigen identiteit.
+const ingredientFamilies={
+ kip:['kipfilet','kipfilets','kipdij','kipdijen','kipdijfilet','kipdijfilets','kippendij','kippendijfilet','kippenvlees'],
+ rijst:['jasmijnrijst','basmatirijst','zilvervliesrijst','risottorijst','sushirijst']
+};
  function create({title,description,allIngredients,recipeTypeLabel,minutesFor,latestRevisionDate,personalLastCooked,personalCardRating}){
 function ingredientMatches(recipe,terms,canonical){
  const ingredients=allIngredients(recipe).map(item=>{
@@ -21,12 +26,24 @@ function ingredientMatches(recipe,terms,canonical){
  const matches=[];
  for(const term of terms){
   const key=normalizeSearch(canonical(term));
-  const options=ingredients.filter(({words})=>words.has(term)||words.has(key));
+  const options=ingredients.filter(({words})=>words.has(term)||words.has(key)||(Object.hasOwn(ingredientFamilies,term)&&ingredientFamilies[term].some(word=>words.has(word))));
   const match=options.find(({item})=>!item.optional)||options[0];
   if(!match)return null;
   if(!matches.includes(match.item))matches.push(match.item);
  }
  return matches;
+}
+function textCandidates(recipe,terms,viewFor){
+ if(!recipe.variants?.length)return [recipe];
+ const variants=[{id:'klassiek',label:recipe.defaultVariantLabel||''},...recipe.variants];
+ // De beschrijving en tags van de receptfamilie kunnen de andere versies noemen.
+ // Als een term expliciet een versie aanwijst, hoort ook het tijdfilter daarbij.
+ const familyTitle=normalizeSearch(title(recipe));
+ const labelTerms=terms.filter(term=>!familyTitle.includes(term)&&variants.some(v=>normalizeSearch(v.label).includes(term)));
+ return variants.filter(v=>labelTerms.every(term=>normalizeSearch(v.label).includes(term))).map(v=>({
+  ...viewFor(recipe,v.id),id:recipe.id,variants:[],defaultVariantLabel:v.label,
+  matchedVariant:v.id==='klassiek'?null:v.id
+ }));
 }
 function searchable(r){
  const parts=[title(r),description(r),r.category,r.cuisine,r.kind,r.heat,r.defaultVariantLabel||'',recipeTypeLabel(r),r.recipeType||'',...(r.tags||[]),...allIngredients(r).map(i=>i.name)];
@@ -78,7 +95,7 @@ function searchScore(r,terms){
  return matched.map(x=>x.recipe);
 
  }
- return {select,searchable,searchScore,ingredientMatches};
+ return {select,searchable,searchScore,ingredientMatches,textCandidates};
  }
  function hasActiveFilters({ingredientsOnly=false,search='',category='',time='',sort='recommended',recipeTypeFilter='',favoriteOnly=false,cookedOnly=false}={}){
   return Boolean(ingredientsOnly||normalizeSearch(search)||category||time||favoriteOnly||cookedOnly||recipeTypeFilter||sort!=='recommended');
