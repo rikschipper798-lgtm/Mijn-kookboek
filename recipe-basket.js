@@ -251,6 +251,29 @@ function alreadyHomeFromRecipes(){
  return {componentRecipe,componentMode,hasOptionalIngredients,basketEntryCheckStatus,basketIngredients,basketItems,basketAmount,alreadyHomeFromRecipes};
 }
 
+// De actieve boodschappenweek volgt uit de bestaande bronvermeldingen.
+// Geen tweede opslagstatus die kan afwijken na herstel of synchronisatie.
+function weekSources(basket){
+ return Object.entries(basket).filter(([key,entry])=>/^weekmenu:\d{4}-\d{2}-\d{2}:/.test(key)&&entry?.id)
+  .map(([key,entry])=>({key,week:key.slice(9,19),recipeKey:key.slice(20),entry}));
+}
+function weekSelection(plan,days,basket,valid=()=>true){
+ const week=days[0],sources=weekSources(basket),activeWeeks=[...new Set(sources.map(s=>s.week))].sort();
+ const totals=new Map(),existing=new Map(sources.filter(s=>s.week===week).map(s=>[s.recipeKey,s.entry.servings]));
+ const other=sources.filter(s=>s.week!==week);
+ let error='';
+ for(const day of days){
+  const entry=plan[day];
+  if(!entry?.recipe)continue;
+  if(!valid(entry.recipe)){error='Vervang eerst het ontbrekende recept in je weekmenu.';break;}
+  const total=(totals.get(entry.recipe)||0)+entry.servings;
+  if(!Number.isInteger(total)||total<1||total>1000){error='Kies maximaal 1000 porties per recept per week.';break;}
+  totals.set(entry.recipe,total);
+ }
+ const changes=error?[]:[...new Set([...existing.keys(),...totals.keys()])].map(recipeKey=>({recipeKey,before:existing.get(recipeKey)||0,after:totals.get(recipeKey)||0})).filter(c=>c.before!==c.after);
+ return {week,activeWeeks,totals,existing,other,changes,error,applied:existing.size>0,upToDate:!error&&existing.size>0&&!changes.length&&!other.length};
+}
+
 // Presentatie en export delen dezelfde winkelindeling; onbekende producten blijven zichtbaar.
 const departments=['Groente en fruit','Vlees en vis','Zuivel en eieren','Brood en bakkerij','Diepvries','Voorraad en overige','Extra boodschappen'];
 const manualPrefix='extra-boodschap:';
@@ -409,5 +432,5 @@ function exportList(rows,amount,isChecked,prefs=defaultPrefs()){
  return groups.map(group=>group.name.toLocaleUpperCase('nl')+'\n'+group.items.map(line).join('\n')).join('\n\n');
 }
 
-return {revalidateChecks,prefsKey,preferences,clearList,remember,categoryIdentity,moveDepartment,suggestions,bulkLines,parseManual,adjustmentKey,adjustmentUnit,adjustment,purchaseRow,departments,manualRows,manualKey,department,grouped,compactAmount,exportList,create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
+return {weekSources,weekSelection,revalidateChecks,prefsKey,preferences,clearList,remember,categoryIdentity,moveDepartment,suggestions,bulkLines,parseManual,adjustmentKey,adjustmentUnit,adjustment,purchaseRow,departments,manualRows,manualKey,department,grouped,compactAmount,exportList,create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
 });
