@@ -643,7 +643,7 @@ body.cook-active{overflow:hidden}
 .basket-fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:55px;padding:13px 17px;color:#2c4c34}
 .basket-fold>summary::-webkit-details-marker{display:none}
 .basket-fold>summary strong{font-size:15px;font-weight:750}
-.basket-fold>summary span{margin-left:auto;color:#637a66;font-size:13px}
+.basket-fold>summary span{margin-left:auto;color:#526a55;font-size:13px}
 .basket-fold>summary:after{content:'›';font-size:25px;font-weight:400;line-height:1;color:#63836b}
 .basket-fold[open]>summary:after{transform:rotate(90deg)}
 .basket-fold>summary:hover{background:#f6f9f4}
@@ -851,7 +851,7 @@ footer{color:#526454}
 #chatHelp .recipe-primary-actions{flex-wrap:wrap}
 
 /* Exportgerichte boodschappen-UX: een compacte voorbereiding en een rustige winkelmodus. */
-.plan-detail summary,.plan-open{min-height:44px;display:inline-flex;align-items:center}.plan-open[hidden]{display:none}.plan-detail input{min-height:44px;font:inherit}.plan-detail[open] label{display:block;margin:8px 0}.plan-day{display:grid;grid-template-columns:minmax(0,1fr) 5rem;gap:8px;margin:12px 0}.plan-day label{min-width:0;display:grid;gap:4px}.plan-day input,.plan-day select{min-width:0;width:100%;min-height:44px;font:inherit}.plan-nav{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+.plan-detail summary,.plan-open{min-height:44px;display:inline-flex;align-items:center}.plan-open[hidden]{display:none}.plan-detail input{min-height:44px;font:inherit}.plan-detail[open] label{display:block;margin:8px 0}.plan-day{display:grid;grid-template-columns:minmax(0,1fr) 5rem;gap:8px;margin:12px 0}.plan-day label{min-width:0;display:grid;gap:4px}.plan-day input,.plan-day select{min-width:0;width:100%;min-height:44px;font:inherit}.plan-nav{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}.basket-week-context{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.basket-week-context p{margin:0;font-weight:600}.basket-week-context button[hidden]{display:none}
 .basket-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .basket-layout .basket-extras{margin-top:0}
 .basket-portions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
@@ -2128,8 +2128,11 @@ function moveDay(day,offset){
  date.setDate(date.getDate()+offset);
  return localDay(date);
 }
-const todayForPlan=new Date();
-let plannerMonday=moveDay(localDay(todayForPlan),-((todayForPlan.getDay()+6)%7));
+function thisPlanMonday(){
+ const today=new Date();
+ return moveDay(localDay(today),-((today.getDay()+6)%7));
+}
+let plannerMonday=thisPlanMonday();
 function currentPlan(){return window.CookbookData.readPlan(localStorage)||{};}
 function setPlanDay(day,recipe,servings){
  try{
@@ -2196,10 +2199,34 @@ function weeklyPlanner(){
    choices.set(listKey(recipe.id,variant),{id:recipe.id,variantId:variant,meal:recipe.composed||recipe.recipeType==='maaltijd',label:title(viewFor(recipe,variant))});
   }
  }
- const days=Array.from({length:7},(_,i)=>moveDay(plannerMonday,i));
+ const B=window.CookbookBasket;
+ const weekDays=monday=>Array.from({length:7},(_,i)=>moveDay(monday,i));
+ const days=weekDays(plannerMonday);
  const readDay=day=>plan[day]||{};
  const dateLabel=(day,options)=>new Date(day+'T12:00:00').toLocaleDateString('nl-NL',options);
- const weekLabel=dateLabel(days[0],{day:'numeric',month:'short'})+' – '+dateLabel(days[6],{day:'numeric',month:'short',year:'numeric'});
+ const labelWeek=monday=>dateLabel(monday,{day:'numeric',month:'short'})+' – '+dateLabel(moveDay(monday,6),{day:'numeric',month:'short',year:'numeric'});
+ const weekLabel=labelWeek(plannerMonday);
+ const selection=(monday=plannerMonday,source=plan)=>B.weekSelection(source,weekDays(monday),basket,key=>choices.has(key));
+ function activeMessage(){
+  const state=selection(),weeks=state.activeWeeks;
+  if(!weeks.length)return 'Nog geen weekmenu op je boodschappenlijst.';
+  if(weeks.length>1)return 'Meerdere weken op je lijst. Kies en verwerk één week om dit te herstellen.';
+  const active=selection(weeks[0]);
+  return 'Boodschappenweek: '+labelWeek(weeks[0])+' · '+(active.upToDate?'Actueel':'Weekmenu en lijst verschillen');
+ }
+ function selectedMessage(){
+  const state=selection();
+  if(state.error)return state.error;
+  if(state.upToDate)return 'Deze week is verwerkt · je lijst is actueel.';
+  if(state.applied&&state.other.length)return 'Er staan ook andere weken op je lijst. Werk bij om alleen deze week te behouden.';
+  if(state.applied)return state.changes.length+' '+(state.changes.length===1?'recept verschilt':'recepten verschillen')+' met je boodschappenlijst. Werk de lijst bij.';
+  if(!state.totals.size)return 'Nog geen gerechten gepland voor deze week.';
+  return state.activeWeeks.length?'Deze week staat nog niet op je boodschappenlijst.':'Deze week is nog niet verwerkt.';
+ }
+ function changeLabel(change){
+  const label=choices.get(change.recipeKey)?.label||change.recipeKey;
+  return '• '+label+' ('+change.before+' → '+change.after+' porties)';
+ }
  const ordered=[...choices.entries()].sort((a,b)=>Number(!!b[1].meal)-Number(!!a[1].meal)||a[1].label.localeCompare(b[1].label,'nl'));
  const rows=days.map(day=>{
   const entry=readDay(day),label=dateLabel(day,{weekday:'long',day:'numeric',month:'short'});
@@ -2209,15 +2236,28 @@ function weeklyPlanner(){
   return '<div class="plan-day" data-plan-day="'+day+'"><label>'+safe(label)+'<select class="plan-recipe"><option value="">Geen recept gepland</option>'+missing+options+'</select></label>'+
    '<label>Porties<input type="number" class="plan-portions" min="1" max="1000" value="'+safe(entry.servings||2)+'"'+(choices.has(entry.recipe)?'':' disabled')+'></label><a class="plan-open"'+(planned?' href="'+safe(planned.href)+'"':' hidden')+'>Open recept</a></div>';
  }).join('');
- const html='<details class="basket-fold" id="weeklyPlanner"'+(plannerOpen?' open':'')+'><summary><strong>Weekmenu</strong><span>'+safe(weekLabel)+'</span></summary>'+
-  '<div class="basket-fold-content"><div class="plan-nav"><button type="button" class="btn alt" data-week="-7">Vorige week</button><button type="button" class="btn alt" data-week="7">Volgende week</button></div>'+rows+
-  '<p>Met een gekoppeld kookboekaccount gaat je weekmenu mee naar je andere apparaten. Werk de lijst bij na het plannen. Dit vervangt de eerdere weekmenurecepten op je lijst en behoudt je losse toevoegingen.</p>'+
+ const html='<div class="basket-week-context" id="basketWeekContext"><p id="basketWeekState" role="status">'+safe(activeMessage())+'</p><button class="btn alt" type="button" id="openShoppingWeek"'+(selection().activeWeeks.length!==1?' hidden':'')+'>Bekijk boodschappenweek</button></div>'+
+  '<details class="basket-fold" id="weeklyPlanner"'+(plannerOpen?' open':'')+'><summary><strong>Weekmenu</strong><span>'+safe(weekLabel)+'</span></summary>'+
+  '<div class="basket-fold-content"><div class="plan-nav"><button type="button" class="btn alt" data-week="-7">Vorige week</button><button type="button" class="btn alt" data-week="today">Deze week</button><button type="button" class="btn alt" data-week="7">Volgende week</button></div>'+rows+
+  '<p id="weekPlanDifference" role="status">'+safe(selectedMessage())+'</p>'+
+  '<p>Je weekmenu wordt niet automatisch op je boodschappenlijst gezet. Bijwerken behoudt losse toevoegingen en vraagt akkoord voordat een bestaande week verandert. Afgevinkte koophoeveelheden worden opnieuw gecontroleerd als de behoefte toeneemt.</p>'+
   '<button class="btn" type="button" id="applyWeek">Boodschappenlijst bijwerken</button><span id="weekPlanStatus" role="status"></span></div></details>';
  function bind(){
   const status=message=>{el('weekPlanStatus').textContent=message;};
+  const refreshState=()=>{
+   el('basketWeekState').textContent=activeMessage();
+   el('weekPlanDifference').textContent=selectedMessage();
+   status('');
+  };
+  el('openShoppingWeek').onclick=()=>{
+   const weeks=selection().activeWeeks;
+   if(weeks.length!==1)return;
+   plannerMonday=weeks[0];plannerOpen=true;renderBasket();
+   el('weeklyPlanner').querySelector('summary').focus();
+  };
   el('weeklyPlanner').ontoggle=event=>{if(event.target.isConnected!==false)plannerOpen=event.target.open;};
   for(const button of el('weeklyPlanner').querySelectorAll('[data-week]'))button.onclick=()=>{
-   plannerMonday=moveDay(plannerMonday,Number(button.dataset.week));plannerOpen=true;renderBasket();
+   plannerMonday=button.dataset.week==='today'?thisPlanMonday():moveDay(plannerMonday,Number(button.dataset.week));plannerOpen=true;renderBasket();
    el('weeklyPlanner').querySelector('[data-week="'+button.dataset.week+'"]').focus();
   };
   for(const row of el('weeklyPlanner').querySelectorAll('[data-plan-day]'))row.onchange=()=>{
@@ -2228,7 +2268,8 @@ function weeklyPlanner(){
    if(!setPlanDay(day,select.value,servings)){
     renderBasket();status('Weekmenu opslaan mislukt.');return;
    }
-   plan[day]={recipe:select.value,servings};
+   if(select.value)plan[day]={recipe:select.value,servings};else delete plan[day];
+   refreshState();
    const link=row.querySelector('.plan-open'),planned=plannedRecipe(select.value?plan[day]:null);
    link.hidden=!planned;
    if(planned)link.href=planned.href;else link.removeAttribute('href');
@@ -2236,26 +2277,23 @@ function weeklyPlanner(){
   el('applyWeek').onclick=()=>{
    const invalid=el('weeklyPlanner').querySelector('input:invalid');
    if(invalid){invalid.reportValidity();return;}
-   const totals=new Map();
    let latest;
    try{latest=currentPlan();}catch{status('Weekmenu laden mislukt.');return;}
-   for(const day of days){
-    const entry=latest[day]||{};
-    if(!entry.recipe)continue;
-    if(!choices.has(entry.recipe)){status('Vervang eerst het ontbrekende recept in je weekmenu.');return;}
-    const total=(totals.get(entry.recipe)||0)+entry.servings;
-    if(!Number.isInteger(total)||total<1||total>1000){status('Kies maximaal 1000 porties per recept per week.');return;}
-    totals.set(entry.recipe,total);
-   }
-   if(!totals.size){status('Deze week is leeg. Plan eerst een gerecht om de boodschappenlijst bij te werken.');return;}
+   const state=selection(plannerMonday,latest),{totals}=state;
+   if(state.error){status(state.error);return;}
+   if(state.upToDate){status('Boodschappenlijst is al actueel.');return;}
+   if(!totals.size&&!state.applied){status('Deze week is leeg. Plan eerst een gerecht om de boodschappenlijst bij te werken.');return;}
    const current=basket;
-   const previousWeek=Object.entries(current).filter(([key])=>key.startsWith('weekmenu:')&&!key.startsWith('weekmenu:'+plannerMonday+':'));
-   if(previousWeek.length){
-    const removed=previousWeek.map(([,entry])=>{
-     const recipe=findRecipe(entry.id);
-     return '• '+(recipe?title(viewFor(recipe,entry.variantId)):entry.id)+' ('+entry.servings+' porties)';
-    });
-    if(!window.confirm('Boodschappen vervangen voor '+weekLabel+'? Deze gerechten van de eerdere week verdwijnen van de lijst:\n'+removed.join('\n')+'\nLos toegevoegde boodschappen blijven staan.'))return;
+   const previousWeek=state.other;
+   const removed=previousWeek.map(({entry})=>{
+    const recipe=findRecipe(entry.id);
+    return '• '+(recipe?title(viewFor(recipe,entry.variantId)):entry.id)+' ('+entry.servings+' porties)';
+   });
+   if(state.activeWeeks.length){
+    const sections=[];
+    if(removed.length)sections.push('Deze gerechten van de eerdere week verdwijnen van de lijst:\n'+removed.join('\n'));
+    if(state.changes.length)sections.push('Wijzigingen voor '+weekLabel+':\n'+state.changes.map(changeLabel).join('\n'));
+    if(!window.confirm('Boodschappen bijwerken voor '+weekLabel+'?\n\n'+sections.join('\n\n')+'\n\nLos toegevoegde boodschappen blijven staan. Controleer hoeveelheden die je al hebt gekocht.')){status('Niet bijgewerkt. Je boodschappenlijst is ongewijzigd.');return;}
    }
    const snapshot=basketSnapshot();
    const next=Object.fromEntries(Object.entries(current).filter(([key])=>!key.startsWith('weekmenu:')));
@@ -2267,7 +2305,7 @@ function weeklyPlanner(){
    const retained=Object.fromEntries(Object.entries(current).filter(([key])=>!key.startsWith('weekmenu:')||key.startsWith('weekmenu:'+plannerMonday+':')));
    const before=basketEngine(retained).basketItems();
    if(!commitBasketDemand(next,basketChecked,checked,before)){status('Lijst bijwerken mislukt.');return;}
-   if(previousWeek.length)rememberBasketChange(snapshot,'Weekmenu op de lijst vervangen');
+   rememberBasketChange(snapshot,previousWeek.length?'Weekmenu op de lijst vervangen':'Weekmenu op de lijst bijgewerkt');
    basketUndo=null;basketCount();renderBasket();
    status('Boodschappenlijst bijgewerkt voor '+weekLabel+'.');
   };
