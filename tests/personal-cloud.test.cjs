@@ -338,3 +338,20 @@ test('Een tabblad detecteert ook een volledig afgeronde upload in een ander tabb
  assert.equal(second.cloud.canWriteLocal(),false);
  assert.throws(()=>second.cloud.prepareRestore(data(['oud'])),/synchronisatie/);
 });
+
+test('Een voorbereid persoonlijk herstel wijzigt niets tot de lokale transactie is geslaagd',async()=>{
+ const db=new FakeDatabase(),s=storage(),h=harness(db,'a',{store:s,local:data(['begin'])});
+ await h.ready();h.chooseLocal();await h.wait();
+ const replacement=data(['hersteld']);
+ const stage=h.cloud.prepareRestore(replacement);
+ assert.equal(h.cloud.snapshot().pending,false);
+ assert.equal(s.getItem('mijn-kookboek-persoonlijk-herstel-v1:a'),null);
+ assert.deepEqual(db.records.get('a').data.favorites,['begin']);
+ // Simulate a failed write: do not activate the staged journal.
+ const original=s.setItem;let fail=true;
+ s.setItem=(key,value)=>{if(fail&&key==='mijn-kookboek-persoonlijk-herstel-v1:a'){fail=false;throw Error('quota');}original(key,value);};
+ assert.throws(()=>s.setItem(stage.writes[0].key,stage.writes[0].value),/quota/);
+ assert.equal(h.cloud.snapshot().pending,false);
+ assert.equal(s.getItem(stage.writes[0].key),null);
+ assert.deepEqual(db.records.get('a').data.favorites,['begin']);
+});
