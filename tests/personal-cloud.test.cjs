@@ -90,24 +90,25 @@ function harness(db,id='user-1',{local=data(),store=storage(),signedIn=true,revi
   clearTimeout,Date,Math,JSON,Error,Promise
  };
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../cloud-client.js'),'utf8'),context,{filename:'cloud-client.js',timeout:1000});
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../account-data.js'),'utf8'),context,{filename:'account-data.js',timeout:1000});
  vm.runInNewContext(code,context,{filename:'personal-cloud.js',timeout:1000});
  const cloud=context.window.CookbookPersonalCloud;
  cloud.start({
   review,
-  getLocal:()=>clone(current),
+  getLocal:()=>{const plan=context.window.CookbookData.readPlan(store);return clone(plan===undefined?current:{...current,weekPlan:plan});},
   validate:value=>{
    assert.ok(value&&Array.isArray(value.favorites)&&Array.isArray(value.pantry),'Invalid test data');
    return clone(value);
   },
-  apply:value=>{current=clone(value);logs.push('remote-applied');},
+  apply:(value,options={})=>{const writes=[];if(value.weekPlan!==undefined)writes.push({key:context.window.CookbookData.planKey(options.owner),value:JSON.stringify(value.weekPlan)});if(options.binding)writes.push(options.binding);context.window.CookbookData.writeAtomic(store,writes);current=clone(value);logs.push('remote-applied');},
   canApply:()=>canApply,
   download:()=>{logs.push('download');return true;}
  });
  return {
   cloud,node,store,events,logs,
   ready:()=>pause(45),wait:()=>pause(70),
-  local:()=>clone(current),
-  setLocal(value){current=clone(value);cloud.changed();},
+  local:()=>{const plan=context.window.CookbookData.readPlan(store);return clone(plan===undefined?current:{...current,weekPlan:plan});},
+  setLocal(value){current=clone(value);if(value.weekPlan!==undefined)store.setItem(context.window.CookbookData.planKey(),JSON.stringify(value.weekPlan));cloud.changed();},
   setApplyAllowed(value){canApply=value;},
   chooseCloud(){node('personalCloudLoad').click();},
   chooseLocal(){node('personalCloudUpload').click();},
@@ -263,4 +264,50 @@ test('Offline herstel overschrijft geen afwijkende lokale persoonlijke gegevens'
  db.online=false;first.setLocal(data(['journal']));await first.wait();
  const second=harness(db,'a',{store:s,local:data(['nieuwe lokale invoer'])});await second.ready();
  assert.equal(second.cloud.snapshot().ready,false);assert.deepEqual(second.local().favorites,['nieuwe lokale invoer']);
+});
+
+test('Online herstart met afwijkende lokale invoer bewaart hersteljournal en cloud',async()=>{
+ const db=new FakeDatabase(),s=storage(),first=harness(db,'a',{store:s,local:data(['start'])});await first.ready();first.chooseLocal();await first.wait();
+ db.online=false;first.setLocal(data(['journal']));await first.wait();
+ const journal=s.getItem('mijn-kookboek-persoonlijk-herstel-v1:a');
+ db.online=true;
+ const second=harness(db,'a',{store:s,local:data(['nieuwer lokaal'])});await second.ready();await second.wait();
+ assert.equal(second.cloud.snapshot().ready,false);assert.equal(second.cloud.snapshot().conflict,true);
+ assert.deepEqual(second.local().favorites,['nieuwer lokaal']);assert.equal(s.getItem('mijn-kookboek-persoonlijk-herstel-v1:a'),journal);
+ assert.deepEqual(db.records.get('a').data.favorites,['start']);
+});
+test('Reeds ontvangen upload wist een afwijkend lokaal hersteljournal niet bij herstart',async()=>{
+ const db=new FakeDatabase(),s=storage(),first=harness(db,'a',{store:s,local:data(['start'])});await first.ready();first.chooseLocal();await first.wait();
+ db.online=false;first.setLocal(data(['journal']));await first.wait();
+ const journal=s.getItem('mijn-kookboek-persoonlijk-herstel-v1:a');
+ db.records.set('a',{data:JSON.parse(journal).data,revision:2});db.online=true;
+ const second=harness(db,'a',{store:s,local:data(['nieuwer lokaal'])});await second.ready();
+ assert.equal(second.cloud.snapshot().ready,false);assert.equal(s.getItem('mijn-kookboek-persoonlijk-herstel-v1:a'),journal);
+ assert.deepEqual(second.local().favorites,['nieuwer lokaal']);
+});
+test('Bewuste accountkeuze verplaatst planning met lokale gegevens en houdt vorige bron intact',async()=>{
+ const db=new FakeDatabase(),s=storage(),day='2026-12-09',plan={[day]:{recipe:'arayes:klassiek',servings:2}},remote={[day]:{recipe:'gyros:klassiek',servings:4}};
+ s.setItem('mijn-kookboek-weekplanning:lokaal',JSON.stringify(plan));
+ const first=harness(db,'a',{store:s,local:data(['start'])});await first.ready();
+ assert.deepEqual(first.local().weekPlan,plan);
+ first.chooseLocal();await first.wait();assert.deepEqual(db.records.get('a').data.weekPlan,plan);assert.deepEqual(first.local().weekPlan,plan);
+ db.records.set('b',{data:{...data(['ander']),weekPlan:remote},revision:1});
+ const second=harness(db,'b',{store:s,local:data(['start']),review:async()=> 'cloud'});await second.ready();
+ assert.deepEqual(second.local().weekPlan,plan);await second.cloud.review();await second.wait();
+ assert.deepEqual(second.local().weekPlan,remote);assert.equal(second.cloud.snapshot().boundUserId,'b');
+ assert.deepEqual(JSON.parse(s.getItem('mijn-kookboek-weekplanning:a')),plan);
+ // Oud tabblad mag niet opnieuw uploaden of de binding terugzetten.
+ first.setLocal(data(['oud tabblad']));await first.wait();
+ assert.equal(first.cloud.snapshot().ready,false);assert.equal(first.cloud.snapshot().boundUserId,'b');assert.deepEqual(db.records.get('a').data.favorites,['start']);
+});
+test('Mislukte binding schrijft noch nieuwe planning noch hersteljournal',async()=>{
+ const db=new FakeDatabase(),s=storage();const day='2026-12-09',plan={[day]:{recipe:'arayes:klassiek',servings:2}};
+ s.setItem('mijn-kookboek-weekplanning:lokaal',JSON.stringify(plan));
+ const h=harness(db,'a',{store:s,local:data(['start']),review:async()=> 'local'});await h.ready();
+ const write=s.setItem;let fail=true;s.setItem=(key,value)=>{if(fail&&key==='mijn-kookboek-persoonlijk-account-v1'){fail=false;throw Error('quota');}write(key,value);};
+ await h.cloud.review();await h.wait();
+ assert.equal(s.getItem('mijn-kookboek-persoonlijk-account-v1'),null);
+ assert.equal(s.getItem('mijn-kookboek-weekplanning:a'),null);
+ assert.equal(s.getItem('mijn-kookboek-persoonlijk-herstel-v1:a'),null);
+ assert.deepEqual(h.local().weekPlan,plan);assert.equal(db.records.size,0);
 });
