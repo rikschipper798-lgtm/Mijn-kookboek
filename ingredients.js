@@ -112,7 +112,9 @@
   "sjalotten": "sjalot",
   "bosuitjes": "bosui",
   "citroen (voor rasp en sap)": "citroen",
-  "geraspte jong belegen kaas": "jong belegen kaas"
+  "geraspte jong belegen kaas": "jong belegen kaas",
+  "gezeefde tomaten": "passata",
+  "tomaten passata": "passata"
 });
  const own=(object,key)=>Object.prototype.hasOwnProperty.call(object,key);
  const lookup=(table,key)=>own(table,key)?table[key]:key;
@@ -135,7 +137,7 @@ const SHOP_SPICES=new Set('chilipoeder|dille|gerookt paprikapoeder|gedroogde bas
 
 // De maten zijn gangbare supermarktverpakkingen, geen exacte merkvoorschriften.
 const SHOP_PACKS={
- 'tomatenpuree':['blikje',70,'g'], "grand'italia basilico pastasaus":['pot',400,'g'],
+ 'passata':['pak',500,'g'], 'tomatenpuree':['blikje',70,'g'], "grand'italia basilico pastasaus":['pot',400,'g'],
  'satésaus (bereid)':['pot',350,'g'],'instantgist':['zakje',7,'g'],
  'appelstroop':['pot',350,'ml'],'honing':['pot',350,'ml'],
  'mayonaise':['pot',450,'ml'],'mosterd':['pot',200,'ml'],
@@ -286,6 +288,7 @@ const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',
   "paprika",
   "paprikapoeder",
   "parmezaanse kaas",
+  "passata",
   "pasta",
   "pasta (rigatoni of penne)",
   "pastakookwater (bewaren)",
