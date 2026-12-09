@@ -3775,9 +3775,9 @@ function restorePersonalBackup(){
   checked=data.ingredientChecks;basket=data.basket;basketChecked=data.basketChecks;
   basketUndo=null;basketRemovalUndo=null;personalNotes=data.notes;cookProgress=data.cookProgress;
   pantry.restore(data.pantry,true);
-  cancelBackupImport();route();
   if(stage)stage.commit();
   else if(cloud?.enabled)cloud.changed();
+  cancelBackupImport();route();
   backupStatus('Gegevens hersteld op dit apparaat. Je favorieten, notities en boodschappen zijn bijgewerkt.'+
    (source.pantry===null?' Je bestaande voorraad is behouden.':' Je standaardvoorraad is ook hersteld.'));
  }catch(error){backupStatus('Herstellen is mislukt: '+error.message,true);}
