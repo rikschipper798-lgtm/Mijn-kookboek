@@ -69,3 +69,22 @@ test('Weekmenu neemt oudere dagen van dezelfde eigenaar mee in account en back-u
  for(const plan of [{'2026-02-31':entry},{[day]:{...entry,servings:0}},{[day]:{...entry,recipe:''}}])
   assert.throws(()=>D.personal({...data,weekPlan:plan},pantry),/weekplanning/);
 });
+
+test('Planner volgt de gekoppelde eigenaar en lezen schrijft of mengt nooit dagen',()=>{
+ const s=store(),day='2026-12-09',entry={recipe:'arayes:klassiek',servings:2},other={recipe:'gyros:klassiek',servings:4};
+ s.setItem(D.planKey('lokaal'),JSON.stringify({[day]:entry}));
+ s.setItem(D.planKey('oud'),JSON.stringify({[day]:entry}));
+ s.setItem(D.planKey('nieuw'),JSON.stringify({[day]:other}));
+ const original=global.CookbookPersonalCloud;
+ try{
+  global.CookbookPersonalCloud={snapshot:()=>({userId:'nieuw',boundUserId:null})};
+  assert.deepEqual(D.readPlan(s),{[day]:entry});
+  global.CookbookPersonalCloud={snapshot:()=>({userId:'nieuw',boundUserId:'oud'})};
+  assert.equal(D.planKey(),D.planKey('oud'));
+  assert.deepEqual(D.readPlan(s),{[day]:entry});
+  assert.equal(s.data.size,3);
+  assert.deepEqual(D.personalWrites({...personal(),weekPlan:{[day]:other}},'nieuw').at(-1),{key:D.planKey('nieuw'),value:JSON.stringify({[day]:other})});
+  global.CookbookPersonalCloud={snapshot:()=>({userId:'nieuw',boundUserId:'nieuw'})};
+  assert.deepEqual(D.readPlan(s),{[day]:other});
+ }finally{if(original===undefined)delete global.CookbookPersonalCloud;else global.CookbookPersonalCloud=original;}
+});
