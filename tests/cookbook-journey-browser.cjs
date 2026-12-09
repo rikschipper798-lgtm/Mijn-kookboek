@@ -57,6 +57,13 @@ async function testWeekAndVariant(page){
   // Los toevoegen vóór de week wordt verwerkt: annuleren verandert niets.
   await page.locator('#addBasket').click();
   await page.locator('#shoppingNav').click();
+  const removeDirect=async()=>{
+    const panel=page.locator('#basketRecipesPanel');
+    if(!await panel.evaluate(node=>node.open))await panel.locator('summary').click();
+    const button=panel.locator('[data-remove="arayes:klassiek"]');
+    await button.waitFor({state:'visible'});
+    await button.click();
+  };
   const directOnly=await snapshot();
   page.once('dialog',dialog=>dialog.dismiss());
   await apply.click();
@@ -67,7 +74,7 @@ async function testWeekAndVariant(page){
   assert.equal(Object.keys(JSON.parse(both[0])).length,2);
   await apply.click();
   assert.deepEqual(await snapshot(),both);
-  await page.locator('[data-remove="arayes:klassiek"]').click();
+  await removeDirect();
   const original=await snapshot();
   // De omgekeerde route waarschuwt eveneens, zonder mutatie bij annuleren.
   await page.locator('.plan-open').first().click();
@@ -78,7 +85,7 @@ async function testWeekAndVariant(page){
   await page.locator('#addBasket').click();
   assert.equal(Object.keys(JSON.parse((await snapshot())[0])).length,2);
   await page.locator('#shoppingNav').click();
-  await page.locator('[data-remove="arayes:klassiek"]').click();
+  await removeDirect();
   assert.deepEqual(await snapshot(),original);
   await apply.click();
   assert.deepEqual(await snapshot(),original);
