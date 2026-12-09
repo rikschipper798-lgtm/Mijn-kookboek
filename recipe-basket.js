@@ -67,9 +67,52 @@ function hasOptionalIngredients(view,entry,visited=new Set()){
   return hasOptionalIngredients(component,entry,new Set([...visited,component.id]));
  });
 }
+// Een bevestigde receptregel is een eindige voorraad, niet opnieuw beschikbaar
+// voor iedere vermelding van hetzelfde recept. Verdeel per exacte receptvariant
+// en regel; dek alleen volledige regels af (bestaande veilige opschaalregel).
+let allocatedChecks;
+function allocateChecks(){
+ const groups=new Map(),result=new Map();
+ for(const [key,entry] of Object.entries(basket)){
+  if(!entry?.id)continue;
+  const recipe=findRecipe(entry.id);
+  if(!recipe)continue;
+  const variant=entry.variantId||'klassiek',identity=listKey(recipe.id,variant);
+  if(!groups.has(identity))groups.set(identity,[]);
+  groups.get(identity).push({key,entry,recipe,variant});
+ }
+ for(const [identity,entries] of groups){
+  if(entries.length<2)continue;
+  const state=checked[identity],records=state?.format===2&&Array.isArray(state.entries)?state.entries:[];
+  const remaining=new Map(records.map(record=>[record.key,record.qty]));
+  // Kleine behoeften eerst; gelijke behoeften op stabiele bronsleutel.
+  entries.sort((a,b)=>a.entry.servings-b.entry.servings||a.key.localeCompare(b.key,'nl'));
+  for(const {entry,recipe,variant} of entries){
+   const view=viewFor(recipe,variant),items=allIngredients(view),keys=ingredientKeys(items);
+   const mult=Math.max(1,number(entry.servings))/portions(view),indices=[];
+   const status=ingredientCheckStatus(items,mult,state,scaledIngredientQty);
+   for(const index of status.indices){
+    const item=items[index],key=keys[index];
+    if(item.optional&&entry.includeOptional===false)continue;
+    if(!remaining.has(key))continue;
+    const have=remaining.get(key),need=neededQty(item,mult,scaledIngredientQty);
+    if(need===null&&have===null){indices.push(index);remaining.delete(key);}
+    else if(Number.isFinite(need)&&Number.isFinite(have)&&have>=need-1e-8){
+     indices.push(index);remaining.set(key,Math.max(0,have-need));
+    }
+   }
+   result.set(entry,{indices,review:status.review||status.indices.some(i=>!(items[i].optional&&entry.includeOptional===false)&&!indices.includes(i))});
+  }
+ }
+ return result;
+}
+function basketEntryCheckStatus(entry,view,recipeId){
+ if(!allocatedChecks)allocatedChecks=allocateChecks();
+ return allocatedChecks.get(entry)||ingredientCheckStatus(allIngredients(view),Math.max(1,number(entry.servings))/portions(view),checked[listKey(recipeId,entry.variantId||'klassiek')],scaledIngredientQty);
+}
 function basketIngredients(entry,view,recipeId){
  const mult=Math.max(1,number(entry.servings))/portions(view);
- const available=new Set(ingredientCheckStatus(allIngredients(view),mult,checked[listKey(recipeId,entry.variantId)],scaledIngredientQty).indices);
+ const available=new Set(basketEntryCheckStatus(entry,view,recipeId).indices);
  const rows=[];
  function expand(item,factor,mode,visited){
   if(item.optional&&entry.includeOptional===false)return;
@@ -194,7 +237,7 @@ function alreadyHomeFromRecipes(){
   if(!recipe)continue;
   const view=viewFor(recipe,entry.variantId),items=allIngredients(view);
   const mult=Math.max(1,number(entry.servings))/portions(view);
-  const selected=ingredientCheckStatus(items,mult,checked[listKey(recipe.id,entry.variantId)],scaledIngredientQty).indices;
+  const selected=basketEntryCheckStatus(entry,view,recipe.id).indices;
   for(const index of selected){
    if(!Number.isInteger(index)||index<0||index>=items.length)continue;
    const item=items[index];
@@ -205,7 +248,7 @@ function alreadyHomeFromRecipes(){
  return result;
 }
 
- return {componentRecipe,componentMode,hasOptionalIngredients,basketIngredients,basketItems,basketAmount,alreadyHomeFromRecipes};
+ return {componentRecipe,componentMode,hasOptionalIngredients,basketEntryCheckStatus,basketIngredients,basketItems,basketAmount,alreadyHomeFromRecipes};
 }
 
 // Presentatie en export delen dezelfde winkelindeling; onbekende producten blijven zichtbaar.
