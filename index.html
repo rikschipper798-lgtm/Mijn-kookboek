@@ -3710,28 +3710,12 @@ function restorePersonalBackup(){
 }
 // De cloud gebruikt dezelfde strenge datavalidatie als de lokale JSON-back-up.
  // Alles wordt eerst lokaal opgeslagen; bij een fout blijft de oude verzameling bewaard.
-function applyPersonalCloudData(data){
+function applyPersonalCloudData(data,context={}){
  const checkedData=validBackup({app:BACKUP_APP,version:BACKUP_VERSION,exportedAt:new Date().toISOString(),data}).data;
  if(checkedData.pantry===null)throw Error('In de accountgegevens ontbreekt de standaardvoorraad.');
- const changes={
-  fav:checkedData.favorites,checked:checkedData.ingredientChecks,
-  basket:checkedData.basket,basketChecked:checkedData.basketChecks,
-  notes:checkedData.notes,cook:checkedData.cookProgress,pantry:checkedData.pantry
- };
- if(checkedData.weekPlan!==undefined)changes.weekPlan=checkedData.weekPlan;
- const previous={};
- try{
-  for(const name of Object.keys(changes))previous[name]=localStorage.getItem(STORAGE[name]);
-  for(const [name,value] of Object.entries(changes))localStorage.setItem(STORAGE[name],JSON.stringify(value));
- }catch(error){
-  let restored=true;
-  for(const [name,value] of Object.entries(previous)){
-   try{if(value===null)localStorage.removeItem(STORAGE[name]);else localStorage.setItem(STORAGE[name],value);}
-   catch(e){restored=false;}
-  }
-  throw Error(restored?'Accountgegevens konden niet veilig op dit apparaat worden opgeslagen.':
-   'Opslagfout: niet alle oude browsergegevens konden worden teruggezet. Bewaar je lokale back-up.');
- }
+ const writes=window.CookbookData.personalWrites(checkedData,context.owner);
+ if(context.binding)writes.push(context.binding);
+ window.CookbookData.writeAtomic(localStorage,writes);
  favorites=new Set(checkedData.favorites);
  checked=checkedData.ingredientChecks;
  basket=checkedData.basket;
@@ -3975,7 +3959,7 @@ document.addEventListener('focusout',event=>{
 if(window.CookbookPersonalCloud?.enabled){
  window.CookbookPersonalCloud.start({
   onStatus(snapshot){
-   const owner=snapshot.userId||snapshot.boundUserId||'lokaal';
+   const owner=snapshot.boundUserId||'lokaal';
    if(owner===lastPlanOwner)return;
    lastPlanOwner=owner;
    if(recipes.length){if(!el('overview').hidden)renderTodayPlan();else if(!el('basket').hidden)renderBasket();}
