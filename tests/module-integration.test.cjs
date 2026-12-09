@@ -204,3 +204,33 @@ test('Boodschappen eindcontract: combinatie, losse toevoegingen, voorraad, voork
  const cleared=B.clearList(next);assert.equal(B.manualRows(cleared).length,0);assert.deepEqual(cleared[B.prefsKey],checks[B.prefsKey]);
  assert.equal(JSON.stringify(catalog),original);
 });
+
+test('Dezelfde bevestigde receptvoorraad wordt eenmaal verrekend bij losse en weekmenuporties',()=>{
+ const r={id:'voorraadtest',title:'Voorraadtest',servings:2,ingredients:[{name:'Kipfilet',qty:200,unit:'g'}]};
+ const k=key(r.id),e=entry(r,2),week='weekmenu:2026-12-07:'+k;
+ const confirmation=B.setIngredientCheck(r.ingredients,1,undefined,0,true,S.ingredientQty);
+ for(const basket of [{[k]:e,[week]:{...e}},{[week]:{...e},[k]:e}]){
+  const b=engine([r],basket,{[k]:confirmation});
+  const rows=b.basketItems();
+  assert.equal(rows.length,1);
+  close(rows[0].qty,200,'slechts eenmaal 200 g in huis');
+  assert.equal(b.alreadyHomeFromRecipes().length,1);
+  assert.equal(b.basketEntryCheckStatus(basket[k],r,r.id).indices.length+b.basketEntryCheckStatus(basket[week],r,r.id).indices.length,1);
+ }
+ const four=B.setIngredientCheck(r.ingredients,2,undefined,0,true,S.ingredientQty);
+ assert.equal(engine([r],{[k]:e,[week]:{...e}},{[k]:four}).basketItems().length,0);
+ // Bij één opgeschaalde vermelding blijft de bestaande herbevestiging gelden.
+ close(engine([r],{[k]:entry(r,4)},{[k]:confirmation}).basketItems()[0].qty,400,'opschalen vraagt herbevestiging');
+});
+test('Optioneel uitgesloten receptvoorraad verbruikt geen bevestiging; onbekende hoeveelheid is eenmalig',()=>{
+ const r={id:'voorraadtest',title:'Voorraadtest',servings:2,ingredients:[{name:'Kipfilet',qty:200,unit:'g',optional:true},{name:'Zout',qty:null,unit:'naar smaak'}]};
+ const k=key(r.id),e=entry(r,2),week='weekmenu:2026-12-07:'+k;
+ let state=B.setIngredientCheck(r.ingredients,1,undefined,0,true,S.ingredientQty);
+ state=B.setIngredientCheck(r.ingredients,1,state,1,true,S.ingredientQty);
+ const b=engine([r],{[k]:e,[week]:{...e,includeOptional:true}},{[k]:state});
+ const rows=b.basketItems();
+ assert.equal(rows.some(x=>x.pantryId==='kipfilet'),false);
+ assert.equal(rows.some(x=>x.pantryId==='zout'),true);
+ assert.equal(b.alreadyHomeFromRecipes().filter(x=>x.name==='Zout').length,1);
+ assert.equal(b.alreadyHomeFromRecipes().filter(x=>x.name==='Kipfilet').length,1);
+});
