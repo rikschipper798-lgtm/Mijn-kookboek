@@ -2218,6 +2218,7 @@ function weeklyPlanner(){
   const state=selection();
   if(state.error)return state.error;
   if(state.upToDate)return 'Deze week is verwerkt · je lijst is actueel.';
+  if(state.applied&&state.other.length)return 'Er staan ook andere weken op je lijst. Werk bij om alleen deze week te behouden.';
   if(state.applied)return state.changes.length+' '+(state.changes.length===1?'recept verschilt':'recepten verschillen')+' met je boodschappenlijst. Werk de lijst bij.';
   if(!state.totals.size)return 'Nog geen gerechten gepland voor deze week.';
   return state.activeWeeks.length?'Deze week staat nog niet op je boodschappenlijst.':'Deze week is nog niet verwerkt.';
