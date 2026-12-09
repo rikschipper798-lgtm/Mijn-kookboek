@@ -3097,6 +3097,19 @@ function setCookModalBackgroundInert(enabled){
  document.querySelectorAll('body > nav, body > header, body > main, body > footer')
   .forEach(node=>{node.inert=enabled;});
 }
+function plannedShoppingHint(day,key,view){
+ if(!day)return '';
+ const weekday=new Date(day+'T12:00:00').getDay();
+ const monday=moveDay(day,-((weekday+6)%7));
+ const entry=basket['weekmenu:'+monday+':'+key];
+ if(!entry)return '';
+ const engine=basketEngine(),items=allIngredients(view);
+ const bought=items.filter((item,index)=>engine.componentRecipe(item)&&engine.componentMode(entry,index)==='buy'&&(!item.optional||entry.includeOptional!==false)).map(item=>item.readyMadeName||item.name);
+ const noOptional=entry.includeOptional===false&&engine.hasOptionalIngredients(view,entry);
+ if(!bought.length&&!noOptional)return '';
+ const choices=[...(bought.length?['Kant-en-klaar gekozen: '+bought.join(', ')+'.']:[]),...(noOptional?['Optionele ingrediënten niet meegenomen.']:[])];
+ return '<p class="ingredient-helper"><strong>Keuzes op de boodschappenlijst voor deze week:</strong> '+safe(choices.join(' '))+' Controleer zelf welke stappen en hoeveelheden nog nodig zijn; het basisrecept blijft ongewijzigd.</p>';
+}
 function openCookMode(recipe,view,variantId,servings,returnFocusId='startCooking'){
  const steps=cookSteps(view,servings/portions(view));
  if(!steps.length)return;
@@ -3123,7 +3136,11 @@ function persistCookStep(done){
  activeCook.resumeReset=false;
  const next={...cookProgress,[activeCook.progressKey]:window.CookbookMode.progress(activeCook.index,done,activeCook.basis)};
  if(activeCook.view.composed)next[activeCook.progressKey].mealOrder=2;
- if(save(STORAGE.cook,next))cookProgress=next;
+ if(!canWritePersonal())return false;
+ try{localStorage.setItem(STORAGE.cook,JSON.stringify(next));}catch(error){activeCook.progressStorageError=true;return false;}
+ cookProgress=next;activeCook.progressStorageError=false;
+ if(window.CookbookPersonalCloud?.enabled)window.CookbookPersonalCloud.changed();
+ return true;
 }
 function requestCloseCookMode(){if(cookConfirmStop('de kookmodus sluiten'))closeCookMode()}
 function closeCookMode(restoreFocus=true){
@@ -3164,7 +3181,7 @@ function finishWithoutSaving(){
  const c=activeCook;
  if(!c||c.phase!=='finish')return;
  if(finishHasChanges(c)&&!window.confirm('Je hebt nog niet-opgeslagen feedback. Wil je deze wijzigingen overslaan?'))return;
- persistCookStep(true);
+ if(!persistCookStep(true)){el('finishSaveStatus').textContent='Kookvoortgang kon niet worden opgeslagen. Probeer opnieuw.';return;}
  closeCookMode(false);
  const notes=el('personalNotes');
  if(notes){
@@ -3294,6 +3311,8 @@ function renderCookMode(focusTarget='cookNext'){
  '<button type="button" class="cook-timer-summary" id="cookTimerSummary" hidden aria-label="Bekijk actieve timers"><span id="cookTimerSummaryText"></span><span aria-hidden="true">↓</span></button>'+
  '<div class="cook-dialog-body">'+
  (c.day?'<p class="ingredient-helper">Gepland kookmoment: '+safe(new Date(c.day+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))+'</p>':'')+
+ (c.progressStorageError?'<p class="ingredient-helper" role="status">Kookvoortgang kon niet worden bewaard. Houd deze pagina open.</p>':'')+
+ plannedShoppingHint(c.day,c.key,c.view)+
  (c.restoredTimers?'<p class="ingredient-helper" role="status" id="cookRestoredTimers">Timers van deze kooksessie hersteld. Controleer de bereiding; geluid buiten de app is niet gegarandeerd.</p>':'')+
  (c.resumeReset?'<p class="note" role="status" id="cookResumeNotice">De eerdere kookvoortgang hoort niet aantoonbaar bij deze bereiding of porties. We starten veilig bij stap 1.</p>':'')+
  (c.view.composed?mealPlanningMarkup(c.view,c.servings):c.view.cookPlan?.length?'<details class="cook-plan"><summary>Kookoverzicht</summary><ol>'+
