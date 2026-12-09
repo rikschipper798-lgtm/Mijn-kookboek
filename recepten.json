@@ -1751,14 +1751,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 865,
-      "proteinG": 45,
-      "carbsG": 86,
-      "fatG": 36,
-      "fiberG": 9.2,
+      "kcal": 860,
+      "proteinG": 45.3,
+      "carbsG": 85.1,
+      "fatG": 35.7,
+      "fiberG": 8.5,
       "estimated": true,
       "portionLabel": "1/4 van het basisrecept (voor 1 persoon)",
-      "basis": "Indicatieve herberekening op basis van de vorige voedingswaardeschatting, met 200 g gnocchi, 100 g kipdijfilet, 200 g passata, 37,5 g mozzarella, 12,5 g Parmezaanse kaas, 16,25 ml olijfolie en een kwart van de overige ingrediënten per persoon. Alle olijfolie meegerekend; optionele suiker niet meegerekend. Merken, stuksgewicht en olieopname kunnen afwijken."
+      "basis": "Herberekend met de eerdere AH- en Voedingscentrum-bronwaarden en AH gezeefde tomaten (33 kcal/100 g). Per persoon 200 g gnocchi, 100 g kipdijfilet, 200 g passata, 37,5 g mozzarella, 12,5 g Parmezaanse kaas, 16,25 ml olijfolie en een kwart van de overige ingrediënten. Alle olijfolie meegerekend; optionele suiker niet. Zie docs/voedingswaarden-gnocchi.json voor bronwaarden en gewichtsassumpties. Merk, stuksgewicht en olieopname kunnen afwijken."
     },
     "heat": "Mild",
     "difficulty": "Makkelijk",
