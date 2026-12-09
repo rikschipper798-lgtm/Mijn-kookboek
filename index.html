@@ -2158,6 +2158,34 @@ function renderTodayPlan(){
  panel.querySelector('a').onclick=event=>{if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)plannedCookHash=planned.href;};
 }
 let plannedCookHash=null,lastPlanOwner=null;
+// Toon overlap alleen wanneer die ontstaat of de totale behoefte toeneemt.
+function overlappingBasketRecipes(before,after){
+ const groups=entries=>{
+  const result=new Map();
+  for(const [key,entry] of Object.entries(entries)){
+   const recipe=findRecipe(entry.id);
+   if(!recipe)continue;
+   const variant=entry.variantId||'klassiek',id=listKey(recipe.id,variant);
+   const group=result.get(id)||{label:title(viewFor(recipe,variant)),direct:0,week:0};
+   group[key.startsWith('weekmenu:')?'week':'direct']+=entry.servings;
+   result.set(id,group);
+  }
+  return result;
+ };
+ const previous=groups(before);
+ return [...groups(after)].filter(([id,g])=>{
+  if(!g.direct||!g.week)return false;
+  const old=previous.get(id);
+  return !old?.direct||!old?.week||g.direct+g.week>old.direct+old.week;
+ }).map(([,g])=>g);
+}
+function confirmBasketOverlap(before,after){
+ const overlaps=overlappingBasketRecipes(before,after);
+ if(!overlaps.length)return true;
+ return window.confirm('Deze gerechten staan zowel los als via het weekmenu op je boodschappenlijst:\n'+
+  overlaps.map(g=>'• '+g.label+' ('+g.direct+' los + '+g.week+' weekmenu = '+(g.direct+g.week)+' porties)').join('\n')+
+  '\n\nWil je deze extra porties bewust meenemen? Annuleren laat je lijst ongewijzigd.');
+}
 function weeklyPlanner(){
  const choices=new Map();
  let plan;
@@ -2235,6 +2263,7 @@ function weeklyPlanner(){
     const key='weekmenu:'+plannerMonday+':'+recipeKey,{id,variantId}=choices.get(recipeKey);
     next[key]={includeOptional:false,...current[key],id,variantId,servings};
    }
+   if(!confirmBasketOverlap(current,next)){status('Niet bijgewerkt. Je boodschappenlijst is ongewijzigd.');return;}
    const retained=Object.fromEntries(Object.entries(current).filter(([key])=>!key.startsWith('weekmenu:')||key.startsWith('weekmenu:'+plannerMonday+':')));
    const before=basketEngine(retained).basketItems();
    if(!commitBasketDemand(next,basketChecked,checked,before)){status('Lijst bijwerken mislukt.');return;}
@@ -2256,7 +2285,7 @@ function renderBasket(){
   if(!recipe)return '';
   const view=viewFor(recipe,entry.variantId),hasOptional=engine.hasOptionalIngredients(view,entry);
   const optional=hasOptional?'<label class="basket-optional"><input type="checkbox" data-optional="'+safe(key)+'"'+(entry.includeOptional!==false?' checked':'')+'> Optionele ingrediënten meenemen</label>':'';
-  const checkStatus=ingredientCheckStatus(allIngredients(view),entry.servings/portions(view),listKey(recipe.id,entry.variantId));
+  const checkStatus=engine.basketEntryCheckStatus(entry,view,recipe.id);
   const selectedItems=new Set(checkStatus.indices);
   const components=allIngredients(view).map((item,index)=>({item,index}))
    .filter(({item,index})=>engine.componentRecipe(item)&&!selectedItems.has(index));
@@ -2273,7 +2302,7 @@ function renderBasket(){
   }).join('');
   const scalable=allIngredients(view).some(i=>typeof i.qty==='number');
   const controls=scalable?'<div class="basket-portions"><button type="button" class="btn alt" data-portion-key="'+safe(key)+'" data-portion-change="-1" aria-label="Minder porties '+safe(title(view))+'"'+(entry.servings<=1?' disabled':'')+'>−</button><span>'+safe(portionsLabel(view,entry.servings))+'</span><button type="button" class="btn alt" data-portion-key="'+safe(key)+'" data-portion-change="1" aria-label="Meer porties '+safe(title(view))+'"'+(entry.servings>=1000?' disabled':'')+'>+</button></div>':'<span>'+safe(portionsLabel(view,entry.servings))+'</span>';
-  return '<div class="basket-recipe"><div class="basket-recipe-info"><strong>'+safe(title(view))+(key.startsWith('weekmenu:')?' · weekmenu':'')+'</strong>'+controls+(checkStatus.review?'<small class="ingredient-helper">'+safe(ingredientReviewText)+'</small>':'')+componentChoices+optional+'</div><button class="btn alt" data-remove="'+safe(key)+'" aria-label="Verwijder '+safe(title(view))+'">Verwijder</button></div>';
+  return '<div class="basket-recipe"><div class="basket-recipe-info"><strong>'+safe(title(view))+(key.startsWith('weekmenu:')?' · weekmenu':' · los toegevoegd')+'</strong>'+controls+(checkStatus.review?'<small class="ingredient-helper">'+safe(ingredientReviewText)+'</small>':'')+componentChoices+optional+'</div><button class="btn alt" data-remove="'+safe(key)+'" aria-label="Verwijder '+safe(title(view))+'">Verwijder</button></div>';
  }).join('');
  const products=engine.basketItems();
  const shoppingList=products.filter(item=>!isAlreadyHome(item));
@@ -3424,6 +3453,7 @@ function renderDetail(){
   const options=previous||(mode==='replace'&&originalEntry);
   next[key]={...previous,id:r.id,variantId,servings:combined,includeOptional:options?options.includeOptional!==false:false};
   if(mode==='replace'&&originalEntry&&originKey!==key)delete next[originKey];
+  if(!confirmBasketOverlap(basket,next)){addButton.textContent='Niet toegevoegd · lijst ongewijzigd';return;}
   if(!commitBasketDemand(next)){
    addButton.textContent='Opslaan mislukt · probeer opnieuw';
    return;
