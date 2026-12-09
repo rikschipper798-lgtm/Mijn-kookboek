@@ -54,9 +54,32 @@ async function testWeekAndVariant(page){
   await open.click();
   await page.locator('#startCooking').waitFor();
   assert.equal(await page.locator('#detail').getAttribute('data-current-servings'),'2');
+  // Los toevoegen vóór de week wordt verwerkt: annuleren verandert niets.
+  await page.locator('#addBasket').click();
   await page.locator('#shoppingNav').click();
+  const directOnly=await snapshot();
+  page.once('dialog',dialog=>dialog.dismiss());
   await apply.click();
+  assert.deepEqual(await snapshot(),directOnly);
+  page.once('dialog',dialog=>{assert.match(dialog.message(),/2 los \+ 2 weekmenu = 4 porties/);return dialog.accept();});
+  await apply.click();
+  const both=await snapshot();
+  assert.equal(Object.keys(JSON.parse(both[0])).length,2);
+  await apply.click();
+  assert.deepEqual(await snapshot(),both);
+  await page.locator('[data-remove="arayes:klassiek"]').click();
   const original=await snapshot();
+  // De omgekeerde route waarschuwt eveneens, zonder mutatie bij annuleren.
+  await page.locator('.plan-open').first().click();
+  page.once('dialog',dialog=>dialog.dismiss());
+  await page.locator('#addBasket').click();
+  assert.deepEqual(await snapshot(),original);
+  page.once('dialog',dialog=>dialog.accept());
+  await page.locator('#addBasket').click();
+  assert.equal(Object.keys(JSON.parse((await snapshot())[0])).length,2);
+  await page.locator('#shoppingNav').click();
+  await page.locator('[data-remove="arayes:klassiek"]').click();
+  assert.deepEqual(await snapshot(),original);
   await apply.click();
   assert.deepEqual(await snapshot(),original);
   await page.locator('[data-week="7"]').click();
