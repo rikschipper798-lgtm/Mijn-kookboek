@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-29",
-  "method": "Bronwaarden rechtstreeks gecontroleerd op 29 november 2026. AH gewone aardappelgnocchi (ook geschikt om te bakken) en AH rauwe kipdijfilet als productreferenties, overige waarden Voedingscentrum. Gewichten vóór bereiden, kaas uitgelekt; courgette 250 g/stuk aangenomen, paprika 135 g/stuk, ui 100 g/stuk, knoflook 2 g/teen, verse peper 10 g/stuk. Tomatenpuree 25 g/el. Oregano en paprikapoeder 1 g/tl, zwarte peper 2 g/tl aangenomen. Gewoon paprikapoeder als benadering voor gerookt paprikapoeder. Olijfolie 13,5 g/el (15 ml, dichtheid 0,9 g/ml), volledig geconsumeerd aangenomen. Zout en optionele kookroom uitgesloten. Energie afgerond op 5 kcal, overige waarden op 0,1 g.",
+  "date": "2026-12-09",
+  "method": "Herzien voor gnocchi versie 8 op 9 december 2026. Bestaande bronwaarden uit de audit van 29 november behouden; voor passata AH gezeefde tomaten als productreferentie (etiket op 9 december gecontroleerd). Gewichten vóór bereiden, kaas uitgelekt; courgette 250 g/stuk, paprika 135 g/stuk, ui 100 g/stuk, knoflook 2 g/teen aangenomen. Tomatenpuree 25 g/el, oregano 1 g/tl, zwarte peper 2 g/tl. Olijfolie dichtheid 0,9 g/ml, volledig geconsumeerd aangenomen. Zout en optionele suiker uitgesloten. Energie afgerond op 5 kcal, overige waarden op 0,1 g.",
   "sources": {
     "gnocchi": {
       "url": "https://www.ah.nl/producten/product/wi210482/ah-gnocchi-van-aardappel",
@@ -22,17 +22,6 @@
         "carbsG": 0,
         "fatG": 8.7,
         "fiberG": 0
-      }
-    },
-    "tomato": {
-      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/tomaat.aspx",
-      "grams": 70,
-      "values": {
-        "kcal": 18,
-        "proteinG": 0.6,
-        "carbsG": 2.4,
-        "fatG": 0.4,
-        "fiberG": 1.1
       }
     },
     "paste": {
@@ -90,17 +79,6 @@
         "fiberG": 0
       }
     },
-    "chili": {
-      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/peper-vers.aspx",
-      "grams": 10,
-      "values": {
-        "kcal": 3,
-        "proteinG": 0.2,
-        "carbsG": 0.4,
-        "fatG": 0,
-        "fiberG": 0.2
-      }
-    },
     "basil": {
       "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/basilicum-vers.aspx",
       "grams": 3,
@@ -145,17 +123,6 @@
         "fiberG": 0.2
       }
     },
-    "paprikapowder": {
-      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/paprikapoeder.aspx",
-      "grams": 1,
-      "values": {
-        "kcal": 4,
-        "proteinG": 0.2,
-        "carbsG": 0.4,
-        "fatG": 0.1,
-        "fiberG": 0.2
-      }
-    },
     "pepper": {
       "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/peper.aspx",
       "grams": 100,
@@ -167,17 +134,6 @@
         "fiberG": 26.4
       }
     },
-    "cream": {
-      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/kookroom.aspx",
-      "grams": 10,
-      "values": {
-        "kcal": 21,
-        "proteinG": 0.2,
-        "carbsG": 0.5,
-        "fatG": 2,
-        "fiberG": 0
-      }
-    },
     "oil": {
       "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/olijfolie.aspx",
       "grams": 10,
@@ -187,6 +143,17 @@
         "carbsG": 0,
         "fatG": 10,
         "fiberG": 0
+      }
+    },
+    "passata": {
+      "url": "https://www.ah.nl/producten/product/wi481844/ah-tomaten-passata-gezeefd",
+      "grams": 100,
+      "values": {
+        "kcal": 33,
+        "proteinG": 1.7,
+        "carbsG": 5,
+        "fatG": 0.4,
+        "fiberG": 1.5
       }
     }
   },
@@ -205,13 +172,13 @@
           "unit": "g"
         },
         {
-          "name": "Verse tomaten",
-          "qty": 600,
+          "name": "Passata",
+          "qty": 800,
           "unit": "g"
         },
         {
           "name": "Tomatenpuree",
-          "qty": 1.5,
+          "qty": 2,
           "unit": "el"
         },
         {
@@ -235,18 +202,13 @@
           "unit": "teentjes"
         },
         {
-          "name": "Verse rode peper",
-          "qty": 1,
-          "unit": "stuk"
-        },
-        {
           "name": "Verse basilicum",
           "qty": 15,
           "unit": "g"
         },
         {
           "name": "Mozzarella",
-          "qty": 125,
+          "qty": 150,
           "unit": "g"
         },
         {
@@ -256,12 +218,7 @@
         },
         {
           "name": "Oregano",
-          "qty": 2,
-          "unit": "tl"
-        },
-        {
-          "name": "Gerookt paprikapoeder",
-          "qty": 0.5,
+          "qty": 1,
           "unit": "tl"
         },
         {
@@ -271,19 +228,19 @@
         },
         {
           "name": "Zout",
-          "qty": null,
-          "unit": "naar smaak"
-        },
-        {
-          "name": "Kookroom",
-          "qty": 100,
-          "unit": "ml",
-          "optional": true
+          "qty": 1,
+          "unit": "tl"
         },
         {
           "name": "Olijfolie",
-          "qty": 2,
-          "unit": "el"
+          "qty": 65,
+          "unit": "ml"
+        },
+        {
+          "name": "Suiker",
+          "qty": 0.25,
+          "unit": "tl",
+          "optional": true
         }
       ],
       "rows": [
@@ -293,7 +250,7 @@
           "indices": [
             0
           ],
-          "assumption": "Gnocchi: 800 g per basisrecept; zie rekenmethode."
+          "assumption": "800 g per basisrecept; gedeeld door 4 porties."
         },
         {
           "source": "chicken",
@@ -301,23 +258,23 @@
           "indices": [
             1
           ],
-          "assumption": "Kipdijfilet: 400 g per basisrecept; zie rekenmethode."
+          "assumption": "400 g per basisrecept; gedeeld door 4 porties."
         },
         {
-          "source": "tomato",
-          "grams": 150,
+          "source": "passata",
+          "grams": 200,
           "indices": [
             2
           ],
-          "assumption": "Verse tomaten: 600 g per basisrecept; zie rekenmethode."
+          "assumption": "800 g per basisrecept; gedeeld door 4 porties."
         },
         {
           "source": "paste",
-          "grams": 9.375,
+          "grams": 12.5,
           "indices": [
             3
           ],
-          "assumption": "Tomatenpuree: 37.5 g per basisrecept; zie rekenmethode."
+          "assumption": "2 el à 25 g; gedeeld door 4 porties."
         },
         {
           "source": "paprika",
@@ -325,7 +282,7 @@
           "indices": [
             4
           ],
-          "assumption": "Paprika: 270 g per basisrecept; zie rekenmethode."
+          "assumption": "2 stuks à 135 g; gedeeld door 4 porties."
         },
         {
           "source": "courgette",
@@ -333,7 +290,7 @@
           "indices": [
             5
           ],
-          "assumption": "Courgette: 250 g per basisrecept; zie rekenmethode."
+          "assumption": "1 stuk à 250 g; gedeeld door 4 porties."
         },
         {
           "source": "onion",
@@ -341,7 +298,7 @@
           "indices": [
             6
           ],
-          "assumption": "Ui: 100 g per basisrecept; zie rekenmethode."
+          "assumption": "1 stuk à 100 g; gedeeld door 4 porties."
         },
         {
           "source": "garlic",
@@ -349,107 +306,85 @@
           "indices": [
             7
           ],
-          "assumption": "Knoflook: 6 g per basisrecept; zie rekenmethode."
-        },
-        {
-          "source": "chili",
-          "grams": 2.5,
-          "indices": [
-            8
-          ],
-          "assumption": "Verse rode peper: 10 g per basisrecept; zie rekenmethode."
+          "assumption": "3 teentjes à 2 g; gedeeld door 4 porties."
         },
         {
           "source": "basil",
           "grams": 3.75,
           "indices": [
-            9
+            8
           ],
-          "assumption": "Verse basilicum: 15 g per basisrecept; zie rekenmethode."
+          "assumption": "15 g per basisrecept; gedeeld door 4 porties."
         },
         {
           "source": "mozzarella",
-          "grams": 31.25,
+          "grams": 37.5,
           "indices": [
-            10
+            9
           ],
-          "assumption": "Mozzarella: 125 g per basisrecept; zie rekenmethode."
+          "assumption": "150 g uitgelekt per basisrecept; gedeeld door 4 porties."
         },
         {
           "source": "parmesan",
           "grams": 12.5,
           "indices": [
-            11
+            10
           ],
-          "assumption": "Parmezaanse kaas: 50 g per basisrecept; zie rekenmethode."
+          "assumption": "50 g per basisrecept; gedeeld door 4 porties."
         },
         {
           "source": "oregano",
-          "grams": 0.5,
+          "grams": 0.25,
           "indices": [
-            12
+            11
           ],
-          "assumption": "Oregano: 2 g per basisrecept; zie rekenmethode."
-        },
-        {
-          "source": "paprikapowder",
-          "grams": 0.125,
-          "indices": [
-            13
-          ],
-          "assumption": "Gerookt paprikapoeder: 0.5 g per basisrecept; zie rekenmethode."
+          "assumption": "1 tl à 1 g; gedeeld door 4 porties."
         },
         {
           "source": "pepper",
           "grams": 0.25,
           "indices": [
-            14
+            12
           ],
-          "assumption": "Zwarte peper: 1 g per basisrecept; zie rekenmethode."
+          "assumption": "0,5 tl à 2 g; gedeeld door 4 porties."
         },
         {
           "source": "oil",
-          "grams": 6.75,
+          "grams": 14.625,
           "indices": [
-            17
+            14
           ],
-          "assumption": "Olijfolie: 27 g per basisrecept; zie rekenmethode."
+          "assumption": "65 ml à 0,9 g/ml, volledig meegerekend; gedeeld door 4 porties."
         }
       ],
       "excluded": [
         {
           "indices": [
-            15
+            13
           ],
           "reason": "Zout levert geen energie of getoonde macronutriënten."
         },
         {
           "indices": [
-            16
+            15
           ],
-          "reason": "Optionele kookroom niet in standaardportie."
+          "reason": "Optionele suiker niet in de standaardportie."
         }
       ],
       "previous": {
-        "kcal": 740,
-        "proteinG": 41,
-        "carbsG": 85,
-        "fatG": 27,
-        "fiberG": 9.3
-      },
-      "values": {
         "kcal": 745,
         "proteinG": 42,
         "carbsG": 80,
         "fatG": 26.7,
         "fiberG": 7.9
+      },
+      "values": {
+        "kcal": 860,
+        "proteinG": 45.3,
+        "carbsG": 85.1,
+        "fatG": 35.7,
+        "fiberG": 8.5
       }
     }
-  },
-  "optionalCream": {
-    "source": "cream",
-    "gramsPerPortion": 25,
-    "assumption": "100 ml voor 4 personen, dichtheid 1 g/ml aangenomen",
-    "extraKcal": 52.5
   }
 }
