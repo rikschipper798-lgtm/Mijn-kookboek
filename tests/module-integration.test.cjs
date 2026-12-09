@@ -234,3 +234,24 @@ test('Optioneel uitgesloten receptvoorraad verbruikt geen bevestiging; onbekende
  assert.equal(b.alreadyHomeFromRecipes().filter(x=>x.name==='Zout').length,1);
  assert.equal(b.alreadyHomeFromRecipes().filter(x=>x.name==='Kipfilet').length,1);
 });
+
+test('Boodschappenweek wordt afgeleid van lijstbronnen en wijzigingen in porties',()=>{
+ const days=Array.from({length:7},(_,i)=>'2026-12-'+String(i+7).padStart(2,'0'));
+ const k='r:klassiek',w='weekmenu:'+days[0]+':'+k;
+ const basket={[w]:{id:'r',servings:3},[k]:{id:'r',servings:4}};
+ const plan={[days[0]]:{recipe:k,servings:2},[days[1]]:{recipe:k,servings:1}};
+ let state=B.weekSelection(plan,days,basket);
+ assert.deepEqual(state.activeWeeks,[days[0]]);
+ assert.equal(state.upToDate,true);
+ assert.equal(state.totals.get(k),3);
+ assert.deepEqual(B.weekSelection({...plan,[days[1]]:{recipe:k,servings:2}},days,basket).changes,[{recipeKey:k,before:3,after:4}]);
+ assert.deepEqual(B.weekSelection({},days,basket).changes,[{recipeKey:k,before:3,after:0}]);
+ assert.equal(B.weekSelection({},days,basket).applied,true);
+ assert.equal(B.weekSelection(plan,days,{[k]:basket[k]}).applied,false);
+ assert.equal(B.weekSelection(plan,days,basket,()=>false).upToDate,false);
+ assert.ok(B.weekSelection(plan,days,basket,()=>false).error);
+ const mixed={...basket,['weekmenu:2026-12-14:'+k]:{id:'r',servings:1}};
+ state=B.weekSelection(plan,days,mixed);
+ assert.equal(state.upToDate,false);assert.equal(state.other.length,1);
+ assert.deepEqual(state.activeWeeks,[days[0],'2026-12-14']);
+});
