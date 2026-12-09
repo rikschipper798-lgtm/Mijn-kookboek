@@ -273,6 +273,7 @@ test('Online herstart met afwijkende lokale invoer bewaart hersteljournal en clo
  db.online=true;
  const second=harness(db,'a',{store:s,local:data(['nieuwer lokaal'])});await second.ready();await second.wait();
  assert.equal(second.cloud.snapshot().ready,false);assert.equal(second.cloud.snapshot().conflict,true);
+ assert.equal(second.node('personalCloudRecovery').hidden,false);
  assert.deepEqual(second.local().favorites,['nieuwer lokaal']);assert.equal(s.getItem('mijn-kookboek-persoonlijk-herstel-v1:a'),journal);
  assert.deepEqual(db.records.get('a').data.favorites,['start']);
 });
@@ -297,6 +298,8 @@ test('Bewuste accountkeuze verplaatst planning met lokale gegevens en houdt vori
  assert.deepEqual(second.local().weekPlan,remote);assert.equal(second.cloud.snapshot().boundUserId,'b');
  assert.deepEqual(JSON.parse(s.getItem('mijn-kookboek-weekplanning:a')),plan);
  // Oud tabblad mag niet opnieuw uploaden of de binding terugzetten.
+ assert.equal(first.cloud.canWriteLocal(),false);
+ assert.deepEqual(first.local().weekPlan,plan);
  first.setLocal(data(['oud tabblad']));await first.wait();
  assert.equal(first.cloud.snapshot().ready,false);assert.equal(first.cloud.snapshot().boundUserId,'b');assert.deepEqual(db.records.get('a').data.favorites,['start']);
 });
