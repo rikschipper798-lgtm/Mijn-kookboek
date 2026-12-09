@@ -25,9 +25,16 @@
  let sending=false,refreshing=false,loading=false,dirtyBeforeReady=false,applying=false;
  let timer=null,epoch=0,edits=0,cloudRow=null,reviewing=false,lastMessage="",lastError=false;
  const bound=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(error){return null;}};
+ let pageOwner=bound()?.userId||'lokaal',applyingOwner=null;
  const journalKey=id=>JOURNAL+id;
  const compare=(a,b)=>root.CookbookData.stable(a)===root.CookbookData.stable(b);
- const ownsBinding=()=>!!user&&bound()?.userId===user.id;
+ const ownsBinding=()=>!!user&&bound()?.userId===user.id&&pageOwner===user.id;
+ function canWriteLocal(){
+  if(!enabled||applying)return true;
+  if(pageOwner===(bound()?.userId||'lokaal'))return true;
+  active=false;dirtyBeforeReady=true;
+  conflictNotice('De lokale accountkoppeling is in een ander tabblad gewijzigd. Herlaad deze pagina voordat je gegevens wijzigt.');return false;
+ }
  const readJournal=id=>{
   const raw=localStorage.getItem(journalKey(id));
   if(raw===null)return null;
@@ -61,6 +68,8 @@
   if(load)load.hidden=!user||!(cloudRow&&cloudRow.data);
   const upload=el('personalCloudUpload');
   if(upload)upload.hidden=!user;
+  const recovery=el('personalCloudRecovery');
+  if(recovery){try{recovery.hidden=!user||!readJournal(user.id);}catch{recovery.hidden=true;}}
  }
  function schedule(ms=750){
   if(timer!==null)clearTimeout(timer);
@@ -88,7 +97,7 @@
   const writes=[{key:journalKey(id),value:JSON.stringify(record)},bindingWrite(id,rev,data)];
   if(bound()?.userId!==id)writes.push({key:root.CookbookData.planKey(id),value:JSON.stringify(data.weekPlan)});
   root.CookbookData.writeAtomic(localStorage,writes);
-  pending=record;revision=rev;active=true;conflict=false;dirtyBeforeReady=false;edits++;
+  pageOwner=id;pending=record;revision=rev;active=true;conflict=false;dirtyBeforeReady=false;edits++;
   return record;
  }
  function rememberDraft(){
@@ -112,6 +121,7 @@
  }
  function changed(){
   if(applying)return;
+  if(!canWriteLocal())return;
   if(!hooks||!active||!user){dirtyBeforeReady=true;return;}
   if(!ownsBinding()){active=false;dirtyBeforeReady=true;conflictNotice('De lokale accountkoppeling is in een ander tabblad gewijzigd.');return;}
   try{rememberDraft();}
@@ -134,10 +144,10 @@
    const plan=bound()?.userId===id?root.CookbookData.readPlan(localStorage):{};
    if(plan!==undefined)data=hooks.validate({...data,weekPlan:plan});
   }
-  applying=true;
+  applying=true;applyingOwner=id;
   // De gegevens en accountbinding moeten in één lokale transactie landen.
-  try{hooks.apply(data,{owner:id,binding:bindingWrite(id,remote.revision,data)});}
-  finally{applying=false;}
+  try{hooks.apply(data,{owner:id,binding:bindingWrite(id,remote.revision,data)});pageOwner=id;}
+  finally{applying=false;applyingOwner=null;}
  }
  function conflictNotice(text){
   conflict=true;message(text+' De lokale versie blijft behouden. Download je back-up en kies daarna bewust welke versie je wilt gebruiken.',true);
@@ -227,6 +237,7 @@
   const next=session?.user;
   if(!next){reset();return;}
   if(user?.id===next.id&&(loading||active))return;
+  if(!canWriteLocal())return;
   hooks?.cancelReview?.();reviewing=false;
   epoch++;const token=epoch;
   user=next;active=false;conflict=false;pending=null;loading=true;sending=false;refreshing=false;revision=0;cloudRow=null;
@@ -300,7 +311,7 @@
  }
  async function chooseCloud(){
   if(hooks.review)return reviewVersions();
-  if(!user||loading||sending)return;
+  if(!user||loading||sending||!canWriteLocal())return;
   const id=user.id,token=epoch;loading=true;
   try{
    const row=await fetchRow(id);
@@ -321,7 +332,7 @@
  }
  async function chooseLocal(){
   if(hooks.review)return reviewVersions();
-  if(!user||sending||loading||reviewing)return;
+  if(!user||sending||loading||reviewing||!canWriteLocal())return;
   if(!hooks.canApply()){message('Sluit eerst je kookmodus of een open bewerking.',true);return;}
   const id=user.id,token=epoch;loading=true;
   try{
@@ -340,18 +351,20 @@
   finally{loading=false;}
  }
  function snapshot(){
-  return {userId:user?.id||null,boundUserId:bound()?.userId||null,ready:active,
+  return {userId:user?.id||null,boundUserId:bound()?.userId||null,localOwner:applyingOwner||pageOwner,ready:active,
    loggedIn:Boolean(user),pending:Boolean(pending),conflict,revision,
    busy:sending||loading||refreshing||reviewing};
  }
  async function reviewVersions(){
-  if(!hooks.review||!user||loading||sending||refreshing||reviewing)return;
+  if(!hooks.review||!user||loading||sending||refreshing||reviewing||!canWriteLocal())return;
   const id=user.id,token=epoch;reviewing=true;
   if(timer!==null){clearTimeout(timer);timer=null;}
   try{
    if(!hooks.canApply())throw Error('Sluit eerst de open bewerking.');
    const local=hooks.validate(hooks.getLocal());
-   const original=JSON.stringify(local),journal=readJournal(id)?.nonce||null,originalOwner=bound()?.userId||null;
+   const savedDraft=readJournal(id);
+   const original=JSON.stringify(local),journal=savedDraft?.nonce||null,originalOwner=bound()?.userId||null;
+   if(savedDraft&&!compare(savedDraft.data,local)&&!root.confirm('De herstelkopie bevat andere gegevens dan de huidige lokale versie. Download eerst de afzonderlijke herstelkopie om deze te bewaren. Toch doorgaan met het vergelijken van lokaal en account?'))return;
    if(active&&journal!==(pending?.nonce||null))throw Error('Een ander tabblad heeft gegevens gewijzigd. Herlaad eerst.');
    const row=await fetchRow(id);
    if(token!==epoch||user?.id!==id)return;
@@ -379,7 +392,7 @@
   finally{if(token===epoch){reviewing=false;message(lastMessage,lastError);if(pending&&!conflict)schedule(0);}}
  }
  function prepareRestore(data){
-  if(!active||!user||!ownsBinding()||conflict||sending||loading||refreshing||reviewing)throw Error('Los eerst de synchronisatie van je kookboekgegevens op.');
+  if(!active||!user||!canWriteLocal()||!ownsBinding()||conflict||sending||loading||refreshing||reviewing)throw Error('Los eerst de synchronisatie van je kookboekgegevens op.');
   const current=readJournal(user.id);
   if((current?.nonce||null)!==(pending?.nonce||null))throw Error('Een ander tabblad heeft de kookboekgegevens gewijzigd. Herlaad eerst.');
   const record={version:1,userId:user.id,baseRevision:pending?pending.baseRevision:revision,
@@ -398,6 +411,16 @@
   if(sync)sync.addEventListener('click',()=>{if(conflict)void reviewVersions();else if(pending)void flush();else void refresh();});
   const download=el('personalCloudBackup');
   if(download)download.addEventListener('click',()=>hooks.download());
+  const recovery=el('personalCloudRecovery');
+  if(recovery)recovery.addEventListener('click',()=>{
+   try{
+    const record=user&&readJournal(user.id);if(!record)return;
+    const payload={app:'mijn-kookboek',version:1,exportedAt:record.savedAt||new Date().toISOString(),data:record.data};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+    const anchor=document.createElement('a');anchor.href=url;anchor.download='mijn-kookboek-herstelkopie.json';
+    document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   }catch(error){message('Herstelkopie downloaden mislukt: '+error.message,true);}
+  });
   message('Bestaande accounts en persoonlijke gegevens controleren…');
   void (async()=>{
    try{
@@ -418,8 +441,8 @@
      if(active&&pending&&!conflict)void flush();else void refresh();
     });
     root.addEventListener('storage',event=>{
+     if(event.key===KEY&&!canWriteLocal())return;
      if(!user)return;
-     if(event.key===KEY&&active&&!ownsBinding()){active=false;conflictNotice('De lokale accountkoppeling is in een ander tabblad gewijzigd. Herlaad voordat je verder synchroniseert.');return;}
      if(event.key!==journalKey(user.id))return;
      try{
       const latest=readJournal(user.id);
@@ -435,5 +458,5 @@
    }catch(error){message('Inloggen voor persoonlijke gegevens niet beschikbaar. Je bestaande gegevens blijven lokaal: '+error.message,true);}
   })();
  }
- root.CookbookPersonalCloud={start,changed,enabled,snapshot,prepareRestore,review:reviewVersions};
+ root.CookbookPersonalCloud={start,changed,enabled,snapshot,canWriteLocal,prepareRestore,review:reviewVersions};
 })(window);
