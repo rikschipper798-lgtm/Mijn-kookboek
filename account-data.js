@@ -29,7 +29,8 @@ function validatePlan(plan){
   typeof entry.recipe==='string'&&entry.recipe.length<=500&&/^[a-z0-9-]+:[a-z0-9-]+$/.test(entry.recipe)&&
   Number.isInteger(entry.servings)&&entry.servings>=1&&entry.servings<=1000);
 }
-function planOwner(){const account=root.CookbookPersonalCloud?.snapshot?.();return account?.userId||account?.boundUserId||'lokaal';}
+// De planner volgt de eigenaar van de bestaande lokale gegevens, niet de net ingelogde gebruiker.
+function planOwner(){return root.CookbookPersonalCloud?.snapshot?.()?.boundUserId||'lokaal';}
 function planKey(owner=planOwner()){return 'mijn-kookboek-weekplanning:'+owner;}
 function readOwnerPlan(storage,owner){
  const raw=storage.getItem(planKey(owner));
@@ -44,17 +45,7 @@ function readOwnerPlan(storage,owner){
  }
  return Object.keys(legacy).length?validatePlan(legacy):undefined;
 }
-function readPlan(storage){
- const owner=planOwner(),own=readOwnerPlan(storage,owner);
- const account=root.CookbookPersonalCloud?.snapshot?.();
- if(owner==='lokaal'||account?.boundUserId||storage.getItem(planKey(owner))!==null)return own;
- // Bij de eerste koppeling zijn zowel de oude lokale dagen als eventuele accountdagen beschikbaar.
- const local=readOwnerPlan(storage,'lokaal');
- if(!local)return own;
- const merged=validatePlan({...local,...own});
- storage.setItem(planKey(owner),JSON.stringify(merged));
- return merged;
-}
+function readPlan(storage){return readOwnerPlan(storage,planOwner());}
 function validPersonal(payload,pantry){
  if(!backupObject(payload)||payload.app!==BACKUP_APP||payload.version!==BACKUP_VERSION||
     !backupObject(payload.data)||typeof payload.exportedAt!=='string'||!Number.isFinite(Date.parse(payload.exportedAt))) {
@@ -128,8 +119,8 @@ function readPersonal(storage,pantry){
  data.weekPlan=readPlan(storage);
  return personal(data,pantry);
 }
-function personalWrites(data){const writes=Object.entries(STORAGE).map(([field,key])=>({key,value:JSON.stringify(data[field])}));
- if(data.weekPlan!==undefined)writes.push({key:planKey(),value:JSON.stringify(data.weekPlan)});
+function personalWrites(data,owner=planOwner()){const writes=Object.entries(STORAGE).map(([field,key])=>({key,value:JSON.stringify(data[field])}));
+ if(data.weekPlan!==undefined)writes.push({key:planKey(owner),value:JSON.stringify(data.weekPlan)});
  return writes;}
 // Cloud journals participate in the same synchronous local transaction.
 // No upload is scheduled before every browser write has succeeded.
