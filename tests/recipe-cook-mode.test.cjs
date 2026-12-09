@@ -164,3 +164,23 @@ test('Herhaal een verlopen timer met de oorspronkelijke duur, onafhankelijk van 
  assert.equal(again.finished,false);
  assert.equal(C.repeatTimer(ended,100000).durationSec,30);
 });
+
+test('Geplande kookmomenten hebben eigen voortgangsleutels, recepten behouden notitiesleutel',()=>{
+ assert.equal(C.sessionKey('arayes:klassiek',null),'arayes:klassiek');
+ assert.notEqual(C.sessionKey('arayes:klassiek','2026-12-09'),C.sessionKey('arayes:klassiek','2026-12-10'));
+ assert.notEqual(C.timerStorageKey('a','arayes:klassiek'),C.timerStorageKey('b','arayes:klassiek'));
+});
+test('Herstelde timers behouden absolute tijd, pauze en verlopen melding',()=>{
+ const first=C.actionSeconds(C.emptyTimer(),30,1000).timer;
+ const second=C.actionSeconds(C.emptyTimer(),60,1000).timer;
+ const paused=C.actionSeconds(second,0,11000).timer;
+ const entry=(id,timer)=>({id,step:0,label:'Bakken',perSide:false,perBatch:false,initialSeconds:timer.durationSec,timer});
+ const record={version:1,key:'gepland:2026-12-09:arayes:klassiek',basis:'basis',savedAt:11000,timers:[entry(1,first),entry(2,paused)]};
+ const out=C.restoreTimers(record,record.key,'basis',3,41000);
+ assert.equal(out.completed,1);assert.equal(out.timers[0].timer.finished,true);assert.equal(out.timers[1].timer.remainingSec,50);assert.equal(out.timers[1].timer.running,false);
+ assert.equal(C.restoreTimers(record,record.key,'other',3,41000),null);
+ assert.equal(C.restoreTimers(record,'other','basis',3,41000),null);
+ assert.equal(C.restoreTimers(record,record.key,'basis',3,90000000),null);
+ assert.equal(C.restoreTimers({...record,timers:[entry(1,first),entry(1,paused)]},record.key,'basis',3,41000),null);
+ assert.equal(C.restoreTimers({...record,timers:[{...entry(1,first),step:4}]},record.key,'basis',3,41000),null);
+});
