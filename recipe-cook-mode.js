@@ -144,6 +144,29 @@ function timerOverview(timers,now){
  const paused=unfinishedTimers(timers,now).filter(e=>!e.timer.running);
  return {finished,running,paused,next:running[0]||null};
 }
+// Een geplande maaltijd heeft een eigen voortgang, los van de receptnotities.
+function sessionKey(recipeKey,day){return day?'gepland:'+day+':'+recipeKey:recipeKey;}
+const timerStoragePrefix='mijn-kookboek-timers-v1:';
+function timerStorageKey(owner,key){return timerStoragePrefix+encodeURIComponent(owner)+':'+encodeURIComponent(key);}
+function validSavedTimer(entry,count){
+ const t=entry?.timer;
+ return Number.isSafeInteger(entry?.id)&&entry.id>0&&Number.isInteger(entry.step)&&entry.step>=0&&entry.step<count&&
+ typeof entry.label==='string'&&entry.label.length>0&&entry.label.length<=500&&validSeconds(entry.initialSeconds)&&
+ typeof entry.perSide==='boolean'&&typeof entry.perBatch==='boolean'&&
+ (!entry.context||(typeof entry.context.label==='string'&&entry.context.label.length<=500&&
+ (entry.context.resource===null||typeof entry.context.resource==='string'||entry.context.resource===undefined)))&&
+ t&&validSeconds(t.durationSec)&&Number.isInteger(t.remainingSec)&&t.remainingSec>=0&&t.remainingSec<=14400&&
+ typeof t.running==='boolean'&&typeof t.finished==='boolean'&&Number.isFinite(t.endsAt)&&t.endsAt>=0&&
+ !(t.running&&t.finished)&&(t.finished?t.remainingSec===0:t.remainingSec>0);
+}
+function restoreTimers(record,key,basis,count,now){
+ if(!record||record.version!==1||record.key!==key||record.basis!==basis||
+ !Number.isFinite(record.savedAt)||record.savedAt>now||now-record.savedAt>86400000||
+ !Array.isArray(record.timers)||record.timers.length>12||
+ !record.timers.every(e=>validSavedTimer(e,count))||
+ new Set(record.timers.map(e=>e.id)).size!==record.timers.length)return null;
+ return tickTimers(record.timers,now);
+}
 function resumeIndex(count,state={}){
  return state.done?0:Math.max(0,Math.min(count-1,Number(state.step)||0));
 }
@@ -163,5 +186,5 @@ function progress(index,done,basis){return {step:index,done:Boolean(done),...(ba
 function relevantIngredients(items,step,showAll){
  return showAll||step.ingredientIndices===null?items:step.ingredientIndices.map(index=>items[index]).filter(Boolean);
 }
-return {cookSteps,unfinishedTimers,repeatTimer,timerOverview,timerEntryContext,timerResourceConflicts,cookStepTimerMinutes,cookStepTimerSuggestion,cookStepTimers,validTimerSpec,durationRanges,cookTimerText,emptyTimer,currentSeconds,validMinutes,validSeconds,tick,action,actionSeconds,extendTimer,tickTimers,resumeIndex,resumeStatus,cookBasis,progress,relevantIngredients};
+return {sessionKey,timerStorageKey,restoreTimers,cookSteps,unfinishedTimers,repeatTimer,timerOverview,timerEntryContext,timerResourceConflicts,cookStepTimerMinutes,cookStepTimerSuggestion,cookStepTimers,validTimerSpec,durationRanges,cookTimerText,emptyTimer,currentSeconds,validMinutes,validSeconds,tick,action,actionSeconds,extendTimer,tickTimers,resumeIndex,resumeStatus,cookBasis,progress,relevantIngredients};
 });
