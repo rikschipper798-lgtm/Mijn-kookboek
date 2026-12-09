@@ -131,7 +131,7 @@
   };
   root.CookbookPersonalCloud.start({
    getLocal:personal,validate:data=>D.personal(data,pantry),
-   apply(data){D.writeAtomic(localStorage,D.personalWrites(D.personal(data,pantry)));},
+   apply(data,context={}){const writes=D.personalWrites(D.personal(data,pantry),context.owner);if(context.binding)writes.push(context.binding);D.writeAtomic(localStorage,writes);},
    canApply:()=>!preview,
    download(){try{download({app:'mijn-kookboek',version:1,exportedAt:new Date().toISOString(),data:personal()},'mijn-kookboek-persoonlijk.json');}catch(error){message(error.message,true);}},
    review:(local,cloud)=>root.CookbookCompare.show('personalConflictReview','personal',local,cloud),
