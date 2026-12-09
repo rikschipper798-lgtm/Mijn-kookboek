@@ -1740,27 +1740,27 @@
   {
     "id": "gnocchi",
     "title": "Gnocchi uit de oven met kip en mozzarella",
-    "subtitle": "Gnocchi met kip, verse tomaten, paprika, courgette, basilicum en een laag gesmolten mozzarella.",
+    "subtitle": "Italiaanse ovengnocchi geïnspireerd op Gnocchi alla Sorrentina, met een dikke tomaten-basilicumsaus, goudbruin gebakken kipdijfilet, paprika, courgette en gesmolten mozzarella.",
     "category": "Pasta",
     "kind": "Ovenschotel",
     "cuisine": "Italiaans",
-    "minutes": 55,
+    "minutes": 85,
     "prep": 20,
-    "cook": 35,
+    "cook": 65,
     "servings": 4,
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 745,
-      "proteinG": 42,
-      "carbsG": 80,
-      "fatG": 26.7,
-      "fiberG": 7.9,
+      "kcal": 865,
+      "proteinG": 45,
+      "carbsG": 86,
+      "fatG": 36,
+      "fiberG": 9.2,
       "estimated": true,
       "portionLabel": "1/4 van het basisrecept (voor 1 persoon)",
-      "basis": "Herberekend met AH-aardappelgnocchi (154 kcal/100 g), rauwe AH-kipdijfilet en gemiddelde waarden van het Voedingscentrum. Per persoon 200 g gnocchi, 100 g kipdij, 31,25 g mozzarella, 12,5 g Parmezaanse kaas en een kwart van de groenten en olie. Alle bakolie meegerekend; optionele kookroom niet (circa 53 kcal extra per persoon bij 100 ml voor vier). Merk, stuksgewicht en olieopname kunnen afwijken."
+      "basis": "Indicatieve herberekening op basis van de vorige voedingswaardeschatting, met 200 g gnocchi, 100 g kipdijfilet, 200 g passata, 37,5 g mozzarella, 12,5 g Parmezaanse kaas, 16,25 ml olijfolie en een kwart van de overige ingrediënten per persoon. Alle olijfolie meegerekend; optionele suiker niet meegerekend. Merken, stuksgewicht en olieopname kunnen afwijken."
     },
-    "heat": "Gemiddeld pittig",
+    "heat": "Mild",
     "difficulty": "Makkelijk",
     "featured": true,
     "date": "2026-10-20",
@@ -1784,16 +1784,16 @@
         "group": "Basis"
       },
       {
-        "name": "Verse tomaten",
-        "qty": 600,
+        "name": "Passata",
+        "qty": 800,
         "unit": "g",
-        "group": "Groenten"
+        "group": "Tomatensaus"
       },
       {
         "name": "Tomatenpuree",
-        "qty": 1.5,
+        "qty": 2,
         "unit": "el",
-        "group": "Saus & kruiden"
+        "group": "Tomatensaus"
       },
       {
         "name": "Paprika",
@@ -1811,49 +1811,37 @@
         "name": "Ui",
         "qty": 1,
         "unit": "stuk",
-        "group": "Groenten"
+        "group": "Tomatensaus"
       },
       {
         "name": "Knoflook",
         "qty": 3,
         "unit": "teentjes",
-        "group": "Groenten"
-      },
-      {
-        "name": "Verse rode peper",
-        "qty": 1,
-        "unit": "stuk",
-        "group": "Groenten"
+        "group": "Tomatensaus"
       },
       {
         "name": "Verse basilicum",
         "qty": 15,
         "unit": "g",
-        "group": "Saus & kruiden"
+        "group": "Tomatensaus & afwerking"
       },
       {
         "name": "Mozzarella",
-        "qty": 125,
+        "qty": 150,
         "unit": "g",
-        "group": "Saus & kruiden"
+        "group": "Kaas"
       },
       {
         "name": "Parmezaanse kaas",
         "qty": 50,
         "unit": "g",
-        "group": "Saus & kruiden"
+        "group": "Kaas"
       },
       {
         "name": "Oregano",
-        "qty": 2,
+        "qty": 1,
         "unit": "tl",
-        "group": "Saus & kruiden"
-      },
-      {
-        "name": "Gerookt paprikapoeder",
-        "qty": 0.5,
-        "unit": "tl",
-        "group": "Saus & kruiden"
+        "group": "Kipkruiden"
       },
       {
         "name": "Zwarte peper",
@@ -1863,42 +1851,42 @@
       },
       {
         "name": "Zout",
-        "qty": null,
-        "unit": "naar smaak",
+        "qty": 1,
+        "unit": "tl",
         "group": "Saus & kruiden"
-      },
-      {
-        "name": "Kookroom",
-        "qty": 100,
-        "unit": "ml",
-        "group": "Saus & kruiden",
-        "optional": true
       },
       {
         "name": "Olijfolie",
-        "qty": 2,
-        "unit": "el",
-        "group": "Saus & kruiden"
+        "qty": 65,
+        "unit": "ml",
+        "group": "Bereiding"
+      },
+      {
+        "name": "Suiker",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Tomatensaus",
+        "optional": true
       }
     ],
     "steps": [
       {
-        "body": "Verwarm de oven voor op 220 °C boven-/onderwarmte (200 °C hetelucht). Laat de 125 g mozzarella uitlekken en dep deze droog. Snijd de 400 g kipdijfilet in hapklare stukken, snijd de 2 paprika's, de courgette en 600 g verse tomaten, snipper de ui en hak de 3 teentjes knoflook en de rode peper fijn.",
-        "title": "Oven en ingrediënten voorbereiden",
+        "body": "Laat de 150 g mozzarella goed uitlekken en dep droog. Snijd de 400 g kipdijfilet in hapklare stukken, de 2 paprika's en de courgette in kleine blokjes. Snipper de ui zeer fijn, hak de 3 teentjes knoflook en rasp de 50 g Parmezaanse kaas. Houd 40 g van de passata apart om de kippenpan straks af te blussen.",
+        "title": "Ingrediënten voorbereiden",
         "ingredientIndices": [
-          10,
+          9,
           1,
           4,
           5,
-          2,
           6,
           7,
-          8
+          10,
+          2
         ],
         "quantityRefs": [
           {
-            "text": "125 g mozzarella uitlekken",
-            "ingredientIndex": 10
+            "text": "150 g mozzarella",
+            "ingredientIndex": 9
           },
           {
             "text": "400 g kipdijfilet",
@@ -1909,138 +1897,233 @@
             "ingredientIndex": 4
           },
           {
-            "text": "600 g verse tomaten",
-            "ingredientIndex": 2
-          },
-          {
             "text": "3 teentjes knoflook",
             "ingredientIndex": 7
+          },
+          {
+            "text": "50 g Parmezaanse kaas",
+            "ingredientIndex": 10
+          },
+          {
+            "text": "40 g van de passata",
+            "ingredientIndex": 2,
+            "factor": 0.05
           }
         ],
         "timers": []
       },
       {
-        "body": "Kruid de kip met 1 tl oregano, ¼ tl gerookt paprikapoeder, een beetje van de ½ tl zwarte peper en een snuf zout. Verhit 1½ el olijfolie in een ruime koekenpan op middelhoog tot hoog vuur. Bak de kip circa 5–6 minuten rondom bruin en schep uit de pan. De kip gaart straks verder in de saus en oven.",
-        "title": "Kip kruiden en aanbraden",
-        "duration": "5–6 min",
+        "body": "Verhit 22,5 ml extra vierge olijfolie in een brede pan op middellaag vuur. Fruit de ui 7–8 minuten tot hij zacht en glazig is, zonder hem bruin te laten worden. Voeg de knoflook toe en bak 45 seconden. Roer de 2 el tomatenpuree erdoor en bak 2 minuten al roerend tot de puree donkerrood kleurt.",
+        "title": "De Italiaanse smaakbasis maken",
+        "duration": "10–11 min",
         "ingredientIndices": [
-          1,
-          12,
-          13,
           14,
-          15,
-          17
-        ],
-        "quantityRefs": [
-          {
-            "text": "1 tl oregano",
-            "ingredientIndex": 12,
-            "factor": 0.5
-          },
-          {
-            "text": "¼ tl gerookt paprikapoeder",
-            "ingredientIndex": 13,
-            "factor": 0.5
-          },
-          {
-            "text": "½ tl zwarte peper",
-            "ingredientIndex": 14
-          },
-          {
-            "text": "1½ el olijfolie",
-            "ingredientIndex": 17,
-            "factor": 0.75
-          }
-        ],
-        "timers": [
-          {
-            "label": "Kip aanbraden",
-            "seconds": 300,
-            "maxSeconds": 360
-          }
-        ]
-      },
-      {
-        "body": "Fruit de ui en paprika in dezelfde pan circa 3 minuten op middelhoog vuur. Voeg de courgette toe en bak 2 minuten mee. Voeg de knoflook en rode peper toe en bak 30 seconden. Roer 1½ el tomatenpuree erdoor en bak die 1 minuut al roerend om de smaak te verdiepen.",
-        "title": "Groenten en tomatenpuree bakken",
-        "duration": "ca. 6 min",
-        "ingredientIndices": [
           6,
-          4,
-          5,
           7,
-          8,
           3
         ],
         "quantityRefs": [
           {
-            "text": "1½ el tomatenpuree",
+            "text": "22,5 ml extra vierge olijfolie",
+            "ingredientIndex": 14,
+            "factor": 0.34615384615384615
+          },
+          {
+            "text": "2 el tomatenpuree",
             "ingredientIndex": 3
           }
         ],
         "timers": [
           {
-            "label": "Ui en paprika",
-            "seconds": 180,
-            "maxSeconds": 180
+            "label": "Ui fruiten",
+            "seconds": 420,
+            "maxSeconds": 480
           },
           {
-            "label": "Courgette",
+            "label": "Knoflook bakken",
+            "seconds": 45,
+            "maxSeconds": 45
+          },
+          {
+            "label": "Tomatenpuree bakken",
             "seconds": 120,
             "maxSeconds": 120
-          },
-          {
-            "label": "Knoflook en peper",
-            "seconds": 30,
-            "maxSeconds": 30
-          },
-          {
-            "label": "Tomatenpuree",
-            "seconds": 60,
-            "maxSeconds": 60
           }
         ]
       },
       {
-        "body": "Voeg de 600 g verse tomaten, de resterende 1 tl oregano, ¼ tl gerookt paprikapoeder en de resterende zwarte peper toe. Laat 10–12 minuten zonder deksel op middelhoog tot laag vuur inkoken; roer af en toe. De saus moet duidelijk dikker zijn en geen plas vocht meer vormen. Voeg zo nodig nog 2–3 minuten toe en proef of extra zout nodig is.",
-        "title": "Tomatensaus laten inkoken",
-        "duration": "10–12 min",
+        "body": "Voeg de resterende 760 g passata, ½ tl zout en ¼ tl zwarte peper toe. Laat de saus 30–40 minuten zonder deksel zachtjes pruttelen op laag tot middellaag vuur. Roer regelmatig. Streef naar een volumevermindering van ongeveer 20–25%; een spoor van de spatel moet enkele seconden zichtbaar blijven. Bereid ondertussen de kip en groenten in een tweede pan (stap 4 en 5).",
+        "title": "Tomatensaus langzaam inkoken",
+        "duration": "30–40 min",
         "ingredientIndices": [
           2,
-          12,
           13,
-          14
+          12
         ],
         "quantityRefs": [
           {
-            "text": "600 g verse tomaten",
-            "ingredientIndex": 2
+            "text": "760 g passata",
+            "ingredientIndex": 2,
+            "factor": 0.95
           },
           {
-            "text": "1 tl oregano",
-            "ingredientIndex": 12,
+            "text": "½ tl zout",
+            "ingredientIndex": 13,
             "factor": 0.5
           },
           {
-            "text": "¼ tl gerookt paprikapoeder",
-            "ingredientIndex": 13,
+            "text": "¼ tl zwarte peper",
+            "ingredientIndex": 12,
             "factor": 0.5
           }
         ],
         "timers": [
           {
             "label": "Tomatensaus inkoken",
-            "seconds": 600,
-            "maxSeconds": 720
+            "seconds": 1800,
+            "maxSeconds": 2400
           }
         ]
       },
       {
-        "body": "Bereid ondertussen de 800 g gnocchi. Gebruik bij voorkeur een soort die je volgens de verpakking direct kunt bakken: verhit ½ el olijfolie in een tweede koekenpan en bak de gnocchi in één of twee porties circa 5–8 minuten tot ze wat kleur krijgen. Vereist de verpakking koken, kook de gnocchi dan volgens de aanwijzingen en laat zeer goed uitlekken.",
-        "title": "Gnocchi bereiden",
+        "body": "Meng de kip met 1 tl oregano, ¼ tl zwarte peper en ½ tl zout. Verhit 15 ml olijfolie in een ruime koekenpan op middelhoog tot hoog vuur en bak de kip 6–8 minuten goudbruin en gaar (74 °C kerntemperatuur). Schep uit de pan. Blus de goudbruine aanbaksels af met de achtergehouden 40 g passata, schraap ze los en laat 1 minuut doorkoken. Voeg dit toe aan de pruttelende tomatensaus. Gebruik geen verbrande aanbaksels.",
+        "title": "Kip bakken en aanbaksels benutten",
+        "duration": "7–9 min",
+        "ingredientIndices": [
+          1,
+          11,
+          12,
+          13,
+          14,
+          2
+        ],
+        "quantityRefs": [
+          {
+            "text": "1 tl oregano",
+            "ingredientIndex": 11
+          },
+          {
+            "text": "¼ tl zwarte peper",
+            "ingredientIndex": 12,
+            "factor": 0.5
+          },
+          {
+            "text": "½ tl zout",
+            "ingredientIndex": 13,
+            "factor": 0.5
+          },
+          {
+            "text": "15 ml olijfolie",
+            "ingredientIndex": 14,
+            "factor": 0.23076923076923078
+          },
+          {
+            "text": "40 g passata",
+            "ingredientIndex": 2,
+            "factor": 0.05
+          }
+        ],
+        "timers": [
+          {
+            "label": "Kip bakken",
+            "seconds": 360,
+            "maxSeconds": 480
+          },
+          {
+            "label": "Aanbaksels losmaken",
+            "seconds": 60,
+            "maxSeconds": 60
+          }
+        ]
+      },
+      {
+        "body": "Bak de paprika in 7,5 ml olijfolie 5–6 minuten op middelhoog tot hoog vuur en schep uit de pan. Bak vervolgens de courgette in 15 ml olijfolie 5–7 minuten, zo nodig in porties. Laat de groenten kleuren en het vrijgekomen vocht verdampen. Zet apart. Verwarm tijdens het inkoken van de saus de oven voor op 220 °C boven-/onderwarmte (200 °C hetelucht).",
+        "title": "Paprika en courgette afzonderlijk bakken",
+        "duration": "10–13 min",
+        "ingredientIndices": [
+          4,
+          5,
+          14
+        ],
+        "quantityRefs": [
+          {
+            "text": "7,5 ml olijfolie",
+            "ingredientIndex": 14,
+            "factor": 0.11538461538461539
+          },
+          {
+            "text": "15 ml olijfolie",
+            "ingredientIndex": 14,
+            "factor": 0.23076923076923078
+          }
+        ],
+        "timers": [
+          {
+            "label": "Paprika bakken",
+            "seconds": 300,
+            "maxSeconds": 360
+          },
+          {
+            "label": "Courgette bakken",
+            "seconds": 300,
+            "maxSeconds": 420
+          }
+        ]
+      },
+      {
+        "body": "Voeg in de laatste 3 minuten van het inkoken 8 g gescheurde verse basilicum toe. Is de saus nog te dun, laat haar eerst langer inkoken. Zet het vuur laag en roer 25 g Parmezaanse kaas door de saus. Proef en voeg alleen indien nodig extra zout toe; gebruik maximaal ¼ tl suiker uitsluitend als de saus te zuur smaakt. Voeg de kip met eventuele vleessappen en de gebakken groenten toe. Laat 2–3 minuten doorwarmen en zo nodig verder inkoken. Roer vlak voor het mengen met de gnocchi nog 5 ml extra vierge olijfolie door de saus.",
+        "title": "Saus afmaken en proeven",
+        "duration": "5–6 min (waarvan 3 min tijdens inkoken)",
+        "ingredientIndices": [
+          8,
+          10,
+          13,
+          15,
+          1,
+          4,
+          5,
+          14
+        ],
+        "quantityRefs": [
+          {
+            "text": "8 g gescheurde verse basilicum",
+            "ingredientIndex": 8,
+            "factor": 0.5333333333333333
+          },
+          {
+            "text": "25 g Parmezaanse kaas",
+            "ingredientIndex": 10,
+            "factor": 0.5
+          },
+          {
+            "text": "¼ tl suiker",
+            "ingredientIndex": 15
+          },
+          {
+            "text": "5 ml extra vierge olijfolie",
+            "ingredientIndex": 14,
+            "factor": 0.07692307692307693
+          }
+        ],
+        "timers": [
+          {
+            "label": "Basilicum in saus",
+            "seconds": 180,
+            "maxSeconds": 180
+          },
+          {
+            "label": "Kip en groenten doorwarmen",
+            "seconds": 120,
+            "maxSeconds": 180
+          }
+        ]
+      },
+      {
+        "body": "Kook de 800 g gnocchi ondertussen volgens de aanwijzingen op de verpakking, meestal tot ze boven komen drijven. Laat zeer goed uitlekken en meng voorzichtig met de tomatensaus en 50 g in stukjes gescheurde mozzarella. Voeg geen kookwater toe aan de ovenschotel.",
+        "title": "Gnocchi koken en met saus mengen",
         "ingredientIndices": [
           0,
-          17
+          9
         ],
         "quantityRefs": [
           {
@@ -2048,114 +2131,74 @@
             "ingredientIndex": 0
           },
           {
-            "text": "½ el olijfolie",
-            "ingredientIndex": 17,
-            "factor": 0.25
-          },
-          {
-            "text": "twee porties circa 5–8 minuten",
-            "fixed": true
+            "text": "50 g in stukjes gescheurde mozzarella",
+            "ingredientIndex": 9,
+            "factor": 0.3333333333333333
           }
         ],
         "timers": [
           {
-            "label": "Gnocchi bakken",
-            "seconds": 300,
-            "maxSeconds": 480,
-            "optional": true
-          },
-          {
-            "label": "Gnocchi koken",
-            "manual": true,
-            "optional": true
+            "label": "Gnocchi koken volgens verpakking",
+            "manual": true
           }
         ]
       },
       {
-        "body": "Roer de aangebakken kip met eventueel opgevangen vleessappen door de ingekookte tomatensaus. Laat 2–3 minuten rustig doorwarmen; voeg naar wens de optionele 100 ml kookroom toe, maar pas nadat de tomatensaus voldoende is ingedikt.",
-        "title": "Kip toevoegen en saus afmaken",
-        "duration": "2–3 min",
+        "body": "Schep het mengsel in een ruime ovenschaal. Verdeel de resterende 100 g mozzarella en 25 g Parmezaanse kaas erover. Bak 10–12 minuten in de voorverwarmde oven tot de kaas gesmolten en licht goudbruin is en alles goed heet is.",
+        "title": "Ovenschotel gratineren",
+        "duration": "10–12 min",
         "ingredientIndices": [
-          1,
-          16
+          9,
+          10
         ],
         "quantityRefs": [
           {
-            "text": "100 ml kookroom",
-            "ingredientIndex": 16
+            "text": "100 g mozzarella",
+            "ingredientIndex": 9,
+            "factor": 0.6666666666666666
+          },
+          {
+            "text": "25 g Parmezaanse kaas",
+            "ingredientIndex": 10,
+            "factor": 0.5
           }
         ],
         "timers": [
           {
-            "label": "Kip in saus verwarmen",
-            "seconds": 120,
+            "label": "Ovenschotel gratineren",
+            "seconds": 600,
+            "maxSeconds": 720
+          }
+        ]
+      },
+      {
+        "body": "Laat de ovenschotel 3 minuten rusten. Scheur de resterende 7 g verse basilicum en verdeel deze vlak voor het serveren over het gerecht.",
+        "title": "Laten rusten en afwerken",
+        "duration": "3 min",
+        "ingredientIndices": [
+          8
+        ],
+        "quantityRefs": [
+          {
+            "text": "7 g verse basilicum",
+            "ingredientIndex": 8,
+            "factor": 0.4666666666666667
+          }
+        ],
+        "timers": [
+          {
+            "label": "Ovenschotel rusten",
+            "seconds": 180,
             "maxSeconds": 180
           }
         ]
-      },
-      {
-        "body": "Meng de bereide gnocchi door de saus. Proef en stel zout en peper bij. Houd alle 15 g verse basilicum apart tot ná de oven. Schep het mengsel in een ovenschaal.",
-        "title": "Gnocchi en saus mengen",
-        "ingredientIndices": [
-          0,
-          9,
-          14,
-          15
-        ],
-        "quantityRefs": [
-          {
-            "text": "15 g verse basilicum apart",
-            "ingredientIndex": 9
-          }
-        ],
-        "timers": []
-      },
-      {
-        "body": "Scheur de goed uitgelekte 125 g mozzarella over de gnocchi en verdeel 50 g Parmezaanse kaas erover. Bak 10–15 minuten in de voorverwarmde oven tot de kaas gesmolten en licht goudbruin is en de kip volledig gaar is (74 °C kerntemperatuur).",
-        "title": "Met kaas in de oven bakken",
-        "duration": "10–15 min",
-        "ingredientIndices": [
-          10,
-          11
-        ],
-        "quantityRefs": [
-          {
-            "text": "125 g mozzarella",
-            "ingredientIndex": 10
-          },
-          {
-            "text": "50 g Parmezaanse kaas erover",
-            "ingredientIndex": 11
-          }
-        ],
-        "timers": [
-          {
-            "label": "Oven",
-            "seconds": 600,
-            "maxSeconds": 900
-          }
-        ]
-      },
-      {
-        "body": "Haal de ovenschaal uit de oven. Scheur de 15 g verse basilicumblaadjes en verdeel ze over het gerecht. Serveer direct.",
-        "title": "Verse basilicum toevoegen",
-        "ingredientIndices": [
-          9
-        ],
-        "quantityRefs": [
-          {
-            "text": "15 g verse basilicumblaadjes",
-            "ingredientIndex": 9
-          }
-        ],
-        "timers": []
       }
     ],
-    "tips": "Bak de 1½ el tomatenpuree kort mee voor meer diepte en laat de verse tomaten 10–12 minuten zonder deksel inkoken: zo blijft de ovenschotel minder waterig. Laat de mozzarella goed uitlekken en dep droog. Kies bij voorkeur gnocchi die je volgens de verpakking kunt aanbakken; kookgnocchi kun je ook gebruiken mits goed uitgelekt. De kookroom blijft optioneel. Voeg alle verse basilicum pas na het bakken toe. Werk schoon met rauwe kip en controleer op 74 °C kerntemperatuur.",
+    "tips": "Geïnspireerd op Gnocchi alla Sorrentina; de kip en groenten zijn bewuste aanvullingen op het traditionele gerecht. Kies een Italiaanse passata die uitsluitend tomaten en eventueel zout bevat en gebruik bij voorkeur fior di latte en Parmigiano Reggiano. Gebruik extra vierge olijfolie. Kook de saus in een brede pan zonder deksel in tot een spatelspoor enkele seconden zichtbaar blijft; de saus mag iets dikker en krachtiger smaken voordat de gnocchi erbij gaan. Bak paprika en courgette apart op voldoende hoog vuur en dep de mozzarella droog om vocht te beperken. Geen rode peper, kookroom of extra kruiden nodig. Proef en corrigeer zout vóór het gratineren. De inkooktijd bepaalt de totale tijd (circa 75–90 minuten inclusief voorbereiding en rust, met parallelle bereiding). De vorige versie is geproefd; deze herziene versie is nog niet door de gebruiker getest.",
     "image": "images/gnocchi.webp",
     "image_source": "AI-afbeelding uit eerdere kookboekversie",
-    "version": 7,
-    "updatedAt": "2026-12-07",
+    "version": 8,
+    "updatedAt": "2026-12-09",
     "changeLog": [
       {
         "version": 2,
@@ -2186,6 +2229,11 @@
         "version": 7,
         "date": "2026-12-07",
         "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-09",
+        "description": "Op basis van kookfeedback vervangen door een Sorrentina-geïnspireerde versie: geen chili of kookroom, passata met langere inkooktijd, groenten afzonderlijk bakken, kipaanbaksels benutten, basilicum en kaas in lagen. Hoeveelheden, portiekoppelingen, timers en indicatieve voedingswaarden bijgewerkt."
       }
     ],
     "recipeType": "maaltijd",
