@@ -24,7 +24,7 @@
    if(!hooks.cloudMode)return true;
    const a=root.CookbookCloud.snapshot(),b=root.CookbookPersonalCloud.snapshot();
    if(kind==='diary')return a.ready&&Boolean(a.userId);
-   return b.ready&&Boolean(a.userId)&&a.userId===b.userId&&b.boundUserId===a.userId;
+   return b.ready&&Boolean(a.userId)&&a.userId===b.userId&&b.boundUserId===a.userId&&b.localOwner===a.userId;
   }
   function update(){
    const complete=ready('diary')&&ready('personal');
