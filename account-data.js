@@ -30,7 +30,7 @@ function validatePlan(plan){
   Number.isInteger(entry.servings)&&entry.servings>=1&&entry.servings<=1000);
 }
 // De planner volgt de eigenaar van de bestaande lokale gegevens, niet de net ingelogde gebruiker.
-function planOwner(){return root.CookbookPersonalCloud?.snapshot?.()?.boundUserId||'lokaal';}
+function planOwner(){const account=root.CookbookPersonalCloud?.snapshot?.();return account?.localOwner||account?.boundUserId||'lokaal';}
 function planKey(owner=planOwner()){return 'mijn-kookboek-weekplanning:'+owner;}
 function readOwnerPlan(storage,owner){
  const raw=storage.getItem(planKey(owner));
