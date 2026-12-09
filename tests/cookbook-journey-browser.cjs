@@ -637,6 +637,17 @@ async function testIntegratedJourney(page,width) {
       await page.evaluate(()=>localStorage.clear());
       await page.goto(url);
       await page.locator('#cards .card').last().waitFor();
+      // Een gecontroleerde lokale back-up mag geen wijziging na de preview wissen.
+      const backupPayload=await page.evaluate(()=>({app:'mijn-kookboek',version:1,exportedAt:new Date().toISOString(),data:backupData()}));
+      const backupFile=page.locator('#backupFile');
+      await backupFile.setInputFiles({name:'eindcontrole.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backupPayload))});
+      await page.locator('#backupPreview').waitFor({state:'attached'});
+      await page.waitForFunction(()=>!document.querySelector('#backupPreview').hidden);
+      await page.evaluate(()=>{favorites.add('bruschetta');save(STORAGE.fav,[...favorites]);});
+      await page.evaluate(()=>restorePersonalBackup());
+      assert.match(await page.locator('#backupStatus').textContent(),/intussen gewijzigd/);
+      assert.equal(await page.evaluate(()=>favorites.has('bruschetta')),true);
+      await page.evaluate(()=>{cancelBackupImport();favorites.delete('bruschetta');save(STORAGE.fav,[...favorites]);});
       await testBrowseJourney(page, width);
       assert.deepEqual(errors, []);
       results.push({width, passed:true, journey:'Snelkeuze → kookkenmerken → filterbehoud → recept en terug → verruimen → bewaarde combinaties'});
