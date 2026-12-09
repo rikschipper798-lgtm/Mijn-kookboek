@@ -35,6 +35,12 @@ for(const audit of audits)for(const [id,entry] of Object.entries(audit.recipes))
 }
 
 const N=require('../nutrition-entries.js');
+const I=require('../ingredients.js');
+test('Passata heeft een eigen productidentiteit en koopprofiel',()=>{
+ for(const name of ['Passata','Gezeefde tomaten','Tomaten passata']){assert.ok(I.registeredName(name));assert.equal(I.canonical(name),'passata');}
+ assert.notEqual(I.canonical('Tomatenpuree'),'passata');assert.notEqual(I.canonical('Verse tomaten'),'passata');
+ const item={name:'Passata',qty:800,unit:'g'};const p=I.profile(item);assert.equal(p.type,'pack');assert.equal(p.size,500);assert.equal(p.base,'g');assert.equal(I.sourceAmount(item,p),800);
+});
 for(const [id,entry] of Object.entries(audits[1].recipes))test('Dagboek halve portie: '+id,()=>{
  const r=catalog.find(x=>x.id===id);
  const e=N.fromRecipe({id:r.id,variant:'klassiek',title:r.title,version:r.version,baseVersion:r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
@@ -47,12 +53,13 @@ for(const [id,entry] of Object.entries(audits[2].recipes))test('Dagboek halve pa
  assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.equal(e.recipe.baseVersion,r.baseVersion||r.version);assert.equal(e.recipe.variantId,r.variantId||'klassiek');assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
 });
 
-test('Dagboek halve gnocchiportie en optionele kookroom',()=>{
+test('Dagboek halve gnocchiportie en optionele suiker',()=>{
  const r=recipeView('gnocchi'),audit=audits[3],entry=audit.recipes.gnocchi;
  const e=N.fromRecipe({id:r.id,variant:'klassiek',title:r.title,version:r.version,baseVersion:r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-gnocchi');
  assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
- assert.ok(entry.excluded.some(x=>x.indices.includes(16)));assert.ok(!entry.rows.some(x=>x.indices.includes(16)));
- const cream=audit.optionalCream,source=audit.sources[cream.source];assert.equal(cream.gramsPerPortion/source.grams*source.values.kcal,cream.extraKcal);
+ const sugarIndex=r.ingredients.findIndex(x=>x.name==='Suiker'&&x.optional);assert.ok(sugarIndex>=0);
+ assert.ok(entry.excluded.some(x=>x.indices.includes(sugarIndex)));assert.ok(!entry.rows.some(x=>x.indices.includes(sugarIndex)));
+ assert.ok(!r.ingredients.some(x=>x.name==='Kookroom'));
 });
 
 for(const [id,entry] of Object.entries(audits[4].recipes))test('Dagboek halve portie gecombineerde audit: '+id,()=>{
