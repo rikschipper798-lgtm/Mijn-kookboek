@@ -314,3 +314,27 @@ test('Mislukte binding schrijft noch nieuwe planning noch hersteljournal',async(
  assert.equal(s.getItem('mijn-kookboek-persoonlijk-herstel-v1:a'),null);
  assert.deepEqual(h.local().weekPlan,plan);assert.equal(db.records.size,0);
 });
+
+test('Een verouderd tabblad van hetzelfde account mag geen nieuw journal starten',async()=>{
+ const db=new FakeDatabase(),s=storage(),first=harness(db,'a',{store:s,local:data(['start'])});
+ await first.ready();first.chooseLocal();await first.wait();
+ const second=harness(db,'a',{store:s,local:data(['start'])});await second.ready();
+ assert.equal(second.cloud.canWriteLocal(),true);
+ db.online=false;first.setLocal(data(['nieuwe lokale wijziging']));await first.wait();
+ const journal=s.getItem('mijn-kookboek-persoonlijk-herstel-v1:a');
+ assert.equal(second.cloud.canWriteLocal(),false);
+ assert.equal(second.cloud.canWriteLocal(),false);
+ second.setLocal(data(['verouderde invoer']));await second.wait();
+ assert.equal(s.getItem('mijn-kookboek-persoonlijk-herstel-v1:a'),journal);
+ db.online=true;first.sync();await first.wait();
+ assert.deepEqual(db.records.get('a').data.favorites,['nieuwe lokale wijziging']);
+});
+test('Een tabblad detecteert ook een volledig afgeronde upload in een ander tabblad',async()=>{
+ const db=new FakeDatabase(),s=storage(),first=harness(db,'a',{store:s,local:data(['start'])});
+ await first.ready();first.chooseLocal();await first.wait();
+ const second=harness(db,'a',{store:s,local:data(['start'])});await second.ready();
+ first.setLocal(data(['nieuw']));await first.wait();
+ assert.equal(s.getItem('mijn-kookboek-persoonlijk-herstel-v1:a'),null);
+ assert.equal(second.cloud.canWriteLocal(),false);
+ assert.throws(()=>second.cloud.prepareRestore(data(['oud'])),/synchronisatie/);
+});
