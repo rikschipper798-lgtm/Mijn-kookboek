@@ -39,7 +39,7 @@ const I=require('../ingredients.js');
 test('Passata heeft een eigen productidentiteit en koopprofiel',()=>{
  for(const name of ['Passata','Gezeefde tomaten','Tomaten passata']){assert.ok(I.registeredName(name));assert.equal(I.canonical(name),'passata');}
  assert.notEqual(I.canonical('Tomatenpuree'),'passata');assert.notEqual(I.canonical('Verse tomaten'),'passata');
- const item={name:'Passata',qty:800,unit:'g'};const p=I.profile(item);assert.equal(p.type,'pack');assert.equal(p.size,500);assert.equal(p.base,'g');assert.equal(I.sourceAmount(item,800,p),800);
+ const item={name:'Passata',qty:800,unit:'g'};const p=I.profile(item);assert.equal(p.type,'pack');assert.equal(p.size,500);assert.equal(p.base,'g');assert.equal(I.sourceAmount(item,p),800);
 });
 for(const [id,entry] of Object.entries(audits[1].recipes))test('Dagboek halve portie: '+id,()=>{
  const r=catalog.find(x=>x.id===id);
