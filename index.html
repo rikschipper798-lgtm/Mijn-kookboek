@@ -1057,6 +1057,7 @@ body:has(#basket:not([hidden])){padding-bottom:calc(170px + env(safe-area-inset-
    <div class="backup-actions">
     <button type="button" class="btn alt" id="personalCloudSync">Nu synchroniseren</button>
     <button type="button" class="btn alt" id="personalCloudBackup">Download lokale back-up</button>
+    <button type="button" class="btn alt" id="personalCloudRecovery" hidden>Download afzonderlijke herstelkopie</button>
    </div>
    <div id="personalConflictReview" class="conflict-review" hidden></div>
    <p class="muted">Bij gelijktijdige wijzigingen wordt niets stilzwijgend overschreven. De lokale herstelkopie blijft beschikbaar totdat het account de wijziging bevestigt.</p>
@@ -1103,7 +1104,9 @@ const number=x=>Number(x)||0;
 const fmt=n=>new Intl.NumberFormat('nl-NL',{maximumFractionDigits:3}).format(n);
 const STORAGE={fav:'mijn-kookboek-favorieten',checked:'mijn-kookboek-receptchecks',basket:'mijn-kookboek-boodschappen',basketChecked:'mijn-kookboek-boodschappenchecks',pantry:'mijn-kookboek-voorraad',notes:'mijn-kookboek-persoonlijke-notities',cook:'mijn-kookboek-kookvoortgang',get weekPlan(){return window.CookbookData.planKey();}};
 function load(k,defaultValue){try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:defaultValue}catch(e){return defaultValue}}
+function canWritePersonal(){return window.CookbookPersonalCloud?.canWriteLocal?.()!==false;}
 function save(k,v){
+ if(!canWritePersonal())return false;
  try{
   localStorage.setItem(k,JSON.stringify(v));
   if(window.CookbookPersonalCloud?.enabled)window.CookbookPersonalCloud.changed();
@@ -2056,6 +2059,7 @@ function hasBasketEntries(){return Object.keys(basket).length>0||manualBasketRow
 // Persist related data together, then publish the same complete snapshot to
 // account sync. Do not notify on failed writes or on an unchanged state.
 function commitBasketState(nextBasket=basket,nextChecks=basketChecked,nextIngredients=checked){
+ if(!canWritePersonal())return false;
  const writes=[];
  for(const [key,previous,next] of [[STORAGE.basket,basket,nextBasket],[STORAGE.basketChecked,basketChecked,nextChecks],[STORAGE.checked,checked,nextIngredients]]){
   if(window.CookbookData.stable(previous)!==window.CookbookData.stable(next))writes.push({key,value:JSON.stringify(next)});
@@ -2076,6 +2080,7 @@ function commitBasketDemand(nextBasket=basket,nextChecks=basketChecked,nextIngre
 let basketHomeExpanded=false;
 let basketHelpExpanded=false;
 function persistPantryAndBasket(nextPantry,affected){
+ if(!canWritePersonal())throw Error('Herlaad de pagina: de accountkoppeling is gewijzigd.');
  const next={...basketChecked},ids=new Set(affected);
  for(const row of basketItems())if(ids.has(row.pantryId)){
   delete next[homeStockKey(row)];
@@ -2135,6 +2140,7 @@ function thisPlanMonday(){
 let plannerMonday=thisPlanMonday();
 function currentPlan(){return window.CookbookData.readPlan(localStorage)||{};}
 function setPlanDay(day,recipe,servings){
+ if(!canWritePersonal())return false;
  try{
   const plan=currentPlan();
   if(recipe)plan[day]={recipe,servings};else delete plan[day];
@@ -3124,6 +3130,7 @@ function finishWithoutSaving(){
 function finishSave(){
  const c=activeCook;
  if(!c||c.phase!=='finish')return;
+ if(!canWritePersonal()){el('finishSaveStatus').textContent='Accountkoppeling gewijzigd. Bewaar je feedback en herlaad de pagina.';return;}
  const d=c.finishDraft;
  if(d.notes.length>5000||d.feedback.length>5000||!Number.isInteger(d.rating)||d.rating<0||d.rating>5){
   el('finishSaveStatus').textContent='Controleer de velden (maximaal 5.000 tekens per tekstveld).';
@@ -3670,6 +3677,7 @@ async function readBackupFile(file){
 }
 function restorePersonalBackup(){
  if(!pendingBackup)return;
+ if(!canWritePersonal()){backupStatus('Accountkoppeling gewijzigd. Herlaad de pagina voordat je herstelt.',true);return;}
  const message='Let op: alle huidige favorieten, notities, boodschappen en kookvoortgang op dit apparaat worden vervangen. Heb je daarvan een back-up bewaard? Wil je doorgaan?';
  if(!window.confirm(message))return;
  const data=pendingBackup.data;
@@ -3959,7 +3967,7 @@ document.addEventListener('focusout',event=>{
 if(window.CookbookPersonalCloud?.enabled){
  window.CookbookPersonalCloud.start({
   onStatus(snapshot){
-   const owner=snapshot.boundUserId||'lokaal';
+   const owner=snapshot.localOwner||snapshot.boundUserId||'lokaal';
    if(owner===lastPlanOwner)return;
    lastPlanOwner=owner;
    if(recipes.length){if(!el('overview').hidden)renderTodayPlan();else if(!el('basket').hidden)renderBasket();}
