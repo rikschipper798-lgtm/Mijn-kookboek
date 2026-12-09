@@ -50,7 +50,7 @@ async function testWeekAndVariant(page){
   assert.notEqual(firstChoice,'Aperol Spritz');
   await select.selectOption('arayes:klassiek');
   const open=page.locator('.plan-open').first();
-  assert.match(await open.getAttribute('href'),/#recept\/arayes\?variant=klassiek&porties=2$/);
+  assert.match(await open.getAttribute('href'),/#recept\/arayes\?variant=klassiek&porties=2&dag=\d{4}-\d{2}-\d{2}$/);
   await open.click();
   await page.locator('#startCooking').waitFor();
   assert.equal(await page.locator('#detail').getAttribute('data-current-servings'),'2');
@@ -141,6 +141,32 @@ async function testWeekAndVariant(page){
   assert.match(checks,/keukenrol/i);
   await page.locator('#undoBasketRemoval').click();
   assert.deepEqual(await snapshot(),original);
+  // Zelfde recept op twee dagen: voortgang is afzonderlijk en de algemene
+  // receptnotities blijven aan de receptvariant gekoppeld.
+  await page.locator('#openShoppingWeek').click();
+  const day1=await page.locator('.plan-day').first().getAttribute('data-plan-day');
+  const day2=await page.locator('.plan-day').nth(1).getAttribute('data-plan-day');
+  await page.locator('.plan-recipe').nth(1).selectOption('arayes:klassiek');
+  const day2Link=await page.locator('.plan-open').nth(1).getAttribute('href');
+  await page.locator('.plan-open').first().click();
+  await page.locator('#startCooking').click();
+  await page.locator('#cookNext').click();
+  assert.match(await page.locator('.cook-step-number').innerText(),/Stap 2/);
+  await page.locator('#cookClose').click();
+  await page.goto(url+day2Link);
+  await page.locator('#startCooking').click();
+  assert.match(await page.locator('.cook-step-number').innerText(),/Stap 1/);
+  const progress=await page.evaluate(()=>JSON.parse(localStorage.getItem('mijn-kookboek-kookvoortgang')));
+  assert.equal(progress['gepland:'+day1+':arayes:klassiek'].step,1);
+  assert.equal(progress['gepland:'+day2+':arayes:klassiek'],undefined);
+  await page.locator('#cookClose').click();
+  await page.locator('#startCooking').click();
+  for(let i=0;i<30&&await page.locator('#cookNext').count();i++)await page.locator('#cookNext').click();
+  await page.locator('#finishDiary').waitFor();
+  await page.locator('#finishDiary').click();
+  await page.waitForURL(u=>u.pathname.endsWith('/voeding.html')&&u.searchParams.get('recept')==='arayes'&&u.searchParams.get('variant')==='klassiek');
+  await page.locator('#recipeQty').waitFor();
+  assert.equal(await page.locator('#recipeQty').inputValue(),'1');
 }
 
 async function testBrowseJourney(page, width) {
@@ -1001,6 +1027,16 @@ async function testIntegratedJourney(page,width) {
       assert.match(await page.locator('#cookActiveTimers button[data-action="toggle"]').first().innerText(),/hervat/i);
       assert.match(await page.locator('#cookActiveTimers button[data-action="toggle"]').last().innerText(),/pauz/i);
       assert.equal(await page.locator('#cookTimerSummary').isVisible(),true);
+      // Herladen is geen bewuste stopactie: beide timers blijven bij dezelfde bereiding.
+      page.once('dialog',dialog=>dialog.accept());
+      await page.reload();
+      // Een beforeunload-dialog is browserafhankelijk; geen losse handler laten staan.
+      page.removeAllListeners('dialog');
+      await page.locator('#startCooking').click();
+      assert.equal(await page.locator('#cookActiveTimers [data-timer-id]').count(),2);
+      assert.match(await page.locator('.cook-step-number').innerText(),/2 van 9/);
+      assert.match(await page.locator('#cookActiveTimers button[data-action="toggle"]').first().innerText(),/hervat/i);
+      assert.equal(await page.locator('#cookRestoredTimers').isVisible(),true);
       page.once('dialog',dialog=>dialog.dismiss());
       await page.locator('#cookClose').click();
       assert.equal(await page.locator('#cookOverlay').isVisible(),true);
