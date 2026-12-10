@@ -1143,7 +1143,7 @@ function migrateLavacakeVariant(){
  }
 }
 migrateLavacakeVariant();
-let pendingBackup=null;
+let pendingBackup=null,backupReadSequence=0;
 let cookTimers=[],cookTimerSequence=0;
 let cookTimerInterval=null;
 let cookWakeLock=null,cookWakeWanted=false,cookWakeMessage='Scherm kan automatisch vergrendelen.';
@@ -3717,7 +3717,14 @@ function downloadPersonalBackup(){
  }
 }
 function validBackup(payload){return window.CookbookData.validPersonal(payload,pantry);}
+function backupRestoreSnapshot(){
+ const cloud=window.CookbookPersonalCloud?.snapshot?.();
+ return window.CookbookData.stable({owner:cloud?.localOwner||'lokaal',user:cloud?.userId||null,
+  binding:cloud?.boundUserId||null,revision:cloud?.revision||0,
+  local:backupData(),stored:[...Object.values(window.CookbookData.STORAGE),window.CookbookData.planKey()].map(key=>[key,localStorage.getItem(key)])});
+}
 function cancelBackupImport(){
+ backupReadSequence++;
  pendingBackup=null;
  el('backupPreview').hidden=true;
  el('backupFile').value='';
@@ -3725,11 +3732,13 @@ function cancelBackupImport(){
 async function readBackupFile(file){
  cancelBackupImport();
  if(!file)return;
+ const sequence=backupReadSequence;
  if(file.size>BACKUP_MAX_BYTES){backupStatus('Het bestand is te groot (maximaal 2 MB).',true);return}
  try{
   const content=await file.text();
+  if(sequence!==backupReadSequence)return;
   const parsed=validBackup(JSON.parse(content));
-  pendingBackup=parsed;
+  pendingBackup={...parsed,original:backupRestoreSnapshot()};
   const d=parsed.data;
   const date=new Date(parsed.exportedAt).toLocaleString('nl-NL',{dateStyle:'medium',timeStyle:'short'});
   el('backupPreviewSummary').textContent='Gemaakt op '+date+' · '+d.favorites.length+' favorieten · '+
@@ -3741,49 +3750,37 @@ async function readBackupFile(file){
   el('backupPreview').hidden=false;
   backupStatus('Back-up gecontroleerd. Er is nog niets gewijzigd.');
  }catch(e){
-  backupStatus('Back-up niet geschikt: '+e.message,true);
+  if(sequence===backupReadSequence)backupStatus('Back-up niet geschikt: '+e.message,true);
  }
 }
 function restorePersonalBackup(){
  if(!pendingBackup)return;
- if(!canWritePersonal()){backupStatus('Accountkoppeling gewijzigd. Herlaad de pagina voordat je herstelt.',true);return;}
+ if(!canWritePersonal()){backupStatus('Accountkoppeling of gegevens gewijzigd. Herlaad de pagina voordat je herstelt.',true);return;}
+ const preview=pendingBackup,source=preview.data;
  const message='Let op: alle huidige favorieten, notities, boodschappen en kookvoortgang op dit apparaat worden vervangen. Heb je daarvan een back-up bewaard? Wil je doorgaan?';
- if(!window.confirm(message))return;
- const data=pendingBackup.data;
- const changes={
-  fav:data.favorites,checked:data.ingredientChecks,basket:data.basket,
-  basketChecked:data.basketChecks,notes:data.notes,cook:data.cookProgress
- };
- if(data.weekPlan!==undefined)changes.weekPlan=data.weekPlan;
- if(data.pantry!==null)changes.pantry=data.pantry;
- const originals={};
  try{
-  for(const name of Object.keys(changes))originals[name]=localStorage.getItem(STORAGE[name]);
-  for(const [name,value] of Object.entries(changes))localStorage.setItem(STORAGE[name],JSON.stringify(value));
- }catch(e){
-  // Bij een fout proberen we alle oorspronkelijke waarden terug te zetten.
-  let rolledBack=true;
-  for(const [name,value] of Object.entries(originals)){
-   try{if(value===null)localStorage.removeItem(STORAGE[name]);else localStorage.setItem(STORAGE[name],value)}
-   catch(error){rolledBack=false}
-  }
-  backupStatus(rolledBack?'Herstellen is mislukt. De oorspronkelijke gegevens zijn teruggezet.':
-   'Herstellen is mislukt. Niet alle oorspronkelijke gegevens konden worden teruggezet; bewaar je back-upbestand en controleer je gegevens.',true);
-  return;
- }
- favorites=new Set(data.favorites);
- checked=data.ingredientChecks;
- basket=data.basket;
- basketChecked=data.basketChecks;
- basketUndo=null;basketRemovalUndo=null;
- personalNotes=data.notes;
- cookProgress=data.cookProgress;
- if(data.pantry!==null)pantry.restore(data.pantry,true);
- cancelBackupImport();
- route();
- backupStatus('Gegevens hersteld op dit apparaat. Je favorieten, notities en boodschappen zijn bijgewerkt.'+
-  (data.pantry===null?' Je bestaande voorraad is behouden.':' Je standaardvoorraad is ook hersteld.'));
- if(window.CookbookPersonalCloud?.enabled)window.CookbookPersonalCloud.changed();
+  if(preview.original!==backupRestoreSnapshot())throw Error('Je gegevens zijn intussen gewijzigd. Selecteer het back-upbestand opnieuw.');
+  if(!window.confirm(message))return;
+  if(!canWritePersonal()||preview.original!==backupRestoreSnapshot())throw Error('Je gegevens zijn intussen gewijzigd. Selecteer het back-upbestand opnieuw.');
+  const D=window.CookbookData,cloud=window.CookbookPersonalCloud,snapshot=cloud?.snapshot?.();
+  const data=D.personal({...source,pantry:source.pantry===null?pantry.get():source.pantry,
+   ...(source.weekPlan===undefined?{weekPlan:currentPlan()}:{})},pantry);
+  // A connected account must stage the same complete recovery journal in
+  // the local transaction. No silent restore during an unresolved conflict.
+  const stage=cloud?.enabled&&snapshot?.loggedIn?cloud.prepareRestore(data):null;
+  const writes=D.personalWrites(data);
+  if(stage)writes.push(...stage.writes);
+  D.writeAtomic(localStorage,writes);
+  favorites=new Set(data.favorites);
+  checked=data.ingredientChecks;basket=data.basket;basketChecked=data.basketChecks;
+  basketUndo=null;basketRemovalUndo=null;personalNotes=data.notes;cookProgress=data.cookProgress;
+  pantry.restore(data.pantry,true);
+  if(stage)stage.commit();
+  else if(cloud?.enabled)cloud.changed();
+  cancelBackupImport();route();
+  backupStatus('Gegevens hersteld op dit apparaat. Je favorieten, notities en boodschappen zijn bijgewerkt.'+
+   (source.pantry===null?' Je bestaande voorraad is behouden.':' Je standaardvoorraad is ook hersteld.'));
+ }catch(error){backupStatus('Herstellen is mislukt: '+error.message,true);}
 }
 // De cloud gebruikt dezelfde strenge datavalidatie als de lokale JSON-back-up.
  // Alles wordt eerst lokaal opgeslagen; bij een fout blijft de oude verzameling bewaard.
@@ -4045,7 +4042,7 @@ if(window.CookbookPersonalCloud?.enabled){
   validate(data){return validBackup({app:BACKUP_APP,version:BACKUP_VERSION,exportedAt:new Date().toISOString(),data}).data;},
   apply:applyPersonalCloudData,
   canApply(){
-   if(activeCook||recipeEditorFocused())return false;
+   if(activeCook||pendingBackup||recipeEditorFocused())return false;
    const focused=document.activeElement;
    if(focused&&typeof focused.closest==='function'&&focused.closest('#personalNotes, #pantryPanel'))return false;
    return true;

@@ -25,15 +25,23 @@
  let sending=false,refreshing=false,loading=false,dirtyBeforeReady=false,applying=false;
  let timer=null,epoch=0,edits=0,cloudRow=null,reviewing=false,lastMessage="",lastError=false;
  const bound=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(error){return null;}};
- let pageOwner=bound()?.userId||'lokaal',applyingOwner=null;
+ let pageOwner=bound()?.userId||'lokaal',applyingOwner=null,pageStale=false;
  const journalKey=id=>JOURNAL+id;
  const compare=(a,b)=>root.CookbookData.stable(a)===root.CookbookData.stable(b);
  const ownsBinding=()=>!!user&&bound()?.userId===user.id&&pageOwner===user.id;
  function canWriteLocal(){
   if(!enabled||applying)return true;
-  if(pageOwner===(bound()?.userId||'lokaal'))return true;
-  active=false;dirtyBeforeReady=true;
-  conflictNotice('De lokale accountkoppeling is in een ander tabblad gewijzigd. Herlaad deze pagina voordat je gegevens wijzigt.');return false;
+  const binding=bound();
+  if(!pageStale&&pageOwner===(binding?.userId||'lokaal')){
+   if(!active||!user)return true;
+   // A local tab shares storage, unlike another device. Its older in-memory
+   // state may not write over a more recent binding or a foreign journal.
+   try{
+    if(binding?.revision===revision&&(readJournal(user.id)?.nonce||null)===(pending?.nonce||null))return true;
+   }catch(error){/* Unreadable journal: refuse writes rather than replace it. */}
+  }
+  pageStale=true;active=false;dirtyBeforeReady=true;
+  conflictNotice('De lokale gegevens of accountkoppeling zijn in een ander tabblad gewijzigd. Herlaad deze pagina voordat je gegevens wijzigt.');return false;
  }
  const readJournal=id=>{
   const raw=localStorage.getItem(journalKey(id));
@@ -154,7 +162,7 @@
  }
  async function flush(){
   if(!active||!user||!pending||conflict||sending||loading||reviewing)return;
-  if(!ownsBinding()){active=false;conflictNotice('De lokale accountkoppeling is gewijzigd.');return;}
+  if(!canWriteLocal()||!ownsBinding())return;
   sending=true;const id=user.id,token=epoch;
   try{
    while(active&&pending&&!conflict&&epoch===token&&user?.id===id&&ownsBinding()){
@@ -185,7 +193,7 @@
       return;
      }
     }
-    if(!ownsBinding()){active=false;conflictNotice('De lokale accountkoppeling is tijdens de upload gewijzigd.');return;}
+    if(!canWriteLocal()||!ownsBinding())return;
     revision=response.data.revision;
     bindAccount(id,revision,sent.data);
     const stored=readJournal(id);
@@ -211,12 +219,12 @@
  }
  async function refresh(){
   if(!active||!user||pending||sending||conflict||loading||refreshing||dirtyBeforeReady||reviewing||!hooks.canApply())return;
-  if(!ownsBinding()){active=false;conflictNotice('De lokale accountkoppeling is gewijzigd.');return;}
+  if(!canWriteLocal()||!ownsBinding())return;
   const id=user.id,token=epoch,mark=edits;
   refreshing=true;
   try{
    const row=await fetchRow(id);
-   if(token!==epoch||!active||user?.id!==id||!ownsBinding()||pending||edits!==mark)return;
+   if(token!==epoch||!active||user?.id!==id||!canWriteLocal()||!ownsBinding()||pending||edits!==mark)return;
    if(!row&&revision>0)throw Error('Cloudgegevens ontbreken; lokale gegevens blijven behouden.');
    if(row&&row.revision!==revision){
     safeApply(row);
@@ -441,15 +449,7 @@
      if(active&&pending&&!conflict)void flush();else void refresh();
     });
     root.addEventListener('storage',event=>{
-     if(event.key===KEY&&!canWriteLocal())return;
-     if(!user)return;
-     if(event.key!==journalKey(user.id))return;
-     try{
-      const latest=readJournal(user.id);
-      if((latest?.nonce||null)!==(pending?.nonce||null)){
-       conflictNotice('Een ander tabblad heeft een lokale wijziging gemaakt.');
-      }
-     }catch(error){conflictNotice('De lokale herstelkopie kan niet veilig worden gelezen.');}
+     if(event.key===KEY||user&&event.key===journalKey(user.id))canWriteLocal();
     });
     root.setInterval(()=>{
      if(document.visibilityState!=='visible'||!active)return;
