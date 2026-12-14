@@ -17354,7 +17354,7 @@
   },
   {
     "id": "roerbak-courgette-paprika-rode-ui-citroen",
-    "title": "Mediterrane roerbak met courgette, paprika en rode ui",
+    "title": "Roerbak met courgette, paprika en rode ui",
     "subtitle": "Goudbruine courgette, zoete paprika en rode ui met knoflook, oregano, gerookt paprikapoeder, balsamico en frisse citroen.",
     "category": "Groenten",
     "kind": "Bijgerecht",
@@ -17404,7 +17404,7 @@
       {
         "version": 8,
         "date": "2026-12-14",
-        "description": "Mediterrane smaak verdiept met extra knoflook, oregano, gerookt paprikapoeder en balsamico, zonder extra groenten; hoeveelheden, kookstappen, timers, voedingsaudit en planning bijgewerkt."
+        "description": "Mediterrane smaak verdiept met extra knoflook, oregano, gerookt paprikapoeder en balsamico, zonder extra groenten; hoeveelheden, kookstappen, timers, voedingsaudit en planning bijgewerkt. Indonesisch geïnspireerde ketjapvariant toegevoegd als afzonderlijke smaakkeuze binnen hetzelfde recept."
       }
     ],
     "nutrition": {
@@ -17736,7 +17736,298 @@
       }
     ],
     "timeNote": "Circa 25 minuten voor twee personen met een brede koekenpan. Bij meer porties of een kleine pan de courgette in extra rondes bakken; de totale tijd kan oplopen.",
-    "totalTimeEstimated": true
+    "totalTimeEstimated": true,
+    "defaultVariantLabel": "Mediterraan",
+    "variantPrompt": "Kies je smaakprofiel",
+    "variants": [
+      {
+        "id": "ketjap",
+        "label": "Indonesisch – ketjap",
+        "subtitle": "Goudbruine courgette, paprika en rode ui in een dunne, glanzende ketjapsaus met gember, knoflook en komijn.",
+        "cuisine": "Indonesisch geïnspireerd",
+        "minutes": 25,
+        "prep": 8,
+        "cook": 17,
+        "servings": 2,
+        "servingUnit": "personen",
+        "heat": "Licht tot gemiddeld pittig",
+        "recipeType": "onderdeel",
+        "tags": [
+          "Roerbak",
+          "Courgette",
+          "Paprika",
+          "Rode ui",
+          "Ketjap",
+          "Gember",
+          "Indonesisch",
+          "Aziatisch",
+          "Bijgerecht"
+        ],
+        "ingredients": [
+          {
+            "name": "Courgette",
+            "qty": 250,
+            "unit": "g",
+            "group": "Groenten"
+          },
+          {
+            "name": "Rode paprika",
+            "qty": 160,
+            "unit": "g",
+            "group": "Groenten"
+          },
+          {
+            "name": "Rode ui",
+            "qty": 100,
+            "unit": "g",
+            "group": "Groenten"
+          },
+          {
+            "name": "Verse knoflook",
+            "qty": 2,
+            "unit": "teentjes",
+            "group": "Groenten"
+          },
+          {
+            "name": "Verse gember",
+            "qty": 8,
+            "unit": "g",
+            "group": "Groenten"
+          },
+          {
+            "name": "Komijnzaad",
+            "qty": 0.25,
+            "unit": "tl",
+            "group": "Kruiden"
+          },
+          {
+            "name": "Chilipoeder",
+            "qty": 0.125,
+            "unit": "tl",
+            "group": "Kruiden"
+          },
+          {
+            "name": "Zwarte peper",
+            "qty": 0.125,
+            "unit": "tl",
+            "group": "Kruiden"
+          },
+          {
+            "name": "Gemalen korianderzaad",
+            "qty": 0.25,
+            "unit": "tl",
+            "group": "Kruiden",
+            "optional": true
+          },
+          {
+            "name": "Ketjap manis",
+            "qty": 1.5,
+            "unit": "el",
+            "group": "Saus en bereiding"
+          },
+          {
+            "name": "Sojasaus",
+            "qty": 2,
+            "unit": "tl",
+            "group": "Saus en bereiding"
+          },
+          {
+            "name": "Citroensap",
+            "qty": 1,
+            "unit": "tl",
+            "group": "Saus en bereiding"
+          },
+          {
+            "name": "Water",
+            "qty": 1,
+            "unit": "el",
+            "group": "Saus en bereiding"
+          },
+          {
+            "name": "Zonnebloemolie",
+            "qty": 1.5,
+            "unit": "el",
+            "group": "Saus en bereiding"
+          },
+          {
+            "name": "Zout",
+            "qty": null,
+            "unit": "naar smaak",
+            "group": "Saus en bereiding",
+            "optional": true
+          }
+        ],
+        "steps": [
+          {
+            "title": "Groenten en ketjapsaus voorbereiden",
+            "body": "Snijd de courgette in halve maantjes van 1 cm en dep droog. Snijd de paprika in repen en de ui in halve ringen. Hak de knoflook fijn, rasp de gember en stamp het komijnzaad fijn. Meng 1½ el ketjap manis, 2 tl sojasaus en 1 el water in een kommetje.",
+            "ingredientIndices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              9,
+              10,
+              12
+            ],
+            "quantityRefs": [
+              {
+                "text": "1½ el ketjap manis",
+                "ingredientIndex": 9
+              },
+              {
+                "text": "2 tl sojasaus",
+                "ingredientIndex": 10
+              },
+              {
+                "text": "1 el water",
+                "ingredientIndex": 12
+              }
+            ],
+            "timers": []
+          },
+          {
+            "title": "Courgette goudbruin bakken",
+            "body": "Verhit 1 el zonnebloemolie in een brede koekenpan op middelhoog tot hoog vuur. Leg de courgette zonder zout in één laag op een snijvlak. Bak 3 minuten, keer om en bak nog 2 minuten tot goudbruin en nog stevig. Schep op een bord.",
+            "ingredientIndices": [
+              0,
+              13
+            ],
+            "quantityRefs": [
+              {
+                "text": "1 el zonnebloemolie",
+                "ingredientIndex": 13,
+                "factor": 0.6666666666666666
+              }
+            ],
+            "duration": "5 min totaal",
+            "timers": [
+              {
+                "label": "Courgette eerste zijde",
+                "seconds": 180,
+                "maxSeconds": 180
+              },
+              {
+                "label": "Courgette tweede zijde",
+                "seconds": 120,
+                "maxSeconds": 120
+              }
+            ]
+          },
+          {
+            "title": "Paprika en rode ui bakken",
+            "body": "Verhit de resterende ½ el zonnebloemolie in dezelfde pan. Bak de paprika 2 minuten op hoog vuur. Voeg de ui toe, verlaag het vuur naar middelhoog en bak nog 5–6 minuten tot de ui zacht en licht gekleurd is en de paprika nog beet heeft.",
+            "ingredientIndices": [
+              1,
+              2,
+              13
+            ],
+            "quantityRefs": [
+              {
+                "text": "½ el zonnebloemolie",
+                "ingredientIndex": 13,
+                "factor": 0.3333333333333333
+              }
+            ],
+            "duration": "7–8 min totaal",
+            "timers": [
+              {
+                "label": "Paprika",
+                "seconds": 120,
+                "maxSeconds": 120
+              },
+              {
+                "label": "Ui en paprika",
+                "seconds": 300,
+                "maxSeconds": 360
+              }
+            ]
+          },
+          {
+            "title": "Aromatische basis bakken",
+            "body": "Schuif de groenten opzij en verlaag het vuur naar middelhoog. Bak de knoflook, gember, het fijngestampte komijnzaad, chilipoeder en eventueel gemalen korianderzaad 30 seconden mee tot de kruiden geuren. Laat de knoflook niet bruin worden.",
+            "ingredientIndices": [
+              3,
+              4,
+              5,
+              6,
+              8
+            ],
+            "quantityRefs": [],
+            "duration": "30 sec",
+            "timers": [
+              {
+                "label": "Knoflook, gember en specerijen",
+                "seconds": 30,
+                "maxSeconds": 30
+              }
+            ]
+          },
+          {
+            "title": "Ketjapsaus inkoken en courgette toevoegen",
+            "body": "Giet de gemengde ketjapsaus bij de paprika en ui. Laat op middelhoog vuur 45–60 seconden inkoken tot de saus licht glanst. Doe de courgette terug in de pan en schep voorzichtig nog 1 minuut om, totdat de groenten warm zijn en een dun sauslaagje hebben.",
+            "ingredientIndices": [
+              0,
+              1,
+              2,
+              9,
+              10,
+              12
+            ],
+            "quantityRefs": [],
+            "duration": "ca. 2 min",
+            "timers": [
+              {
+                "label": "Ketjapsaus inkoken",
+                "seconds": 45,
+                "maxSeconds": 60
+              },
+              {
+                "label": "Courgette opwarmen",
+                "seconds": 60,
+                "maxSeconds": 60
+              }
+            ]
+          },
+          {
+            "title": "Fris afwerken en proeven",
+            "body": "Zet het vuur uit en voeg 1 tl citroensap en de zwarte peper toe. Proef de groenten met de saus en voeg alleen indien nodig zout toe; ketjap en sojasaus leveren al zout. Serveer direct.",
+            "ingredientIndices": [
+              7,
+              11,
+              14
+            ],
+            "quantityRefs": [
+              {
+                "text": "1 tl citroensap",
+                "ingredientIndex": 11
+              }
+            ],
+            "timers": []
+          }
+        ],
+        "tips": "Bak courgette afzonderlijk en laat vocht verdampen. Voeg ketjap pas aan het einde toe om verbranden van de suikers te voorkomen. Voeg geen extra suiker toe; ketjap en paprika zijn al zoet. Korianderzaad is optioneel. Lekker bij rijst, kip, varkensvlees of noedels. Dit is een groentebijgerecht, geen volledige hoofdmaaltijd.",
+        "version": 1,
+        "updatedAt": null,
+        "changeLog": [],
+        "nutrition": {
+          "per": "portie",
+          "kcal": 195,
+          "proteinG": 3.8,
+          "carbsG": 18.4,
+          "fatG": 10.6,
+          "fiberG": 4.2,
+          "estimated": true,
+          "portionLabel": "½ van de ketjaproerbak, zonder vlees of rijst",
+          "basis": "Per portie 125 g courgette, 80 g paprika, 50 g rode ui, circa 10,1 g zonnebloemolie, 12 g ketjap en 5,3 g sojasaus. Alle olie en verplichte smaakmakers meegerekend; optioneel korianderzaad uitgesloten. Voedingscentrum-referenties hergebruikt; gele ui en generieke specerijen als benaderingen."
+        },
+        "cookingCue": "Ketjapsaus pas aan het einde kort inkoken",
+        "timeNote": "Circa 25 minuten voor twee personen met een brede koekenpan. Bij meer porties of een kleine pan de courgette in extra rondes bakken; de totale tijd kan oplopen.",
+        "totalTimeEstimated": true
+      }
+    ]
   },
   {
     "id": "aziatische-rundergehakt-rijstbowl",

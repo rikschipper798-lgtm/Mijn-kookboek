@@ -90,9 +90,20 @@ test('Kruidenboter in gevuld stokbrood volgt de ongeronde componentberekening',(
 
 test('Laatste twee reguliere recepten hebben een volledige berekening en portie in het dagboek',()=>{
  for(const [id,entry] of Object.entries(audits.at(-1).recipes)){
-  const r=recipeView(id);const e=N.fromRecipe({id:r.id,variant:'klassiek',title:r.title,version:r.version,baseVersion:r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
+  const r=recipeView(id);const e=N.fromRecipe({id:r.id,variant:r.variantId||'klassiek',title:r.variantId?r.label:r.title,version:r.version,baseVersion:r.baseVersion||r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
   assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
  }
  assert.equal(catalog.find(r=>r.id==='kerstmenu-18-personen-ofyr-bavette-varkenshaas').nutrition,null);
  assert.ok(audits.at(-1).recipes['vlaams-stoofvlees-champignons-paprika'].excluded.some(x=>x.indices.includes(19)));
+});
+
+test('Courgetteroerbak biedt twee afzonderlijke smaakprofielen met eigen voeding en ingrediënten',()=>{
+ const base=recipeView('roerbak-courgette-paprika-rode-ui-citroen'),v=recipeView('roerbak-courgette-paprika-rode-ui-citroen::ketjap');
+ assert.equal(base.defaultVariantLabel,'Mediterraan');assert.equal(v.label,'Indonesisch – ketjap');
+ assert.ok(base.ingredients.some(i=>i.name==='Balsamico'));assert.ok(!base.ingredients.some(i=>i.name==='Ketjap manis'));
+ assert.ok(v.ingredients.some(i=>i.name==='Ketjap manis'));assert.ok(!v.ingredients.some(i=>i.name==='Balsamico'));
+ assert.ok(v.ingredients.find(i=>i.name==='Gemalen korianderzaad').optional);
+ assert.notEqual(base.nutrition.kcal,v.nutrition.kcal);
+ const e=N.fromRecipe({id:base.id,variant:v.variantId,title:v.label,version:v.version,baseVersion:base.version,nutrition:v.nutrition,portionLabel:N.portionLabel(v)},1,'ketjap-variant');
+ assert.equal(e.recipe.variantId,'ketjap');assert.equal(e.nutrition.kcal,v.nutrition.kcal);
 });
