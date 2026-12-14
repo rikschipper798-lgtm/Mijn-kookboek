@@ -17354,22 +17354,22 @@
   },
   {
     "id": "roerbak-courgette-paprika-rode-ui-citroen",
-    "title": "Goudbruin gebakken courgette met paprika, rode ui en citroen",
-    "subtitle": "Frisse groenteroerbak met goudbruine courgette, zoete paprika, knoflook en platte peterselie. Lekker bij kipschnitzel en gebakken krieltjes.",
+    "title": "Mediterrane roerbak met courgette, paprika en rode ui",
+    "subtitle": "Goudbruine courgette, zoete paprika en rode ui met knoflook, oregano, gerookt paprikapoeder, balsamico en frisse citroen.",
     "category": "Groenten",
     "kind": "Bijgerecht",
     "recipeType": "onderdeel",
     "cuisine": "Mediterraan geïnspireerd",
-    "minutes": 22,
-    "prep": 7,
-    "cook": 15,
+    "minutes": 25,
+    "prep": 8,
+    "cook": 17,
     "servings": 2,
     "servingUnit": "personen",
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
     "date": "2026-12-05",
-    "version": 7,
-    "updatedAt": "2026-12-07",
+    "version": 8,
+    "updatedAt": "2026-12-14",
     "changeLog": [
       {
         "version": 2,
@@ -17400,18 +17400,23 @@
         "version": 7,
         "date": "2026-12-07",
         "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-14",
+        "description": "Mediterrane smaak verdiept met extra knoflook, oregano, gerookt paprikapoeder en balsamico, zonder extra groenten; hoeveelheden, kookstappen, timers, voedingsaudit en planning bijgewerkt."
       }
     ],
     "nutrition": {
       "per": "portie",
-      "kcal": 130,
-      "proteinG": 3,
-      "carbsG": 10.6,
-      "fatG": 7.2,
-      "fiberG": 4.2,
+      "kcal": 165,
+      "proteinG": 3.3,
+      "carbsG": 11.9,
+      "fatG": 10.7,
+      "fiberG": 4.5,
       "estimated": true,
       "portionLabel": "½ van de groenteroerbak, zonder vlees of aardappel",
-      "basis": "Per portie 125 g courgette, 80 g paprika, 50 g rode ui en ca. 6,75 g olie. Alleen het gebruikte citroensap en de rasp, niet de hele citroen. Gele ui en citroensap als benadering voor rode ui en rasp. Referentiewaarden uit eerdere Voedingscentrum-audits; alle olie meegerekend."
+      "basis": "Per portie 125 g courgette, 80 g paprika, 50 g rode ui en ca. 10,1 g olie. Alle olie, knoflook, oregano, gerookt paprikapoeder, balsamico, gebruikte citroen en verse peterselie meegerekend. Voedingscentrum-referenties uit bestaande audit; gele ui, generieke specerijen en citroensap als benaderingen. Optioneel chilipoeder uitgesloten."
     },
     "tags": [
       "Roerbak",
@@ -17419,7 +17424,10 @@
       "Paprika",
       "Rode ui",
       "Citroen",
-      "Bijgerecht"
+      "Bijgerecht",
+      "Mediterraan",
+      "Balsamico",
+      "Gerookt paprikapoeder"
     ],
     "ingredients": [
       {
@@ -17442,19 +17450,19 @@
       },
       {
         "name": "Verse knoflook",
-        "qty": 1,
+        "qty": 2,
         "unit": "teentjes",
         "group": "Groenteroerbak"
       },
       {
         "name": "Olijfolie",
-        "qty": 1,
+        "qty": 1.5,
         "unit": "el",
         "group": "Groenteroerbak"
       },
       {
         "name": "Gedroogde oregano",
-        "qty": 0.5,
+        "qty": 0.75,
         "unit": "tl",
         "group": "Groenteroerbak"
       },
@@ -17466,7 +17474,7 @@
       },
       {
         "name": "Zwarte peper",
-        "qty": 0.125,
+        "qty": 0.25,
         "unit": "tl",
         "group": "Groenteroerbak"
       },
@@ -17478,15 +17486,34 @@
       },
       {
         "name": "Verse platte peterselie",
-        "qty": 3,
+        "qty": 5,
         "unit": "g",
         "group": "Groenteroerbak"
+      },
+      {
+        "name": "Gerookt paprikapoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Groenteroerbak"
+      },
+      {
+        "name": "Balsamico",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Groenteroerbak"
+      },
+      {
+        "name": "Chilipoeder",
+        "qty": 0.125,
+        "unit": "tl",
+        "group": "Groenteroerbak",
+        "optional": true
       }
     ],
     "steps": [
       {
         "title": "Groenten en smaakmakers voorbereiden",
-        "body": "Snijd de courgette in halve maantjes van 1 cm en dep de snijvlakken droog. Snijd de paprika in repen van 1 cm en de ui in halve ringen van ½ cm. Hak de knoflook en peterselie fijn. Boen de citroen schoon. Rasp per persoon een kwart theelepel van de gele schil en pers per persoon een halve theelepel sap uit.",
+        "body": "Snijd de courgette in halve maantjes van 1 cm en dep de snijvlakken droog. Snijd de paprika in repen en de rode ui in halve ringen. Hak de knoflook en peterselie fijn. Boen de citroen schoon en meet ½ tl citroenrasp en ½ tl citroensap af.",
         "ingredientIndices": [
           0,
           1,
@@ -17495,41 +17522,62 @@
           8,
           9
         ],
-        "quantityRefs": [],
+        "quantityRefs": [
+          {
+            "text": "½ tl citroenrasp",
+            "perServing": 0.25
+          },
+          {
+            "text": "½ tl citroensap",
+            "perServing": 0.25
+          }
+        ],
         "timers": []
       },
       {
         "title": "Courgette goudbruin bakken",
-        "body": "Verhit twee derde van de olie in een brede koekenpan op middelhoog tot hoog vuur. Leg de courgette in één laag op een snijvlak. Bak 2–3 minuten, keer om en bak nog 1–2 minuten. Schep op een bord zodra de buitenkant goudbruin en de kern nog stevig is.",
+        "body": "Verhit 1 el olijfolie in een brede koekenpan op middelhoog tot hoog vuur. Leg de courgette in één laag op een snijvlak. Bak 3 minuten, keer om en bak nog 2 minuten. Schep op een bord zodra de buitenkant goudbruin en de kern nog stevig is.",
         "ingredientIndices": [
           0,
           4
         ],
-        "quantityRefs": [],
-        "duration": "4–5 min totaal",
+        "quantityRefs": [
+          {
+            "text": "1 el olijfolie",
+            "ingredientIndex": 4,
+            "factor": 0.6666666666666666
+          }
+        ],
+        "duration": "5 min totaal",
         "timers": [
           {
             "label": "Courgette eerste zijde",
-            "seconds": 120,
+            "seconds": 180,
             "maxSeconds": 180
           },
           {
             "label": "Courgette tweede zijde",
-            "seconds": 60,
+            "seconds": 120,
             "maxSeconds": 120
           }
         ]
       },
       {
-        "title": "Paprika en ui bakken",
-        "body": "Verhit de resterende olie in dezelfde pan. Bak de paprika 2 minuten op middelhoog tot hoog vuur en schep één keer om. Voeg de ui toe en bak 4–5 minuten op middelhoog vuur tot de ui zacht is en de paprika nog beet heeft.",
+        "title": "Paprika en rode ui bakken",
+        "body": "Verhit de resterende ½ el olijfolie in dezelfde pan. Bak de paprika 2 minuten op hoog vuur. Voeg de rode ui toe, verlaag het vuur naar middelhoog en bak nog 5–6 minuten tot de ui zacht en licht gekaramelliseerd is en de paprika nog beet heeft.",
         "ingredientIndices": [
           1,
           2,
           4
         ],
-        "quantityRefs": [],
-        "duration": "6–7 min totaal",
+        "quantityRefs": [
+          {
+            "text": "½ el olijfolie",
+            "ingredientIndex": 4,
+            "factor": 0.3333333333333333
+          }
+        ],
+        "duration": "7–8 min totaal",
         "timers": [
           {
             "label": "Paprika",
@@ -17538,39 +17586,71 @@
           },
           {
             "label": "Ui en paprika",
-            "seconds": 240,
-            "maxSeconds": 300
+            "seconds": 300,
+            "maxSeconds": 360
           }
         ]
       },
       {
-        "title": "Knoflook en oregano toevoegen",
-        "body": "Schuif de groenten opzij en roer de knoflook en oregano 20–30 seconden over de geoliede panbodem tot de knoflook geurt. Schep de courgette, het zout en de peper erdoor en warm 1 minuut mee.",
+        "title": "Knoflook, kruiden en balsamico toevoegen",
+        "body": "Zet het vuur iets lager en schuif de groenten opzij. Voeg knoflook, oregano, gerookt paprikapoeder en eventueel chilipoeder toe. Bak 30 seconden mee tot de kruiden geuren. Voeg 1 tl balsamico toe, schep alles 30–60 seconden om en laat de balsamico licht inkoken.",
         "ingredientIndices": [
-          0,
           3,
           5,
-          6,
-          7
+          10,
+          11,
+          12
         ],
-        "quantityRefs": [],
-        "duration": "ca. 1–2 min",
+        "quantityRefs": [
+          {
+            "text": "1 tl balsamico",
+            "ingredientIndex": 11
+          }
+        ],
+        "duration": "1–1½ min",
         "timers": [
           {
-            "label": "Knoflook en oregano",
-            "seconds": 20,
+            "label": "Knoflook en kruiden",
+            "seconds": 30,
             "maxSeconds": 30
           },
           {
-            "label": "Courgette opwarmen",
-            "seconds": 60,
+            "label": "Balsamico inkoken",
+            "seconds": 30,
             "maxSeconds": 60
           }
         ]
       },
       {
+        "title": "Courgette terug in de pan",
+        "body": "Doe de courgette terug in de pan en voeg ¼ tl zout en ¼ tl zwarte peper toe. Schep voorzichtig om en verwarm nog 1–2 minuten.",
+        "ingredientIndices": [
+          0,
+          6,
+          7
+        ],
+        "quantityRefs": [
+          {
+            "text": "¼ tl zout",
+            "ingredientIndex": 6
+          },
+          {
+            "text": "¼ tl zwarte peper",
+            "ingredientIndex": 7
+          }
+        ],
+        "duration": "1–2 min",
+        "timers": [
+          {
+            "label": "Courgette opwarmen",
+            "seconds": 60,
+            "maxSeconds": 120
+          }
+        ]
+      },
+      {
         "title": "Fris afwerken",
-        "body": "Zet het vuur uit en schep de citroenrasp, het afgemeten sap en de peterselie door de groenten. Proef courgette en paprika samen. Voeg naar smaak een snufje zout of een paar druppels extra citroensap toe.",
+        "body": "Zet het vuur uit en schep de afgemeten citroenrasp, het citroensap en de peterselie door de groenten. Proef en voeg zo nodig een snufje zout of een paar druppels citroensap toe. Serveer direct.",
         "ingredientIndices": [
           6,
           8,
@@ -17580,14 +17660,14 @@
         "timers": []
       }
     ],
-    "tips": "Gele ui kan ook. Serveer de groenten naast de schnitzel om de korst krokant te houden. Reken voor de complete maaltijd per persoon op één kipschnitzel en 200 g krieltjes.",
+    "tips": "Bak de courgette afzonderlijk in één laag en laat overtollig vocht verdampen. Gele ui kan ook. Vervang verse peterselie desgewenst door gedroogde peterselie (een kwart theelepel per persoon). Laat het chilipoeder weg voor een niet-pittige versie. Serveer de groenten naast de schnitzel om de korst krokant te houden; ook lekker bij vis, biefstuk of varkenshaas. Reken voor de combinatie met schnitzel per persoon op één kipschnitzel en 200 g krieltjes. Dit is een groentebijgerecht, geen volledige hoofdmaaltijd.",
     "image": "images/roerbak-courgette-paprika-rode-ui-citroen.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
     "cookingCue": "Courgette afzonderlijk goudbruin bakken",
     "composerParts": [
       {
         "key": "courgetterbak",
-        "label": "Goudbruine courgetteroerbak met paprika en citroen",
+        "label": "Mediterrane courgetteroerbak met paprika en rode ui",
         "shortLabel": "Courgetteroerbak",
         "type": "veg",
         "order": 17,
@@ -17597,7 +17677,7 @@
           "Rode paprika",
           "Rode ui"
         ],
-        "info": "22 min · koekenpan",
+        "info": "25 min · koekenpan",
         "equipment": [
           "koekenpan"
         ],
@@ -17606,32 +17686,39 @@
           68,
           72,
           76,
+          80,
           97
         ],
         "planning": {
-          "basis": "1d001dc6",
+          "basis": "4c4b9657",
           "cold": false,
           "tasks": [
             {
-              "min": 6,
-              "max": 8,
+              "min": 7,
+              "max": 9,
               "mode": "active",
               "resource": null
             },
             {
-              "min": 4,
-              "max": 6,
+              "min": 5,
+              "max": 5,
               "mode": "active",
               "resource": "koekenpan"
             },
             {
-              "min": 6,
-              "max": 7,
+              "min": 7,
+              "max": 8,
               "mode": "active",
               "resource": "koekenpan"
             },
             {
-              "min": 2,
+              "min": 1,
+              "max": 2,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 1,
               "max": 2,
               "mode": "active",
               "resource": "koekenpan"
@@ -17644,11 +17731,11 @@
             }
           ],
           "finishFrom": 1,
-          "sourceMinutes": 22
+          "sourceMinutes": 25
         }
       }
     ],
-    "timeNote": "Circa 22 minuten voor twee personen met een brede koekenpan. Bij meer porties of een kleine pan de courgette in extra rondes bakken; de totale tijd kan oplopen.",
+    "timeNote": "Circa 25 minuten voor twee personen met een brede koekenpan. Bij meer porties of een kleine pan de courgette in extra rondes bakken; de totale tijd kan oplopen.",
     "totalTimeEstimated": true
   },
   {
