@@ -20137,24 +20137,18 @@
     "imageNote": "Voor dit nieuwe recept is nog geen eigen foto gemaakt.",
     "nutrition": {
       "per": "portie",
-      "kcal": 440,
-      "proteinG": 27,
-      "carbsG": 9,
-      "fatG": 33,
-      "fiberG": 1,
+      "kcal": 420,
+      "proteinG": 32,
+      "carbsG": 11.5,
+      "fatG": 27.2,
+      "fiberG": 1.4,
       "estimated": true,
       "portionLabel": "Twee kleine gehaktballen, zonder bijgerechten",
-      "basis": "Globale schatting met half-om-halfgehakt van circa 250 kcal, 17 g eiwit en 20 g vet per 100 g, standaardwaarden voor paneermeel, melk, ketjap en kruiden, en alle bakolie meegerekend. Werkelijke waarden hangen af van het gehakt, merken en afgegoten vet; geen specifieke productetiketten gecontroleerd."
+      "basis": "Schatting per twee kleine gehaktballen op basis van productreferenties voor gehakt en ketjap en bestaande bronwaarden voor de overige ingrediënten. Bakolie volledig meegerekend; het vetgehalte en eventueel afgegoten vet beïnvloeden de werkelijke waarden. Zie docs/voedingswaarden-ontbrekende-recepten.json."
     },
     "version": 1,
     "updatedAt": null,
-    "changeLog": [
-      {
-        "version": 1,
-        "date": "2026-12-15",
-        "description": "Opgenomen met de goed bevonden kruidenmix, vier kleinere balletjes, 30 ml melk en een iets kortere indicatieve gaartijd; aangepaste versie nog niet opnieuw getest."
-      }
-    ],
+    "changeLog": [],
     "composerParts": [
       {
         "key": "gehaktballen",

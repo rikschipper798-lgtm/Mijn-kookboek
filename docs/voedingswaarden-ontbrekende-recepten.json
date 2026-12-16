@@ -271,6 +271,97 @@
       },
       "status": "eerdere-audit",
       "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "mbMince": {
+      "url": "https://www.ah.nl/producten/product/wi4007/ah-half-om-half-gehakt",
+      "grams": 100,
+      "values": {
+        "kcal": 226,
+        "proteinG": 20,
+        "carbsG": 0.5,
+        "fatG": 16,
+        "fiberG": 0
+      },
+      "status": "direct",
+      "note": "Voorbeeldproduct; werkelijk vetgehalte kan afwijken."
+    },
+    "mbKetjap": {
+      "url": "https://www.ah.nl/producten/product/wi388293/ketjap-manis",
+      "grams": 100,
+      "values": {
+        "kcal": 251,
+        "proteinG": 2.7,
+        "carbsG": 60,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "direct",
+      "note": "Etiket per 100 ml, niet per 100 g; grams bevat hier ml-equivalenten."
+    },
+    "mbbreadcrumbs": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/paneermeel.aspx",
+      "grams": 5,
+      "values": {
+        "kcal": 18,
+        "proteinG": 0.6,
+        "carbsG": 3.5,
+        "fatG": 0.1,
+        "fiberG": 0.4
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit docs/voedingswaarden-ronde-6-7.json."
+    },
+    "mbhalfMilk": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/halfvolle-melk.aspx",
+      "grams": 250,
+      "values": {
+        "kcal": 112,
+        "proteinG": 8.5,
+        "carbsG": 11.8,
+        "fatG": 3.5,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit docs/voedingswaarden-ronde-6-7.json."
+    },
+    "mbmustard": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/mosterd.aspx",
+      "grams": 5,
+      "values": {
+        "kcal": 6,
+        "proteinG": 0.3,
+        "carbsG": 0.3,
+        "fatG": 0.4,
+        "fiberG": 0.2
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit docs/voedingswaarden-ronde-6-7.json."
+    },
+    "mbspices": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gedroogde-kruiden-en-specerijen.aspx",
+      "grams": 1,
+      "values": {
+        "kcal": 4,
+        "proteinG": 0.1,
+        "carbsG": 0.5,
+        "fatG": 0.1,
+        "fiberG": 0.2
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit docs/voedingswaarden-ronde-6-7.json."
+    },
+    "mbsunflower": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/zonnebloemolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit docs/voedingswaarden-ronde-6-7.json."
     }
   },
   "recipes": {
@@ -929,6 +1020,166 @@
         "carbsG": 18.4,
         "fatG": 10.6,
         "fiberG": 4.2
+      }
+    },
+    "kruidige-gehaktballen": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Half-om-halfgehakt",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Paneermeel",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Melk",
+          "qty": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Mosterd",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Ketjap manis",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Uienpoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Gedroogde peterselie",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.3333333333333333,
+          "unit": "tl"
+        },
+        {
+          "name": "Nootmuskaat",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilipoeder",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Zonnebloemolie",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Water",
+          "qty": 75,
+          "unit": "ml"
+        }
+      ],
+      "rows": [
+        {
+          "indices": [
+            0
+          ],
+          "source": "mbMince",
+          "grams": 150,
+          "assumption": "300 g rauw gehakt voor twee porties; afgegoten vet niet afgetrokken."
+        },
+        {
+          "indices": [
+            1
+          ],
+          "source": "mbbreadcrumbs",
+          "grams": 7.5,
+          "assumption": "15 g verdeeld over twee porties."
+        },
+        {
+          "indices": [
+            2
+          ],
+          "source": "mbhalfMilk",
+          "grams": 15.45,
+          "assumption": "15 ml per portie; halfvolle melk als referentie, geschatte dichtheid 1,03 g/ml."
+        },
+        {
+          "indices": [
+            3
+          ],
+          "source": "mbmustard",
+          "grams": 2.5,
+          "assumption": "1 afgestreken tl geschat op 5 g voor twee porties."
+        },
+        {
+          "indices": [
+            4
+          ],
+          "source": "mbKetjap",
+          "grams": 5,
+          "assumption": "2 tl bij 5 ml per tl, dus 5 ml per portie; grams staat hier voor ml."
+        },
+        {
+          "indices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12
+          ],
+          "source": "mbspices",
+          "grams": 3.3,
+          "assumption": "Droge specerijen geschat op 6,6 g samen voor twee porties; generieke kruidenmix als referentie."
+        },
+        {
+          "indices": [
+            13
+          ],
+          "source": "mbsunflower",
+          "grams": 2.3,
+          "assumption": "1 tl van 5 ml, circa 4,6 g totaal; alle olie meegerekend."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            10,
+            14
+          ],
+          "reason": "Zout en water leveren geen kcal, eiwit, koolhydraten, vet of vezels."
+        }
+      ],
+      "values": {
+        "kcal": 420,
+        "proteinG": 32,
+        "carbsG": 11.5,
+        "fatG": 27.2,
+        "fiberG": 1.4
       }
     }
   }
