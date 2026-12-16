@@ -1,6 +1,6 @@
 {
   "date": "2026-12-06",
-  "description": "Twee ontbrekende reguliere gerechten. Hergebruik eerdere referentiewaarden; nieuwe bron voor balsamico. Olie en boter volledig meegerekend; bierenergie volledig als conservatieve bovengrens. Rauwe eetbare gewichten, schattingen voor stuks en lepels.",
+  "description": "Twee ontbrekende reguliere gerechten. Hergebruik eerdere referentiewaarden; nieuwe bron voor balsamico. Olie en boter volledig meegerekend; bierenergie volledig als conservatieve bovengrens. Rauwe eetbare gewichten, schattingen voor stuks en lepels. Uitbreiding op 2026-12-16: runderdöner met flatbread; hergebruik eerdere bronwaarden en expliciete schattingen voor brood, kruiden en vetverlies.",
   "sources": {
     "rib": {
       "url": "https://www.ah.nl/producten/product/wi3994/runderriblap",
@@ -362,6 +362,84 @@
       },
       "status": "eerdere-audit",
       "note": "Bronwaarden hergebruikt uit docs/voedingswaarden-ronde-6-7.json."
+    },
+    "donerBeef": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/rundergehakt-100-procent.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 225,
+        "proteinG": 18.9,
+        "carbsG": 0.2,
+        "fatG": 16.5,
+        "fiberG": 0.3
+      },
+      "status": "eerdere-audit",
+      "note": "Hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "donerFlatbread": {
+      "url": "https://www.ah.nl/producten/product/wi580663/perzisch-flatbread",
+      "grams": 100,
+      "values": {
+        "kcal": 302,
+        "proteinG": 9.5,
+        "carbsG": 48,
+        "fatG": 7.6,
+        "fiberG": 1.7
+      },
+      "status": "eerdere-audit",
+      "note": "Hergebruikt uit ronde 4c-5. Ook proxy voor generiek flatbread; stuksgewicht per recept geschat."
+    },
+    "donerYogurt": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/griekse-yoghurt-vol.aspx",
+      "grams": 150,
+      "values": {
+        "kcal": 183,
+        "proteinG": 5.7,
+        "carbsG": 5.7,
+        "fatG": 15,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "donerMayo": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/mayonaise.aspx",
+      "grams": 20,
+      "values": {
+        "kcal": 133,
+        "proteinG": 0.2,
+        "carbsG": 0.7,
+        "fatG": 14.3,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "donerCucumber": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/komkommer.aspx",
+      "grams": 50,
+      "values": {
+        "kcal": 6,
+        "proteinG": 0.4,
+        "carbsG": 0.6,
+        "fatG": 0.2,
+        "fiberG": 0.3
+      },
+      "status": "eerdere-audit",
+      "note": "Hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "donerTomato": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/tomaat.aspx",
+      "grams": 70,
+      "values": {
+        "kcal": 18,
+        "proteinG": 0.6,
+        "carbsG": 2.4,
+        "fatG": 0.4,
+        "fiberG": 1.1
+      },
+      "status": "eerdere-audit",
+      "note": "Hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
     }
   },
   "recipes": {
@@ -1180,6 +1258,303 @@
         "carbsG": 11.5,
         "fatG": 27.2,
         "fiberG": 1.4
+      }
+    },
+    "runderdoner-uit-de-oven": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Rundergehakt (bij voorkeur circa 15% vet)",
+          "qty": 350,
+          "unit": "g"
+        },
+        {
+          "name": "Gele ui",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Griekse yoghurt (naturel)",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Paprikapoeder",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Gemalen komijn",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Gemalen korianderzaad",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Oregano",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 4,
+          "unit": "g"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilivlokken",
+          "qty": 0.25,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Knoflook",
+          "qty": 6,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Griekse yoghurt (naturel)",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Mayonaise",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Paprikapoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Gemalen komijn",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Tomaat",
+          "qty": 120,
+          "unit": "g"
+        },
+        {
+          "name": "Komkommer",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Rode ui",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Verse peterselie",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Sumak",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Grote flatbreads",
+          "qty": 2,
+          "unit": "stuks"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "tl"
+        }
+      ],
+      "rows": [
+        {
+          "indices": [
+            0
+          ],
+          "source": "donerBeef",
+          "grams": 175,
+          "assumption": "350 g gehakt rauw voor twee; eventueel afgegoten bakvet niet afgetrokken."
+        },
+        {
+          "indices": [
+            1,
+            24
+          ],
+          "source": "onion",
+          "grams": 55,
+          "assumption": "60 g gele en 50 g rode ui totaal; verlies door uitknijpen niet afgetrokken."
+        },
+        {
+          "indices": [
+            2,
+            13
+          ],
+          "source": "garlic",
+          "grams": 12,
+          "assumption": "8 tenen van geschat 3 g gepeld per stuk, gedeeld door twee."
+        },
+        {
+          "indices": [
+            3,
+            15
+          ],
+          "source": "donerYogurt",
+          "grams": 55,
+          "assumption": "110 g volle Griekse yoghurt verdeeld over twee."
+        },
+        {
+          "indices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            18,
+            19,
+            21,
+            26
+          ],
+          "source": "spices",
+          "grams": 5.5,
+          "assumption": "Droge specerijen geschat op 11 g samen; generieke kruidenmix als proxy, ook voor sumak."
+        },
+        {
+          "indices": [
+            14,
+            30
+          ],
+          "source": "olive",
+          "grams": 4.6,
+          "assumption": "2 tl olie van circa 4,6 g elk, volledig meegerekend."
+        },
+        {
+          "indices": [
+            16
+          ],
+          "source": "donerMayo",
+          "grams": 12.5,
+          "assumption": "25 g over twee porties."
+        },
+        {
+          "indices": [
+            17,
+            27
+          ],
+          "source": "lemon",
+          "grams": 12.5,
+          "assumption": "25 ml sap geschat op 25 g, verdeeld over twee."
+        },
+        {
+          "indices": [
+            22
+          ],
+          "source": "donerTomato",
+          "grams": 60,
+          "assumption": "120 g tomaat gedeeld door twee."
+        },
+        {
+          "indices": [
+            23
+          ],
+          "source": "donerCucumber",
+          "grams": 50,
+          "assumption": "100 g komkommer gedeeld door twee."
+        },
+        {
+          "indices": [
+            25
+          ],
+          "source": "parsley",
+          "grams": 5,
+          "assumption": "10 g verse peterselie gedeeld door twee."
+        },
+        {
+          "indices": [
+            29
+          ],
+          "source": "donerFlatbread",
+          "grams": 100,
+          "assumption": "Twee grote flatbreads van geschat 100 g per stuk."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            10,
+            20,
+            28
+          ],
+          "reason": "Zout levert geen kcal, eiwit, koolhydraten, vet of vezels."
+        },
+        {
+          "indices": [
+            12
+          ],
+          "reason": "Optionele chilivlokken niet meegerekend."
+        }
+      ],
+      "values": {
+        "kcal": 980,
+        "proteinG": 47.8,
+        "carbsG": 64.3,
+        "fatG": 56.7,
+        "fiberG": 6.3
       }
     }
   }

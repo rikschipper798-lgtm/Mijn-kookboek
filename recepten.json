@@ -20404,5 +20404,518 @@
         }
       }
     ]
+  },
+  {
+    "id": "runderdoner-uit-de-oven",
+    "title": "Krokante runderdöner uit de oven met flatbread",
+    "subtitle": "Dunne, sappige runderdöner met krokante randjes, frisse komkommer-tomatensalade met sumak en romige geroosterde knoflooksaus.",
+    "category": "Rundvlees",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Turks geïnspireerd",
+    "minutes": 50,
+    "prep": 18,
+    "cook": 32,
+    "servings": 2,
+    "servingUnit": "personen",
+    "nutrition": {
+      "per": "portie",
+      "kcal": 980,
+      "proteinG": 47.8,
+      "carbsG": 64.3,
+      "fatG": 56.7,
+      "fiberG": 6.3,
+      "estimated": true,
+      "portionLabel": "1 royaal gevuld flatbread met gehakt, salade en saus",
+      "basis": "Schatting uit bestaande auditreferenties voor rundergehakt, flatbread (100 g per stuk), volle Griekse yoghurt en overige ingrediënten. Alle olie en rauw gehakt meegerekend; afgegoten vet, merk en broodgewicht beïnvloeden de werkelijke waarden. Optionele chili uitgesloten. Zie docs/voedingswaarden-ontbrekende-recepten.json."
+    },
+    "heat": "Mild pittig",
+    "difficulty": "Gemiddeld",
+    "featured": false,
+    "date": "2026-12-16",
+    "tags": [
+      "Rundvlees",
+      "Döner",
+      "Flatbread",
+      "Turks geïnspireerd",
+      "Oven"
+    ],
+    "ingredients": [
+      {
+        "name": "Rundergehakt (bij voorkeur circa 15% vet)",
+        "qty": 350,
+        "unit": "g",
+        "group": "Döner"
+      },
+      {
+        "name": "Gele ui",
+        "qty": 60,
+        "unit": "g",
+        "group": "Döner"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 2,
+        "unit": "teentjes",
+        "group": "Döner"
+      },
+      {
+        "name": "Griekse yoghurt (naturel)",
+        "qty": 30,
+        "unit": "g",
+        "group": "Döner"
+      },
+      {
+        "name": "Paprikapoeder",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Gerookt paprikapoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Gemalen komijn",
+        "qty": 0.75,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Gemalen korianderzaad",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Oregano",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Knoflookpoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Zout",
+        "qty": 4,
+        "unit": "g",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Chilivlokken",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kruiden",
+        "optional": true
+      },
+      {
+        "name": "Knoflook",
+        "qty": 6,
+        "unit": "teentjes",
+        "group": "Geroosterde knoflooksaus"
+      },
+      {
+        "name": "Olijfolie",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Geroosterde knoflooksaus"
+      },
+      {
+        "name": "Griekse yoghurt (naturel)",
+        "qty": 80,
+        "unit": "g",
+        "group": "Geroosterde knoflooksaus"
+      },
+      {
+        "name": "Mayonaise",
+        "qty": 25,
+        "unit": "g",
+        "group": "Geroosterde knoflooksaus"
+      },
+      {
+        "name": "Citroensap",
+        "qty": 2,
+        "unit": "tl",
+        "group": "Geroosterde knoflooksaus"
+      },
+      {
+        "name": "Paprikapoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Geroosterde knoflooksaus"
+      },
+      {
+        "name": "Gemalen komijn",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Geroosterde knoflooksaus"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.125,
+        "unit": "tl",
+        "group": "Geroosterde knoflooksaus"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": 0.125,
+        "unit": "tl",
+        "group": "Geroosterde knoflooksaus"
+      },
+      {
+        "name": "Tomaat",
+        "qty": 120,
+        "unit": "g",
+        "group": "Sumaksalade"
+      },
+      {
+        "name": "Komkommer",
+        "qty": 100,
+        "unit": "g",
+        "group": "Sumaksalade"
+      },
+      {
+        "name": "Rode ui",
+        "qty": 50,
+        "unit": "g",
+        "group": "Sumaksalade"
+      },
+      {
+        "name": "Verse peterselie",
+        "qty": 10,
+        "unit": "g",
+        "group": "Sumaksalade"
+      },
+      {
+        "name": "Sumak",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Sumaksalade"
+      },
+      {
+        "name": "Citroensap",
+        "qty": 1,
+        "unit": "el",
+        "group": "Sumaksalade"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.125,
+        "unit": "tl",
+        "group": "Sumaksalade"
+      },
+      {
+        "name": "Grote flatbreads",
+        "qty": 2,
+        "unit": "stuks",
+        "group": "Serveren"
+      },
+      {
+        "name": "Olijfolie",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Serveren"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Oven voorverwarmen en knoflook roosteren",
+        "body": "Verwarm de oven voor op 200 °C boven-/onderwarmte (180 °C hetelucht). Leg 6 ongepelde teentjes knoflook op aluminiumfolie, besprenkel met 1 tl olijfolie en sluit het pakketje. Rooster 25–35 minuten tot de tenen zacht zijn. Begin ondertussen direct aan het vlees.",
+        "duration": "ca. 25–35 min (parallel)",
+        "ingredientIndices": [
+          13,
+          14
+        ],
+        "quantityRefs": [
+          {
+            "text": "6 ongepelde teentjes knoflook",
+            "ingredientIndex": 13
+          },
+          {
+            "text": "1 tl olijfolie",
+            "ingredientIndex": 14
+          },
+          {
+            "text": "200 °C",
+            "fixed": true
+          },
+          {
+            "text": "180 °C",
+            "fixed": true
+          }
+        ],
+        "timers": [
+          {
+            "label": "Knoflook roosteren",
+            "seconds": 1500,
+            "maxSeconds": 2100
+          }
+        ]
+      },
+      {
+        "title": "Dönergehakt mengen",
+        "body": "Rasp 60 g gele ui fijn en knijp in een schone doek zoveel mogelijk vocht eruit. Rasp 2 teentjes knoflook. Meng met 350 g koud rundergehakt, 30 g Griekse yoghurt en alle ingrediënten uit de groep Kruiden (chilivlokken naar wens). Kneed 2–3 minuten tot het vlees plakkerig en homogeen is; stop zodra het goed bindt. Bak desgewenst een klein proefstukje volledig gaar en proef de kruiding. Houd de rest koel.",
+        "duration": "ca. 6 min",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "quantityRefs": [
+          {
+            "text": "60 g gele ui",
+            "ingredientIndex": 1
+          },
+          {
+            "text": "2 teentjes knoflook",
+            "ingredientIndex": 2
+          },
+          {
+            "text": "350 g koud rundergehakt",
+            "ingredientIndex": 0
+          },
+          {
+            "text": "30 g Griekse yoghurt",
+            "ingredientIndex": 3
+          }
+        ],
+        "timers": [
+          {
+            "label": "Gehakt mengen",
+            "seconds": 120,
+            "maxSeconds": 180
+          }
+        ]
+      },
+      {
+        "title": "Dunne gehaktrollen maken",
+        "body": "Verdeel het gehaktmengsel over evenveel porties als flatbreads. Leg een portie tussen vellen ovenbestendig bakpapier en rol met een deegroller uit tot een gelijkmatige rechthoek van circa 25 × 20 cm en 3–4 mm dik. Haal het bovenste vel weg. Rol de onderste laag bakpapier samen met het gehakt vanaf de lange zijde op, zodat het papier de vleeslagen scheidt. Leg de rollen met de naad omlaag en voldoende tussenruimte op een bakplaat met opstaande rand. Herhaal voor alle porties.",
+        "duration": "ca. 8 min",
+        "ingredientIndices": [
+          0,
+          29
+        ],
+        "quantityRefs": [],
+        "timers": []
+      },
+      {
+        "title": "Döner in de oven zetten",
+        "body": "Schuif de bakplaat naast of onder het knoflookpakket in het midden van de hete oven. Stel een timer in voor 20 minuten en ga ondertussen verder met de salade en saus.",
+        "duration": "20 min (parallel)",
+        "ingredientIndices": [
+          0
+        ],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Döner: eerste gaarheidscontrole",
+            "seconds": 1200,
+            "maxSeconds": 1200
+          }
+        ]
+      },
+      {
+        "title": "Salade en saus maken tijdens het ovenbakken",
+        "body": "Was de groenten en peterselie. Snijd 120 g tomaat in kleine partjes, 100 g komkommer in blokjes, 50 g rode ui in dunne halve ringen en hak 10 g verse peterselie fijn. Meng ui en peterselie met 1 tl sumak en 1 el citroensap. Voeg de tomaat, komkommer en ⅛ tl zout pas kort voor serveren toe. Knijp de zacht geroosterde knoflook uit de schil en prak glad met 80 g Griekse yoghurt, 25 g mayonaise, 2 tl citroensap, ½ tl paprikapoeder, ¼ tl gemalen komijn, ⅛ tl zout en ⅛ tl zwarte peper. Proef, laat indien nodig afkoelen en bewaar afgedekt in de koelkast.",
+        "duration": "ca. 8 min (parallel)",
+        "ingredientIndices": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "quantityRefs": [
+          {
+            "text": "120 g tomaat",
+            "ingredientIndex": 22
+          },
+          {
+            "text": "100 g komkommer",
+            "ingredientIndex": 23
+          },
+          {
+            "text": "50 g rode ui",
+            "ingredientIndex": 24
+          },
+          {
+            "text": "10 g verse peterselie",
+            "ingredientIndex": 25
+          },
+          {
+            "text": "1 tl sumak",
+            "ingredientIndex": 26
+          },
+          {
+            "text": "1 el citroensap",
+            "ingredientIndex": 27
+          },
+          {
+            "text": "⅛ tl zout",
+            "ingredientIndex": 28,
+            "occurrence": 0
+          },
+          {
+            "text": "80 g Griekse yoghurt",
+            "ingredientIndex": 15
+          },
+          {
+            "text": "25 g mayonaise",
+            "ingredientIndex": 16
+          },
+          {
+            "text": "2 tl citroensap",
+            "ingredientIndex": 17
+          },
+          {
+            "text": "½ tl paprikapoeder",
+            "ingredientIndex": 18
+          },
+          {
+            "text": "¼ tl gemalen komijn",
+            "ingredientIndex": 19
+          },
+          {
+            "text": "⅛ tl zout",
+            "ingredientIndex": 20,
+            "occurrence": 1
+          },
+          {
+            "text": "⅛ tl zwarte peper",
+            "ingredientIndex": 21
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Gaarheid controleren en döner uitrollen",
+        "body": "Controleer na de eerste oventijd met een kernthermometer via de zijkant in het midden van de dikste rol. Gaar indien nodig nog 5–10 minuten totdat alle rollen minimaal 72 °C in de kern zijn. Giet het hete vrijgekomen vocht voorzichtig af. Pak de rollen met een tang uit en trek het bakpapier weg; verdeel het gare vlees in dunne, onregelmatige stukken.",
+        "duration": "2 min, zo nodig 5–10 min extra oventijd",
+        "ingredientIndices": [
+          0
+        ],
+        "quantityRefs": [
+          {
+            "text": "72 °C",
+            "fixed": true
+          }
+        ],
+        "timers": [
+          {
+            "label": "Zo nodig verder garen",
+            "seconds": 300,
+            "maxSeconds": 600,
+            "optional": true
+          }
+        ]
+      },
+      {
+        "title": "Flatbreads verwarmen en döner krokant bakken",
+        "body": "Verwarm de 2 grote flatbreads kort in een droge, hete koekenpan tot ze soepel zijn. Verhit daarna 1 tl olijfolie in dezelfde pan, bak de gare döner op hoog vuur 2–4 minuten in een dunne laag en keer eenmaal om. Werk zo nodig in rondes; de randen mogen krokant worden, maar laat het vlees niet uitdrogen. Gebruik geen bakpapier in de pan.",
+        "duration": "ca. 4–6 min",
+        "ingredientIndices": [
+          0,
+          29,
+          30
+        ],
+        "quantityRefs": [
+          {
+            "text": "2 grote flatbreads",
+            "ingredientIndex": 29
+          },
+          {
+            "text": "1 tl olijfolie",
+            "ingredientIndex": 30
+          }
+        ],
+        "timers": [
+          {
+            "label": "Döner krokant bakken",
+            "seconds": 120,
+            "maxSeconds": 240,
+            "perBatch": true
+          }
+        ]
+      },
+      {
+        "title": "Vullen en direct serveren",
+        "body": "Verdeel de warme, krokante döner over de flatbreads, schep de salade erop en lepel de geroosterde knoflooksaus erover. Vouw dicht en serveer de rest van de saus erbij.",
+        "duration": "2 min",
+        "ingredientIndices": [
+          0,
+          15,
+          16,
+          22,
+          23,
+          24,
+          25,
+          29
+        ],
+        "quantityRefs": [],
+        "timers": []
+      }
+    ],
+    "tips": [
+      "Gebruik koud gehakt met circa 15–20% vet. Knijp het vocht uit de ui en houd de vleeslaag dun; meng tot het plakkerig is voor stevige laagjes.",
+      "Gebruik ovenbestendig bakpapier dat geschikt is voor de ingestelde temperatuur. Houd het uit de buurt van verwarmingselementen en gebruik het nooit onder de ovengrill. Verwijder het papier voordat je de döner krokant bakt.",
+      "Maak bij grotere porties meer rollen van dezelfde dikte in plaats van grotere rollen. Houd ruimte tussen de rollen op de bakplaat; bak zo nodig in meerdere rondes. De werkelijke oventijd hangt af van dikte en gaarheid. Gebruik een kernthermometer; gehakt moet door en door gaar zijn.",
+      "De saus wordt zacht en zoet door het roosteren van de knoflook. Voeg voor extra pit chilivlokken toe aan het vlees; laat ze weg voor een mild gerecht.",
+      "Recept geïnspireerd op Sheet-Pan Doner Kebab van @recipeincaption (Instagram): https://www.instagram.com/reel/Dgtz3CwOSKg/ . De aangepaste versie is nog niet in de keuken getest."
+    ],
+    "recipeType": "maaltijd",
+    "cookingCue": "Gehakt dun uitrollen en krokant afbakken",
+    "totalTimeEstimated": true,
+    "timeNote": "Circa 50 minuten inclusief voorverwarmen, met knoflook en döner gelijktijdig in de oven. Salade en saus tijdens de oventijd. Reken extra tijd bij meerdere bakrondes of wanneer de rollen langer moeten garen.",
+    "cookPlan": [
+      {
+        "when": "0–15 min",
+        "action": "Oven voorverwarmen, knoflook laten roosteren, gehakt mengen en uitrollen."
+      },
+      {
+        "when": "15–42 min",
+        "action": "Döner garen; tegelijk salade snijden en knoflooksaus afmaken."
+      },
+      {
+        "when": "42–50 min",
+        "action": "Gaarheid controleren, flatbreads warmen, vlees krokant bakken en vullen."
+      }
+    ],
+    "image": "images/runderdoner-uit-de-oven.webp",
+    "image_source": "AI-afbeelding speciaal gegenereerd voor dit recept; toont dunne krokante runderdöner, sumaksalade en paprika-knoflooksaus op flatbread.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": []
   }
 ]
