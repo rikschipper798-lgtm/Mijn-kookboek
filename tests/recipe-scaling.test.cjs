@@ -149,10 +149,10 @@ test('Vlaamse friet: veilige vaste olievulling en beide citroensaphoeveelheden s
 test('Kerstmenu: praktische basis voor twintig gasten, mousseverhouding en gelijke sausankers',()=>{
  const id='kerstmenu-18-personen-ofyr-bavette-varkenshaas',v=view(id);
  assert.equal(v.servings,20);
- assert.deepEqual([0,3,5,8,12,17,26,29,32,33,34,37].map(i=>scaling.ingredientQty(v.ingredients[i],1)),[20,1100,1100,3350,3350,3600,2450,7,500,500,1000,400]);
- assert.match(render(id,0,20),/20 porties.*1100 ml.*1100 ml/);
+ assert.deepEqual([0,3,5,8,12,17,26,29,32,33,34,37].map(i=>scaling.ingredientQty(v.ingredients[i],1)),[1400,1100,1100,3350,3350,3600,2000,6,500,500,1000,400]);
+ assert.match(render(id,0,20),/1400 g rundercarpaccio.*1100 ml.*1100 ml/);
  assert.match(render(id,1,20),/500 g pure chocolade.*500 ml slagroom.*1000 ml slagroom.*20 kleine dessertglaasjes/);
- assert.match(render(id,9,18),/990 ml.*990 ml/);
+ assert.match(render(id,v.steps.findIndex(s=>s.title.includes('sauzen opwarmen')),18),/990 ml.*990 ml/);
  for(const step of v.steps)assert.deepEqual(scaling.validateStep(v,step),[]);
  assert.match(ui.recipeText(v,1),/20 personen/);
 });
@@ -167,4 +167,44 @@ test('Kerstmenu: oude en nieuwe naam van champignonroomsaus verwijzen naar hetze
  assert.equal(I.canonical(old),I.canonical(current.name));
  assert.equal(I.profile(current).base,'ml');
  assert.equal(I.sourceAmount(current,I.profile(current)),1100);
+});
+
+
+test('Kerstmenu: alle losse carpacciotoppings zijn verplicht en beide groenten zijn opgenomen in de bereiding',()=>{
+ const id='kerstmenu-18-personen-ofyr-bavette-varkenshaas',v=view(id),I=require('../ingredients.js');
+ const carpaccio=v.ingredients.filter(i=>i.group==='Voorgerecht – carpaccio');
+ assert.deepEqual(carpaccio.map(i=>[i.name,i.qty,i.unit]),[
+ ['Rundercarpaccio (alleen vlees)',1400,'g'],['Rucola',200,'g'],['Glutenvrije truffelmayonaise',250,'g'],
+ ['Parmezaanse kaas',250,'g'],['Pijnboompitten',120,'g'],['Extra vierge olijfolie',50,'ml'],
+ ['Citroen',2,'stuks'],['Grof gemalen zwarte peper',null,'naar smaak'],['Fijn zeezout',null,'naar smaak']]);
+ assert.ok(carpaccio.every(i=>!i.optional&&I.registeredName(i.name)));
+ assert.equal(I.canonical('Extra glutenvrije truffelmayonaise voor carpaccio'),I.canonical('Glutenvrije truffelmayonaise'));
+ assert.equal(v.ingredients[26].qty+v.ingredients[46].qty,3400);
+ const prep=v.steps.findIndex(s=>s.title.includes('haricots verts blancheren'));
+ const toppings=v.steps.findIndex(s=>s.title.includes('carpacciotoppings voorbereiden'));
+ const finish=v.steps.findIndex(s=>s.title.includes('haricots verts afmaken'));
+ const serve=v.steps.findIndex(s=>s.title.includes('hoofdgerecht uitserveren'));
+ assert.match(render(id,prep,20),/1400 g haricots verts/);
+ assert.match(render(id,toppings,20),/120 g pijnboompitten/);
+ assert.equal(v.steps[prep].timers.length,1);
+ assert.equal(v.steps[toppings].timers.length,1);
+ assert.match(render(id,finish,20),/60 g roomboter.*4 fijngehakte teentjes knoflook/);
+ assert.ok(v.steps[finish].ingredientIndices.includes(46));
+ assert.ok(v.steps[serve].ingredientIndices.includes(46));
+ assert.match(render(id,serve,20),/honingwortelen, haricots verts/);
+ assert.match(render(id,prep,10),/700 g haricots verts/);
+ assert.match(render(id,toppings,10),/60 g pijnboompitten/);
+ assert.match(ui.recipeText(v,1),/Haricots verts/i);
+});
+
+test('Kerstmenu: vrijdag uitsluitend boodschappen en zaterdag alle voorbereiding vóór 15.00',()=>{
+ const v=view('kerstmenu-18-personen-ofyr-bavette-varkenshaas');
+ assert.equal(v.steps.filter(s=>s.title.startsWith('Vrijdag')).length,1);
+ assert.match(v.steps[0].title,/boodschappen/);
+ assert.match(v.steps[1].title,/Zaterdag.*12\.00/);
+ assert.match(v.steps[1].body,/uiterlijk 12\.40/);
+ assert.equal(v.steps[1].timers[0].seconds,14400);
+ assert.match(v.timeNote,/14\.30–15\.00/);
+ assert.match(v.tips,/Vrijdag 18 december: alleen boodschappen doen/);
+ assert.ok(v.steps.findIndex(s=>s.title.includes('carpacciotoppings voorbereiden'))<v.steps.findIndex(s=>s.title.includes('haricots verts blancheren')));
 });
