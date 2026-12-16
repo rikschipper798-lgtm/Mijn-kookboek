@@ -115,6 +115,7 @@
   "geraspte jong belegen kaas": "jong belegen kaas",
   "gezeefde tomaten": "passata",
   "tomaten passata": "passata",
+  "extra glutenvrije truffelmayonaise voor carpaccio": "glutenvrije truffelmayonaise",
   "glutenvrije kant-en-klare champignonroomsaus (bijvoorbeeld 5 verpakkingen van 190 ml)": "glutenvrije kant-en-klare champignonroomsaus"
 });
  const own=(object,key)=>Object.prototype.hasOwnProperty.call(object,key);
@@ -158,6 +159,10 @@ const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',
  const legacyCanonical=name=>lookup(legacyAliases,basketName(name));
  const canonical=name=>lookup(aliases,basketName(name));
  const registered=new Set([
+  "haricots verts",
+  "pijnboompitten",
+  "glutenvrije truffelmayonaise",
+  "rundercarpaccio (alleen vlees)",
   "achterham",
   "afbakstokbrood",
   "ah rosti (kant-en-klaar, bijvoorbeeld rosti-rondjes)",
