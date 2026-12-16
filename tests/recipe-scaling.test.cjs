@@ -146,6 +146,29 @@ test('Vlaamse friet: veilige vaste olievulling en beide citroensaphoeveelheden s
  assert.match(render(id,5,1),/½ tl resterend citroensap/);
 });
 
+test('Kerstmenu: praktische basis voor twintig gasten, mousseverhouding en gelijke sausankers',()=>{
+ const id='kerstmenu-18-personen-ofyr-bavette-varkenshaas',v=view(id);
+ assert.equal(v.servings,20);
+ assert.deepEqual([0,3,5,8,12,17,26,29,32,33,34,37].map(i=>scaling.ingredientQty(v.ingredients[i],1)),[20,1100,1100,3350,3350,3600,2450,7,500,500,1000,400]);
+ assert.match(render(id,0,20),/20 porties.*1100 ml.*1100 ml/);
+ assert.match(render(id,1,20),/500 g pure chocolade.*500 ml slagroom.*1000 ml slagroom.*20 kleine dessertglaasjes/);
+ assert.match(render(id,9,18),/990 ml.*990 ml/);
+ for(const step of v.steps)assert.deepEqual(scaling.validateStep(v,step),[]);
+ assert.match(ui.recipeText(v,1),/20 personen/);
+});
+
+test('Kerstmenu: oude en nieuwe naam van champignonroomsaus verwijzen naar hetzelfde geregistreerde product',()=>{
+ const I=require('../ingredients.js');
+ const v=view('kerstmenu-18-personen-ofyr-bavette-varkenshaas');
+ const current=v.ingredients[5];
+ const old='Glutenvrije kant-en-klare champignonroomsaus (bijvoorbeeld 5 verpakkingen van 190 ml)';
+ assert.ok(I.registeredName(current.name));
+ assert.ok(I.registeredName(old));
+ assert.equal(I.canonical(old),I.canonical(current.name));
+ assert.equal(I.profile(current).base,'ml');
+ assert.equal(I.sourceAmount(current,I.profile(current)),1100);
+});
+
 
 test('Gehaktballen: aantallen, ingrediënten en vaste gaarheid voor 1–6 personen',()=>{
  const id='kruidige-gehaktballen',v=view(id);

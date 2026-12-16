@@ -40,10 +40,10 @@ async function recipe(page,id){
    assert.equal(await page.locator('#recipeSharePanel').isVisible(),false);
    await page.locator('#shareRecipe').click();
    const christmasLink=await page.locator('#recipeShareLink').inputValue();
-   assert.equal(christmasLink,url+'#recept/'+christmas+'?porties=18');
+   assert.equal(christmasLink,url+'#recept/'+christmas+'?porties=20');
    const whatsapp=new URL(await page.locator('#whatsapp').getAttribute('href'));
    assert.equal(whatsapp.origin,'https://wa.me');
-   assert.match(whatsapp.searchParams.get('text'),/Kerstdiner voor 18 personen/);
+   assert.match(whatsapp.searchParams.get('text'),/Kerstdiner voor 20 personen/);
    assert.ok(whatsapp.searchParams.get('text').endsWith('\n'+christmasLink));
    assert.doesNotMatch(whatsapp.searchParams.get('text'),/Ingrediënten:|Bereiding:/);
    await page.locator('#copyRecipeLink').click();
@@ -56,9 +56,12 @@ async function recipe(page,id){
    opened.on('pageerror',error=>errors.push(error.message));
    await opened.goto(christmasLink);
    await opened.locator('#shareRecipe').waitFor();
-   assert.match(await opened.locator('#detail h2').innerText(),/Kerstdiner voor 18 personen/);
-   assert.equal(await opened.locator('.servings strong').innerText(),'18');
-   assert.match(await opened.locator('#recipeIngredients').innerText(),/3\.000 g/);
+   assert.match(await opened.locator('#detail h2').innerText(),/Kerstdiner voor 20 personen/);
+   assert.equal(await opened.locator('.servings strong').innerText(),'20');
+   assert.match(await opened.locator('#recipeIngredients').innerText(),/3\.350 g/);
+   // Een expliciete oude link blijft op 18 porties openen.
+   await opened.goto(url+'#recept/'+christmas+'?porties=18');
+   await opened.waitForFunction(()=>document.querySelector('.servings strong')?.textContent==='18');
    // Variant, hoeveelheden, herladen en lokale vervolgaanpassing.
    await recipe(page,pastry);
    await page.locator('[data-variant="poesta"]').click();

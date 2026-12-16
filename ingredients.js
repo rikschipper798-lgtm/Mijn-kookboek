@@ -114,7 +114,8 @@
   "citroen (voor rasp en sap)": "citroen",
   "geraspte jong belegen kaas": "jong belegen kaas",
   "gezeefde tomaten": "passata",
-  "tomaten passata": "passata"
+  "tomaten passata": "passata",
+  "glutenvrije kant-en-klare champignonroomsaus (bijvoorbeeld 5 verpakkingen van 190 ml)": "glutenvrije kant-en-klare champignonroomsaus"
 });
  const own=(object,key)=>Object.prototype.hasOwnProperty.call(object,key);
  const lookup=(table,key)=>own(table,key)?table[key]:key;
@@ -211,7 +212,7 @@ const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',
   "gerookte spekreepjes",
   "geroosterde ongezouten pinda's",
   "gestoomde eiernoedels",
-  "glutenvrije kant-en-klare champignonroomsaus (bijvoorbeeld 5 verpakkingen van 190 ml)",
+  "glutenvrije kant-en-klare champignonroomsaus",
   "glutenvrije kant-en-klare rodewijnsaus of rodewijnjus",
   "gnocchi",
   "grand'italia basilico pastasaus",
