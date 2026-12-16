@@ -156,3 +156,15 @@ test('Kerstmenu: praktische basis voor twintig gasten, mousseverhouding en gelij
  for(const step of v.steps)assert.deepEqual(scaling.validateStep(v,step),[]);
  assert.match(ui.recipeText(v,1),/20 personen/);
 });
+
+test('Kerstmenu: oude en nieuwe naam van champignonroomsaus verwijzen naar hetzelfde geregistreerde product',()=>{
+ const I=require('../ingredients.js');
+ const v=view('kerstmenu-18-personen-ofyr-bavette-varkenshaas');
+ const current=v.ingredients[5];
+ const old='Glutenvrije kant-en-klare champignonroomsaus (bijvoorbeeld 5 verpakkingen van 190 ml)';
+ assert.ok(I.registeredName(current.name));
+ assert.ok(I.registeredName(old));
+ assert.equal(I.canonical(old),I.canonical(current.name));
+ assert.equal(I.profile(current).base,'ml');
+ assert.equal(I.sourceAmount(current,I.profile(current)),1100);
+});
