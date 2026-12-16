@@ -20404,5 +20404,385 @@
         }
       }
     ]
+  },
+  {
+    "id": "krokante-rundertacos-honing-chipotle",
+    "title": "Krokante rundertaco’s met honing-chipotle saus",
+    "subtitle": "Goudbruine gevouwen tortilla’s met sappig Tex-Mex-gehakt, cheddar en mozzarella, frisse pico de gallo en een romige, rokerige honing-chipotle saus.",
+    "category": "Rundvlees",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Mexicaans geïnspireerd",
+    "minutes": 45,
+    "prep": 15,
+    "cook": 30,
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Gemiddeld pittig",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-16",
+    "tags": [
+      "Rundvlees",
+      "Gehakt",
+      "Taco",
+      "Mexicaans",
+      "Tex-Mex",
+      "Chipotle",
+      "Krokant"
+    ],
+    "ingredients": [
+      {
+        "name": "Rundergehakt (bij voorkeur circa 15% vet)",
+        "qty": 250,
+        "unit": "g",
+        "group": "Gehaktvulling"
+      },
+      {
+        "name": "Gele ui",
+        "qty": 80,
+        "unit": "g",
+        "group": "Gehaktvulling"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 2,
+        "unit": "teentjes",
+        "group": "Gehaktvulling"
+      },
+      {
+        "name": "Tomatenpuree",
+        "qty": 20,
+        "unit": "g",
+        "group": "Gehaktvulling"
+      },
+      {
+        "name": "Runderbouillon",
+        "qty": 75,
+        "unit": "ml",
+        "group": "Gehaktvulling"
+      },
+      {
+        "name": "Zonnebloemolie",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Gehaktvulling"
+      },
+      {
+        "name": "Gemalen komijn",
+        "qty": 1.5,
+        "unit": "tl",
+        "group": "Tacokruiden"
+      },
+      {
+        "name": "Gerookt paprikapoeder",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Tacokruiden"
+      },
+      {
+        "name": "Paprikapoeder",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Tacokruiden"
+      },
+      {
+        "name": "Oregano",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Tacokruiden"
+      },
+      {
+        "name": "Chilipoeder",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Tacokruiden"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Tacokruiden"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Tacokruiden"
+      },
+      {
+        "name": "Zure room",
+        "qty": 100,
+        "unit": "g",
+        "group": "Honing-chipotle saus"
+      },
+      {
+        "name": "Mayonaise",
+        "qty": 20,
+        "unit": "g",
+        "group": "Honing-chipotle saus"
+      },
+      {
+        "name": "Chipotlepepers in adobosaus",
+        "qty": 10,
+        "unit": "g",
+        "group": "Honing-chipotle saus"
+      },
+      {
+        "name": "Honing",
+        "qty": 10,
+        "unit": "g",
+        "group": "Honing-chipotle saus"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 1,
+        "unit": "teentje",
+        "group": "Honing-chipotle saus"
+      },
+      {
+        "name": "Limoensap",
+        "qty": 15,
+        "unit": "ml",
+        "group": "Honing-chipotle saus"
+      },
+      {
+        "name": "Tomaat",
+        "qty": 250,
+        "unit": "g",
+        "group": "Pico de gallo"
+      },
+      {
+        "name": "Rode ui",
+        "qty": 50,
+        "unit": "g",
+        "group": "Pico de gallo"
+      },
+      {
+        "name": "Verse koriander",
+        "qty": 8,
+        "unit": "g",
+        "group": "Pico de gallo"
+      },
+      {
+        "name": "Limoensap",
+        "qty": 15,
+        "unit": "ml",
+        "group": "Pico de gallo"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Pico de gallo"
+      },
+      {
+        "name": "Mini tortilla's",
+        "qty": 6,
+        "unit": "stuks",
+        "group": "Taco’s"
+      },
+      {
+        "name": "Geraspte cheddar",
+        "qty": 40,
+        "unit": "g",
+        "group": "Taco’s"
+      },
+      {
+        "name": "Geraspte mozzarella",
+        "qty": 40,
+        "unit": "g",
+        "group": "Taco’s"
+      },
+      {
+        "name": "Zonnebloemolie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Taco’s"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Pico de gallo maken",
+        "body": "Snijd de tomaten in kleine blokjes en verwijder de waterige zaadlijsten als ze erg sappig zijn. Snipper de rode ui fijn en hak de koriander. Meng met het limoensap en zout uit de salsa-ingrediënten. Laat in een zeef boven een kom uitlekken terwijl je de rest bereidt.",
+        "duration": "5–6 min",
+        "ingredientIndices": [
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "quantityRefs": [],
+        "timers": []
+      },
+      {
+        "title": "Honing-chipotle saus mengen",
+        "body": "Pureer de zure room, mayonaise, honing, knoflook en het limoensap uit de sausingrediënten met ongeveer de helft van de chipotlepepers inclusief wat adobo. Proef, voeg de rest van de chipotle naar eigen smaak toe en zet koel weg. Gebruik bij een kleine portie een smalle mengbeker of hak de peper fijn en roer alles door elkaar.",
+        "duration": "3–4 min",
+        "ingredientIndices": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "quantityRefs": [],
+        "timers": []
+      },
+      {
+        "title": "Gehakt goudbruin bakken",
+        "body": "Snipper de gele ui en hak de knoflook fijn. Verhit de olie uit de gehaktvulling in een ruime koekenpan op middelhoog tot hoog vuur. Verdeel het gehakt over de hete pan, laat even ongestoord bruinen en breek het daarna in kleine stukjes. Bak tot het mooi bruin is. Schuif het gehakt opzij, voeg ui toe en bak tot die zacht is; voeg de knoflook pas op het laatst toe. Schep overtollig vet weg als de pan erg vet is, maar laat de aanbaksels zitten.",
+        "duration": "7–9 min",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Gehakt en ui bruinen",
+            "seconds": 420,
+            "maxSeconds": 540
+          }
+        ]
+      },
+      {
+        "title": "Gehakt op smaak brengen",
+        "body": "Roer de tacokruiden en tomatenpuree door het gehakt en bak kort mee tot het geurt. Voeg de bereide runderbouillon toe, schraap de aanbaksels los en laat op middelhoog vuur inkoken tot het gehakt sappig maar niet nat is. Het gehakt moet volledig gaar zijn (minimaal 72 °C); proef en corrigeer indien nodig met een beetje zout. Haal van het vuur.",
+        "duration": "6–8 min",
+        "ingredientIndices": [
+          0,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "quantityRefs": [
+          {
+            "text": "72 °C",
+            "fixed": true
+          }
+        ],
+        "timers": [
+          {
+            "label": "Kruiden en puree meebakken",
+            "seconds": 60,
+            "maxSeconds": 60
+          },
+          {
+            "label": "Gehaktvulling inkoken",
+            "seconds": 300,
+            "maxSeconds": 420
+          }
+        ]
+      },
+      {
+        "title": "Taco’s vullen",
+        "body": "Meng de twee geraspte kazen. Verwarm de mini tortilla’s eventueel kort in een droge pan zodat ze buigzaam zijn. Verdeel de helft van de kaas over één helft van elke tortilla en verdeel de gehaktvulling dun en gelijkmatig. Strooi de overige kaas over het gehakt, laat de rand vrij en vouw dicht. Druk licht aan.",
+        "duration": "3–4 min",
+        "ingredientIndices": [
+          24,
+          25,
+          26,
+          0
+        ],
+        "quantityRefs": [],
+        "timers": []
+      },
+      {
+        "title": "Taco’s krokant bakken",
+        "body": "Verhit een dun laagje van de olie uit de taco-ingrediënten in een koekenpan op middelhoog vuur. Bak de gevouwen taco’s met wat ruimte ertussen in porties; verdeel de olie over de rondes. Bak circa 2–3 min per kant tot de tortilla’s goudbruin zijn en de kaas goed is gesmolten. Keer voorzichtig met een spatel. Houd gebakken taco’s op een rooster in een oven van 90 °C warm als je nog een ronde bakt.",
+        "duration": "2–3 min per kant, per bakronde",
+        "ingredientIndices": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "quantityRefs": [
+          {
+            "text": "90 °C",
+            "fixed": true
+          }
+        ],
+        "timers": [
+          {
+            "label": "Taco’s krokant bakken",
+            "seconds": 120,
+            "maxSeconds": 180,
+            "perSide": true,
+            "perBatch": true
+          }
+        ]
+      },
+      {
+        "title": "Afmaken en serveren",
+        "body": "Open de taco’s een klein stukje en schep er vlak voor het eten wat uitgelekte pico de gallo in. Serveer met de honing-chipotle saus om in te dippen en de overige salsa ernaast. Eet direct voor maximale krokantheid.",
+        "duration": "1–2 min",
+        "ingredientIndices": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "quantityRefs": [],
+        "timers": []
+      }
+    ],
+    "tips": [
+      "Gebruik zachte kleine tarwetortilla’s van circa 13–15 cm en ongeveer 25 g per stuk, geen harde tacoschelpen. Kies geraspte mozzarella (geen natte bol).",
+      "De chipotle bepaalt de pittigheid. Begin met de helft van de aangegeven hoeveelheid, proef en voeg naar wens extra toe. Chipotle in adobosaus is bijvoorbeeld verkrijgbaar in blik; vries restjes in kleine porties in.",
+      "Gebruik circa één limoen voor het totale limoensap. Houd de vulling droog genoeg om de taco’s krokant te houden; laat de salsa goed uitlekken en serveer de saus apart.",
+      "Verdubbel bij vier personen alle ingrediënten. Bak de taco’s in meerdere rondes of met twee ruime pannen; houd bij extra rondes rekening met extra tijd.",
+      "Geïnspireerd op Crispy Beef Tacos with Honey Chipotle Sauce van Ben Chelin (@recipeincaption): https://www.instagram.com/reel/DW7H6O_Ery0/"
+    ],
+    "recipeType": "maaltijd",
+    "cookingCue": "Taco’s met kaas krokant bakken",
+    "totalTimeEstimated": true,
+    "timeNote": "Circa 45 minuten in één ruime koekenpan, afhankelijk van aantal bakrondes. Met twee pannen kan het sneller. Extra porties kosten meer baktijd.",
+    "cookPlan": [
+      {
+        "when": "0–15 min",
+        "action": "Pico de gallo en chipotle saus maken, ui en knoflook voor gehakt snijden."
+      },
+      {
+        "when": "15–30 min",
+        "action": "Gehakt met ui bruinen, kruiden toevoegen en bouillon inkoken."
+      },
+      {
+        "when": "30–45 min",
+        "action": "Tortilla’s vullen, in rondes krokant bakken en afmaken."
+      }
+    ],
+    "image": "images/krokante-rundertacos-honing-chipotle.webp",
+    "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "nutrition": {
+      "per": "portie",
+      "kcal": 980,
+      "proteinG": 44.9,
+      "carbsG": 63.4,
+      "fatG": 58.6,
+      "fiberG": 7.4,
+      "estimated": true,
+      "portionLabel": "3 krokante mini rundertaco’s met pico de gallo en saus",
+      "basis": "Schatting per persoon; drie mini tortilla’s à 25 g, 125 g rauw gehakt, alle kaas, saus en bakolie meegerekend. Generieke referentie voor rundergehakt, limoen benaderd met citroensap en kruiden met gemiddelde bronwaarden. Zie docs/voedingswaarden-ontbrekende-recepten.json voor bronwaarden en berekening."
+    }
   }
 ]

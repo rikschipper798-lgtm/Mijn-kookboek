@@ -384,7 +384,7 @@ function department(item,prefs=defaultPrefs()){
  const n=String(item.pantryId||item.name||'').toLowerCase();
  if(/diepvries|bladerdeeg|krulfriet|vanille-ijs|rustic fries/.test(n))return departments[4];
  if(/^(kip(dij|filet|gyros|schnitzel|pen)|runder(gehakt|rib|stoof)|biefstuk|bavette|varkens|half-om-half|achterham|salami|rookworst|pangasius|zalm|gerookte spek|spek|complete glutenvrije rundercarpaccio)/.test(n)&&!/bouillon|saus/.test(n))return departments[1];
- if(/^(ei$|eieren$|gepasteuriseerde eidooier|.*kaas|cheddar|mozzarella|feta|.*yoghurt|volle melk|melk$|slagroom|kookroom|.*roomboter|boter$|kruidenboter)/.test(n)&&!/chocolade|bladerdeeg/.test(n))return departments[2];
+ if(/^(ei$|eieren$|gepasteuriseerde eidooier|.*kaas|cheddar|mozzarella|feta|.*yoghurt|volle melk|melk$|slagroom|zure room|kookroom|.*roomboter|boter$|kruidenboter)/.test(n)&&!/chocolade|bladerdeeg/.test(n))return departments[2];
  if(/brood|flatbread|platbrood|wraps|tortilla|brioche/.test(n)&&!/paneermeel|kruim/.test(n))return departments[3];
  if(/^(.*aardappelen|.*aardappelschijfjes|krieltjes|paprika(?: \(rood\))?$|courgette|.*ui$|sjalot|tomaat$|cherrytomaten|wortel|komkommer|rode peper|knoflook$|.*champignons|verse (?!.*saus)|thaise basilicum|sla$|.*sla$|rucola|sperziebonen|citroen$|sinaasappel|frambozen|banaan|appel$|avocado|citroenrasp)/.test(n))return departments[0];
  return departments[5];
