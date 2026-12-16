@@ -14042,21 +14042,21 @@
   },
   {
     "id": "kerstmenu-18-personen-ofyr-bavette-varkenshaas",
-    "title": "Kerstdiner voor 18 personen – carpaccio, OFYR mixed grill en chocolademousse",
-    "subtitle": "Feestelijk driegangenmenu voor 18 personen: kant-en-klare carpaccio, royale bavette en varkenshaas van de OFYR 100, gekochte rodewijn- en champignonroomsaus, kruidenaardappeltjes uit de vuurpan, honing-tijmwortelen en zelfgemaakte chocolademousse met frambozen. Glutenvrij uit te voeren.",
+    "title": "Kerstdiner voor 20 personen – carpaccio, OFYR mixed grill en chocolademousse",
+    "subtitle": "Feestelijk driegangenmenu voor 20 personen: kant-en-klare carpaccio, royale bavette en varkenshaas van de OFYR 100, gekochte rodewijn- en champignonroomsaus, kruidenaardappeltjes uit de vuurpan, honing-tijmwortelen en zelfgemaakte chocolademousse met frambozen. Glutenvrij uit te voeren.",
     "category": "Rundvlees",
     "kind": "Driegangenmenu",
     "cuisine": "Europees, klassiek kerstmenu",
     "minutes": 200,
     "prep": 110,
     "cook": 90,
-    "servings": 18,
+    "servings": 20,
     "servingUnit": "personen",
     "heat": "Mild kruidig",
-    "difficulty": "Gemiddeld (OFYR voor 18 personen; grotendeels ingekocht en voorbereid)",
+    "difficulty": "Gemiddeld (OFYR voor 20 personen; grotendeels ingekocht en voorbereid)",
     "date": "2026-11-11",
-    "updatedAt": "2026-12-07",
-    "version": 8,
+    "updatedAt": "2026-12-16",
+    "version": 9,
     "recipeType": "maaltijd",
     "featured": false,
     "tags": [
@@ -14069,7 +14069,7 @@
       "Carpaccio",
       "Chocolademousse",
       "Glutenvrij te maken",
-      "18 personen",
+      "20 personen",
       "Kant-en-klaar",
       "Vooraf bereiden"
     ],
@@ -14077,46 +14077,46 @@
     "ingredients": [
       {
         "name": "Complete glutenvrije rundercarpaccioporties, inclusief kaas, dressing en pitten (ca. 50–70 g vlees per persoon)",
-        "qty": 18,
+        "qty": 20,
         "unit": "porties",
         "group": "Voorgerecht – carpaccio"
       },
       {
         "name": "Extra rucola voor carpaccio",
-        "qty": 150,
+        "qty": 170,
         "unit": "g",
         "group": "Voorgerecht – carpaccio",
         "optional": true
       },
       {
         "name": "Extra glutenvrije truffelmayonaise voor carpaccio",
-        "qty": 120,
+        "qty": 135,
         "unit": "g",
         "group": "Voorgerecht – carpaccio",
         "optional": true
       },
       {
         "name": "Glutenvrije kant-en-klare rodewijnsaus of rodewijnjus",
-        "qty": 1000,
+        "qty": 1100,
         "unit": "ml",
         "group": "Saus 1 – rodewijnjus"
       },
       {
         "name": "Koude roomboter voor extra glans in de jus",
-        "qty": 30,
+        "qty": 35,
         "unit": "g",
         "group": "Saus 1 – rodewijnjus",
         "optional": true
       },
       {
-        "name": "Glutenvrije kant-en-klare champignonroomsaus (bijvoorbeeld 5 verpakkingen van 190 ml)",
-        "qty": 950,
+        "name": "Glutenvrije kant-en-klare champignonroomsaus",
+        "qty": 1100,
         "unit": "ml",
         "group": "Saus 2 – champignonroomsaus"
       },
       {
         "name": "Extra kastanjechampignons voor de saus",
-        "qty": 250,
+        "qty": 280,
         "unit": "g",
         "group": "Saus 2 – champignonroomsaus",
         "optional": true
@@ -14130,169 +14130,169 @@
       },
       {
         "name": "Bavette",
-        "qty": 3000,
+        "qty": 3350,
         "unit": "g",
         "group": "Hoofdgerecht – bavette van de OFYR"
       },
       {
         "name": "Zonnebloemolie",
-        "qty": 50,
+        "qty": 55,
         "unit": "ml",
         "group": "Hoofdgerecht – bavette van de OFYR"
       },
       {
         "name": "Zout",
-        "qty": 2,
+        "qty": 2.25,
         "unit": "tl",
         "group": "Hoofdgerecht – bavette van de OFYR"
       },
       {
         "name": "Grof gemalen zwarte peper",
-        "qty": 1.5,
+        "qty": 1.75,
         "unit": "tl",
         "group": "Hoofdgerecht – bavette van de OFYR"
       },
       {
         "name": "Varkenshaas",
-        "qty": 3000,
+        "qty": 3350,
         "unit": "g",
         "group": "Hoofdgerecht – varkenshaas van de OFYR"
       },
       {
         "name": "Zonnebloemolie",
-        "qty": 50,
+        "qty": 55,
         "unit": "ml",
         "group": "Hoofdgerecht – varkenshaas van de OFYR"
       },
       {
         "name": "Zout",
-        "qty": 2,
+        "qty": 2.25,
         "unit": "tl",
         "group": "Hoofdgerecht – varkenshaas van de OFYR"
       },
       {
         "name": "Zwarte peper",
-        "qty": 1,
+        "qty": 1.125,
         "unit": "tl",
         "group": "Hoofdgerecht – varkenshaas van de OFYR"
       },
       {
         "name": "Gedroogde tijm",
-        "qty": 2,
+        "qty": 2.25,
         "unit": "tl",
         "group": "Hoofdgerecht – varkenshaas van de OFYR"
       },
       {
         "name": "Krieltjes, vastkokend en met schil",
-        "qty": 3200,
+        "qty": 3600,
         "unit": "g",
         "group": "Bijgerecht – kruidenaardappeltjes uit de OFYR-pan"
       },
       {
         "name": "Zonnebloemolie",
-        "qty": 140,
+        "qty": 155,
         "unit": "ml",
         "group": "Bijgerecht – kruidenaardappeltjes uit de OFYR-pan"
       },
       {
         "name": "Roomboter",
-        "qty": 40,
+        "qty": 45,
         "unit": "g",
         "group": "Bijgerecht – kruidenaardappeltjes uit de OFYR-pan"
       },
       {
         "name": "Gedroogde rozemarijn",
-        "qty": 2,
+        "qty": 2.25,
         "unit": "tl",
         "group": "Bijgerecht – kruidenaardappeltjes uit de OFYR-pan"
       },
       {
         "name": "Gedroogde tijm",
-        "qty": 1.5,
+        "qty": 1.75,
         "unit": "tl",
         "group": "Bijgerecht – kruidenaardappeltjes uit de OFYR-pan"
       },
       {
         "name": "Knoflookpoeder",
-        "qty": 2,
+        "qty": 2.25,
         "unit": "tl",
         "group": "Bijgerecht – kruidenaardappeltjes uit de OFYR-pan"
       },
       {
         "name": "Gerookt paprikapoeder",
-        "qty": 1,
+        "qty": 1.125,
         "unit": "tl",
         "group": "Bijgerecht – kruidenaardappeltjes uit de OFYR-pan"
       },
       {
         "name": "Zout",
-        "qty": 2.5,
+        "qty": 2.75,
         "unit": "tl",
         "group": "Bijgerecht – kruidenaardappeltjes uit de OFYR-pan"
       },
       {
         "name": "Zwarte peper",
-        "qty": 1,
+        "qty": 1.125,
         "unit": "tl",
         "group": "Bijgerecht – kruidenaardappeltjes uit de OFYR-pan"
       },
       {
         "name": "Wortel",
-        "qty": 2200,
+        "qty": 2450,
         "unit": "g",
         "group": "Bijgerecht – honing-tijmwortelen"
       },
       {
         "name": "Roomboter",
-        "qty": 75,
+        "qty": 85,
         "unit": "g",
         "group": "Bijgerecht – honing-tijmwortelen"
       },
       {
         "name": "Honing",
-        "qty": 60,
+        "qty": 65,
         "unit": "g",
         "group": "Bijgerecht – honing-tijmwortelen"
       },
       {
         "name": "Verse tijm",
-        "qty": 6,
+        "qty": 7,
         "unit": "takjes",
         "group": "Bijgerecht – honing-tijmwortelen"
       },
       {
         "name": "Citroensap",
-        "qty": 30,
+        "qty": 35,
         "unit": "ml",
         "group": "Bijgerecht – honing-tijmwortelen"
       },
       {
         "name": "Zout",
-        "qty": 1.5,
+        "qty": 1.75,
         "unit": "tl",
         "group": "Bijgerecht – honing-tijmwortelen"
       },
       {
         "name": "Pure chocolade 60–70% cacao, glutenvrij",
-        "qty": 450,
+        "qty": 500,
         "unit": "g",
         "group": "Nagerecht – chocolademousse met frambozen"
       },
       {
         "name": "Slagroom voor chocoladebasis",
-        "qty": 450,
+        "qty": 500,
         "unit": "ml",
         "group": "Nagerecht – chocolademousse met frambozen"
       },
       {
         "name": "Slagroom voor opkloppen",
-        "qty": 900,
+        "qty": 1000,
         "unit": "ml",
         "group": "Nagerecht – chocolademousse met frambozen"
       },
       {
         "name": "Vanille-extract",
-        "qty": 6,
+        "qty": 7,
         "unit": "ml",
         "group": "Nagerecht – chocolademousse met frambozen"
       },
@@ -14304,20 +14304,20 @@
       },
       {
         "name": "Verse frambozen",
-        "qty": 360,
+        "qty": 400,
         "unit": "g",
         "group": "Nagerecht – chocolademousse met frambozen"
       },
       {
         "name": "Extra pure chocolade voor garnering",
-        "qty": 45,
+        "qty": 50,
         "unit": "g",
         "group": "Nagerecht – chocolademousse met frambozen",
         "optional": true
       },
       {
         "name": "Poedersuiker",
-        "qty": 20,
+        "qty": 22.5,
         "unit": "g",
         "group": "Nagerecht – chocolademousse met frambozen",
         "optional": true
@@ -14326,7 +14326,7 @@
     "steps": [
       {
         "title": "Vrijdag 18 of zaterdag 19 december – inkopen controleren",
-        "body": "Controleer of 18 porties kant-en-klare carpaccio inclusief alle garnituren en dressing aanwezig zijn, plus 1000 ml glutenvrije kant-en-klare rodewijnsaus of rodewijnjus en 950 ml glutenvrije kant-en-klare champignonroomsaus. Carpaccio is bijvoorbeeld verkrijgbaar per twee personen en saus per verpakking van 190 ml. Kijk naar het werkelijke gewicht en het actuele etiket. Koop alleen producten die geschikt zijn voor de betreffende glutenallergie of coeliakie en bewaar gekoelde producten volgens de verpakking. Voor gasten die geen rauw vlees mogen eten, is een apart, veilig voorgerecht nodig.",
+        "body": "Controleer of 20 porties kant-en-klare carpaccio inclusief alle garnituren en dressing aanwezig zijn, plus 1100 ml glutenvrije kant-en-klare rodewijnsaus of rodewijnjus en 1100 ml glutenvrije kant-en-klare champignonroomsaus. Carpaccio is bijvoorbeeld verkrijgbaar per twee personen en saus per verpakking van 190 ml. Kijk naar het werkelijke gewicht en het actuele etiket. Koop alleen producten die geschikt zijn voor de betreffende glutenallergie of coeliakie en bewaar gekoelde producten volgens de verpakking. Voor gasten die geen rauw vlees mogen eten, is een apart, veilig voorgerecht nodig.",
         "ingredientIndices": [
           0,
           3,
@@ -14334,15 +14334,15 @@
         ],
         "quantityRefs": [
           {
-            "text": "18 porties",
+            "text": "20 porties",
             "ingredientIndex": 0
           },
           {
-            "text": "1000 ml",
+            "text": "1100 ml",
             "ingredientIndex": 3
           },
           {
-            "text": "950 ml",
+            "text": "1100 ml",
             "ingredientIndex": 5
           },
           {
@@ -14355,7 +14355,7 @@
       },
       {
         "title": "Vrijdag 18 december – chocolademousse maken",
-        "body": "Hak 450 g pure chocolade 60–70% cacao, glutenvrij fijn. Verwarm 450 ml slagroom voor chocoladebasis tot heet maar niet kokend, haal van het vuur en roer de chocolade erdoor tot glad. Meng 6 ml vanille-extract en ⅛ tl zout erdoor. Laat afkoelen tot ongeveer 28–30 °C. Klop 900 ml slagroom voor opkloppen gekoeld tot zachte pieken en spatel eerst een derde en daarna de rest door de chocoladebasis. Verdeel over 18 kleine dessertglaasjes, dek af en laat minimaal 4 uur opstijven in de koelkast (liefst een nacht).",
+        "body": "Hak 500 g pure chocolade 60–70% cacao, glutenvrij fijn. Verwarm 500 ml slagroom voor chocoladebasis tot heet maar niet kokend, haal van het vuur en roer de chocolade erdoor tot glad. Meng 7 ml vanille-extract en ⅛ tl zout erdoor. Laat afkoelen tot ongeveer 28–30 °C. Klop 1000 ml slagroom voor opkloppen gekoeld tot zachte pieken en spatel eerst een derde en daarna de rest door de chocoladebasis. Verdeel over 20 kleine dessertglaasjes, dek af en laat minimaal 4 uur opstijven in de koelkast (liefst een nacht).",
         "ingredientIndices": [
           32,
           33,
@@ -14365,15 +14365,15 @@
         ],
         "quantityRefs": [
           {
-            "text": "450 g pure chocolade 60–70% cacao, glutenvrij",
+            "text": "500 g pure chocolade 60–70% cacao, glutenvrij",
             "ingredientIndex": 32
           },
           {
-            "text": "450 ml slagroom voor chocoladebasis",
+            "text": "500 ml slagroom voor chocoladebasis",
             "ingredientIndex": 33
           },
           {
-            "text": "6 ml vanille-extract",
+            "text": "7 ml vanille-extract",
             "ingredientIndex": 35
           },
           {
@@ -14381,11 +14381,11 @@
             "ingredientIndex": 36
           },
           {
-            "text": "900 ml slagroom voor opkloppen",
+            "text": "1000 ml slagroom voor opkloppen",
             "ingredientIndex": 34
           },
           {
-            "text": "18 kleine dessertglaasjes",
+            "text": "20 kleine dessertglaasjes",
             "perServing": 1
           }
         ],
@@ -14400,13 +14400,13 @@
       },
       {
         "title": "Vrijdag 18 december – extra zoetheid indien gewenst",
-        "body": "Voor een iets zoetere mousse kun je optioneel 20 g poedersuiker aan de koude slagroom toevoegen tijdens het kloppen; bij een niet te bittere chocolade is dit niet nodig.",
+        "body": "Voor een iets zoetere mousse kun je optioneel 22½ g poedersuiker aan de koude slagroom toevoegen tijdens het kloppen; bij een niet te bittere chocolade is dit niet nodig.",
         "ingredientIndices": [
           39
         ],
         "quantityRefs": [
           {
-            "text": "20 g poedersuiker",
+            "text": "22½ g poedersuiker",
             "ingredientIndex": 39
           }
         ],
@@ -14414,18 +14414,18 @@
       },
       {
         "title": "Vrijdag 18 december – aardappelen en wortelen voorkoken",
-        "body": "Halveer waar nodig 3200 g krieltjes, vastkokend en met schil. Kook ze 8–10 minuten voor in gezouten water tot de randen licht zacht worden, giet af en laat goed uitdampen. Schil en snijd 2200 g wortelen in gelijke schuine stukken en blancheer 7–9 minuten tot bijna beetgaar. Verdeel beide bereidingen over ondiepe bakken, koel snel en bewaar afgedekt bij maximaal 4 °C. Maak de carpaccio nog niet op.",
+        "body": "Halveer waar nodig 3600 g krieltjes, vastkokend en met schil. Kook ze 8–10 minuten voor in gezouten water tot de randen licht zacht worden, giet af en laat goed uitdampen. Schil en snijd 2450 g wortelen in gelijke schuine stukken en blancheer 7–9 minuten tot bijna beetgaar. Verdeel beide bereidingen over ondiepe bakken, koel snel en bewaar afgedekt bij maximaal 4 °C. Maak de carpaccio nog niet op.",
         "ingredientIndices": [
           17,
           26
         ],
         "quantityRefs": [
           {
-            "text": "3200 g krieltjes, vastkokend en met schil",
+            "text": "3600 g krieltjes, vastkokend en met schil",
             "ingredientIndex": 17
           },
           {
-            "text": "2200 g wortelen",
+            "text": "2450 g wortelen",
             "ingredientIndex": 26
           }
         ],
@@ -14452,7 +14452,7 @@
       },
       {
         "title": "Zaterdag 19 december – carpaccio kant-en-klaar serveren",
-        "body": "Open kort vóór 19.00 uur de 18 porties kant-en-klare carpaccio, leg het vlees op gekoelde borden en verdeel de meegeleverde kaas, pitten en dressing gelijkmatig. Voeg naar wens 150 g extra rucola en 120 g extra glutenvrije truffelmayonaise toe. Serveer direct. Controleer van de verpakking of alle meegeleverde toppings geschikt zijn voor gasten met glutenallergie of coeliakie.",
+        "body": "Open kort vóór 19.00 uur de 20 porties kant-en-klare carpaccio, leg het vlees op gekoelde borden en verdeel de meegeleverde kaas, pitten en dressing gelijkmatig. Voeg naar wens 170 g extra rucola en 135 g extra glutenvrije truffelmayonaise toe. Serveer direct. Controleer van de verpakking of alle meegeleverde toppings geschikt zijn voor gasten met glutenallergie of coeliakie.",
         "ingredientIndices": [
           0,
           1,
@@ -14460,15 +14460,15 @@
         ],
         "quantityRefs": [
           {
-            "text": "18 porties",
+            "text": "20 porties",
             "ingredientIndex": 0
           },
           {
-            "text": "150 g extra rucola",
+            "text": "170 g extra rucola",
             "ingredientIndex": 1
           },
           {
-            "text": "120 g extra glutenvrije truffelmayonaise",
+            "text": "135 g extra glutenvrije truffelmayonaise",
             "ingredientIndex": 2
           }
         ],
@@ -14477,7 +14477,7 @@
       },
       {
         "title": "Zaterdag 19 december – aardappeltjes in de grote OFYR-pan",
-        "body": "Verhit de grote pan boven het vuur en voeg 140 ml zonnebloemolie toe. Bak de voorgekookte krieltjes vanaf circa 19.10–19.15 uur op middelhoog tot hoog vuur in een zo dun mogelijke laag. Schep geregeld om, niet voortdurend, en geef ze 30–40 minuten om goudbruin te worden. Is de pan toch te vol, werk dan in twee gedeelten en houd de eerste portie kort op een bakplaat in de oven warm. Voeg de laatste 8 minuten 40 g roomboter, 2 tl gedroogde rozemarijn, 1.5 tl gedroogde tijm en 2 tl knoflookpoeder toe. Meng vlak voor het serveren 1 tl gerookt paprikapoeder, 2.5 tl zout en 1 tl zwarte peper erdoor; proef op zout en krokantheid.",
+        "body": "Verhit de grote pan boven het vuur en voeg 155 ml zonnebloemolie toe. Bak de voorgekookte krieltjes vanaf circa 19.10–19.15 uur op middelhoog tot hoog vuur in een zo dun mogelijke laag. Schep geregeld om, niet voortdurend, en geef ze 30–40 minuten om goudbruin te worden. Is de pan toch te vol, werk dan in twee gedeelten en houd de eerste portie kort op een bakplaat in de oven warm. Voeg de laatste 8 minuten 45 g roomboter, 2¼ tl gedroogde rozemarijn, 1¾ tl gedroogde tijm en 2¼ tl knoflookpoeder toe. Meng vlak voor het serveren 1⅛ tl gerookt paprikapoeder, 2¾ tl zout en 1⅛ tl zwarte peper erdoor; proef op zout en krokantheid.",
         "ingredientIndices": [
           18,
           19,
@@ -14491,35 +14491,35 @@
         ],
         "quantityRefs": [
           {
-            "text": "140 ml zonnebloemolie",
+            "text": "155 ml zonnebloemolie",
             "ingredientIndex": 18
           },
           {
-            "text": "40 g roomboter",
+            "text": "45 g roomboter",
             "ingredientIndex": 19
           },
           {
-            "text": "2 tl gedroogde rozemarijn",
+            "text": "2¼ tl gedroogde rozemarijn",
             "ingredientIndex": 20
           },
           {
-            "text": "1.5 tl gedroogde tijm",
+            "text": "1¾ tl gedroogde tijm",
             "ingredientIndex": 21
           },
           {
-            "text": "2 tl knoflookpoeder",
+            "text": "2¼ tl knoflookpoeder",
             "ingredientIndex": 22
           },
           {
-            "text": "1 tl gerookt paprikapoeder",
+            "text": "1⅛ tl gerookt paprikapoeder",
             "ingredientIndex": 23
           },
           {
-            "text": "2.5 tl zout",
+            "text": "2¾ tl zout",
             "ingredientIndex": 24
           },
           {
-            "text": "1 tl zwarte peper",
+            "text": "1⅛ tl zwarte peper",
             "ingredientIndex": 25
           }
         ],
@@ -14539,7 +14539,7 @@
       },
       {
         "title": "Zaterdag 19 december – varkenshaas kruiden en grillen",
-        "body": "Dep 3000 g varkenshaas droog. Wrijf in met 50 ml zonnebloemolie en bestrooi vlak voor het grillen met 2 tl zout, 1 tl zwarte peper en 2 tl gedroogde tijm. Leg de hele varkenshazen rond 19.10–19.20 uur op een middelhete zone van de OFYR en braad rondom bruin. Verplaats naar een minder hete zone en gaar rustig verder; keer regelmatig. Richt op 63–65 °C kerntemperatuur, afhankelijk van voorkeur en kwetsbare gasten, en laat minimaal 3–5 minuten rusten. Gebruik de kerntemperatuur, niet de klok, om te bepalen wanneer het vlees klaar is.",
+        "body": "Dep 3350 g varkenshaas droog. Wrijf in met 55 ml zonnebloemolie en bestrooi vlak voor het grillen met 2¼ tl zout, 1⅛ tl zwarte peper en 2¼ tl gedroogde tijm. Leg de hele varkenshazen rond 19.10–19.20 uur op een middelhete zone van de OFYR en braad rondom bruin. Verplaats naar een minder hete zone en gaar rustig verder; keer regelmatig. Richt op 63–65 °C kerntemperatuur, afhankelijk van voorkeur en kwetsbare gasten, en laat minimaal 3–5 minuten rusten. Gebruik de kerntemperatuur, niet de klok, om te bepalen wanneer het vlees klaar is.",
         "ingredientIndices": [
           12,
           13,
@@ -14549,23 +14549,23 @@
         ],
         "quantityRefs": [
           {
-            "text": "3000 g varkenshaas",
+            "text": "3350 g varkenshaas",
             "ingredientIndex": 12
           },
           {
-            "text": "50 ml zonnebloemolie",
+            "text": "55 ml zonnebloemolie",
             "ingredientIndex": 13
           },
           {
-            "text": "2 tl zout",
+            "text": "2¼ tl zout",
             "ingredientIndex": 14
           },
           {
-            "text": "1 tl zwarte peper",
+            "text": "1⅛ tl zwarte peper",
             "ingredientIndex": 15
           },
           {
-            "text": "2 tl gedroogde tijm",
+            "text": "2¼ tl gedroogde tijm",
             "ingredientIndex": 16
           }
         ],
@@ -14585,7 +14585,7 @@
       },
       {
         "title": "Zaterdag 19 december – bavette grillen",
-        "body": "Dep 3000 g bavette droog en verdeel zo nodig in grote stukken die goed op de plaat passen. Bestrijk met 50 ml zonnebloemolie en bestrooi vlak voor het grillen met 2 tl zout en 1.5 tl grof gemalen zwarte peper. Grill vanaf circa 19.30 uur op een hete zone van de OFYR tot zich een mooie bruine korst vormt; verplaats dikke stukken naar een mildere zone. Controleer de kerntemperatuur: voor rosé bavette bijvoorbeeld rond 54–57 °C na het rusten, met volledig doorbakken porties apart voor wie dat nodig heeft. Laat 8–10 minuten rusten en snijd daarna dun dwars op de draad.",
+        "body": "Dep 3350 g bavette droog en verdeel zo nodig in grote stukken die goed op de plaat passen. Bestrijk met 55 ml zonnebloemolie en bestrooi vlak voor het grillen met 2¼ tl zout en 1¾ tl grof gemalen zwarte peper. Grill vanaf circa 19.30 uur op een hete zone van de OFYR tot zich een mooie bruine korst vormt; verplaats dikke stukken naar een mildere zone. Controleer de kerntemperatuur: voor rosé bavette bijvoorbeeld rond 54–57 °C na het rusten, met volledig doorbakken porties apart voor wie dat nodig heeft. Laat 8–10 minuten rusten en snijd daarna dun dwars op de draad.",
         "ingredientIndices": [
           8,
           9,
@@ -14594,19 +14594,19 @@
         ],
         "quantityRefs": [
           {
-            "text": "3000 g bavette",
+            "text": "3350 g bavette",
             "ingredientIndex": 8
           },
           {
-            "text": "50 ml zonnebloemolie",
+            "text": "55 ml zonnebloemolie",
             "ingredientIndex": 9
           },
           {
-            "text": "2 tl zout",
+            "text": "2¼ tl zout",
             "ingredientIndex": 10
           },
           {
-            "text": "1.5 tl grof gemalen zwarte peper",
+            "text": "1¾ tl grof gemalen zwarte peper",
             "ingredientIndex": 11
           }
         ],
@@ -14626,7 +14626,7 @@
       },
       {
         "title": "Zaterdag 19 december – kant-en-klare sauzen opwarmen",
-        "body": "Verwarm vanaf circa 19.25 uur 1000 ml glutenvrije kant-en-klare rodewijnsaus of rodewijnjus en 950 ml glutenvrije kant-en-klare champignonroomsaus in twee aparte pannen volgens de aanwijzingen op de verpakking tot door en door heet. Roer regelmatig en laat de roomsaus niet hard doorkoken. Voor extra champignons: bak optioneel 250 g extra kastanjechampignons voor de saus 6–8 minuten bruin in 15 ml zonnebloemolie en roer ze door de warme champignonroomsaus. Klop optioneel vlak voor het serveren 30 g koude roomboter voor extra glans in de jus door de hete, niet-kokende rodewijnjus. Proef beide sauzen en houd goed warm tot het serveren.",
+        "body": "Verwarm vanaf circa 19.25 uur 1100 ml glutenvrije kant-en-klare rodewijnsaus of rodewijnjus en 1100 ml glutenvrije kant-en-klare champignonroomsaus in twee aparte pannen volgens de aanwijzingen op de verpakking tot door en door heet. Roer regelmatig en laat de roomsaus niet hard doorkoken. Voor extra champignons: bak optioneel 280 g extra kastanjechampignons voor de saus 6–8 minuten bruin in 15 ml zonnebloemolie en roer ze door de warme champignonroomsaus. Klop optioneel vlak voor het serveren 35 g koude roomboter voor extra glans in de jus door de hete, niet-kokende rodewijnjus. Proef beide sauzen en houd goed warm tot het serveren.",
         "ingredientIndices": [
           3,
           4,
@@ -14636,15 +14636,15 @@
         ],
         "quantityRefs": [
           {
-            "text": "1000 ml",
+            "text": "1100 ml",
             "ingredientIndex": 3
           },
           {
-            "text": "950 ml",
+            "text": "1100 ml",
             "ingredientIndex": 5
           },
           {
-            "text": "250 g extra kastanjechampignons",
+            "text": "280 g extra kastanjechampignons",
             "ingredientIndex": 6
           },
           {
@@ -14652,7 +14652,7 @@
             "ingredientIndex": 7
           },
           {
-            "text": "30 g koude roomboter",
+            "text": "35 g koude roomboter",
             "ingredientIndex": 4
           }
         ],
@@ -14676,7 +14676,7 @@
       },
       {
         "title": "Zaterdag 19 december – honing-tijmwortelen glaceren",
-        "body": "Smelt 75 g roomboter op middelhoog vuur. Voeg 60 g honing en de blaadjes van 6 takjes verse tijm toe; verwarm kort. Schep de voorgegaarde wortelen erdoor en glaceer 5–8 minuten tot ze heet en glanzend zijn. Maak af met 30 ml citroensap en 1.5 tl zout. Proef: de wortelen moeten lichtzoet zijn, met voldoende frisheid.",
+        "body": "Smelt 85 g roomboter op middelhoog vuur. Voeg 65 g honing en de blaadjes van 7 takjes verse tijm toe; verwarm kort. Schep de voorgegaarde wortelen erdoor en glaceer 5–8 minuten tot ze heet en glanzend zijn. Maak af met 35 ml citroensap en 1¾ tl zout. Proef: de wortelen moeten lichtzoet zijn, met voldoende frisheid.",
         "ingredientIndices": [
           27,
           28,
@@ -14687,23 +14687,23 @@
         ],
         "quantityRefs": [
           {
-            "text": "75 g roomboter",
+            "text": "85 g roomboter",
             "ingredientIndex": 27
           },
           {
-            "text": "60 g honing",
+            "text": "65 g honing",
             "ingredientIndex": 28
           },
           {
-            "text": "6 takjes verse tijm",
+            "text": "7 takjes verse tijm",
             "ingredientIndex": 29
           },
           {
-            "text": "30 ml citroensap",
+            "text": "35 ml citroensap",
             "ingredientIndex": 30
           },
           {
-            "text": "1.5 tl zout",
+            "text": "1¾ tl zout",
             "ingredientIndex": 31
           }
         ],
@@ -14731,18 +14731,18 @@
       },
       {
         "title": "Zaterdag 19 december – nagerecht",
-        "body": "Haal de glaasjes pas vlak voor het dessert uit de koelkast. Verdeel 360 g verse frambozen over de mousse en rasp desgewenst 45 g extra pure chocolade voor garnering erover. Serveer rond 21.00 uur. De mousse bevat geen rauw ei.",
+        "body": "Haal de glaasjes pas vlak voor het dessert uit de koelkast. Verdeel 400 g verse frambozen over de mousse en rasp desgewenst 50 g extra pure chocolade voor garnering erover. Serveer rond 21.00 uur. De mousse bevat geen rauw ei.",
         "ingredientIndices": [
           37,
           38
         ],
         "quantityRefs": [
           {
-            "text": "360 g verse frambozen",
+            "text": "400 g verse frambozen",
             "ingredientIndex": 37
           },
           {
-            "text": "45 g extra pure chocolade voor garnering",
+            "text": "50 g extra pure chocolade voor garnering",
             "ingredientIndex": 38
           }
         ],
@@ -14750,7 +14750,7 @@
         "timers": []
       }
     ],
-    "tips": "Definitief driegangen-kerstmenu op zaterdag 19 december 2026 voor 18 personen. Carpaccio en beide sauzen worden kant-en-klaar ingekocht: 18 complete carpaccioporties, 1 liter rodewijnjus/-saus en circa 950 ml champignonroomsaus. Controleer de actuele allergeneninformatie van ALLE verpakte onderdelen, inclusief carpacciotoppings en sauzen. Een product dat geschikt is voor coeliakie is niet automatisch geschikt bij tarweallergie. Voorkom kruiscontact op de OFYR, borden, pannen en serveerbestek. Rauwe carpaccio is niet geschikt voor onder meer zwangeren, jonge kinderen en personen met een verminderde weerstand; bied zo nodig een alternatief. De 6 kg vlees (3 kg bavette en 3 kg varkenshaas) is bewust royaal voor grotere vleeseters. Stuur garing op kerntemperatuur; voor kwetsbare gasten aparte volledig doorbakken porties voorzien. De ruime, eerder beproefde pan boven het OFYR-vuur is voor de krieltjes, maar zorg dat 3,2 kg krieltjes niet gaan stomen; bak eventueel in twee rondes met de oven als korte warmhoudmogelijkheid. Vrijdag 18 december: maak mousse, kook aardappelen voor en blancheer wortelen; koel snel in ondiepe bakken en bewaar bij maximaal 4 °C. Bewaar carpaccio en gekochte sauzen zoals op de verpakking aangegeven. Zaterdag 19 december: 18.00 OFYR aan; ca. 18.45 carpaccioborden voorbereiden; 19.00 voorgerecht; 19.10–19.15 aardappelen en varkenshaas; circa 19.30 bavette; 19.25 kant-en-klare sauzen opwarmen; 19.45–19.55 wortelen en vlees afmaken; circa 20.00 hoofdgerecht; 21.00 dessert. Zorg voor minimaal twee mensen bij de OFYR (vlees en aardappelen) plus één keukenhulp. Voedingswaarden niet berekend vanwege merkafhankelijke kant-en-klare producten en individuele vleesporties.",
+    "tips": "Definitief driegangen-kerstmenu op zaterdag 19 december 2026 voor 20 personen. Carpaccio en beide sauzen worden kant-en-klaar ingekocht: 20 complete carpaccioporties, 1,1 liter rodewijnjus/-saus en circa 1,1 liter champignonroomsaus. Controleer de actuele allergeneninformatie van ALLE verpakte onderdelen, inclusief carpacciotoppings en sauzen. Een product dat geschikt is voor coeliakie is niet automatisch geschikt bij tarweallergie. Voorkom kruiscontact op de OFYR, borden, pannen en serveerbestek. Rauwe carpaccio is niet geschikt voor onder meer zwangeren, jonge kinderen en personen met een verminderde weerstand; bied zo nodig een alternatief. De 6,7 kg vlees (3,35 kg bavette en 3,35 kg varkenshaas) is bewust royaal voor grotere vleeseters. Stuur garing op kerntemperatuur; voor kwetsbare gasten aparte volledig doorbakken porties voorzien. De ruime, eerder beproefde pan boven het OFYR-vuur is voor de krieltjes, maar zorg dat 3,6 kg krieltjes niet gaan stomen; bak eventueel in twee rondes met de oven als korte warmhoudmogelijkheid. Vrijdag 18 december: maak mousse, kook aardappelen voor en blancheer wortelen; koel snel in ondiepe bakken en bewaar bij maximaal 4 °C. Bewaar carpaccio en gekochte sauzen zoals op de verpakking aangegeven. Zaterdag 19 december: 18.00 OFYR aan; ca. 18.45 carpaccioborden voorbereiden; 19.00 voorgerecht; 19.10–19.15 aardappelen en varkenshaas; circa 19.30 bavette; 19.25 kant-en-klare sauzen opwarmen; 19.45–19.55 wortelen en vlees afmaken; circa 20.00 hoofdgerecht; 21.00 dessert. Zorg voor minimaal twee mensen bij de OFYR (vlees en aardappelen) plus één keukenhulp. Voedingswaarden niet berekend vanwege merkafhankelijke kant-en-klare producten en individuele vleesporties.",
     "image": "images/kerstmenu-18-personen-ofyr-bavette-varkenshaas.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor het kerstmenu met carpaccio, bavette, varkenshaas, bijgerechten en chocolademousse.",
     "changeLog": [
@@ -14793,6 +14793,11 @@
         "version": 8,
         "date": "2026-12-07",
         "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      },
+      {
+        "version": 9,
+        "date": "2026-12-16",
+        "description": "Kerstdiner praktisch herijkt naar 20 personen, met afmeetbare hoeveelheden, exacte chocolade-roomverhouding en bijgewerkte bereidingsstappen; bestaande recept-ID behouden."
       }
     ],
     "nutrition": null,
