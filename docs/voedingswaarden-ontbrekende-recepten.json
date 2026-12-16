@@ -440,6 +440,146 @@
       },
       "status": "eerdere-audit",
       "note": "Hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "tacoBeef": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/rundergehakt-100-procent.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 225,
+        "proteinG": 18.9,
+        "carbsG": 0.2,
+        "fatG": 16.5,
+        "fiberG": 0.3
+      },
+      "status": "eerdere-audit",
+      "note": "Hergebruikt uit eerdere voedingswaardenaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "tacoMayo": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/mayonaise.aspx",
+      "grams": 20,
+      "values": {
+        "kcal": 133,
+        "proteinG": 0.2,
+        "carbsG": 0.7,
+        "fatG": 14.3,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Hergebruikt uit eerdere voedingswaardenaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "honey": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/honing.aspx",
+      "grams": 20,
+      "values": {
+        "kcal": 64,
+        "proteinG": 0.1,
+        "carbsG": 16,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Hergebruikt uit eerdere voedingswaardenaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "tomato": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/tomaat.aspx",
+      "grams": 70,
+      "values": {
+        "kcal": 18,
+        "proteinG": 0.6,
+        "carbsG": 2.4,
+        "fatG": 0.4,
+        "fiberG": 1.1
+      },
+      "status": "eerdere-audit",
+      "note": "Hergebruikt uit eerdere voedingswaardenaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "paste": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/tomatenpuree.aspx",
+      "grams": 25,
+      "values": {
+        "kcal": 22,
+        "proteinG": 1.1,
+        "carbsG": 3.9,
+        "fatG": 0,
+        "fiberG": 0.9
+      },
+      "status": "eerdere-audit",
+      "note": "Hergebruikt uit eerdere voedingswaardenaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "tacoMiniTortilla": {
+      "url": "https://www.ah.nl/producten/product/wi417525/santa-maria-tortilla-wraps-mini",
+      "grams": 100,
+      "values": {
+        "kcal": 302,
+        "proteinG": 8.3,
+        "carbsG": 55,
+        "fatG": 4.9,
+        "fiberG": 2.5
+      },
+      "status": "direct",
+      "note": "8 stuks per 200 g; 25 g per stuk."
+    },
+    "tacoCheddar": {
+      "url": "https://www.ah.nl/producten/product/wi454161/ah-cheddar-geraspte-kaas",
+      "grams": 100,
+      "values": {
+        "kcal": 396,
+        "proteinG": 25,
+        "carbsG": 2,
+        "fatG": 32,
+        "fiberG": 0
+      },
+      "status": "direct"
+    },
+    "tacoMozzarella": {
+      "url": "https://www.ah.nl/producten/product/wi232017/mozzarella-geraspt",
+      "grams": 100,
+      "values": {
+        "kcal": 306,
+        "proteinG": 25,
+        "carbsG": 2,
+        "fatG": 22,
+        "fiberG": 0
+      },
+      "status": "direct"
+    },
+    "tacoSourCream": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/zure-room.aspx",
+      "grams": 20,
+      "values": {
+        "kcal": 27,
+        "proteinG": 0.6,
+        "carbsG": 0.7,
+        "fatG": 2.4,
+        "fiberG": 0
+      },
+      "status": "direct"
+    },
+    "tacoChipotle": {
+      "url": "https://www.ah.nl/producten/product/wi414999/diced-chipotle-pepper",
+      "grams": 100,
+      "values": {
+        "kcal": 46,
+        "proteinG": 1.3,
+        "carbsG": 4.3,
+        "fatG": 2,
+        "fiberG": 0
+      },
+      "status": "gedeeltelijk",
+      "note": "Voedingsvezel niet vermeld; als 0 gerekend."
+    },
+    "tacoCilantro": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/koriander-vers.aspx",
+      "grams": 2,
+      "values": {
+        "kcal": 1,
+        "proteinG": 0.1,
+        "carbsG": 0,
+        "fatG": 0,
+        "fiberG": 0.1
+      },
+      "status": "direct",
+      "note": "Afgeronde bronwaarde per 2 gram."
     }
   },
   "recipes": {
@@ -1555,6 +1695,382 @@
         "carbsG": 64.3,
         "fatG": 56.7,
         "fiberG": 6.3
+      }
+    },
+    "krokante-rundertacos-honing-chipotle": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Rundergehakt (bij voorkeur circa 15% vet)",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "name": "Gele ui",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Tomatenpuree",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Runderbouillon",
+          "qty": 75,
+          "unit": "ml"
+        },
+        {
+          "name": "Zonnebloemolie",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Gemalen komijn",
+          "qty": 1.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Paprikapoeder",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Oregano",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilipoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zure room",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Mayonaise",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Chipotlepepers in adobosaus",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Honing",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 1,
+          "unit": "teentje"
+        },
+        {
+          "name": "Limoensap",
+          "qty": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Tomaat",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "name": "Rode ui",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Verse koriander",
+          "qty": 8,
+          "unit": "g"
+        },
+        {
+          "name": "Limoensap",
+          "qty": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Mini tortilla's",
+          "qty": 6,
+          "unit": "stuks"
+        },
+        {
+          "name": "Geraspte cheddar",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Geraspte mozzarella",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Zonnebloemolie",
+          "qty": 1,
+          "unit": "el"
+        }
+      ],
+      "rows": [
+        {
+          "indices": [
+            0
+          ],
+          "source": "tacoBeef",
+          "grams": 125,
+          "assumption": "Generiek rundergehakt als benadering voor circa 15% vet; geen aftrek voor afgegoten vet."
+        },
+        {
+          "indices": [
+            1
+          ],
+          "source": "onion",
+          "grams": 40,
+          "assumption": "De helft van de recept­hoeveelheid, volledig meegerekend."
+        },
+        {
+          "indices": [
+            2
+          ],
+          "source": "garlic",
+          "grams": 3,
+          "assumption": "Twee tenen à circa 3 g voor het hele recept."
+        },
+        {
+          "indices": [
+            3
+          ],
+          "source": "paste",
+          "grams": 10,
+          "assumption": "De helft van de recept­hoeveelheid, volledig meegerekend."
+        },
+        {
+          "indices": [
+            4
+          ],
+          "source": "stock",
+          "grams": 37.5,
+          "assumption": "De helft van de recept­hoeveelheid, volledig meegerekend."
+        },
+        {
+          "indices": [
+            5
+          ],
+          "source": "sunflower",
+          "grams": 2.25,
+          "assumption": "1 tl ≈ 4,5 g; alle olie meegerekend."
+        },
+        {
+          "indices": [
+            6
+          ],
+          "source": "spices",
+          "grams": 1.5,
+          "assumption": "1 tl gemalen komijn ≈ 2 g."
+        },
+        {
+          "indices": [
+            7
+          ],
+          "source": "spices",
+          "grams": 1,
+          "assumption": "1 tl ≈ 2 g."
+        },
+        {
+          "indices": [
+            8
+          ],
+          "source": "spices",
+          "grams": 1,
+          "assumption": "1 tl ≈ 2 g."
+        },
+        {
+          "indices": [
+            9
+          ],
+          "source": "spices",
+          "grams": 0.25,
+          "assumption": "1 tl oregano ≈ 1 g."
+        },
+        {
+          "indices": [
+            10
+          ],
+          "source": "spices",
+          "grams": 0.25,
+          "assumption": "1 tl ≈ 2 g."
+        },
+        {
+          "indices": [
+            11
+          ],
+          "source": "pepper",
+          "grams": 0.25,
+          "assumption": "1 tl ≈ 2 g."
+        },
+        {
+          "indices": [
+            13
+          ],
+          "source": "tacoSourCream",
+          "grams": 50,
+          "assumption": "De helft van de recept­hoeveelheid, volledig meegerekend."
+        },
+        {
+          "indices": [
+            14
+          ],
+          "source": "tacoMayo",
+          "grams": 10,
+          "assumption": "De helft van de recept­hoeveelheid, volledig meegerekend."
+        },
+        {
+          "indices": [
+            15
+          ],
+          "source": "tacoChipotle",
+          "grams": 5,
+          "assumption": "Volledige maximale hoeveelheid chipotle."
+        },
+        {
+          "indices": [
+            16
+          ],
+          "source": "honey",
+          "grams": 5,
+          "assumption": "De helft van de recept­hoeveelheid, volledig meegerekend."
+        },
+        {
+          "indices": [
+            17
+          ],
+          "source": "garlic",
+          "grams": 1.5,
+          "assumption": "Eén teen ≈ 3 g."
+        },
+        {
+          "indices": [
+            18
+          ],
+          "source": "lemon",
+          "grams": 7.5,
+          "assumption": "Citroensap als benadering voor limoen."
+        },
+        {
+          "indices": [
+            19
+          ],
+          "source": "tomato",
+          "grams": 125,
+          "assumption": "De helft van de recept­hoeveelheid, volledig meegerekend."
+        },
+        {
+          "indices": [
+            20
+          ],
+          "source": "onion",
+          "grams": 25,
+          "assumption": "Ui als benadering voor rode ui."
+        },
+        {
+          "indices": [
+            21
+          ],
+          "source": "tacoCilantro",
+          "grams": 4,
+          "assumption": "De helft van de recept­hoeveelheid, volledig meegerekend."
+        },
+        {
+          "indices": [
+            22
+          ],
+          "source": "lemon",
+          "grams": 7.5,
+          "assumption": "Citroensap als benadering voor limoen."
+        },
+        {
+          "indices": [
+            24
+          ],
+          "source": "tacoMiniTortilla",
+          "grams": 75,
+          "assumption": "3 tortilla’s à 25 g per persoon."
+        },
+        {
+          "indices": [
+            25
+          ],
+          "source": "tacoCheddar",
+          "grams": 20,
+          "assumption": "De helft van de recept­hoeveelheid, volledig meegerekend."
+        },
+        {
+          "indices": [
+            26
+          ],
+          "source": "tacoMozzarella",
+          "grams": 20,
+          "assumption": "De helft van de recept­hoeveelheid, volledig meegerekend."
+        },
+        {
+          "indices": [
+            27
+          ],
+          "source": "sunflower",
+          "grams": 6.75,
+          "assumption": "1 el ≈ 13,5 g; alle olie meegerekend."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            12
+          ],
+          "reason": "Zout levert geen energie."
+        },
+        {
+          "indices": [
+            23
+          ],
+          "reason": "Zout levert geen energie."
+        }
+      ],
+      "values": {
+        "kcal": 980,
+        "proteinG": 44.9,
+        "carbsG": 63.4,
+        "fatG": 58.6,
+        "fiberG": 7.4
       }
     }
   }
