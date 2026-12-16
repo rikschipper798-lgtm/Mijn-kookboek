@@ -19918,9 +19918,9 @@
     "category": "Rundvlees",
     "kind": "Hoofdgerecht",
     "cuisine": "Nederlands geïnspireerd",
-    "minutes": 25,
-    "prep": 7,
-    "cook": 18,
+    "minutes": 28,
+    "prep": 9,
+    "cook": 19,
     "servings": 2,
     "servingUnit": "personen",
     "heat": "Mild tot gemiddeld pittig",
@@ -20029,8 +20029,8 @@
     "steps": [
       {
         "title": "Gehakt mengen",
-        "body": "Doe het gehakt, paneermeel, melk, mosterd, ketjap en alle kruiden in een mengkom. Meng kort tot alles gelijkmatig verdeeld is en het gehakt voldoende samenhangt.",
-        "duration": "ca. 3 min",
+        "body": "Meng het paneermeel met de melk in een mengkom. Laat ongeveer 3 minuten weken terwijl je de mosterd, ketjap en kruiden klaarzet. Voeg het gehakt en de smaakmakers toe en meng kort tot alles gelijkmatig verdeeld is en het gehakt net samenhangt. Kneed niet langer dan nodig.",
+        "duration": "5–6 min",
         "ingredientIndices": [
           0,
           1,
@@ -20051,7 +20051,7 @@
       },
       {
         "title": "Gehaktballen vormen",
-        "body": "Vorm vier kleine gehaktballen van gelijke grootte. Druk ze net genoeg aan om ze bij elkaar te houden, maar niet te stevig.",
+        "body": "Vorm vier kleine gehaktballen van gelijke grootte (circa 90 g per bal). Druk ze net genoeg aan om ze bij elkaar te houden, maar niet te stevig. Zorg dat ze met ruimte ertussen in de koekenpan passen; gebruik bij grotere hoeveelheden meerdere bakrondes of pannen en verdeel de olie en het water over de rondes.",
         "duration": "ca. 2–4 min",
         "ingredientIndices": [
           0
@@ -20060,13 +20060,17 @@
           {
             "text": "vier kleine gehaktballen",
             "perServing": 2
+          },
+          {
+            "text": "90 g",
+            "fixed": true
           }
         ],
         "timers": []
       },
       {
         "title": "Gehaktballen aanbraden",
-        "body": "Verhit 1 tl zonnebloemolie in een koekenpan met deksel op middelhoog vuur. Bak de gehaktballen rondom bruin en draai ze voorzichtig om.",
+        "body": "Verhit 1 tl zonnebloemolie in een ruime koekenpan met deksel op middelhoog vuur. Bak de gehaktballen rondom bruin en draai ze voorzichtig om. Verdeel bij meerdere bakrondes de olie over de rondes.",
         "duration": "5–6 min",
         "ingredientIndices": [
           0,
@@ -20082,13 +20086,14 @@
           {
             "label": "Gehaktballen aanbraden",
             "seconds": 300,
-            "maxSeconds": 360
+            "maxSeconds": 360,
+            "perBatch": true
           }
         ]
       },
       {
         "title": "Zachtjes garen",
-        "body": "Giet eventueel overtollig vet af, maar behoud de aanbaksels. Voeg 75 ml water voorzichtig toe, zet het vuur laag en plaats het deksel schuin op de pan. Draai de balletjes regelmatig om en controleer vanaf 10 minuten de kerntemperatuur. Haal de balletjes uit de pan zodra de kern minimaal 71 °C is; gaar zo nodig iets langer. Voeg indien nodig een klein scheutje water toe als de pan droogvalt.",
+        "body": "Giet eventueel overtollig vet af, maar behoud de aanbaksels. Voeg 75 ml water voorzichtig toe (verdeel bij meerdere bakrondes over de rondes), zet het vuur laag en plaats het deksel schuin op de pan. Laat het vocht zachtjes pruttelen en keer de balletjes elke 3–4 minuten. Controleer vanaf 10 minuten de kerntemperatuur in het midden van de dikste balletjes. Haal de balletjes uit de pan zodra de kern minimaal 71 °C is; gaar zo nodig iets langer. Voeg indien nodig een klein scheutje water toe als de pan droogvalt.",
         "duration": "10–12 min, indien nodig langer",
         "ingredientIndices": [
           0,
@@ -20108,14 +20113,15 @@
           {
             "label": "Gehaktballen garen en temperatuur controleren",
             "seconds": 600,
-            "maxSeconds": 720
+            "maxSeconds": 720,
+            "perBatch": true
           }
         ]
       },
       {
-        "title": "Serveren",
-        "body": "Serveer de gehaktballen direct. Laat het resterende braadvocht desgewenst kort inkoken voor een eenvoudige jus.",
-        "duration": "1 min",
+        "title": "Kort rusten en serveren",
+        "body": "Laat de gehaktballen ongeveer 2 minuten rusten op een warm bord. Laat intussen het resterende braadvocht desgewenst kort inkoken voor een eenvoudige jus. Serveer direct.",
+        "duration": "2 min",
         "ingredientIndices": [
           0,
           14
@@ -20125,14 +20131,14 @@
       }
     ],
     "tips": [
-      "De kruidenmix is in de praktijk goed bevonden. De eerste versie met 25 ml melk was iets droog; daarom is de melk verhoogd naar 30 ml en wordt de gaarheid iets eerder gecontroleerd. De aangepaste versie is nog niet opnieuw getest.",
-      "Gebruik bij voorkeur een kernthermometer: het formaat van de balletjes en het vuur bepalen de werkelijke gaartijd. Kneed en druk niet langer of harder dan nodig.",
+      "De kruidenmix is in de praktijk goed bevonden. De eerste versie met 25 ml melk was iets droog; daarom is de melk verhoogd naar 30 ml, wordt het paneermeel eerst geweekt en wordt de gaarheid tijdig gecontroleerd. De aangepaste versie is nog niet opnieuw in de keuken getest.",
+      "Gebruik bij voorkeur een kernthermometer: het formaat van de balletjes en het vuur bepalen de werkelijke gaartijd. Houd de pan zachtjes aan de kook en kneed en druk niet langer of harder dan nodig.",
       "Combineer met aardappelen en groenten voor een complete maaltijd."
     ],
     "recipeType": "onderdeel",
     "cookingCue": "Vier kleine gehaktballen vormen",
     "totalTimeEstimated": true,
-    "timeNote": "Circa 25 minuten voor vier kleinere gehaktballen, afhankelijk van formaat en kerntemperatuur. Eventueel inkoken van het braadvocht of langer garen kan extra tijd vragen.",
+    "timeNote": "Circa 28 minuten voor vier kleinere gehaktballen, afhankelijk van formaat en kerntemperatuur. Bij grotere porties, meerdere bakrondes of langer garen is extra tijd nodig.",
     "image": null,
     "imageNote": "Voor dit nieuwe recept is nog geen eigen foto gemaakt.",
     "nutrition": {
@@ -20155,7 +20161,7 @@
         "shortLabel": "Gehaktballen",
         "label": "Kruidige gehaktballen",
         "type": "main",
-        "info": "25 min · koekenpan",
+        "info": "28 min · koekenpan",
         "order": 18,
         "mode": "whole",
         "equipment": [
@@ -20168,14 +20174,14 @@
           75,
           98
         ],
-        "basis": "57d86b84",
+        "basis": "d8905c1f",
         "planning": {
-          "basis": "57d86b84",
+          "basis": "d8905c1f",
           "cold": false,
           "tasks": [
             {
-              "min": 3,
-              "max": 3,
+              "min": 5,
+              "max": 6,
               "mode": "active",
               "resource": null
             },
@@ -20194,18 +20200,18 @@
             {
               "min": 10,
               "max": 12,
-              "mode": "wait",
+              "mode": "active",
               "resource": "koekenpan"
             },
             {
-              "min": 1,
-              "max": 1,
+              "min": 2,
+              "max": 2,
               "mode": "active",
-              "resource": null
+              "resource": "koekenpan"
             }
           ],
           "finishFrom": 2,
-          "sourceMinutes": 25
+          "sourceMinutes": 28
         }
       }
     ]
