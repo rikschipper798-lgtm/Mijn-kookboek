@@ -330,3 +330,17 @@ test('Apparaatwaarschuwing gebruikt werkelijke timerstatus, niet de theoretische
  assert.deepEqual(C.timerResourceConflicts([paused],step,100000),[paused]);
  assert.deepEqual(C.timerResourceConflicts([entry],{index:1},1000),[]);
 });
+
+
+test('Gehaktballen met sperziebonen en rösti: actieve panplanning en voedingswaarden',()=>{
+ const meal=resolve(combinationId(['gehaktballen','bonen','rosti']),catalog);
+ assert.ok(meal);
+ assert.ok(meal.nutrition.kcal>420);
+ const part=parts.find(p=>p.key==='gehaktballen');
+ assert.equal(part.planning.tasks[3].mode,'active');
+ assert.equal(part.planning.tasks[3].resource,'koekenpan');
+ assert.equal(part.planning.tasks[3].min,10);
+ assert.equal(part.planning.tasks[3].max,12);
+ assert.ok(meal.steps.some(s=>s.body.includes('71 °C')));
+ for(const step of meal.steps)assert.deepEqual(validateStep(meal,step),[]);
+});

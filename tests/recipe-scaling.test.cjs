@@ -208,3 +208,19 @@ test('Kerstmenu: vrijdag uitsluitend boodschappen en zaterdag alle voorbereiding
  assert.match(v.tips,/Vrijdag 18 december: alleen boodschappen doen/);
  assert.ok(v.steps.findIndex(s=>s.title.includes('carpacciotoppings voorbereiden'))<v.steps.findIndex(s=>s.title.includes('haricots verts blancheren')));
 });
+
+
+test('Gehaktballen: aantallen, ingrediënten en vaste gaarheid voor 1–6 personen',()=>{
+ const id='kruidige-gehaktballen',v=view(id);
+ for(const n of [1,2,3,4,6]){
+  const m=n/v.servings;
+  for(const [i,q] of [[0,150],[1,7.5],[2,15],[14,37.5]])assert.equal(scaling.ingredientQty(v.ingredients[i],m),q*n);
+  assert.match(render(id,1,n),new RegExp(n===2?'vier kleine gehaktballen':n*2+' kleine gehaktballen'));
+  assert.match(render(id,1,n),/90 g/);
+  assert.match(render(id,3,n),/71 °C/);
+  assert.match(render(id,3,n),/3–4 minuten/);
+  const steps=ui.cookSteps(v,m);
+  assert.deepEqual(steps[2].timers,v.steps[2].timers);
+  assert.deepEqual(steps[3].timers,v.steps[3].timers);
+ }
+});
