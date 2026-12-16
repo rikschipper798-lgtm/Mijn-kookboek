@@ -14317,7 +14317,7 @@
       },
       {
         "name": "Poedersuiker",
-        "qty": 22.5,
+        "qty": 25,
         "unit": "g",
         "group": "Nagerecht – chocolademousse met frambozen",
         "optional": true
@@ -14339,11 +14339,13 @@
           },
           {
             "text": "1100 ml",
-            "ingredientIndex": 3
+            "ingredientIndex": 3,
+            "occurrence": 0
           },
           {
             "text": "1100 ml",
-            "ingredientIndex": 5
+            "ingredientIndex": 5,
+            "occurrence": 1
           },
           {
             "text": "190 ml",
@@ -14400,13 +14402,13 @@
       },
       {
         "title": "Vrijdag 18 december – extra zoetheid indien gewenst",
-        "body": "Voor een iets zoetere mousse kun je optioneel 22½ g poedersuiker aan de koude slagroom toevoegen tijdens het kloppen; bij een niet te bittere chocolade is dit niet nodig.",
+        "body": "Voor een iets zoetere mousse kun je optioneel 25 g poedersuiker aan de koude slagroom toevoegen tijdens het kloppen; bij een niet te bittere chocolade is dit niet nodig.",
         "ingredientIndices": [
           39
         ],
         "quantityRefs": [
           {
-            "text": "22½ g poedersuiker",
+            "text": "25 g poedersuiker",
             "ingredientIndex": 39
           }
         ],
@@ -14637,11 +14639,13 @@
         "quantityRefs": [
           {
             "text": "1100 ml",
-            "ingredientIndex": 3
+            "ingredientIndex": 3,
+            "occurrence": 0
           },
           {
             "text": "1100 ml",
-            "ingredientIndex": 5
+            "ingredientIndex": 5,
+            "occurrence": 1
           },
           {
             "text": "280 g extra kastanjechampignons",
