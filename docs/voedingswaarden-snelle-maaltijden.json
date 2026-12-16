@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "description": "Zeven goedgekeurde snelle maaltijden; eerdere bronwaarden, gecontroleerde productetiketten en expliciete benaderingen.",
+  "description": "Zeven goedgekeurde snelle maaltijden; eerdere bronwaarden, gecontroleerde productetiketten en expliciete benaderingen. Uitbreiding op 2026-12-16: Marry Me Chicken Pasta met courgette en cherrytomaten.",
   "sources": {
     "rice": {
       "url": "https://www.ah.nl/producten/product/wi421641/witte-rijst",
@@ -587,6 +587,45 @@
       },
       "status": "schatting",
       "note": "Afgeleid van 20% kookroomreferentie; vet aangepast naar 15%, overige waarden gelijk gehouden."
+    },
+    "courgette": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/courgette.aspx",
+      "grams": 50,
+      "values": {
+        "kcal": 9,
+        "proteinG": 0.6,
+        "carbsG": 1.2,
+        "fatG": 0.1,
+        "fiberG": 0.5
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden hergebruikt uit ronde 4c-5. Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "heavyCream": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/slagroom-ongeklopt.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 34,
+        "proteinG": 0.2,
+        "carbsG": 0.3,
+        "fatG": 3.5,
+        "fiberG": 0
+      },
+      "status": "direct",
+      "note": "Geraadpleegd 2026-12-16."
+    },
+    "sunDriedTomatoOil": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gedroogde-tomaat-in-olie-blik-pot.aspx",
+      "grams": 15,
+      "values": {
+        "kcal": 30,
+        "proteinG": 0.7,
+        "carbsG": 1.4,
+        "fatG": 2.1,
+        "fiberG": 1.2
+      },
+      "status": "direct",
+      "note": "Geraadpleegd 2026-12-16; proxy voor uitgelekte tomaten in olie."
     }
   },
   "recipes": {
@@ -2187,6 +2226,284 @@
         "carbsG": 71.4,
         "fatG": 30.8,
         "fiberG": 7.4
+      }
+    },
+    "marry-me-chicken-pasta-courgette-cherrytomaten": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Kipfilet",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Paprikapoeder",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Italiaanse kruiden",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Roomboter",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Tagliatelle (droog)",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "name": "Courgette",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Cherrytomaten",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Gele ui",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 3,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Zongedroogde tomaten op olie (uitgelekt)",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Olie uit de pot zongedroogde tomaten",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Tomatenpuree",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Kippenbouillon (bereid)",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "name": "Slagroom",
+          "qty": 125,
+          "unit": "ml"
+        },
+        {
+          "name": "Parmezaanse kaas",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Italiaanse kruiden",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilivlokken",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroen",
+          "qty": 0.5,
+          "unit": "stuk"
+        },
+        {
+          "name": "Verse basilicum",
+          "qty": 10,
+          "unit": "g"
+        }
+      ],
+      "rows": [
+        {
+          "indices": [
+            0
+          ],
+          "source": "chicken",
+          "grams": 150,
+          "assumption": "300 g rauwe kip voor twee."
+        },
+        {
+          "indices": [
+            1,
+            2,
+            3,
+            19,
+            20
+          ],
+          "source": "spices",
+          "grams": 3.9,
+          "assumption": "Circa 7,8 g droge kruiden totaal; generieke kruidenmix als proxy."
+        },
+        {
+          "indices": [
+            5
+          ],
+          "source": "pepper",
+          "grams": 0.3,
+          "assumption": "¼ tl geschat op 0,6 g voor twee."
+        },
+        {
+          "indices": [
+            6,
+            14
+          ],
+          "source": "olive",
+          "grams": 14,
+          "assumption": "2 el à 14 g olie totaal, volledig meegerekend; olijfolie als proxy voor potolie."
+        },
+        {
+          "indices": [
+            7
+          ],
+          "source": "butter",
+          "grams": 5,
+          "assumption": "10 g boter voor twee."
+        },
+        {
+          "indices": [
+            8
+          ],
+          "source": "pasta",
+          "grams": 100,
+          "assumption": "200 g droge pasta voor twee."
+        },
+        {
+          "indices": [
+            9
+          ],
+          "source": "courgette",
+          "grams": 75,
+          "assumption": "150 g courgette voor twee."
+        },
+        {
+          "indices": [
+            10
+          ],
+          "source": "tomato",
+          "grams": 75,
+          "assumption": "Gewone tomaat als proxy voor cherrytomaten."
+        },
+        {
+          "indices": [
+            11
+          ],
+          "source": "onion",
+          "grams": 50,
+          "assumption": "1 middelgrote ui geschat op 100 g eetbaar."
+        },
+        {
+          "indices": [
+            12
+          ],
+          "source": "garlic",
+          "grams": 4.5,
+          "assumption": "3 teentjes geschat op 3 g gepeld per stuk."
+        },
+        {
+          "indices": [
+            13
+          ],
+          "source": "sunDriedTomatoOil",
+          "grams": 30,
+          "assumption": "60 g uitgelekte zongedroogde tomaat voor twee."
+        },
+        {
+          "indices": [
+            15
+          ],
+          "source": "paste",
+          "grams": 10,
+          "assumption": "20 g tomatenpuree voor twee."
+        },
+        {
+          "indices": [
+            16
+          ],
+          "source": "stock",
+          "grams": 75,
+          "assumption": "150 ml bereide bouillon ≈150 g."
+        },
+        {
+          "indices": [
+            17
+          ],
+          "source": "heavyCream",
+          "grams": 62.5,
+          "assumption": "125 ml slagroom ≈125 g."
+        },
+        {
+          "indices": [
+            18
+          ],
+          "source": "parmesan",
+          "grams": 20,
+          "assumption": "40 g kaas voor twee."
+        },
+        {
+          "indices": [
+            21
+          ],
+          "source": "lemon",
+          "grams": 5,
+          "assumption": "Circa 10 g sap voor twee; rasp verwaarloosbaar."
+        },
+        {
+          "indices": [
+            22
+          ],
+          "source": "basil",
+          "grams": 5,
+          "assumption": "10 g basilicum voor twee."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            4
+          ],
+          "reason": "Zout levert geen kcal, eiwit, koolhydraten, vet of vezels."
+        }
+      ],
+      "values": {
+        "kcal": 1125,
+        "proteinG": 61.7,
+        "carbsG": 90.4,
+        "fatG": 55,
+        "fiberG": 10.1
       }
     }
   }

@@ -20917,5 +20917,427 @@
     "version": 1,
     "updatedAt": null,
     "changeLog": []
+  },
+  {
+    "id": "marry-me-chicken-pasta-courgette-cherrytomaten",
+    "title": "Marry Me Chicken Pasta met courgette en cherrytomaten",
+    "subtitle": "Linguine met sappige goudbruine kip, gebakken courgette en cherrytomaten in een romige saus met zongedroogde tomaten, Parmezaanse kaas en citroen.",
+    "category": "Pasta",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Italiaans geïnspireerd",
+    "minutes": 40,
+    "prep": 10,
+    "cook": 30,
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild pittig",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-16",
+    "tags": [
+      "Pasta",
+      "Kip",
+      "Courgette",
+      "Cherrytomaten",
+      "Romig"
+    ],
+    "ingredients": [
+      {
+        "name": "Kipfilet",
+        "qty": 300,
+        "unit": "g",
+        "group": "Kip"
+      },
+      {
+        "name": "Paprikapoeder",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Kip"
+      },
+      {
+        "name": "Knoflookpoeder",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Kip"
+      },
+      {
+        "name": "Italiaanse kruiden",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Kip"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kip"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kip"
+      },
+      {
+        "name": "Olijfolie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Bakken"
+      },
+      {
+        "name": "Roomboter",
+        "qty": 10,
+        "unit": "g",
+        "group": "Kip"
+      },
+      {
+        "name": "Tagliatelle (droog)",
+        "qty": 200,
+        "unit": "g",
+        "group": "Pasta en groenten"
+      },
+      {
+        "name": "Courgette",
+        "qty": 150,
+        "unit": "g",
+        "group": "Pasta en groenten"
+      },
+      {
+        "name": "Cherrytomaten",
+        "qty": 150,
+        "unit": "g",
+        "group": "Pasta en groenten"
+      },
+      {
+        "name": "Gele ui",
+        "qty": 1,
+        "unit": "stuk",
+        "group": "Saus"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 3,
+        "unit": "teentjes",
+        "group": "Saus"
+      },
+      {
+        "name": "Zongedroogde tomaten op olie (uitgelekt)",
+        "qty": 60,
+        "unit": "g",
+        "group": "Saus"
+      },
+      {
+        "name": "Olie uit de pot zongedroogde tomaten",
+        "qty": 1,
+        "unit": "el",
+        "group": "Saus"
+      },
+      {
+        "name": "Tomatenpuree",
+        "qty": 20,
+        "unit": "g",
+        "group": "Saus"
+      },
+      {
+        "name": "Kippenbouillon (bereid)",
+        "qty": 150,
+        "unit": "ml",
+        "group": "Saus"
+      },
+      {
+        "name": "Slagroom",
+        "qty": 125,
+        "unit": "ml",
+        "group": "Saus"
+      },
+      {
+        "name": "Parmezaanse kaas",
+        "qty": 40,
+        "unit": "g",
+        "group": "Saus"
+      },
+      {
+        "name": "Italiaanse kruiden",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Saus"
+      },
+      {
+        "name": "Chilivlokken",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Saus"
+      },
+      {
+        "name": "Citroen",
+        "qty": 0.5,
+        "unit": "stuk",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Verse basilicum",
+        "qty": 10,
+        "unit": "g",
+        "group": "Afwerking"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Voorbereiden",
+        "body": "Breng alvast een ruime pan water aan de kook. Maak de kipfilets tussen bakpapier gelijkmatig plat tot circa 1,5 cm dik en dep ze droog. Meng het paprikapoeder, knoflookpoeder, de Italiaanse kruiden uit de groep Kip, zout en zwarte peper en wrijf de kip ermee in. Was de groenten, snijd de courgette in halve plakjes, halveer de cherrytomaten, snipper de ui en hak de knoflook en uitgelekte zongedroogde tomaten fijn. Rasp de kaas.",
+        "duration": "ca. 10 min",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          9,
+          10,
+          11,
+          12,
+          13,
+          18
+        ],
+        "quantityRefs": [
+          {
+            "text": "1,5 cm",
+            "fixed": true
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Kip bakken",
+        "body": "Verhit de meeste olijfolie in een ruime koekenpan op middelhoog vuur; houd een beetje achter voor de courgette. Bak de kip 4–5 minuten per kant, afhankelijk van dikte. Voeg tijdens de laatste minuut de boter toe en bedruip de kip. Controleer of de kern minimaal 75 °C is; gaar zo nodig iets langer. Leg de kip op een schoon bord en laat losjes afgedekt rusten. Bak bij grotere porties in rondes.",
+        "duration": "8–10 min per ronde",
+        "ingredientIndices": [
+          0,
+          6,
+          7
+        ],
+        "quantityRefs": [
+          {
+            "text": "75 °C",
+            "fixed": true
+          }
+        ],
+        "timers": [
+          {
+            "label": "Kip: eerste kant",
+            "seconds": 240,
+            "maxSeconds": 300,
+            "perBatch": true
+          },
+          {
+            "label": "Kip: tweede kant",
+            "seconds": 240,
+            "maxSeconds": 300,
+            "perBatch": true
+          }
+        ]
+      },
+      {
+        "title": "Courgette bakken",
+        "body": "Gebruik dezelfde pan en de achtergehouden olijfolie. Bak de 150 g courgette op hoog vuur gedurende 4–5 minuten goudbruin maar nog stevig. Bak indien nodig in rondes en zet apart. Begin nu ook met het koken van de pasta als het water kookt.",
+        "duration": "4–5 min per ronde",
+        "ingredientIndices": [
+          9,
+          6,
+          8
+        ],
+        "quantityRefs": [
+          {
+            "text": "150 g courgette",
+            "ingredientIndex": 9
+          }
+        ],
+        "timers": [
+          {
+            "label": "Courgette bakken",
+            "seconds": 240,
+            "maxSeconds": 300,
+            "perBatch": true
+          }
+        ]
+      },
+      {
+        "title": "Pasta koken (parallel)",
+        "body": "Kook 200 g droge pasta in gezouten water tot één minuut vóór al dente volgens de verpakking. Bewaar circa 150 ml pastawater. Giet de pasta af zodra deze klaar is; meng hem niet met olie. Ga tijdens het koken verder met de saus.",
+        "duration": "volgens verpakking, parallel",
+        "ingredientIndices": [
+          8,
+          4
+        ],
+        "quantityRefs": [
+          {
+            "text": "200 g droge pasta",
+            "ingredientIndex": 8
+          },
+          {
+            "text": "150 ml pastawater",
+            "perServing": 75
+          }
+        ],
+        "timers": [
+          {
+            "label": "Pasta koken volgens verpakking",
+            "manual": true
+          }
+        ]
+      },
+      {
+        "title": "Smaakbasis maken",
+        "body": "Zet het vuur middelhoog en voeg 1 el olie uit de pot zongedroogde tomaten en de ui toe. Fruit 3–4 minuten. Voeg de gehakte zongedroogde tomaten en 20 g tomatenpuree toe en bak 2 minuten mee. Voeg de knoflook toe en bak 30–60 seconden terwijl je blijft roeren.",
+        "duration": "ca. 6 min",
+        "ingredientIndices": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "quantityRefs": [
+          {
+            "text": "1 el olie uit de pot zongedroogde tomaten",
+            "ingredientIndex": 14
+          },
+          {
+            "text": "20 g tomatenpuree",
+            "ingredientIndex": 15
+          }
+        ],
+        "timers": [
+          {
+            "label": "Ui fruiten",
+            "seconds": 180,
+            "maxSeconds": 240
+          },
+          {
+            "label": "Tomaat en puree meebakken",
+            "seconds": 120,
+            "maxSeconds": 120
+          },
+          {
+            "label": "Knoflook meebakken",
+            "seconds": 30,
+            "maxSeconds": 60
+          }
+        ]
+      },
+      {
+        "title": "Roomsaus maken",
+        "body": "Blus af met 150 ml kippenbouillon en schraap de aanbaksels los. Laat 2–3 minuten inkoken. Voeg 125 ml slagroom, de Italiaanse kruiden uit de groep Saus en de chilivlokken toe. Laat zachtjes 3–4 minuten pruttelen; voeg de gehalveerde cherrytomaten tijdens de laatste 3 minuten toe.",
+        "duration": "5–7 min",
+        "ingredientIndices": [
+          10,
+          16,
+          17,
+          19,
+          20
+        ],
+        "quantityRefs": [
+          {
+            "text": "150 ml kippenbouillon",
+            "ingredientIndex": 16
+          },
+          {
+            "text": "125 ml slagroom",
+            "ingredientIndex": 17
+          }
+        ],
+        "timers": [
+          {
+            "label": "Bouillon inkoken",
+            "seconds": 120,
+            "maxSeconds": 180
+          },
+          {
+            "label": "Roomsaus laten pruttelen",
+            "seconds": 180,
+            "maxSeconds": 240
+          }
+        ]
+      },
+      {
+        "title": "Pasta en saus samenvoegen",
+        "body": "Schep de pasta en gebakken courgette door de saus en laat 1–2 minuten zachtjes doorgaren. Zet het vuur uit, roer de 40 g Parmezaanse kaas erdoor en voeg indien nodig beetje bij beetje pastawater toe tot de saus mooi om de pasta sluit.",
+        "duration": "1–2 min",
+        "ingredientIndices": [
+          8,
+          9,
+          18
+        ],
+        "quantityRefs": [
+          {
+            "text": "40 g Parmezaanse kaas",
+            "ingredientIndex": 18
+          }
+        ],
+        "timers": [
+          {
+            "label": "Pasta laten doorgaren",
+            "seconds": 60,
+            "maxSeconds": 120
+          }
+        ]
+      },
+      {
+        "title": "Afmaken en serveren",
+        "body": "Roer buiten het vuur wat citroenrasp en naar smaak een beetje citroensap, het vrijgekomen vleesvocht van de kip en de fijngesneden basilicum door de saus. Proef en breng indien nodig op smaak met wat extra zout en peper. Snijd de kip dwars op de draad in plakjes en serveer boven op de romige pasta. Garneer eventueel met extra Parmezaanse kaas en basilicum.",
+        "duration": "ca. 2 min",
+        "ingredientIndices": [
+          0,
+          4,
+          5,
+          18,
+          21,
+          22
+        ],
+        "quantityRefs": [],
+        "timers": []
+      }
+    ],
+    "tips": [
+      "Linguine of tagliatelle is even geschikt; gebruik hetzelfde droge gewicht.",
+      "Bak de courgette apart op hoog vuur zodat de saus niet waterig wordt. Gebruik bij grotere porties dezelfde dikte van de kipfilets en bak kip en courgette in rondes; de bereiding kan langer duren.",
+      "Rasp de Parmezaanse kaas fijn en voeg buiten het directe vuur toe. Gebruik naar smaak minder chilivlokken.",
+      "Kipdijfilet kan de kipfilet vervangen; controleer ook dan de kerntemperatuur. Gebruik schone materialen voor de bereide kip.",
+      "Geïnspireerd op Marry Me Chicken Pasta van @recipeincaption: https://www.instagram.com/reel/DQnEP_ZkiRL/ . Deze aangepaste versie is nog niet in de keuken getest."
+    ],
+    "recipeType": "maaltijd",
+    "cookingCue": "Bak kip en courgette apart in dezelfde pan",
+    "totalTimeEstimated": true,
+    "timeNote": "Circa 35–40 minuten voor twee personen als het pastawater direct op het vuur gaat en de pasta tegelijk met de saus kookt. Bij meer porties extra tijd voor bakrondes rekenen.",
+    "cookPlan": [
+      {
+        "when": "0–10 min",
+        "action": "Pastawater opzetten, kip platmaken en kruiden, groenten snijden en kaas raspen."
+      },
+      {
+        "when": "10–25 min",
+        "action": "Kip bakken, laten rusten op een schoon bord; courgette in dezelfde pan bakken. Pasta op tijd aan de kook brengen."
+      },
+      {
+        "when": "25–40 min",
+        "action": "Saus opbouwen, pasta en courgette toevoegen, kaas en citroen erdoor; kip snijden en serveren."
+      }
+    ],
+    "image": "images/marry-me-chicken-pasta-courgette-cherrytomaten.webp",
+    "image_source": "AI-afbeelding speciaal gegenereerd voor dit recept; gesneden gebakken kipfilet, pasta in tomatenroomsaus, courgette, cherrytomaten en basilicum.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "nutrition": {
+      "per": "portie",
+      "kcal": 1125,
+      "proteinG": 61.7,
+      "carbsG": 90.4,
+      "fatG": 55,
+      "fiberG": 10.1,
+      "estimated": true,
+      "portionLabel": "½ basisrecept: één compleet bord pasta met kip en groenten",
+      "basis": "Schatting uit bestaande auditreferenties en nieuwe Voedingscentrum-referenties voor slagroom en zongedroogde tomaten op olie. Alle bakolie meegerekend; merk, uitgelekt gewicht en vetopname beïnvloeden de uitkomst. Optionele extra garnering niet meegerekend. Zie docs/voedingswaarden-snelle-maaltijden.json."
+    }
   }
 ]
