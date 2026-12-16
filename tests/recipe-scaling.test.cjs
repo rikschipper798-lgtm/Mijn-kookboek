@@ -180,15 +180,31 @@ test('Kerstmenu: alle losse carpacciotoppings zijn verplicht en beide groenten z
  assert.ok(carpaccio.every(i=>!i.optional&&I.registeredName(i.name)));
  assert.equal(I.canonical('Extra glutenvrije truffelmayonaise voor carpaccio'),I.canonical('Glutenvrije truffelmayonaise'));
  assert.equal(v.ingredients[26].qty+v.ingredients[46].qty,3400);
- const prep=v.steps.findIndex(s=>s.title.includes('haricots verts en carpacciotoppings'));
+ const prep=v.steps.findIndex(s=>s.title.includes('haricots verts blancheren'));
+ const toppings=v.steps.findIndex(s=>s.title.includes('carpacciotoppings voorbereiden'));
  const finish=v.steps.findIndex(s=>s.title.includes('haricots verts afmaken'));
  const serve=v.steps.findIndex(s=>s.title.includes('hoofdgerecht uitserveren'));
- assert.match(render(id,prep,20),/1400 g haricots verts.*120 g pijnboompitten/);
- assert.equal(v.steps[prep].timers.length,2);
+ assert.match(render(id,prep,20),/1400 g haricots verts/);
+ assert.match(render(id,toppings,20),/120 g pijnboompitten/);
+ assert.equal(v.steps[prep].timers.length,1);
+ assert.equal(v.steps[toppings].timers.length,1);
  assert.match(render(id,finish,20),/60 g roomboter.*4 fijngehakte teentjes knoflook/);
  assert.ok(v.steps[finish].ingredientIndices.includes(46));
  assert.ok(v.steps[serve].ingredientIndices.includes(46));
  assert.match(render(id,serve,20),/honingwortelen, haricots verts/);
- assert.match(render(id,prep,10),/700 g haricots verts.*60 g pijnboompitten/);
+ assert.match(render(id,prep,10),/700 g haricots verts/);
+ assert.match(render(id,toppings,10),/60 g pijnboompitten/);
  assert.match(ui.recipeText(v,1),/Haricots verts/i);
+});
+
+test('Kerstmenu: vrijdag uitsluitend boodschappen en zaterdag alle voorbereiding vóór 15.00',()=>{
+ const v=view('kerstmenu-18-personen-ofyr-bavette-varkenshaas');
+ assert.equal(v.steps.filter(s=>s.title.startsWith('Vrijdag')).length,1);
+ assert.match(v.steps[0].title,/boodschappen/);
+ assert.match(v.steps[1].title,/Zaterdag.*12\.00/);
+ assert.match(v.steps[1].body,/uiterlijk 12\.40/);
+ assert.equal(v.steps[1].timers[0].seconds,14400);
+ assert.match(v.timeNote,/14\.30–15\.00/);
+ assert.match(v.tips,/Vrijdag 18 december: alleen boodschappen doen/);
+ assert.ok(v.steps.findIndex(s=>s.title.includes('carpacciotoppings voorbereiden'))<v.steps.findIndex(s=>s.title.includes('haricots verts blancheren')));
 });
