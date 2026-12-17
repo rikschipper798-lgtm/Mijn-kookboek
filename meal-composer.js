@@ -52,6 +52,7 @@
    if(!task||!['active','wait','package','optional'].includes(task.mode)){errors.push('ongeldige planningstaak');continue;}
    if(task.resource!==null&&!EQUIPMENT.includes(task.resource)&&!(task.resource==='rosti'&&p.key==='rosti'))errors.push('ongeldig planningsapparaat');
    if(task.mode==='wait'&&!task.resource)errors.push('wachttaak vereist apparatuur');
+   if(task.checkEvery!==undefined&&(task.mode!=='wait'||!Number.isInteger(task.checkEvery)||task.checkEvery<2||task.checkEvery>60))errors.push('ongeldig controle-interval');
    if(task.overlapNext!==undefined&&(task.overlapNext!==true||task.mode!=='wait'||i+2>=plan.tasks.length||i>=plan.finishFrom||plan.tasks[i+1]?.mode!=='active'||plan.tasks[i+1]?.resource))errors.push('ongeldige expliciete overlap');
    if(task.mode==='package'){if(task.min!==null||task.max!==null||!task.resource)errors.push('verpakkingstijd moet onbekend blijven');}
    else if(!Number.isInteger(task.min)||!Number.isInteger(task.max)||task.min<0||task.max<task.min||task.max>240||(task.mode==='optional'?(task.min!==0||task.max!==0):task.min<1))errors.push('ongeldige tijdsbandbreedte');
@@ -75,7 +76,10 @@
    if(start===end)return [];
    if(task.mode!=='wait')return [[start,end]];
    // Oven needs loading, a halfway check/turn and unloading. The cook remains nearby.
-   const points=new Set([start,end-1]);if(end-start>=8&&!task.overlapNext)points.add(start+Math.floor((end-start)/2));
+   const points=new Set([start,end-1]);
+   if(task.checkEvery!==undefined){
+    for(let t=start+task.checkEvery;t<end;t+=task.checkEvery)points.add(t);
+   }else if(end-start>=8&&!task.overlapNext)points.add(start+Math.floor((end-start)/2));
    return [...points].map(t=>[t,t+1]);
   }
   function block(list){
@@ -158,7 +162,7 @@
   const ordered=high.tasks;
   const phases=ordered.filter(t=>t.mode!=='optional').map(t=>({
    when:'Na ca. '+t.start+' min · '+(t.mode==='wait'?'wachttijd, blijf controleren':'actief'),
-   action:t.title+(t.resource?' · '+(resourceName[t.resource]||t.resource):'')+' (ca. '+(t.end-t.start)+' min)'
+   action:t.title+(t.resource?' · '+(resourceName[t.resource]||t.resource):'')+(t.checkEvery?' · controleer elke '+t.checkEvery+' min':'')+' (ca. '+(t.end-t.start)+' min)'
   }));
   for(const delay of high.delays.filter(d=>d.minutes>=5))notes.push(delay.label+' kan ongeveer '+delay.minutes+' minuten eerder klaar zijn. Houd het kort warm of warm vlak voor het serveren zo nodig opnieuw op; bij krokant gebakken onderdelen niet afdekken.');
   if(chosen.some(p=>p.type==='main'))notes.push('Bewaar voorbereid rauw vlees of vis gekoeld tot het bakken en reinig snijplank en handen vóór andere bereidingen.');

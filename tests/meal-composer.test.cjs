@@ -332,15 +332,54 @@ test('Apparaatwaarschuwing gebruikt werkelijke timerstatus, niet de theoretische
 });
 
 
-test('Gehaktballen met sperziebonen en rösti: actieve panplanning en voedingswaarden',()=>{
+test('Gehaktballen met sperziebonen en rösti: bewaakte panplanning en voedingswaarden',()=>{
  const meal=resolve(combinationId(['gehaktballen','bonen','rosti']),catalog);
  assert.ok(meal);
  assert.ok(meal.nutrition.kcal>420);
  const part=parts.find(p=>p.key==='gehaktballen');
- assert.equal(part.planning.tasks[3].mode,'active');
+ assert.equal(part.planning.tasks[3].mode,'wait');
+ assert.equal(part.planning.tasks[3].checkEvery,3);
  assert.equal(part.planning.tasks[3].resource,'koekenpan');
  assert.equal(part.planning.tasks[3].min,10);
  assert.equal(part.planning.tasks[3].max,12);
  assert.ok(meal.steps.some(s=>s.body.includes('71 °C')));
  for(const step of meal.steps)assert.deepEqual(validateStep(meal,step),[]);
+});
+
+test('Gehaktballen: controle-intervallen, panconflict en rust buiten de pan',()=>{
+ const C=require('../recipe-cook-mode'),{timeEstimate,planningView}=require('../meal-composer');
+ const meal=resolve(combinationId(['gehaktballen','courgetterbak','yoghurtsaus']),catalog);
+ assert.equal(meal.planning.kind,'planning');
+ assert.ok(meal.planning.shared.some(p=>p.resource==='koekenpan'));
+ const tasks=meal.planning.tasks;
+ const simmer=tasks.find(t=>t.key==='gehaktballen'&&t.position===3);
+ const rest=tasks.find(t=>t.key==='gehaktballen'&&t.position===4);
+ assert.equal(simmer.checkEvery,3);
+ assert.equal(simmer.resource,'koekenpan');
+ assert.equal(rest.resource,null);
+ assert.equal(rest.start,simmer.end);
+ for(const other of tasks.filter(t=>t.key!=='gehaktballen')){
+  if(other.resource==='koekenpan')assert.ok(other.end<=simmer.start||other.start>=simmer.end);
+  if(other.mode==='active'){
+   const checks=[simmer.start,simmer.end-1];
+   for(let minute=simmer.start+3;minute<simmer.end;minute+=3)checks.push(minute);
+   for(const minute of checks)assert.ok(other.end<=minute||other.start>=minute+1,other.title+' botst met keren');
+  }
+ }
+ assert.ok(meal.planning.phases.some(p=>p.action.includes('controleer elke 3 min')));
+ const steps=C.cookSteps(meal,1,renderStep);
+ const restStep=steps.find(s=>s.title.includes('Kort rusten'));
+ assert.equal(C.timerEntryContext(restStep,restStep.timers[0]).resource,null);
+ const cookStep=steps.find(s=>s.title.includes('Zachtjes garen'));
+ assert.equal(C.timerEntryContext(cookStep,cookStep.timers[0]).resource,'koekenpan');
+ assert.equal(timeEstimate(meal,6).minutes,null);
+ assert.ok(planningView(meal,6).notes.some(n=>n.includes('extra rondes')));
+ // Bij onbekende verpakkingstijd blijft de courgetterbak vóór het vlees.
+ const relative=resolve(combinationId(['gehaktballen','courgetterbak','rosti']),catalog);
+ assert.equal(relative.plannedMinutes,null);
+ assert.ok(relative.steps.findIndex(s=>s.title.includes('Fris afwerken'))<relative.steps.findIndex(s=>s.title.includes('Gehaktballen aanbraden')));
+ const source=catalog.find(r=>r.id==='kruidige-gehaktballen');
+ const changed=JSON.parse(JSON.stringify(source));
+ changed.composerParts[0].planning.tasks[3].checkEvery=0;
+ assert.ok(validateCatalog(catalog.map(r=>r===source?changed:r)).some(e=>e.includes('controle-interval')));
 });
