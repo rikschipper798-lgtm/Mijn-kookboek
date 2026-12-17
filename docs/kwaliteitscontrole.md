@@ -155,3 +155,9 @@ catalogus moet de cache ongeldig maken. De browserroute controleert ook
 filterbehoud na samenstellen en terug, focus bij portieknoppen en directe
 kooknavigatie. De bestaande offline-, toegankelijkheids- en mobiele
 touch-targettests blijven onderdeel van de verplichte kwaliteitscontrole.
+
+## Praktijkkwaliteit van recepten
+
+Automatische controles bewijzen geen smaak, sappigheid of krokantheid. Zie
+[praktijkvalidatie van recepten](praktijkvalidatie-recepten.md) voor de open
+kookproeven, criteria, feedbackregistratie en besluitregels voor receptrevisies.

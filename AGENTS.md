@@ -38,5 +38,7 @@
   boodschappen, maaltijdonderdelen en voedingsaudit. Redactionele en
   praktijkbeoordeling zijn verschillend: claim geen fysieke kooktest die niet
   is uitgevoerd. Behoud bestaande recepten en gebruikersgegevens buiten scope.
+  Leg open praktijkvragen vast volgens [praktijkvalidatie](docs/praktijkvalidatie-recepten.md);
+  werk ze pas bij op basis van daadwerkelijk gedeelde kookfeedback.
 - Zie [kwaliteitscontrole](docs/kwaliteitscontrole.md) en de README
   voor alle appcontracten, volledige CI en publicatie.
