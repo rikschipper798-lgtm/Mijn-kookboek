@@ -6,9 +6,11 @@ controles op bijvoorbeeld een wijziging aan HTML of recepten overslaan.
 
 ## Wat wordt gecontroleerd?
 
-- Alle `tests/*.test.cjs`, inclusief persoonlijke synchronisatie en de controle
-  die publicatie blokkeert. Nieuwe testbestanden worden automatisch meegenomen.
-- JavaScript-syntax, receptgegevens, afbeeldingen en receptversies.
+- Eén gedeelde recept-preflight: eerst receptgegevens, afbeeldingen en revisies,
+  daarna JavaScript-syntax en alle `tests/*.test.cjs`, inclusief de voedingsaudit,
+  porties, boodschappen en maaltijdplanning. Nieuwe testbestanden worden automatisch
+  meegenomen. Verlies van een recept of variant uit de geteste basis blokkeert
+  de revisiecontrole; een bewuste verwijdering vraagt een compatibiliteitsmigratie.
 - Elf browseronderdelen: de volledige gebruikersroute, receptlinks delen, schaalbare porties en
   offline gebruik, persoonlijke gegevens, synchronisatie tussen apparaten,
   back-upherstel, automatische maaltijden, voedingsregistraties aanpassen,
@@ -77,14 +79,41 @@ publicatiestoring kun je de workflow opnieuw op de actuele `main` starten.
 Vereist: Node.js 22+, Python 3 en een volledige checkout inclusief afbeeldingen.
 
 ```bash
-node --test tests/*.test.cjs
-node scripts/validate-recipes.cjs
-node scripts/check-recipe-revisions.cjs
+node scripts/recipe-preflight.cjs
 node scripts/build-site.cjs
 npm install --no-save playwright@1.56.1 axe-core@4.10.3
 npx playwright install --with-deps chromium
 node tests/cookbook-journey-browser.cjs
 ```
+
+De preflight haalt standaard `origin/main` op en weigert een achterlopende
+branch of onopgelost mergeconflict. Hij past je werkbestanden en branch niet aan
+(alleen de remote-tracking ref wordt opgehaald). Een mislukte fetch is dus
+geen toestemming om vanaf een oude basis te werken. Werk bij gedeelde
+receptbestanden één PR tegelijk af en herhaal de preflight na synchronisatie.
+De PR-template en [AGENTS.md](../AGENTS.md) leggen die werkwijze vast.
+
+CI gebruikt dezelfde preflight met `--base HEAD^`: bij een PR is dat de eerste
+ouder van de door GitHub geteste mergecommit. Bij push wordt de vorige
+commit gecontroleerd, zoals voorheen. Voor een expliciet vastgelegde lokale
+basis kan `--base <ref>` worden gebruikt; die moet een voorouder van HEAD zijn,
+maar dit haalt **geen** actuele main op en is geen bewijs dat je branch actueel
+is. De GitHub-branchbeveiliging en verplichte eindstatus blijven essentieel.
+Deze wijziging past die instellingen niet aan. De preflight vervangt ook
+niet de browser-, websitepakket- of publicatiecontroles.
+
+### Nieuwe recepten en voedingsaudits
+
+Gebruik voor een nieuw recept bij voorkeur een los bestand
+`docs/voedingswaarden-<recept-id>.json`, met dezelfde `sources`- en
+`recipes`-structuur als bestaande auditbestanden. Alle bestanden met deze
+naamstructuur worden automatisch geladen in de bestaande voedingstests.
+Een dubbele registratie, ontbrekende rekenbasis of afwijkende waarde blijft
+een fout; nieuwe audits hoeven niet handmatig aan de testlijst te worden
+toegevoegd. Bewerk bij aanpassing van een bestaand recept de bestaande
+registratie. Vermijd het delen van een groot auditbestand voor onafhankelijke
+nieuwe recepten. De centrale catalogus blijft gedeeld; merges kunnen dus
+nog steeds conflicten opleveren.
 
 De tien overige browserscripts staan in de matrix van de workflow. De vroegere
 workflows die alleen op specifieke ontwikkelbranches draaiden zijn daarin

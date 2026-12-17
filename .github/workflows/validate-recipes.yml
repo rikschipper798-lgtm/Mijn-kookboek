@@ -26,17 +26,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Alle regressietests uitvoeren
-        run: node --test tests/*.test.cjs
-      - name: JavaScript-syntax controleren
-        run: |
-          for file in *.js scripts/*.cjs tests/*.cjs; do
-            node --check "$file"
-          done
-      - name: Recepten en afbeeldingen controleren
-        run: node scripts/validate-recipes.cjs
-      - name: Receptversies tegen vorige Git-versie controleren
-        run: node scripts/check-recipe-revisions.cjs
+      # In een pull request is HEAD de door GitHub geteste mergecommit;
+      # de eerste ouder is de basis waarop de wijziging wordt beoordeeld.
+      - name: Recept-preflight uitvoeren (validatie, revisies, syntax en regressietests)
+        run: node scripts/recipe-preflight.cjs --base HEAD^
 
   browser:
     name: Browser — ${{ matrix.name }}

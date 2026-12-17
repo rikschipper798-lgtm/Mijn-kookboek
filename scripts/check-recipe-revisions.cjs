@@ -26,6 +26,11 @@ function views(recipes){
 }
 function checkChanges(previous,current){
  const old=views(previous),now=views(current),errors=[];
+ // Voorkom dat een conflictoplossing een net gemergd recept of variant wist.
+ // Bewuste verwijderingen/vervangingen vereisen een aparte compatibiliteitsmigratie.
+ for(const key of old.keys()){
+  if(!now.has(key))errors.push(key+': bestaand recept of variant ontbreekt; behoud de identiteit of werk een aparte compatibiliteitsmigratie uit.');
+ }
  // Onderdeelcodes en de volgorde zijn blijvende publieke identiteiten.
  const parts=recipes=>new Map(recipes.flatMap(recipe=>(recipe.composerParts||[]).map(part=>[part.key,{source:recipe.id,order:part.order}])));
  const oldParts=parts(previous),newParts=parts(current);
@@ -71,7 +76,12 @@ function checkChanges(previous,current){
 if(require.main===module){
  try{
   const base=path.resolve(__dirname,'..');
-  const before=JSON.parse(execFileSync('git',['show','HEAD^:recepten.json'],{
+  const args=process.argv.slice(2);
+  if(args.length&&!(args.length===2&&args[0]==='--base'&&args[1]&&!args[1].startsWith('-')))
+   throw new Error('Gebruik: node scripts/check-recipe-revisions.cjs [--base <Git-ref>]');
+  const ref=args[1]||'HEAD^';
+  const baseSha=execFileSync('git',['rev-parse','--verify','--end-of-options',ref+'^{commit}'],{cwd:base,encoding:'utf8'}).trim();
+  const before=JSON.parse(execFileSync('git',['show',baseSha+':recepten.json'],{
    cwd:base,encoding:'utf8',maxBuffer:5*1024*1024
   }));
   const after=JSON.parse(fs.readFileSync(path.join(base,'recepten.json'),'utf8'));

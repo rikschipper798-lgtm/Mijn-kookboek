@@ -223,7 +223,7 @@ De controle omvat:
 
 1. **Alle regressietests:** `node --test tests/*.test.cjs`, inclusief persoonlijke synchronisatie, receptporties en de publicatieblokkade.
 2. **Receptvalidatie:** `node scripts/validate-recipes.cjs` — controleert alle recepten en varianten in `recepten.json`, inclusief afbeeldingsbestanden.
-3. **Negen browseronderdelen:** de volledige gebruikersroute, receptlinks delen, porties en offline gebruik, synchronisatie, herstel, automatische maaltijden, toegankelijkheid en mobiele bediening.
+3. **Elf browseronderdelen:** de volledige gebruikersroute, receptlinks delen, porties en offline gebruik, synchronisatie, herstel, automatische maaltijden, toegankelijkheid en mobiele bediening.
 4. **Websitepakket:** alleen publieke appbestanden en afbeeldingen worden klaargezet. De volledige gebruikersroute wordt op dit pakket getest.
 
 De validator keurt onder andere af: dubbele recept-ID's of conflicterende aliases, ontbrekende velden, ongeldige porties of hoeveelheden, onbekende eenheden, onjuiste ingrediëntverwijzingen in stappen, ontbrekende afbeeldingen, foutieve varianten, onlogische tijdsgegevens en ongeldige afrondstappen bij schaalbare ingrediënten.
@@ -235,9 +235,10 @@ Een **fout** laat de GitHub Actions-job mislukken. Een **waarschuwing** maakt ee
 Vereist: Node.js 22 of nieuwer. Er zijn geen npm-packages nodig.
 
 ```bash
-node --test tests/*.test.cjs
-node scripts/validate-recipes.cjs
+node scripts/recipe-preflight.cjs
 ```
+
+De gedeelde preflight haalt de actuele main op, controleert de branchbasis, receptvalidatie (inclusief afbeeldingen), revisies, syntax en alle regressietests. Voer hem opnieuw uit na elke synchronisatie. Zie [de ontwikkelwerkwijze](AGENTS.md). CI gebruikt dezelfde controles; browser- en publicatiecontroles blijven verplicht.
 
 ### Wijzigingen veilig publiceren
 
