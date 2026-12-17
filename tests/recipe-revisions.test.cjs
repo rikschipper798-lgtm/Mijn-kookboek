@@ -196,3 +196,12 @@ test('Een gewijzigde variant bepaalt de datum bij recent gewijzigd',()=>{
  assert.equal(ui.recipeRevisionMeta({...r,...r.variants[0]}).includes('Bijgewerkt'),true);
 });
 
+
+test('Een recept uit de actuele basis mag niet stil verdwijnen bij een merge',()=>{
+ const d=clone(),removed=d.pop();
+ assert.ok(checkChanges(catalog,d).some(error=>error.startsWith(removed.id+': bestaand recept of variant ontbreekt')));
+});
+test('Een afzonderlijke variant uit de actuele basis mag niet stil verdwijnen',()=>{
+ const d=clone(),parent=d.find(r=>r.variants?.length),variant=parent.variants.pop();
+ assert.ok(checkChanges(catalog,d).some(error=>error.startsWith(parent.id+'::'+variant.id+': bestaand recept of variant ontbreekt')));
+});

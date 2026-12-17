@@ -2,7 +2,17 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const catalog=require('../recepten.json');
-const audits=[require('../docs/voedingswaarden-ronde-2.json'),require('../docs/voedingswaarden-ronde-3.json'),require('../docs/voedingswaarden-pasta-bolognese.json'),require('../docs/voedingswaarden-gnocchi.json'),require('../docs/voedingswaarden-ronde-4c-5.json'),require('../docs/voedingswaarden-ronde-6-7.json'),require('../docs/voedingswaarden-snelle-maaltijden.json'),require('../docs/voedingswaarden-ontbrekende-recepten.json')];
+const {readNutritionAudits}=require('../scripts/nutrition-audit-files.cjs');
+const files=readNutritionAudits();
+const historical=Object.fromEntries(files.map(({name,audit})=>[name,audit]));
+const audits=files.map(({audit})=>audit);
+const round2=historical['voedingswaarden-ronde-2.json'];
+const round3=historical['voedingswaarden-ronde-3.json'];
+const pasta=historical['voedingswaarden-pasta-bolognese.json'];
+const gnocchi=historical['voedingswaarden-gnocchi.json'];
+const round45=historical['voedingswaarden-ronde-4c-5.json'];
+const round67=historical['voedingswaarden-ronde-6-7.json'];
+const missing=historical['voedingswaarden-ontbrekende-recepten.json'];
 const keys=['kcal','proteinG','carbsG','fatG','fiberG'];
 function recipeView(id){
  const [baseId,variantId]=id.split('::');const base=catalog.find(x=>x.id===baseId);
@@ -41,20 +51,20 @@ test('Passata heeft een eigen productidentiteit en koopprofiel',()=>{
  assert.notEqual(I.canonical('Tomatenpuree'),'passata');assert.notEqual(I.canonical('Verse tomaten'),'passata');
  const item={name:'Passata',qty:800,unit:'g'};const p=I.profile(item);assert.equal(p.type,'pack');assert.equal(p.size,500);assert.equal(p.base,'g');assert.equal(I.sourceAmount(item,p),800);
 });
-for(const [id,entry] of Object.entries(audits[1].recipes))test('Dagboek halve portie: '+id,()=>{
+for(const [id,entry] of Object.entries(round3.recipes))test('Dagboek halve portie: '+id,()=>{
  const r=catalog.find(x=>x.id===id);
  const e=N.fromRecipe({id:r.id,variant:'klassiek',title:r.title,version:r.version,baseVersion:r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
  assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
 });
 
-for(const [id,entry] of Object.entries(audits[2].recipes))test('Dagboek halve pastaportie: '+id,()=>{
+for(const [id,entry] of Object.entries(pasta.recipes))test('Dagboek halve pastaportie: '+id,()=>{
  const r=recipeView(id);
  const e=N.fromRecipe({id:r.id,variant:r.variantId||'klassiek',title:r.title,version:r.version,baseVersion:r.baseVersion||r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
  assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.equal(e.recipe.baseVersion,r.baseVersion||r.version);assert.equal(e.recipe.variantId,r.variantId||'klassiek');assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
 });
 
 test('Dagboek halve gnocchiportie en optionele suiker',()=>{
- const r=recipeView('gnocchi'),audit=audits[3],entry=audit.recipes.gnocchi;
+ const r=recipeView('gnocchi'),audit=gnocchi,entry=audit.recipes.gnocchi;
  const e=N.fromRecipe({id:r.id,variant:'klassiek',title:r.title,version:r.version,baseVersion:r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-gnocchi');
  assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
  const sugarIndex=r.ingredients.findIndex(x=>x.name==='Suiker'&&x.optional);assert.ok(sugarIndex>=0);
@@ -62,19 +72,19 @@ test('Dagboek halve gnocchiportie en optionele suiker',()=>{
  assert.ok(!r.ingredients.some(x=>x.name==='Kookroom'));
 });
 
-for(const [id,entry] of Object.entries(audits[4].recipes))test('Dagboek halve portie gecombineerde audit: '+id,()=>{
+for(const [id,entry] of Object.entries(round45.recipes))test('Dagboek halve portie gecombineerde audit: '+id,()=>{
  const r=recipeView(id),e=N.fromRecipe({id:r.id,variant:'klassiek',title:r.title,version:r.version,baseVersion:r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
  assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
- for(const row of entry.rows)assert.ok(['direct','eerdere-audit','gedeeltelijk','schatting'].includes(audits[4].sources[row.source].status));
+ for(const row of entry.rows)assert.ok(['direct','eerdere-audit','gedeeltelijk','schatting'].includes(round45.sources[row.source].status));
 });
 test('Losse schnitzel en traybake hanteren dezelfde berekening voor kip en paneerlaag',()=>{
- const a=audits[4].recipes;assert.deepEqual(a.traybake.rows.filter(row=>row.indices[0]<15).map(({source,grams,indices})=>({source,grams,indices})),a['gekruide-kipschnitzel'].rows.map(({source,grams,indices})=>({source,grams,indices})));
+ const a=round45.recipes;assert.deepEqual(a.traybake.rows.filter(row=>row.indices[0]<15).map(({source,grams,indices})=>({source,grams,indices})),a['gekruide-kipschnitzel'].rows.map(({source,grams,indices})=>({source,grams,indices})));
 });
 
-for(const [id,entry] of Object.entries(audits[5].recipes))test('Dagboek halve portie laatste audit: '+id,()=>{
+for(const [id,entry] of Object.entries(round67.recipes))test('Dagboek halve portie laatste audit: '+id,()=>{
  const r=recipeView(id),e=N.fromRecipe({id:r.id,variant:r.variantId||'klassiek',title:r.variantId?r.label:r.title,version:r.version,baseVersion:r.baseVersion||r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
  assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.equal(e.recipe.version,r.version);assert.equal(e.recipe.baseVersion,r.baseVersion||r.version);assert.equal(e.recipe.variantId,r.variantId||'klassiek');assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
- for(const row of entry.rows)assert.ok(['direct','eerdere-audit','afgeleid'].includes(audits[5].sources[row.source].status));
+ for(const row of entry.rows)assert.ok(['direct','eerdere-audit','afgeleid'].includes(round67.sources[row.source].status));
 });
 test('Alle bestaande voedingswaarden hebben een auditbasis en unieke rekenregistratie; kerstmenu blijft onbekend',()=>{
  const audited=audits.flatMap(a=>Object.keys(a.recipes));assert.equal(new Set(audited).size,audited.length);
@@ -84,17 +94,17 @@ test('Alle bestaande voedingswaarden hebben een auditbasis en unieke rekenregist
  }
 });
 test('Kruidenboter in gevuld stokbrood volgt de ongeronde componentberekening',()=>{
- const old=audits[0],entry=old.recipes.kruidenboter,component=audits[5].sources.herbButter;
+ const old=round2,entry=old.recipes.kruidenboter,component=round67.sources.herbButter;
  for(const k of keys)assert.equal(component.values[k],entry.rows.reduce((n,row)=>n+row.grams/old.sources[row.source].grams*old.sources[row.source].values[k],0)*entry.servings);
 });
 
 test('Laatste twee reguliere recepten hebben een volledige berekening en portie in het dagboek',()=>{
- for(const [id,entry] of Object.entries(audits.at(-1).recipes)){
+ for(const [id,entry] of Object.entries(missing.recipes)){
   const r=recipeView(id);const e=N.fromRecipe({id:r.id,variant:r.variantId||'klassiek',title:r.variantId?r.label:r.title,version:r.version,baseVersion:r.baseVersion||r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},0.5,'test-'+id);
   assert.equal(e.nutrition.kcal,entry.values.kcal/2);assert.equal(e.portion.label,r.nutrition.portionLabel);assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(e))),e);
  }
  assert.equal(catalog.find(r=>r.id==='kerstmenu-18-personen-ofyr-bavette-varkenshaas').nutrition,null);
- assert.ok(audits.at(-1).recipes['vlaams-stoofvlees-champignons-paprika'].excluded.some(x=>x.indices.includes(19)));
+ assert.ok(missing.recipes['vlaams-stoofvlees-champignons-paprika'].excluded.some(x=>x.indices.includes(19)));
 });
 
 test('Courgetteroerbak biedt twee afzonderlijke smaakprofielen met eigen voeding en ingrediënten',()=>{
