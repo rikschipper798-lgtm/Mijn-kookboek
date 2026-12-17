@@ -224,3 +224,45 @@ test('Gehaktballen: aantallen, ingrediënten en vaste gaarheid voor 1–6 person
   assert.deepEqual(steps[3].timers,v.steps[3].timers);
  }
 });
+
+test('Gehaktballen: week- en rusttimers, keren en herhalen per bakronde',()=>{
+ const C=require('../recipe-cook-mode'),id='kruidige-gehaktballen',v=view(id);
+ for(const n of [1,2,4,6]){
+  const steps=ui.cookSteps(v,n/v.servings);
+  assert.deepEqual(C.cookStepTimers(steps[0]),[{label:'Paneermeel weken',seconds:180,maxSeconds:180}]);
+  assert.equal(steps[2].timers[0].perBatch,true);
+  assert.equal(steps[3].timers[0].perBatch,true);
+  assert.equal(steps[3].timers[1].seconds,180);
+  assert.equal(steps[3].timers[1].maxSeconds,240);
+  assert.equal(steps[4].timers[0].seconds,120);
+  assert.equal(steps[4].timers[0].perBatch,true);
+  assert.match(steps[1].body,/elke ronde volledig gaar/);
+  assert.match(steps[1].body,/gekoeld tot het bakken/);
+  assert.match(steps[2].body,new RegExp(scaling.formatQty(n/2,'tl')+' tl zonnebloemolie'));
+  assert.ok(steps[3].body.includes(scaling.formatQty(n*37.5,'ml')+' ml water'));
+  for(const spec of [steps[2].timers[0],...steps[3].timers,steps[4].timers[0]]){
+   const initial=C.actionSeconds(C.emptyTimer(),spec.seconds,1000).timer;
+   const done=C.tick(initial,1000+spec.seconds*1000);
+   assert.equal(done.finished,true);
+   const repeated=C.repeatTimer(done,1000+spec.seconds*1000,spec.seconds);
+   assert.equal(repeated.remainingSec,spec.seconds);
+   assert.equal(repeated.running,true);
+  }
+ }
+});
+
+test('Gehaktballen: weekboodschappen tellen porties en eenheden op zonder water of dubbel gehakt',()=>{
+ const B=require('../recipe-basket'),id='kruidige-gehaktballen';
+ const engine=B.create({aliases:{},recipes:catalog,basket:{
+  [id]:{id,servings:2},['weekmenu:2026-12-14:'+id]:{id,servings:4}
+ },checked:{},allIngredients:r=>r.ingredients,viewFor:r=>r,portions:r=>r.servings,listKey:r=>r.id,
+ scaledIngredientQty:scaling.ingredientQty,fmtQty:scaling.formatQty,amount:(i,m)=>scaling.formatQty(scaling.ingredientQty(i,m),i.unit)+' '+i.unit,title:r=>r.title,number:Number});
+ const rows=engine.basketItems(),row=name=>rows.find(r=>r.pantryId===name);
+ assert.equal(rows.filter(r=>r.pantryId==='half-om-halfgehakt').length,1);
+ assert.equal(row('half-om-halfgehakt').recipeNeeds.get('g'),900);
+ assert.equal(row('paneermeel').recipeNeeds.get('g'),45);
+ assert.equal(row('melk').recipeNeeds.get('ml'),90);
+ assert.equal(row('ketjap').recipeNeeds.get('ml'),30);
+ assert.equal(row('zonnebloemolie').recipeNeeds.get('ml'),15);
+ assert.equal(row('water'),undefined);
+});
