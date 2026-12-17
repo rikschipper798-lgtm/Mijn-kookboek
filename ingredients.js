@@ -113,6 +113,8 @@
   "bosuitjes": "bosui",
   "citroen (voor rasp en sap)": "citroen",
   "geraspte jong belegen kaas": "jong belegen kaas",
+  "geraspte cheddar": "cheddar",
+  "geraspte mozzarella": "mozzarella",
   "gezeefde tomaten": "passata",
   "tomaten passata": "passata",
   "extra glutenvrije truffelmayonaise voor carpaccio": "glutenvrije truffelmayonaise",
@@ -135,7 +137,7 @@ function basketConversion(u){
 
 const SHOP_PIECE_WEIGHTS={paprika:160,courgette:300,ui:130,'gele ui':130,'rode ui':120,sjalot:45,tomaat:120,wortel:100,komkommer:350,'rode peper':20,ei:55};
 const BREAD_SLICE_GRAMS=35;
-const SHOP_SPICES=new Set('italiaanse kruiden|chilipoeder|dille|gerookt paprikapoeder|gedroogde basilicum|knoflookpoeder|uienpoeder|komijn|komijnzaad|korianderblad|kaneel|kerrie|kurkuma|laurierblad|marjoraan|oregano|paprikapoeder|peterselie (gedroogd)|rozemarijn|tijm|zwarte peper|zout'.split('|'));
+const SHOP_SPICES=new Set('italiaanse kruiden|dille|gerookt paprikapoeder|gedroogde basilicum|knoflookpoeder|uienpoeder|komijn|komijnzaad|korianderblad|kaneel|kerrie|kurkuma|laurierblad|marjoraan|oregano|paprikapoeder|peterselie (gedroogd)|rozemarijn|tijm|zwarte peper|zout'.split('|'));
 
 // De maten zijn gangbare supermarktverpakkingen, geen exacte merkvoorschriften.
 const SHOP_PACKS={
@@ -150,6 +152,7 @@ const SHOP_PACKS={
  'zonnebloemolie':['fles',1000,'ml'],'olie':['fles',500,'ml'],
  'kookroom':['pakje',200,'ml'],'melk':['pak',1000,'ml'],
  'slagroom':['bekertje',250,'ml'],'runderbouillon':['pak',500,'ml'],
+ 'chipotlepepers in adobosaus':['blikje',230,'g'], 'zure room':['bekertje',125,'g'],
  'la trappe dubbel':['fles',330,'ml'],
  'bruin brood':['brood',20,'sneetjes'],'cheddar':['pak',8,'plakken']
 };
@@ -186,6 +189,7 @@ const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',
   "bruiswater",
   "champignons",
   "cheddar",
+  "chipotlepepers in adobosaus",
   "cherrytomaten",
   "chilipoeder",
   "chilivlokken",
@@ -276,6 +280,7 @@ const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',
   "melkchocolade",
   "middelfijne mosterd",
   "middelgrote tortilla's",
+  "mini tortilla's",
   "middelgrote wraps",
   "mosterd",
   "mozzarella",
@@ -351,6 +356,7 @@ const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',
   "varkenshaas",
   "verse basilicum",
   "verse gember",
+  "verse koriander",
   "verse peterselie",
   "verse spinazie",
   "verse tijm",
@@ -367,6 +373,7 @@ const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',
   "zonnebloemolie",
   "zout",
   "zout en peper",
+  "zure room",
   "zwarte peper"
 ]);
  const supportedUnits=Object.freeze('g|kg|ml|l|tl|el|stuk|stuks|teentje|teentjes|snee|snufje|klein snufje|plakken|plakjes|blad|blaadjes|plantje|schijfjes|bolletjes|grote|porties|takjes|naar smaak'.split('|'));
@@ -421,7 +428,7 @@ function legacyProfile(item){
   const rough=['naar smaak','snufje','klein snufje'].includes(c.sourceUnit);
   if(own(PIECE_WEIGHTS,name)&&(piece||weight))return {id:name,name:label,type:'pieces',base:'pieces',weight:PIECE_WEIGHTS[name]};
   if(name==='knoflook'&&(c.sourceUnit==='teentjes'||rough))return {id:name,name:label,type:'pack',base:'cloves',size:9,unit:'bol'};
-  if((name==='verse basilicum'||name==='verse peterselie')&&(weight||['plantjes','blaadjes','el','tl'].includes(c.sourceUnit)))
+  if((name==='verse basilicum'||name==='verse peterselie'||name==='verse koriander')&&(weight||['plantjes','blaadjes','el','tl'].includes(c.sourceUnit)))
    return {id:name,name:label,type:'pack',base:'freshHerbs',size:25,unit:name==='verse basilicum'?'plantje':'bosje'};
   if((name==='sla'||name==='ijsbergsla')&&(weight||['blaadjes','bladen'].includes(c.sourceUnit)))
    return {id:name,name:label,type:'pack',base:'lettuce',size:350,unit:'krop'};
