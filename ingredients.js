@@ -33,6 +33,8 @@
   "tarwebloem": "bloem"
 });
  const aliases=Object.freeze({
+  "santa maria kruidenmix crispy chicken": "santa maria crispy chicken seasoning mix",
+  "santa maria crispy chicken kruidenmix": "santa maria crispy chicken seasoning mix",
   "rode paprika": "paprika",
   "verse tomaat": "tomaat",
   "verse tomaten": "tomaat",
@@ -152,6 +154,7 @@ const SHOP_PACKS={
  'zonnebloemolie':['fles',1000,'ml'],'olie':['fles',500,'ml'],
  'kookroom':['pakje',200,'ml'],'melk':['pak',1000,'ml'],
  'slagroom':['bekertje',250,'ml'],'runderbouillon':['pak',500,'ml'],
+ 'santa maria crispy chicken seasoning mix':['zakje',50,'g'],
  'chipotlepepers in adobosaus':['blikje',230,'g'], 'zure room':['bekertje',125,'g'],
  'la trappe dubbel':['fles',330,'ml'],
  'bruin brood':['brood',20,'sneetjes'],'cheddar':['pak',8,'plakken']
@@ -329,6 +332,7 @@ const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',
   "runderriblappen",
   "runderstoofvlees",
   "salami",
+  "santa maria crispy chicken seasoning mix",
   "sambal oelek",
   "satesaus (bereid)",
   "sesamolie",

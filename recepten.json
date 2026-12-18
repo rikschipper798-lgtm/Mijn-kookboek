@@ -21746,5 +21746,436 @@
       "portionLabel": "3 krokante mini rundertaco’s met pico de gallo en saus",
       "basis": "Schatting per persoon; drie mini tortilla’s à 25 g, 125 g rauw gehakt, alle kaas, saus en bakolie meegerekend. Generieke referentie voor rundergehakt, limoen benaderd met citroensap en kruiden met gemiddelde bronwaarden. Zie docs/voedingswaarden-ontbrekende-recepten.json voor bronwaarden en berekening."
     }
+  },
+  {
+    "id": "crispy-chicken-cheese-wraps",
+    "title": "Crispy chicken & cheese wraps",
+    "subtitle": "Krokante Santa Maria-kip met gesmolten cheddar, geroosterde paprika, gemarineerde rode ui, frisse groenten en romige knoflooksaus.",
+    "category": "Kip",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Mexicaans geïnspireerd",
+    "minutes": 30,
+    "prep": 10,
+    "cook": 20,
+    "servings": 2,
+    "servingUnit": "personen",
+    "nutrition": {
+      "per": "portie",
+      "kcal": 985,
+      "proteinG": 64.0,
+      "carbsG": 67.2,
+      "fatG": 49.6,
+      "fiberG": 5.9,
+      "estimated": true,
+      "portionLabel": "2 middelgrote gevulde wraps (½ basisrecept)",
+      "basis": "Schatting per persoon: twee wraps van 40 g, 175 g rauwe kipfilet, 20 g Santa Maria mix, 40 g cheddar, groenten en saus. Alle olie en marinade meegerekend; werkelijke gewichten, merken en opname variëren. Zie losse voedingsaudit."
+    },
+    "heat": "Gemiddeld pittig",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-18",
+    "tags": [
+      "Kip",
+      "Wraps",
+      "Crispy chicken",
+      "Santa Maria",
+      "Cheddar",
+      "Airfryer",
+      "Mexicaans"
+    ],
+    "ingredients": [
+      {
+        "name": "Kipfilet",
+        "qty": 350,
+        "unit": "g",
+        "group": "Crispy chicken"
+      },
+      {
+        "name": "Santa Maria Crispy Chicken Seasoning Mix",
+        "qty": 40,
+        "unit": "g",
+        "group": "Crispy chicken"
+      },
+      {
+        "name": "Zonnebloemolie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Crispy chicken"
+      },
+      {
+        "name": "Middelgrote wraps",
+        "qty": 4,
+        "unit": "stuks",
+        "group": "Wraps en groenten"
+      },
+      {
+        "name": "Geraspte cheddar",
+        "qty": 80,
+        "unit": "g",
+        "group": "Wraps en groenten"
+      },
+      {
+        "name": "Rode paprika",
+        "qty": 1,
+        "unit": "stuk",
+        "group": "Wraps en groenten"
+      },
+      {
+        "name": "Rode ui",
+        "qty": 0.5,
+        "unit": "stuk",
+        "group": "Gemarineerde rode ui"
+      },
+      {
+        "name": "Komkommer",
+        "qty": 0.3333333333333333,
+        "unit": "stuk",
+        "group": "Wraps en groenten"
+      },
+      {
+        "name": "IJsbergsla",
+        "qty": 75,
+        "unit": "g",
+        "group": "Wraps en groenten"
+      },
+      {
+        "name": "Olijfolie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Wraps en groenten"
+      },
+      {
+        "name": "Gerookt paprikapoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Wraps en groenten"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Wraps en groenten"
+      },
+      {
+        "name": "Zout",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Wraps en groenten"
+      },
+      {
+        "name": "Citroensap",
+        "qty": 1.5,
+        "unit": "el",
+        "group": "Gemarineerde rode ui"
+      },
+      {
+        "name": "Suiker",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Gemarineerde rode ui"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Gemarineerde rode ui"
+      },
+      {
+        "name": "Griekse yoghurt",
+        "qty": 60,
+        "unit": "g",
+        "group": "Romige knoflooksaus"
+      },
+      {
+        "name": "Mayonaise",
+        "qty": 30,
+        "unit": "g",
+        "group": "Romige knoflooksaus"
+      },
+      {
+        "name": "Knoflookpoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Romige knoflooksaus"
+      },
+      {
+        "name": "Gerookt paprikapoeder",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Romige knoflooksaus"
+      },
+      {
+        "name": "Chilipoeder",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Romige knoflooksaus"
+      },
+      {
+        "name": "Citroensap",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Romige knoflooksaus"
+      },
+      {
+        "name": "Honing",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Romige knoflooksaus"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Romige knoflooksaus"
+      },
+      {
+        "name": "Zout",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Romige knoflooksaus"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Rode ui marineren",
+        "body": "Snijd ½ grote rode ui in dunne halve ringen. Meng met 1½ el citroensap, ½ tl suiker en ¼ tl zout. Laat minstens 15 minuten staan terwijl je de rest bereidt.",
+        "ingredientIndices": [
+          6,
+          13,
+          14,
+          15
+        ],
+        "quantityRefs": [
+          {
+            "text": "½ grote rode ui",
+            "ingredientIndex": 6
+          },
+          {
+            "text": "1½ el citroensap",
+            "ingredientIndex": 13
+          },
+          {
+            "text": "½ tl suiker",
+            "ingredientIndex": 14
+          },
+          {
+            "text": "¼ tl zout",
+            "ingredientIndex": 15
+          }
+        ],
+        "timers": [
+          {
+            "label": "Ui marineren",
+            "seconds": 900,
+            "maxSeconds": 900
+          }
+        ],
+        "duration": "15 min rusten, parallel"
+      },
+      {
+        "title": "Crispy chicken bereiden",
+        "body": "Verwarm de airfryer voor op 190 °C. Snijd 350 g kipfilet in gelijkmatige reepjes en meng met 1 el zonnebloemolie en circa 40 g Santa Maria Crispy Chicken Seasoning Mix (volg bij afwijkingen de verpakking). Verdeel de kip in één laag over het mandje, zo nodig in rondes. Bak circa 10–14 minuten op 190 °C en schud halverwege voorzichtig om. Controleer het dikste stuk met een schone thermometer: minstens 75 °C. Volg zo nodig de verpakking en verleng de baktijd tot de kip gaar is. Gebruik schone materialen voor de overige ingrediënten.",
+        "ingredientIndices": [
+          0,
+          1,
+          2
+        ],
+        "quantityRefs": [
+          {
+            "text": "350 g kipfilet",
+            "ingredientIndex": 0
+          },
+          {
+            "text": "1 el zonnebloemolie",
+            "ingredientIndex": 2
+          },
+          {
+            "text": "40 g Santa Maria Crispy Chicken Seasoning Mix",
+            "ingredientIndex": 1
+          }
+        ],
+        "timers": [
+          {
+            "label": "Kip in airfryer",
+            "seconds": 600,
+            "maxSeconds": 840,
+            "perBatch": true
+          }
+        ],
+        "duration": "10–14 min per ronde"
+      },
+      {
+        "title": "Paprika roosteren",
+        "body": "Snijd 1 rode paprika in dunne reepjes. Verhit tijdens het bakken van de kip 1 el olijfolie in een koekenpan op middelhoog tot hoog vuur. Bak de paprika 5–7 minuten tot licht geroosterd maar nog met beet. Voeg de laatste minuut ½ tl gerookt paprikapoeder en zwarte peper en zout naar smaak toe.",
+        "ingredientIndices": [
+          5,
+          9,
+          10,
+          11,
+          12
+        ],
+        "quantityRefs": [
+          {
+            "text": "1 rode paprika",
+            "ingredientIndex": 5
+          },
+          {
+            "text": "1 el olijfolie",
+            "ingredientIndex": 9
+          },
+          {
+            "text": "½ tl gerookt paprikapoeder",
+            "ingredientIndex": 10
+          }
+        ],
+        "timers": [
+          {
+            "label": "Paprika bakken",
+            "seconds": 300,
+            "maxSeconds": 420
+          }
+        ],
+        "duration": "5–7 min, parallel"
+      },
+      {
+        "title": "Romige knoflooksaus mengen",
+        "body": "Meng 60 g Griekse yoghurt, 30 g mayonaise, ½ tl knoflookpoeder, ¼ tl gerookt paprikapoeder, ¼ tl chilipoeder, 1 tl citroensap en ¼ tl honing. Proef op frisheid en pit. Breng op smaak met zwarte peper en eventueel een klein beetje zout.",
+        "ingredientIndices": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "quantityRefs": [
+          {
+            "text": "60 g Griekse yoghurt",
+            "ingredientIndex": 16
+          },
+          {
+            "text": "30 g mayonaise",
+            "ingredientIndex": 17
+          },
+          {
+            "text": "½ tl knoflookpoeder",
+            "ingredientIndex": 18
+          },
+          {
+            "text": "¼ tl gerookt paprikapoeder",
+            "ingredientIndex": 19
+          },
+          {
+            "text": "¼ tl chilipoeder",
+            "ingredientIndex": 20
+          },
+          {
+            "text": "1 tl citroensap",
+            "ingredientIndex": 21
+          },
+          {
+            "text": "¼ tl honing",
+            "ingredientIndex": 22
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Frisse groenten voorbereiden",
+        "body": "Was en droog de ⅓ komkommer en 75 g ijsbergsla. Snijd de komkommer in dunne reepjes en de sla fijn. Laat de gemarineerde rode ui goed uitlekken.",
+        "ingredientIndices": [
+          7,
+          8,
+          6
+        ],
+        "quantityRefs": [
+          {
+            "text": "⅓ komkommer",
+            "ingredientIndex": 7
+          },
+          {
+            "text": "75 g ijsbergsla",
+            "ingredientIndex": 8
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Cheddar laten smelten",
+        "body": "Verwarm de 4 middelgrote wraps afzonderlijk in een droge koekenpan op middellaag vuur. Verdeel de 80 g geraspte cheddar gelijkmatig over de wraps. Laat per wrap circa 1 minuut smelten en houd de tortilla soepel.",
+        "ingredientIndices": [
+          3,
+          4
+        ],
+        "quantityRefs": [
+          {
+            "text": "4 middelgrote wraps",
+            "ingredientIndex": 3
+          },
+          {
+            "text": "80 g geraspte cheddar",
+            "ingredientIndex": 4
+          }
+        ],
+        "timers": [
+          {
+            "label": "Kaas smelten",
+            "seconds": 60,
+            "perBatch": true,
+            "maxSeconds": 60
+          }
+        ],
+        "duration": "1 min per wrap"
+      },
+      {
+        "title": "Wraps vullen en serveren",
+        "body": "Verdeel de ijsbergsla, geroosterde paprika, komkommer en uitgelekte rode ui over de warme wraps met kaas. Voeg de crispy chicken pas op het laatst toe en schep de romige knoflooksaus erover. Vouw dicht en serveer direct.",
+        "ingredientIndices": [
+          3,
+          4,
+          8,
+          5,
+          7,
+          6,
+          0,
+          16,
+          17
+        ],
+        "quantityRefs": [],
+        "timers": []
+      }
+    ],
+    "tips": "Laat de ui goed uitlekken, droog de rauwe groenten en voeg de kip en saus vlak voor het eten toe. Bij grotere porties kan de airfryer meerdere rondes nodig hebben. Ovenalternatief: bak de kip volgens de verpakking in een voorverwarmde oven op 225 °C boven- en onderwarmte, circa 15 minuten; controleer altijd op minimaal 75 °C in de kern. Gebruik de op het actuele zakje aangegeven dosering en voeg geen extra zout aan de kip toe.",
+    "recipeType": "maaltijd",
+    "cookingCue": "Kip krokant bakken in de airfryer",
+    "totalTimeEstimated": true,
+    "timeNote": "De ui marineert minstens 15 minuten tijdens de overige bereiding. Paprika, saus en rauwe groenten worden voorbereid terwijl de kip bakt. Meerdere bakrondes verlengen de tijd.",
+    "marinateMinutes": 15,
+    "marinateTiming": "parallel",
+    "cookPlan": [
+      {
+        "when": "0–5 min",
+        "action": "Rode ui marineren en airfryer voorverwarmen."
+      },
+      {
+        "when": "5–10 min",
+        "action": "Kip snijden en coaten; start de airfryer."
+      },
+      {
+        "when": "10–22 min",
+        "action": "Paprika bakken, saus mengen en rauwe groenten voorbereiden terwijl de kip gaart."
+      },
+      {
+        "when": "22–30 min",
+        "action": "Kip controleren, kaas op wraps smelten, beleggen en serveren."
+      }
+    ],
+    "image": "images/crispy-chicken-cheese-wraps.webp",
+    "image_source": "AI-afbeelding speciaal gemaakt voor de crispy chicken & cheese wraps",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": []
   }
 ]

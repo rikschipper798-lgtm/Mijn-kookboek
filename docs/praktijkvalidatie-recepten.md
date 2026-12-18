@@ -15,6 +15,7 @@ zijn waargenomen.
 | `runderdoner-uit-de-oven` | 1 | Dunne lagen, stevig bij uitrollen, krokante randen zonder uitdrogen? | Open |
 | `krokante-rundertacos-honing-chipotle` | 1 | Vulling zonder bouillon smaakvol; tortilla krokant en niet week? | Open |
 | `marry-me-chicken-pasta-courgette-cherrytomaten` | 1 | Sappige kip, stevige groente, saus bindt goed? | Open |
+| `crispy-chicken-cheese-wraps` | 1 | Krokante kip met gesmolten kaas; passen de vulling en timing? | Open |
 
 De eerste drie vormen de oorspronkelijke prioriteit; de pasta is meegenomen
 omdat dit eveneens recent is toegevoegd. Test ze bij voorkeur als gewone
@@ -149,6 +150,12 @@ of de saus mooi om de pasta sluit en werkelijke totale tijd (indicatief 40 min).
 saus en stevige groente. Bij dunne saus eerst vocht uit groente en reductie
 beoordelen; bij gescheiden saus de hitte bij het toevoegen van kaas
 controleren; bij droge kip eerst dikte en werkelijke gaartijd beoordelen.
+
+## Proef 5 — Crispy chicken & cheese wraps
+
+**Uitgangspunt v1:** 350 g kipfilet, circa 40 g Santa Maria-mix, vier middelgrote wraps, 80 g cheddar, gebakken paprika, gemarineerde rode ui, komkommer, ijsbergsla en knoflooksaus. Fysieke kookproef staat open.
+
+**Vastleggen:** hoeveelheid mix en aantal airfryerrondes, werkelijke baktijd en kernmeting, of de kaas goed smelt, of de wraps goed dicht kunnen en de kip krokant blijft. Beoordeel zout/pit van de mix en frisheid van de saus en ui. Toets de totale tijd van circa 30 minuten. Wijzig bij afwijkingen één factor tegelijk.
 
 ## Kort invulformat voor de app
 
