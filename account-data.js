@@ -29,6 +29,18 @@ function validatePlan(plan){
   typeof entry.recipe==='string'&&entry.recipe.length<=500&&/^[a-z0-9-]+:[a-z0-9-]+$/.test(entry.recipe)&&
   Number.isInteger(entry.servings)&&entry.servings>=1&&entry.servings<=1000);
 }
+// Dagbewerkingen veranderen alleen het plan; boodschappen en kookhistorie blijven apart.
+function editPlanDays(plan,from,to,mode){
+ const next=validatePlan(plan);
+ if(!validPlanDate(from)||!validPlanDate(to)||from===to||!next[from]||!['move','copy'].includes(mode))
+  throw Error('Kies een geplande maaltijd en een andere geldige dag.');
+ const previous=next[to];
+ next[to]={...next[from]};
+ if(mode==='move'){
+  if(previous)next[from]={...previous};else delete next[from];
+ }
+ return validatePlan(next);
+}
 // De planner volgt de eigenaar van de bestaande lokale gegevens, niet de net ingelogde gebruiker.
 function planOwner(){const account=root.CookbookPersonalCloud?.snapshot?.();return account?.localOwner||account?.boundUserId||'lokaal';}
 function planKey(owner=planOwner()){return 'mijn-kookboek-weekplanning:'+owner;}
@@ -166,7 +178,7 @@ function stable(value){
  if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+stable(value[k])).join(',')+'}';
  return JSON.stringify(value);
 }
-const api={STORAGE,validPlanDate,validatePlan,planKey,readPlan,validPersonal,personal,readPersonal,personalWrites,writeAtomic,parseBackup,stable};
+const api={STORAGE,validPlanDate,validatePlan,editPlanDays,planKey,readPlan,validPersonal,personal,readPersonal,personalWrites,writeAtomic,parseBackup,stable};
 root.CookbookData=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
