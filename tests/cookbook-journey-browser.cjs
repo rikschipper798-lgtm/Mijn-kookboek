@@ -24,6 +24,87 @@ async function ready() {
   throw new Error('Het publicatiepakket is niet bereikbaar.');
 }
 
+// Nieuwe voorbereidings- en winkelroute: geen data wijzigen door zoeken, geen automatische boodschappen.
+async function testPlanTransferAndListFilters(page){
+ await page.locator('#shoppingNav').click();
+ const storageSnapshot=()=>page.evaluate(()=>['mijn-kookboek-boodschappen','mijn-kookboek-boodschappenchecks','mijn-kookboek-voorraad'].map(key=>localStorage.getItem(key)));
+ const plan=()=>page.evaluate(()=>window.CookbookData.readPlan(localStorage)||{});
+ await page.locator('#basketExtra').fill('Crème fraîche\nKeukenrol\nKoffiebonen');
+ await page.locator('#basketExtraForm button[type=submit]').click();
+ const search=page.locator('#basketSearch'),initial=await storageSnapshot();
+ const exportBefore=await page.locator('#basketExportPreview').inputValue();
+ await search.fill('creme');
+ assert.equal(await page.locator('[data-list-search]:visible').count(),1);
+ assert.match(await page.locator('#basketSearchStatus').innerText(),/1 resultaat/);
+ assert.deepEqual(await storageSnapshot(),initial);
+ assert.equal(await page.locator('#basketExportPreview').inputValue(),exportBefore);
+ await page.locator('[data-list-search]:visible [data-basket-item]').check();
+ assert.equal(await search.inputValue(),'creme');
+ assert.equal(await page.locator('#basketDonePanel [data-list-search]:visible').count(),1);
+ await search.fill('keukenrol');
+ await page.locator('[data-list-search]:visible .basket-product-detail summary').click();
+ await page.locator('[data-list-search]:visible [data-house]').click();
+ assert.equal(await page.locator('#basketHomePanel [data-list-search]:visible').count(),1);
+ await search.fill('onbekend-product-xyz');
+ assert.equal(await page.locator('[data-list-search]:visible').count(),0);
+ assert.match(await page.locator('#basketSearchStatus').innerText(),/0 resultaten/);
+ await search.fill('');
+ assert.equal(await page.locator('#basketDonePanel').evaluate(node=>node.open),false);
+ assert.equal(await page.locator('#basketHomePanel').evaluate(node=>node.open),false);
+ const panel=page.locator('#pantryPanel');
+ await panel.locator('summary').click();
+ const pantryBefore=await storageSnapshot();
+ await page.locator('#pantrySearch').fill('olijfolie');
+ await page.locator('#pantryFilter').selectOption('true');
+ assert.equal(await panel.locator('.pantry-product:visible').count(),1);
+ assert.deepEqual(await storageSnapshot(),pantryBefore);
+ await panel.locator('[data-pantry-id="olijfolie"]').uncheck();
+ assert.equal(await page.locator('#pantrySearch').inputValue(),'olijfolie');
+ assert.equal(await panel.locator('.pantry-product:visible').count(),0);
+ await page.locator('#pantryFilter').selectOption('false');
+ assert.equal(await panel.locator('.pantry-product:visible').count(),1);
+ await panel.locator('[data-pantry-id="olijfolie"]').check();
+ assert.equal(await panel.locator('.pantry-product:visible').count(),0);
+ await page.locator('#pantryFilter').selectOption('all');
+ await page.locator('#pantrySearch').fill('');
+ assert.equal(await panel.locator('.pantry-product:visible').count(),36);
+ const beforePlan=await storageSnapshot();
+ await page.locator('#weeklyPlanner summary').click();
+ const days=await page.locator('.plan-day').evaluateAll(rows=>rows.map(row=>row.dataset.planDay));
+ const [d1,d2,d3]=days;
+ await page.locator('.plan-recipe').nth(0).selectOption('klassieke-saucijzenbroodjes:poesta');
+ await page.locator('.plan-portions').nth(0).fill('3');
+ await page.locator('.plan-portions').nth(0).press('Tab');
+ await page.locator('.plan-recipe').nth(1).selectOption('arayes:klassiek');
+ await page.locator('.plan-portions').nth(1).fill('4');
+ await page.locator('.plan-portions').nth(1).press('Tab');
+ const original=await plan();
+ const choose=async(source,target)=>{await page.locator('#planFrom').selectOption(source);await page.locator('#planTo').fill(target);};
+ await choose(d1,d2);
+ page.once('dialog',dialog=>{assert.match(dialog.message(),/wisselen/);return dialog.dismiss();});
+ await page.locator('#planMove').click();assert.deepEqual(await plan(),original);
+ page.once('dialog',dialog=>dialog.accept());
+ await page.locator('#planMove').click();
+ assert.deepEqual(await plan(),{[d1]:original[d2],[d2]:original[d1]});
+ await choose(d2,d1);
+ page.once('dialog',dialog=>{assert.match(dialog.message(),/vervangen/);return dialog.dismiss();});
+ await page.locator('#planCopy').click();
+ assert.deepEqual(await plan(),{[d1]:original[d2],[d2]:original[d1]});
+ await choose(d2,d3);
+ await page.locator('#planCopy').click();
+ assert.deepEqual(await plan(),{[d1]:original[d2],[d2]:original[d1],[d3]:original[d1]});
+ const nextWeek=await page.evaluate(day=>moveDay(day,7),d1);
+ await choose(d3,nextWeek);
+ await page.locator('#planMove').click();
+ assert.deepEqual(await plan(),{[d1]:original[d2],[d2]:original[d1],[nextWeek]:original[d1]});
+ assert.equal(await page.locator('.plan-day').first().getAttribute('data-plan-day'),nextWeek);
+ assert.equal(await page.locator('.plan-recipe').first().inputValue(),'klassieke-saucijzenbroodjes:poesta');
+ assert.equal(await page.locator('.plan-portions').first().inputValue(),'3');
+ assert.deepEqual(await storageSnapshot(),beforePlan);
+ assert.match(await page.locator('#weekPlanStatus').innerText(),/Boodschappenlijst ongewijzigd/);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+}
+
 // Verify the combined quick-choice and cooking-cue experience in a real browser.
 async function testWeekAndVariant(page){
   await page.goto(url);
@@ -632,6 +713,12 @@ async function testIntegratedJourney(page,width) {
       page.on('pageerror', error => errors.push(error.message));
 
       await page.goto(url);
+      await page.locator('#cards .card').last().waitFor();
+      await testPlanTransferAndListFilters(page);
+      results.push({width,passed:true,journey:'Weekmenu verplaatsen/kopiëren en voorraad- en boodschappenfilters'});
+      await page.evaluate(()=>localStorage.clear());
+      await page.goto(url);
+      await page.reload();
       await page.locator('#cards .card').last().waitFor();
       await testWeekAndVariant(page);
       await page.evaluate(()=>localStorage.clear());
