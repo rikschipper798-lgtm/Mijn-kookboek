@@ -1,0 +1,551 @@
+{
+  "date": "2026-12-18",
+  "description": "Voedingsaudit crispy chicken & cheese wraps; voeding per twee gevulde wraps, gebaseerd op productetiket en bestaande bronnen.",
+  "sources": {
+    "chicken": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/kipfilet-100-procent.aspx",
+      "grams": 125,
+      "values": {
+        "kcal": 136,
+        "proteinG": 29.1,
+        "carbsG": 0,
+        "fatG": 2.3,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "wrap": {
+      "url": "https://www.ah.nl/producten/product/wi136836/ah-tortilla-wraps",
+      "grams": 100,
+      "values": {
+        "kcal": 311,
+        "proteinG": 9.9,
+        "carbsG": 52,
+        "fatG": 6.5,
+        "fiberG": 2.3
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "cheddar": {
+      "url": "https://www.ah.nl/producten/product/wi454161/ah-cheddar-geraspte-kaas",
+      "grams": 100,
+      "values": {
+        "kcal": 396,
+        "proteinG": 25,
+        "carbsG": 2,
+        "fatG": 32,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "paprika": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/paprika-rode-rauw.aspx",
+      "grams": 135,
+      "values": {
+        "kcal": 34,
+        "proteinG": 1.1,
+        "carbsG": 5.8,
+        "fatG": 0.1,
+        "fiberG": 2.4
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "onion": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/ui-rauw.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 37,
+        "proteinG": 1.3,
+        "carbsG": 6.3,
+        "fatG": 0.2,
+        "fiberG": 2.7
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "cucumber": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/komkommer.aspx",
+      "grams": 50,
+      "values": {
+        "kcal": 6,
+        "proteinG": 0.4,
+        "carbsG": 0.6,
+        "fatG": 0.2,
+        "fiberG": 0.3
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "lettuce": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/ijsbergsla-rauw.aspx",
+      "grams": 25,
+      "values": {
+        "kcal": 4,
+        "proteinG": 0.2,
+        "carbsG": 0.4,
+        "fatG": 0,
+        "fiberG": 0.3
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "olive": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/olijfolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "sunflower": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/zonnebloemolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "spices": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gedroogde-kruiden-en-specerijen.aspx",
+      "grams": 1,
+      "values": {
+        "kcal": 4,
+        "proteinG": 0.1,
+        "carbsG": 0.5,
+        "fatG": 0.1,
+        "fiberG": 0.2
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "lemon": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/citroensap.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 5,
+        "proteinG": 0,
+        "carbsG": 0.8,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "sugar": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/suiker.aspx",
+      "grams": 13,
+      "values": {
+        "kcal": 52,
+        "proteinG": 0,
+        "carbsG": 13,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "yoghurt": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/griekse-yoghurt-vol.aspx",
+      "grams": 150,
+      "values": {
+        "kcal": 183,
+        "proteinG": 5.7,
+        "carbsG": 5.7,
+        "fatG": 15,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "mayo": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/mayonaise.aspx",
+      "grams": 20,
+      "values": {
+        "kcal": 133,
+        "proteinG": 0.2,
+        "carbsG": 0.7,
+        "fatG": 14.3,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "honey": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/honing.aspx",
+      "grams": 20,
+      "values": {
+        "kcal": 64,
+        "proteinG": 0.1,
+        "carbsG": 16,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Bronwaarden overgenomen uit bestaande kookboekaudit; niet opnieuw volledig extern gecontroleerd."
+    },
+    "coating": {
+      "url": "https://www.ah.nl/producten/product/wi425973/santa-maria-crispy-chicken-seasoning-mix",
+      "grams": 100,
+      "values": {
+        "kcal": 351,
+        "proteinG": 11,
+        "carbsG": 67,
+        "fatG": 3.2,
+        "fiberG": 4.7
+      },
+      "status": "direct",
+      "note": "Productetiket AH geraadpleegd 2026-12-18; 50 g per zakje voor 400–500 g kip. Bij wijziging etiket aanhouden."
+    }
+  },
+  "recipes": {
+    "crispy-chicken-cheese-wraps": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Kipfilet",
+          "qty": 350,
+          "unit": "g"
+        },
+        {
+          "name": "Santa Maria Crispy Chicken Seasoning Mix",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Zonnebloemolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Middelgrote wraps",
+          "qty": 4,
+          "unit": "stuks"
+        },
+        {
+          "name": "Geraspte cheddar",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Rode paprika",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Rode ui",
+          "qty": 0.5,
+          "unit": "stuk"
+        },
+        {
+          "name": "Komkommer",
+          "qty": 0.3333333333333333,
+          "unit": "stuk"
+        },
+        {
+          "name": "IJsbergsla",
+          "qty": 75,
+          "unit": "g"
+        },
+        {
+          "name": "Olijfolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": null,
+          "unit": "naar smaak"
+        },
+        {
+          "name": "Zout",
+          "qty": null,
+          "unit": "naar smaak"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 1.5,
+          "unit": "el"
+        },
+        {
+          "name": "Suiker",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Griekse yoghurt",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Mayonaise",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilipoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Honing",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": null,
+          "unit": "naar smaak"
+        },
+        {
+          "name": "Zout",
+          "qty": null,
+          "unit": "naar smaak"
+        }
+      ],
+      "rows": [
+        {
+          "indices": [
+            0
+          ],
+          "source": "chicken",
+          "grams": 175,
+          "assumption": "Helft van 350 g rauwe kipfilet."
+        },
+        {
+          "indices": [
+            1
+          ],
+          "source": "coating",
+          "grams": 20,
+          "assumption": "40 g mix voor 350 g kip; volledige coating meegerekend."
+        },
+        {
+          "indices": [
+            2
+          ],
+          "source": "sunflower",
+          "grams": 6.75,
+          "assumption": "1 el ≈ 13,5 g; alle olie meegerekend."
+        },
+        {
+          "indices": [
+            3
+          ],
+          "source": "wrap",
+          "grams": 80,
+          "assumption": "Twee middelgrote tortilla’s van ongeveer 40 g per persoon."
+        },
+        {
+          "indices": [
+            4
+          ],
+          "source": "cheddar",
+          "grams": 40,
+          "assumption": "Volledige kaas."
+        },
+        {
+          "indices": [
+            5
+          ],
+          "source": "paprika",
+          "grams": 67.5,
+          "assumption": "Een schoongemaakte paprika ≈ 135 g."
+        },
+        {
+          "indices": [
+            6
+          ],
+          "source": "onion",
+          "grams": 30,
+          "assumption": "Een halve grote rode ui ≈ 60 g; generieke ui als proxy."
+        },
+        {
+          "indices": [
+            7
+          ],
+          "source": "cucumber",
+          "grams": 58.333,
+          "assumption": "Een komkommer ≈ 350 g; ⅓ voor het recept."
+        },
+        {
+          "indices": [
+            8
+          ],
+          "source": "lettuce",
+          "grams": 37.5,
+          "assumption": "Volledige sla."
+        },
+        {
+          "indices": [
+            9
+          ],
+          "source": "olive",
+          "grams": 6.75,
+          "assumption": "1 el ≈ 13,5 g; alle olie meegerekend."
+        },
+        {
+          "indices": [
+            10
+          ],
+          "source": "spices",
+          "grams": 0.5,
+          "assumption": "1 tl gemalen specerij ≈ 2 g."
+        },
+        {
+          "indices": [
+            11
+          ],
+          "source": "spices",
+          "grams": 0.125,
+          "assumption": "Schatting peper naar smaak."
+        },
+        {
+          "indices": [
+            13
+          ],
+          "source": "lemon",
+          "grams": 11.25,
+          "assumption": "1 el ≈ 15 g; volledig meegerekend ondanks uitlekken."
+        },
+        {
+          "indices": [
+            14
+          ],
+          "source": "sugar",
+          "grams": 1,
+          "assumption": "½ tl suiker ≈ 2 g; volledig meegerekend ondanks uitlekken."
+        },
+        {
+          "indices": [
+            16
+          ],
+          "source": "yoghurt",
+          "grams": 30,
+          "assumption": "Volle Griekse yoghurt als referentie."
+        },
+        {
+          "indices": [
+            17
+          ],
+          "source": "mayo",
+          "grams": 15,
+          "assumption": "Volledige mayonaise."
+        },
+        {
+          "indices": [
+            18
+          ],
+          "source": "spices",
+          "grams": 0.5,
+          "assumption": "Generieke specerij als proxy voor knoflookpoeder; 1 tl ≈ 2 g."
+        },
+        {
+          "indices": [
+            19
+          ],
+          "source": "spices",
+          "grams": 0.25,
+          "assumption": "1 tl gemalen specerij ≈ 2 g."
+        },
+        {
+          "indices": [
+            20
+          ],
+          "source": "spices",
+          "grams": 0.25,
+          "assumption": "1 tl gemalen specerij ≈ 2 g."
+        },
+        {
+          "indices": [
+            21
+          ],
+          "source": "lemon",
+          "grams": 2.5,
+          "assumption": "1 tl ≈ 5 g."
+        },
+        {
+          "indices": [
+            22
+          ],
+          "source": "honey",
+          "grams": 0.875,
+          "assumption": "1 tl honing ≈ 7 g."
+        },
+        {
+          "indices": [
+            23
+          ],
+          "source": "spices",
+          "grams": 0.125,
+          "assumption": "Schatting peper naar smaak."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            12
+          ],
+          "reason": "Zout levert geen energie of macronutriënten."
+        },
+        {
+          "indices": [
+            15
+          ],
+          "reason": "Zout levert geen energie of macronutriënten."
+        },
+        {
+          "indices": [
+            24
+          ],
+          "reason": "Zout levert geen energie of macronutriënten."
+        }
+      ],
+      "values": {
+        "kcal": 985,
+        "proteinG": 64.0,
+        "carbsG": 67.2,
+        "fatG": 49.6,
+        "fiberG": 5.9
+      }
+    }
+  }
+}
