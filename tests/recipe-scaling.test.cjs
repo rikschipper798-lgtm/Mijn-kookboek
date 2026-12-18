@@ -170,7 +170,7 @@ test('Kerstmenu: oude en nieuwe naam van champignonroomsaus verwijzen naar hetze
 });
 
 
-test('Kerstmenu: alle losse carpacciotoppings zijn verplicht en beide groenten zijn opgenomen in de bereiding',()=>{
+test('Kerstmenu: alle losse carpacciotoppings zijn verplicht en wortelen en verse salade zijn opgenomen in de bereiding',()=>{
  const id='kerstmenu-18-personen-ofyr-bavette-varkenshaas',v=view(id),I=require('../ingredients.js');
  const carpaccio=v.ingredients.filter(i=>i.group==='Voorgerecht – carpaccio');
  assert.deepEqual(carpaccio.map(i=>[i.name,i.qty,i.unit]),[
@@ -179,22 +179,34 @@ test('Kerstmenu: alle losse carpacciotoppings zijn verplicht en beide groenten z
  ['Citroen',2,'stuks'],['Grof gemalen zwarte peper',null,'naar smaak'],['Fijn zeezout',null,'naar smaak']]);
  assert.ok(carpaccio.every(i=>!i.optional&&I.registeredName(i.name)));
  assert.equal(I.canonical('Extra glutenvrije truffelmayonaise voor carpaccio'),I.canonical('Glutenvrije truffelmayonaise'));
- assert.equal(v.ingredients[26].qty+v.ingredients[46].qty,3400);
- const prep=v.steps.findIndex(s=>s.title.includes('haricots verts blancheren'));
+ const vegetables=v.ingredients.slice(46,50);
+ assert.deepEqual(vegetables.map(i=>[i.name,i.qty,i.unit]),[
+ ['Gemengde sla',400,'g'],['Cherrytomaten',500,'g'],['Komkommer',400,'g'],['Rode ui',100,'g']]);
+ assert.equal(v.ingredients[26].qty+vegetables.reduce((sum,i)=>sum+i.qty,0),3400);
+ assert.deepEqual(v.ingredients.slice(50,55).map(i=>[i.name,i.qty,i.unit]),[
+ ['Extra vierge olijfolie',100,'ml'],['Citroensap',45,'ml'],['Dijonmosterd',15,'g'],['Zout',1,'tl'],['Zwarte peper',0.5,'tl']]);
+ assert.ok(v.ingredients.slice(46).every(i=>!i.optional&&I.registeredName(i.name)));
+ assert.ok(!v.ingredients.some(i=>/haricots verts/i.test(i.name)));
+ const prep=v.steps.findIndex(s=>s.title.includes('salade en dressing voorbereiden'));
  const toppings=v.steps.findIndex(s=>s.title.includes('carpacciotoppings voorbereiden'));
- const finish=v.steps.findIndex(s=>s.title.includes('haricots verts afmaken'));
+ const finish=v.steps.findIndex(s=>s.title.includes('salade afmaken'));
  const serve=v.steps.findIndex(s=>s.title.includes('hoofdgerecht uitserveren'));
- assert.match(render(id,prep,20),/1400 g haricots verts/);
+ assert.match(render(id,prep,20),/400 g gemengde sla.*500 g cherrytomaten.*400 g komkommer.*100 g rode ui/);
+ assert.match(render(id,prep,20),/100 ml extra vierge olijfolie.*45 ml citroensap.*15 g glutenvrije dijonmosterd/);
  assert.match(render(id,toppings,20),/120 g pijnboompitten/);
- assert.equal(v.steps[prep].timers.length,1);
+ assert.equal(v.steps[prep].timers.length,0);
  assert.equal(v.steps[toppings].timers.length,1);
- assert.match(render(id,finish,20),/60 g roomboter.*4 fijngehakte teentjes knoflook/);
- assert.ok(v.steps[finish].ingredientIndices.includes(46));
- assert.ok(v.steps[serve].ingredientIndices.includes(46));
- assert.match(render(id,serve,20),/honingwortelen, haricots verts/);
- assert.match(render(id,prep,10),/700 g haricots verts/);
+ assert.match(v.steps[prep].body,/pas vlak voor het serveren/);
+ assert.match(v.steps[finish].title,/19\.50/);
+ assert.match(render(id,finish,20),/Serveer direct/);
+ for(const i of [46,47,48,49]){
+  assert.ok(v.steps[finish].ingredientIndices.includes(i));
+  assert.ok(v.steps[serve].ingredientIndices.includes(i));
+ }
+ assert.match(render(id,serve,20),/honingwortelen, frisse salade/);
+ assert.match(render(id,prep,10),/200 g gemengde sla.*250 g cherrytomaten.*200 g komkommer.*50 g rode ui/);
  assert.match(render(id,toppings,10),/60 g pijnboompitten/);
- assert.match(ui.recipeText(v,1),/Haricots verts/i);
+ assert.match(ui.recipeText(v,1),/Gemengde sla/i);
 });
 
 test('Kerstmenu: vrijdag uitsluitend boodschappen en zaterdag alle voorbereiding vóór 15.00',()=>{
@@ -206,7 +218,7 @@ test('Kerstmenu: vrijdag uitsluitend boodschappen en zaterdag alle voorbereiding
  assert.equal(v.steps[1].timers[0].seconds,14400);
  assert.match(v.timeNote,/14\.30–15\.00/);
  assert.match(v.tips,/Vrijdag 18 december: alleen boodschappen doen/);
- assert.ok(v.steps.findIndex(s=>s.title.includes('carpacciotoppings voorbereiden'))<v.steps.findIndex(s=>s.title.includes('haricots verts blancheren')));
+ assert.ok(v.steps.findIndex(s=>s.title.includes('carpacciotoppings voorbereiden'))<v.steps.findIndex(s=>s.title.includes('salade en dressing voorbereiden')));
 });
 
 

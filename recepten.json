@@ -14043,7 +14043,7 @@
   {
     "id": "kerstmenu-18-personen-ofyr-bavette-varkenshaas",
     "title": "Kerstdiner voor 20 personen – carpaccio, OFYR mixed grill en chocolademousse",
-    "subtitle": "Feestelijk driegangenmenu voor 20 personen: zelf opgemaakte carpaccio met truffelmayonaise, Parmezaanse kaas en pijnboompitten, royale bavette en varkenshaas van de OFYR 100, gekochte rodewijn- en champignonroomsaus, kruidenaardappeltjes, honing-tijmwortelen, haricots verts met knoflook en citroen en chocolademousse met frambozen. Glutenvrij uit te voeren.",
+    "subtitle": "Feestelijk driegangenmenu voor 20 personen: zelf opgemaakte carpaccio met truffelmayonaise, Parmezaanse kaas en pijnboompitten, royale bavette en varkenshaas van de OFYR 100, gekochte rodewijn- en champignonroomsaus, kruidenaardappeltjes, honing-tijmwortelen, frisse gemengde salade met komkommer, cherrytomaten, rode ui en citroen-mosterdvinaigrette en chocolademousse met frambozen. Glutenvrij uit te voeren.",
     "category": "Rundvlees",
     "kind": "Driegangenmenu",
     "cuisine": "Europees, klassiek kerstmenu",
@@ -14055,8 +14055,8 @@
     "heat": "Mild kruidig",
     "difficulty": "Gemiddeld (OFYR voor 20 personen; grotendeels vooraf voorbereid)",
     "date": "2026-11-11",
-    "updatedAt": "2026-12-16",
-    "version": 10,
+    "updatedAt": "2026-12-18",
+    "version": 11,
     "recipeType": "maaltijd",
     "featured": false,
     "tags": [
@@ -14071,9 +14071,9 @@
       "Glutenvrij te maken",
       "20 personen",
       "Vooraf bereiden",
-      "Haricots verts"
+      "Salade"
     ],
-    "timeNote": "Vrijdag 18 december 2026: uitsluitend boodschappen doen. Zaterdag 19 december: 12.00 mousse maken, 12.40 carpacciotoppings voorbereiden, 13.00 groenten en krieltjes schoonmaken, 13.30–14.30 voorkoken en blancheren, 14.30–15.00 terugkoelen en opruimen. Mousse uiterlijk 12.40 in de koelkast en minimaal 4 uur opstijven. Vanaf 15.00 voorbereiding klaar, 18.00 OFYR aan, 18.40 carpaccio opmaken, 19.00 voorgerecht, 20.00 hoofdgerecht, 21.00 dessert.",
+    "timeNote": "Vrijdag 18 december 2026: uitsluitend boodschappen doen. Zaterdag 19 december: 12.00 mousse maken, 12.40 carpacciotoppings voorbereiden, 13.00 groenten en krieltjes schoonmaken, 13.30–14.10 krieltjes voorkoken en wortelen blancheren, 14.10–14.30 salade en dressing voorbereiden, 14.30–15.00 terugkoelen en opruimen. Mousse uiterlijk 12.40 in de koelkast en minimaal 4 uur opstijven. Vanaf 15.00 voorbereiding klaar, 18.00 OFYR aan, 18.40 carpaccio opmaken, 19.00 voorgerecht, 20.00 hoofdgerecht, 21.00 dessert.",
     "ingredients": [
       {
         "name": "Rundercarpaccio (alleen vlees)",
@@ -14357,40 +14357,58 @@
         "group": "Voorgerecht – carpaccio"
       },
       {
-        "name": "Haricots verts",
-        "qty": 1400,
+        "name": "Gemengde sla",
+        "qty": 400,
         "unit": "g",
-        "group": "Bijgerecht – haricots verts met knoflook en citroen"
+        "group": "Bijgerecht – frisse gemengde salade met glutenvrije citroen-mosterdvinaigrette"
       },
       {
-        "name": "Roomboter",
-        "qty": 60,
+        "name": "Cherrytomaten",
+        "qty": 500,
         "unit": "g",
-        "group": "Bijgerecht – haricots verts met knoflook en citroen"
+        "group": "Bijgerecht – frisse gemengde salade met glutenvrije citroen-mosterdvinaigrette"
       },
       {
-        "name": "Knoflook",
-        "qty": 4,
-        "unit": "teentjes",
-        "group": "Bijgerecht – haricots verts met knoflook en citroen"
+        "name": "Komkommer",
+        "qty": 400,
+        "unit": "g",
+        "group": "Bijgerecht – frisse gemengde salade met glutenvrije citroen-mosterdvinaigrette"
       },
       {
-        "name": "Citroen",
-        "qty": 1,
-        "unit": "stuks",
-        "group": "Bijgerecht – haricots verts met knoflook en citroen"
+        "name": "Rode ui",
+        "qty": 100,
+        "unit": "g",
+        "group": "Bijgerecht – frisse gemengde salade met glutenvrije citroen-mosterdvinaigrette"
+      },
+      {
+        "name": "Extra vierge olijfolie",
+        "qty": 100,
+        "unit": "ml",
+        "group": "Bijgerecht – frisse gemengde salade met glutenvrije citroen-mosterdvinaigrette"
+      },
+      {
+        "name": "Citroensap",
+        "qty": 45,
+        "unit": "ml",
+        "group": "Bijgerecht – frisse gemengde salade met glutenvrije citroen-mosterdvinaigrette"
+      },
+      {
+        "name": "Dijonmosterd",
+        "qty": 15,
+        "unit": "g",
+        "group": "Bijgerecht – frisse gemengde salade met glutenvrije citroen-mosterdvinaigrette"
       },
       {
         "name": "Zout",
-        "qty": null,
-        "unit": "naar smaak",
-        "group": "Bijgerecht – haricots verts met knoflook en citroen"
+        "qty": 1,
+        "unit": "tl",
+        "group": "Bijgerecht – frisse gemengde salade met glutenvrije citroen-mosterdvinaigrette"
       },
       {
         "name": "Zwarte peper",
-        "qty": null,
-        "unit": "naar smaak",
-        "group": "Bijgerecht – haricots verts met knoflook en citroen"
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Bijgerecht – frisse gemengde salade met glutenvrije citroen-mosterdvinaigrette"
       }
     ],
     "steps": [
@@ -14543,25 +14561,59 @@
         ]
       },
       {
-        "title": "Zaterdag 19 december, 14.10 – haricots verts blancheren",
-        "body": "Maak 1400 g haricots verts schoon, blancheer in porties 3–4 minuten in ruim kokend water tot beetgaar en koel onmiddellijk in ijswater. Laat goed uitlekken en bewaar afgedekt bij maximaal 4 °C.",
+        "title": "Zaterdag 19 december, 14.10 – salade en dressing voorbereiden",
+        "body": "Was 400 g gemengde sla indien nodig en droog grondig. Halveer 500 g cherrytomaten, snijd 400 g komkommer in halve plakjes en snijd 100 g rode ui in dunne halve ringen. Spoel de ui eventueel kort met koud water voor een mildere smaak en laat goed uitlekken. Bewaar de sla apart van de gesneden groenten, afgedekt bij maximaal 4 °C. Klop 100 ml extra vierge olijfolie, 45 ml citroensap, 15 g glutenvrije dijonmosterd, 1 tl zout en ½ tl zwarte peper tot een vinaigrette. Proef, bewaar afgedekt in een pot in de koelkast en voeg pas vlak voor het serveren toe.",
         "ingredientIndices": [
-          46
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
         ],
         "quantityRefs": [
           {
-            "text": "1400 g haricots verts",
+            "text": "400 g gemengde sla",
             "ingredientIndex": 46
+          },
+          {
+            "text": "500 g cherrytomaten",
+            "ingredientIndex": 47
+          },
+          {
+            "text": "400 g komkommer",
+            "ingredientIndex": 48
+          },
+          {
+            "text": "100 g rode ui",
+            "ingredientIndex": 49
+          },
+          {
+            "text": "100 ml extra vierge olijfolie",
+            "ingredientIndex": 50
+          },
+          {
+            "text": "45 ml citroensap",
+            "ingredientIndex": 51
+          },
+          {
+            "text": "15 g glutenvrije dijonmosterd",
+            "ingredientIndex": 52
+          },
+          {
+            "text": "1 tl zout",
+            "ingredientIndex": 53
+          },
+          {
+            "text": "½ tl zwarte peper",
+            "ingredientIndex": 54
           }
         ],
-        "duration": "10–20 min, in porties",
-        "timers": [
-          {
-            "label": "Haricots verts blancheren",
-            "seconds": 180,
-            "maxSeconds": 240
-          }
-        ]
+        "duration": "20 min",
+        "timers": []
       },
       {
         "title": "Zaterdag 19 december – OFYR en werkstations voorbereiden",
@@ -14861,48 +14913,35 @@
         ]
       },
       {
-        "title": "Zaterdag 19 december – haricots verts afmaken",
-        "body": "Verhit 60 g roomboter op middelhoog vuur in een ruime pan. Fruit 4 fijngehakte teentjes knoflook kort zonder te kleuren. Voeg de geblancheerde haricots verts toe en schep 4–6 minuten om tot ze door en door heet maar nog beetgaar zijn; werk zo nodig in twee rondes. Breng op smaak met rasp en wat sap van 1 citroen, zout en zwarte peper. Serveer direct in een warme schaal. Begin rond 19.50 uur terwijl de wortelen in een andere pan worden geglaceerd.",
+        "title": "Zaterdag 19 december, 19.50 – salade afmaken",
+        "body": "Laat eventueel uitgelekt vocht van de tomaten en komkommer weglopen. Verdeel de gemengde sla, tomaten, komkommer en rode ui over twee ruime schalen. Schud de vinaigrette goed, voeg eerst ongeveer twee derde toe en schep luchtig om. Proef en voeg alleen zoveel extra dressing toe als nodig. Serveer direct, zodat de sla fris en krokant blijft.",
         "ingredientIndices": [
           46,
           47,
           48,
           49,
           50,
-          51
+          51,
+          52,
+          53,
+          54
         ],
-        "quantityRefs": [
-          {
-            "text": "60 g roomboter",
-            "ingredientIndex": 47
-          },
-          {
-            "text": "4 fijngehakte teentjes knoflook",
-            "ingredientIndex": 48
-          },
-          {
-            "text": "1 citroen",
-            "ingredientIndex": 49
-          }
-        ],
-        "duration": "8–10 min",
-        "timers": [
-          {
-            "label": "Haricots verts opwarmen",
-            "seconds": 240,
-            "maxSeconds": 360
-          }
-        ]
+        "quantityRefs": [],
+        "duration": "5 min",
+        "timers": []
       },
       {
         "title": "Zaterdag 19 december – hoofdgerecht uitserveren",
-        "body": "Snijd de gerustte varkenshaas in medaillons en de bavette in dunne plakken dwars op de draad. Verdeel beide vleessoorten over warme schalen en zet de krokante aardappeltjes, honingwortelen, haricots verts en twee sauzen apart op tafel. Serveer rond 20.00 uur: zo kan iedere gast van beide vleessoorten nemen en blijven de aardappelen zo krokant mogelijk.",
+        "body": "Snijd de gerustte varkenshaas in medaillons en de bavette in dunne plakken dwars op de draad. Verdeel beide vleessoorten over warme schalen en zet de krokante aardappeltjes, honingwortelen, frisse salade en twee sauzen apart op tafel. Serveer rond 20.00 uur: zo kan iedere gast van beide vleessoorten nemen en blijven de aardappelen zo krokant mogelijk.",
         "ingredientIndices": [
           12,
           8,
           17,
           26,
-          46
+          46,
+          47,
+          48,
+          49
         ],
         "quantityRefs": [],
         "duration": "10 min",
@@ -14929,9 +14968,9 @@
         "timers": []
       }
     ],
-    "tips": "Definitief driegangen-kerstmenu op zaterdag 19 december 2026 voor 20 personen. Koop 1,4 kg losse rundercarpaccio en de losse toppings; maak het voorgerecht zelf op. Koop 1,1 liter rodewijnjus/-saus en circa 1,1 liter champignonroomsaus kant-en-klaar. Serveer 2 kg honing-tijmwortelen en 1,4 kg haricots verts (170 g rauwe groente per persoon samen). Controleer de actuele allergeneninformatie van ALLE verpakte onderdelen, inclusief carpacciotoppings en sauzen. Een product dat geschikt is voor coeliakie is niet automatisch geschikt bij tarweallergie. Voorkom kruiscontact op de OFYR, borden, pannen en serveerbestek. Rauwe carpaccio is niet geschikt voor onder meer zwangeren, jonge kinderen en personen met een verminderde weerstand; bied zo nodig een alternatief. De 6,7 kg vlees (3,35 kg bavette en 3,35 kg varkenshaas) is bewust royaal voor grotere vleeseters. Stuur garing op kerntemperatuur; voor kwetsbare gasten aparte volledig doorbakken porties voorzien. De ruime, eerder beproefde pan boven het OFYR-vuur is voor de krieltjes, maar zorg dat 3,6 kg krieltjes niet gaan stomen; bak eventueel in twee rondes met de oven als korte warmhoudmogelijkheid. Vrijdag 18 december: alleen boodschappen doen. Zaterdag 19 december: start om 12.00 met de chocolademousse en zet deze uiterlijk 12.40 koud. Bereid daarna de carpacciotoppings voor. Maak vanaf 13.00 krieltjes en groenten schoon, kook de krieltjes vanaf 13.30 voor, blancheer de wortelen rond 13.50 en de haricots verts rond 14.10. Koel elke portie onmiddellijk na bereiding snel terug in ondiepe bakken of ijswater en bewaar afgedekt bij maximaal 4 °C. Reserveer tot 15.00 voor terugkoelen, opruimen en eventuele uitloop. De middag daarna is vrij. Bewaar carpaccio en gekochte sauzen zoals op de verpakking aangegeven. Zaterdag 19 december: 18.00 OFYR aan; ca. 18.40 carpaccioborden opmaken; 19.00 voorgerecht; 19.10–19.15 aardappelen en varkenshaas; circa 19.30 bavette; 19.25 kant-en-klare sauzen opwarmen; 19.45–19.55 wortelen en haricots verts in aparte pannen afmaken en vlees laten rusten; circa 20.00 hoofdgerecht; 21.00 dessert. Zorg voor minimaal twee mensen bij de OFYR (vlees en aardappelen) plus één keukenhulp. Voedingswaarden niet berekend vanwege merkafhankelijke kant-en-klare producten en individuele vleesporties.",
+    "tips": "Definitief driegangen-kerstmenu op zaterdag 19 december 2026 voor 20 personen. Koop 1,4 kg losse rundercarpaccio en de losse toppings; maak het voorgerecht zelf op. Koop 1,1 liter rodewijnjus/-saus en circa 1,1 liter champignonroomsaus kant-en-klaar. Serveer 2 kg honing-tijmwortelen en 1,4 kg frisse gemengde salade (170 g rauwe groente per persoon samen), met een lichte citroen-mosterdvinaigrette. Gebruik glutenvrije dijonmosterd. Controleer de actuele allergeneninformatie van ALLE verpakte onderdelen, inclusief carpacciotoppings en sauzen. Een product dat geschikt is voor coeliakie is niet automatisch geschikt bij tarweallergie. Voorkom kruiscontact op de OFYR, borden, pannen en serveerbestek. Rauwe carpaccio is niet geschikt voor onder meer zwangeren, jonge kinderen en personen met een verminderde weerstand; bied zo nodig een alternatief. De 6,7 kg vlees (3,35 kg bavette en 3,35 kg varkenshaas) is bewust royaal voor grotere vleeseters. Stuur garing op kerntemperatuur; voor kwetsbare gasten aparte volledig doorbakken porties voorzien. De ruime, eerder beproefde pan boven het OFYR-vuur is voor de krieltjes, maar zorg dat 3,6 kg krieltjes niet gaan stomen; bak eventueel in twee rondes met de oven als korte warmhoudmogelijkheid. Vrijdag 18 december: alleen boodschappen doen. Zaterdag 19 december: start om 12.00 met de chocolademousse en zet deze uiterlijk 12.40 koud. Bereid daarna de carpacciotoppings voor. Maak vanaf 13.00 krieltjes en groenten schoon, kook de krieltjes vanaf 13.30 voor, blancheer de wortelen rond 13.50 en bereid de salade en dressing rond 14.10 apart voor. Koel elke portie onmiddellijk na bereiding snel terug in ondiepe bakken of ijswater en bewaar afgedekt bij maximaal 4 °C. Reserveer tot 15.00 voor terugkoelen, opruimen en eventuele uitloop. De middag daarna is vrij. Bewaar carpaccio en gekochte sauzen zoals op de verpakking aangegeven. Zaterdag 19 december: 18.00 OFYR aan; ca. 18.40 carpaccioborden opmaken; 19.00 voorgerecht; 19.10–19.15 aardappelen en varkenshaas; circa 19.30 bavette; 19.25 kant-en-klare sauzen opwarmen; 19.45–19.55 wortelen glaceren, salade pas rond 19.50 met de dressing mengen en vlees laten rusten; circa 20.00 hoofdgerecht; 21.00 dessert. Zorg voor minimaal twee mensen bij de OFYR (vlees en aardappelen) plus één keukenhulp. Voedingswaarden niet berekend vanwege merkafhankelijke kant-en-klare producten en individuele vleesporties.",
     "image": "images/kerstmenu-18-personen-ofyr-bavette-varkenshaas.webp",
-    "image_source": "AI-afbeelding speciaal gemaakt voor het kerstmenu met carpaccio, bavette, varkenshaas, bijgerechten en chocolademousse.",
+    "image_source": "AI-afbeelding speciaal gemaakt voor de eerdere versie van het kerstmenu met carpaccio, bavette, varkenshaas, bijgerechten en chocolademousse; de nieuwe salade is niet afgebeeld.",
     "changeLog": [
       {
         "version": 1,
@@ -14982,6 +15021,11 @@
         "version": 10,
         "date": "2026-12-16",
         "description": "Carpaccio voortaan met los vlees en zelf samengestelde toppings; groentebijgerechten herijkt naar 2 kg honing-tijmwortelen en 1,4 kg haricots verts, inclusief voorbereiding, timers en uitserveerplanning. Vrijdag uitsluitend boodschappen; alle kookvoorbereiding op zaterdag vanaf 12.00 uur."
+      },
+      {
+        "version": 11,
+        "date": "2026-12-18",
+        "description": "Haricots verts vervangen door 1,4 kg frisse gemengde salade met citroen-mosterdvinaigrette; ingrediënten, schaalbare hoeveelheden, voorbereiding en uitserveerplanning aangepast."
       }
     ],
     "nutrition": null,
