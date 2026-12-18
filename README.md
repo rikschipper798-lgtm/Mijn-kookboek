@@ -4,6 +4,20 @@ Persoonlijk online kookboek met recepten, kookmodus en boodschappenlijst.
 
 **Website:** https://rikschipper798-lgtm.github.io/Mijn-kookboek/
 
+## Weekmenu, voorraad en boodschappen
+
+- Verplaats of kopieer een geplande maaltijd naar een andere datum (ook naar
+  een andere week), inclusief receptvariant en porties. Is de datum bezet,
+  dan vraagt verplaatsen om bevestiging voor wisselen en kopiëren om bevestiging
+  voor vervangen. Kookhistorie blijft bij de oorspronkelijke datum.
+- Werk de boodschappenlijst daarna bewust bij via het weekmenu; bestaande
+  losse boodschappen blijven behouden. Verplaatsen/kopiëren wijzigt de lijst niet.
+- Zoek op de boodschappenlijst in **Te kopen**, **Afgerond** en **Al in huis**.
+  Zoeken verbergt alleen niet-passende producten; kopiëren en delen blijven de
+  volledige te kopen lijst gebruiken.
+- Zoek in **Mijn standaardvoorraad** en filter op in huis / niet in huis. De
+  zoekopdracht blijft behouden tijdens het afvinken, zonder de opslag te wijzigen.
+
 ## Recept delen via een link
 
 Op iedere receptpagina staat **Deel recept**, direct onder de knoppen voor koken

@@ -80,7 +80,7 @@ const Ingredients=typeof module==='object'&&module.exports?require('./ingredient
     const members=items.filter(x=>x.group===group);
     if(!members.length)return '';
     return '<fieldset class="pantry-group"><legend>'+escape(group)+'</legend><div class="pantry-grid">'+
-     members.map(p=>'<div class="pantry-product"><label><input type="checkbox" data-pantry-id="'+escape(p.id)+'"'+(p.have?' checked':'')+'>'+
+     members.map(p=>'<div class="pantry-product" data-pantry-search="'+escape(p.name+' '+p.id)+'" data-pantry-have="'+p.have+'"><label><input type="checkbox" data-pantry-id="'+escape(p.id)+'"'+(p.have?' checked':'')+'>'+
       '<span>'+escape(p.name)+'</span></label>'+
       (group==='Zelf toegevoegd'?'<button type="button" data-pantry-remove="'+escape(p.id)+'" aria-label="Verwijder '+escape(p.name)+'">Verwijder</button>':'')+
       '</div>').join('')+'</div></fieldset>';
@@ -88,6 +88,9 @@ const Ingredients=typeof module==='object'&&module.exports?require('./ingredient
    return '<details id="pantryPanel" class="pantry-editor"'+(expanded?' open':'')+'>'+
     '<summary>Mijn standaardvoorraad <span>('+enabled+' in huis)</span></summary>'+
     '<div class="pantry-content"><p>Deze producten heb je volgens je keukenprofiel gewoonlijk in huis. Controleer de hoeveelheid voor het koken. Gedroogde kruiden zijn niet hetzelfde als verse kruiden.</p>'+
+    '<div class="list-filter"><label for="pantrySearch">Zoek in voorraad</label><input id="pantrySearch" type="search" autocomplete="off" placeholder="Bijv. rijst">'+
+    '<label for="pantryFilter">Voorraadstatus</label><select id="pantryFilter"><option value="all">Alle producten</option><option value="true">In huis</option><option value="false">Niet in huis</option></select>'+
+    '<p id="pantryFilterStatus" role="status"></p></div>'+
     categories+'<div class="pantry-add"><label for="pantryNew">Product toevoegen</label>'+
     '<div class="pantry-add-actions"><input id="pantryNew" type="text" maxlength="100" placeholder="Bijv. havermout" autocomplete="off">'+
     '<button type="button" class="btn alt" id="pantryAdd">Voeg toe</button></div>'+

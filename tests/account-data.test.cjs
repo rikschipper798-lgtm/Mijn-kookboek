@@ -88,3 +88,21 @@ test('Planner volgt de gekoppelde eigenaar en lezen schrijft of mengt nooit dage
   assert.deepEqual(D.readPlan(s),{[day]:other});
  }finally{if(original===undefined)delete global.CookbookPersonalCloud;else global.CookbookPersonalCloud=original;}
 });
+
+test('Weekmenu verplaatsen, wisselen en kopiëren behoudt varianten, porties en overige dagen',()=>{
+ const first='2026-12-14',second='2026-12-15',third='2026-12-16',nextWeek='2026-12-21';
+ const a={recipe:'klassieke-saucijzenbroodjes:poesta',servings:3},b={recipe:'arayes:klassiek',servings:4},c={recipe:'gyros:klassiek',servings:2};
+ const original={[first]:a,[second]:b,[third]:c};
+ const copy=D.editPlanDays(original,first,nextWeek,'copy');
+ assert.deepEqual(copy,{...original,[nextWeek]:a});assert.notEqual(copy[nextWeek],a);
+ assert.deepEqual(D.editPlanDays(original,first,nextWeek,'move'),{[second]:b,[third]:c,[nextWeek]:a});
+ assert.deepEqual(D.editPlanDays(original,first,second,'move'),{[first]:b,[second]:a,[third]:c});
+ assert.deepEqual(D.editPlanDays(original,first,second,'copy'),{[first]:a,[second]:a,[third]:c});
+ assert.deepEqual(original,{[first]:a,[second]:b,[third]:c});
+});
+test('Weekmenu weigert een ongeldige datum, lege bron, dezelfde dag of onbekende bewerking',()=>{
+ const day='2026-12-14',plan={[day]:{recipe:'arayes:klassiek',servings:2}};
+ for(const args of [[day,day,'move'],[day,'2026-02-31','copy'],['2026-12-13',day,'move'],[day,'2026-12-15','delete']])
+  assert.throws(()=>D.editPlanDays(plan,...args),/geldige dag/);
+ assert.equal(Object.keys(plan).length,1);
+});
