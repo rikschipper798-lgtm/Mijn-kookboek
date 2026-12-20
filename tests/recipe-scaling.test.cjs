@@ -184,7 +184,7 @@ test('Kerstmenu: alle losse carpacciotoppings zijn verplicht en wortelen en vers
  ['Gemengde sla',400,'g'],['Cherrytomaten',500,'g'],['Komkommer',400,'g'],['Rode ui',100,'g']]);
  assert.equal(v.ingredients[26].qty+vegetables.reduce((sum,i)=>sum+i.qty,0),3400);
  assert.deepEqual(v.ingredients.slice(50,55).map(i=>[i.name,i.qty,i.unit]),[
- ['Extra vierge olijfolie',100,'ml'],['Citroensap',45,'ml'],['Dijonmosterd',15,'g'],['Zout',1,'tl'],['Zwarte peper',0.5,'tl']]);
+ ['Extra vierge olijfolie',100,'ml'],['Citroensap',45,'ml'],['Glutenvrije dijonmosterd',15,'g'],['Zout',1,'tl'],['Zwarte peper',0.5,'tl']]);
  assert.ok(v.ingredients.slice(46).every(i=>!i.optional&&I.registeredName(i.name)));
  assert.ok(!v.ingredients.some(i=>/haricots verts/i.test(i.name)));
  const prep=v.steps.findIndex(s=>s.title.includes('salade en dressing voorbereiden'));

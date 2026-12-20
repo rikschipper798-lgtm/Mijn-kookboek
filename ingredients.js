@@ -148,6 +148,7 @@ const SHOP_PACKS={
  'appelstroop':['pot',350,'ml'],'honing':['pot',350,'ml'],
  'mayonaise':['pot',450,'ml'],'mosterd':['pot',200,'ml'],
  'franse mosterd':['pot',200,'ml'],'dijonmosterd':['pot',200,'ml'],
+ 'glutenvrije dijonmosterd':['pot',200,'ml'],
  'sriracha':['fles',200,'ml'],'citroensap':['fles',200,'ml'],
  'balsamicoazijn':['fles',250,'ml'],'sojasaus':['fles',250,'ml'],
  'ketjap':['fles',250,'ml'],'olijfolie':['fles',500,'ml'],
@@ -159,6 +160,11 @@ const SHOP_PACKS={
  'la trappe dubbel':['fles',330,'ml'],
  'bruin brood':['brood',20,'sneetjes'],'cheddar':['pak',8,'plakken']
 };
+// Indicatieve keukenmaten voor koopadvies: 5 g mosterd per tl, 14 g mayonaise
+// per el (USDA); 1 tl = 5 ml, 1 el = 15 ml. Geen alias voor dieetvereisten.
+const CONDIMENT_DENSITIES=Object.freeze({'dijonmosterd':1,'glutenvrije dijonmosterd':1,'mayonaise':14/15});
+// v3: eerdere gewicht- en volumerijen hadden verschillende sleutels.
+const RECHECK_CONDIMENTS=new Set(['dijonmosterd','mayonaise']);
 const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',pakje:'pakjes',pak:'pakken',bekertje:'bekertjes',zakje:'zakjes',bol:'bollen',bosje:'bosjes',plantje:'plantjes',krop:'kroppen',brood:'broden'};
 
 
@@ -203,6 +209,7 @@ const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',
   "courgette",
   "diepvrieskrulfriet",
   "dijonmosterd",
+  "glutenvrije dijonmosterd",
   "dille",
   "donkere rum om rozijnen in te weken",
   "ei",
@@ -447,8 +454,8 @@ function legacyProfile(item){
    const [unit,size,base]=SHOP_PACKS[name];
    if(base==='g'&&(weight||['el','tl'].includes(c.sourceUnit)&&name==='tomatenpuree'))
     return {id:name,name:label,type:'pack',unit,size,base,spoonGrams:15};
-   if(base==='ml'&&(volume||weight&&name==='honing'))
-    return {id:name,name:label,type:'pack',unit,size,base,density:name==='honing'?1.4:undefined};
+   if(base==='ml'&&(volume||weight&&(name==='honing'||own(CONDIMENT_DENSITIES,name))))
+    return {id:name,name:label,type:'pack',unit,size,base,density:name==='honing'?1.4:CONDIMENT_DENSITIES[name],approximateDensity:own(CONDIMENT_DENSITIES,name)};
    if(base==='sneetjes'&&(c.sourceUnit==='sneetjes'||weight)||base==='plakken'&&c.sourceUnit==='plakken')
     return {id:name,name:label,type:'pack',unit,size,base};
   }
@@ -483,7 +490,7 @@ function legacyProfile(item){
   // New identity for changed groups, so one previously checked alias cannot hide an unchecked other alias.
   // Distinct incompatible measurements of the same product remain distinct rows.
   const name=canonical(item.name);
-  return (affected.has(name)?'winkel:v2:':'winkel:')+p.id+(p.type==='raw'?'|'+p.group:'');
+  return (RECHECK_CONDIMENTS.has(name)?'winkel:v3:':affected.has(name)?'winkel:v2:':'winkel:')+p.id+(p.type==='raw'?'|'+p.group:'');
  }
  function pieceEquivalent(item,n,unusedAliases,format){
   const name=canonical(item.name),weight=PIECE_WEIGHTS[name];
@@ -499,6 +506,13 @@ function legacyProfile(item){
  function savedStatus(row,checks,prefix=''){
   const key=prefix+row.key;
   if(own(checks,key))return Boolean(checks[key]);
+  // Een oude positieve check kan slechts één oude maateenheid betreffen.
+  // Vraag opnieuw bevestiging; behoud expliciete negatieve keuzes.
+  if(RECHECK_CONDIMENTS.has(row.pantryId)&&row.key==='winkel:v3:'+row.pantryId){
+   const old='winkel:'+row.pantryId;
+   const keys=[old,old+'|gewicht|gewicht',...row.legacyKeys];
+   return keys.some(k=>own(checks,prefix+k)&&checks[prefix+k]===false)?false:undefined;
+  }
   const states=[...row.legacyShopGroups].map(([shop,groups])=>{
    if(shop&&own(checks,prefix+shop))return Boolean(checks[prefix+shop]);
    const values=[...groups].map(([combined,original])=>own(checks,prefix+combined)?Boolean(checks[prefix+combined]):own(checks,prefix+original)?Boolean(checks[prefix+original]):undefined);

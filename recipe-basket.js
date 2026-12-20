@@ -154,7 +154,7 @@ function basketItems(){
     const oldCombinedKey=basketName(ingredient.name)+'|'+basketConversion(ingredient.unit).group;
     if(!combined.has(key))combined.set(key,{
      key,name:p.name,pantryId:Ingredients.canonical(ingredient.name),unit:p.unit||p.base,qty:0,numeric:false,text:false,optional:true,
-     type:p.type,base:p.base,size:p.size,grams:0,originalUnits:new Set(),legacyKeys:new Set(),legacyGroups:new Map(),legacyShopGroups:new Map(),recipeNeeds:new Map(),recipeSources:new Set(),manualSources:[],manualQty:0,recipeQty:0,approxWeight:false
+     type:p.type,base:p.base,size:p.size,grams:0,originalUnits:new Set(),legacyKeys:new Set(),legacyGroups:new Map(),legacyShopGroups:new Map(),recipeNeeds:new Map(),recipeSources:new Set(),manualSources:[],manualQty:0,recipeQty:0,approxWeight:false,approxVolume:false
     });
     const row=combined.get(key);
     if(manual)row.manualSources.push(manual);else row.recipeSources.add(source);
@@ -174,6 +174,7 @@ function basketItems(){
     const need=needed*(normalizedNeed==='g'&&measure.group==='gewicht'||normalizedNeed==='ml'&&measure.group==='volume'?measure.factor:1);
     if(Number.isFinite(need))row.recipeNeeds.set(normalizedNeed,(row.recipeNeeds.get(normalizedNeed)||0)+need);
     if(p.type==='weight'&&['tl','el'].includes(measure.sourceUnit))row.approxWeight=true;
+    if(p.approximateDensity&&measure.group==='gewicht')row.approxVolume=true;
     const qty=basketSourceAmount(scaled?{...ingredient,qty:scaledIngredientQty(ingredient,mult)}:ingredient,p);
     if(qty!==null){
      const contribution=scaled?qty:qty*mult;
@@ -206,7 +207,7 @@ function basketAmount(item){
  }
  if(item.type==='pack'){
   const n=item.numeric?Math.max(1,Math.ceil(item.qty/item.size-1e-8)):1;
-  const buy=n+' '+(n===1?item.unit:(SHOP_PLURALS[item.unit]||item.unit));
+  const buy=(item.approxVolume?'ca. ':'')+n+' '+(n===1?item.unit:(SHOP_PLURALS[item.unit]||item.unit));
   if(item.base==='sneetjes'&&item.grams>0){
    const slices=item.qty-item.grams/BREAD_SLICE_GRAMS;
    const counted=slices>1e-8?fmtQty(slices,'sneetjes')+' '+(slices<=1?'snee':'sneetjes')+' + ':'';
@@ -325,7 +326,7 @@ function purchaseRow(row,checks,defaultHome=false){
  return {...row,qty,purchaseQty:qty,stockQty:stock,adjustment:a,
   adjusted:changed,grams:changed?0:row.grams,
   recipeNeeds:changed?new Map([[adjustmentUnit(row),qty]]):row.recipeNeeds,
-  approxWeight:changed?false:row.approxWeight};
+  approxWeight:changed?false:row.approxWeight,approxVolume:changed?false:row.approxVolume};
 }
 // Revalidate on increases regardless of the originating module. Preserve
 // explicit partial stock, fixed purchase quantities and other preferences.
