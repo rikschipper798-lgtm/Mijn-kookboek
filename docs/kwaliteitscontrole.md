@@ -161,3 +161,9 @@ touch-targettests blijven onderdeel van de verplichte kwaliteitscontrole.
 Automatische controles bewijzen geen smaak, sappigheid of krokantheid. Zie
 [praktijkvalidatie van recepten](praktijkvalidatie-recepten.md) voor de open
 kookproeven, criteria, feedbackregistratie en besluitregels voor receptrevisies.
+
+## Dieetvereisten en koopadvies (20 december 2026)
+
+- Een expliciete dieetvereiste hoort in de ingrediëntnaam én in het register; gewone dijonmosterd en glutenvrije dijonmosterd hebben afzonderlijke productidentiteiten, voorraad- en afvinkstatussen. Controleer altijd de verpakking; de app verifieert geen individuele productlabels.
+- De cataloguscontrole op gemengde gewicht- en volumematen wees mayonaise en dijonmosterd aan als nog gescheiden koopregels. Indicatieve dichtheden uitsluitend voor het koopadvies: mosterd 5 g per tl (https://www.woebermustard.com/wp-content/uploads/2016/08/supreme_dijon.pdf), mayonaise 14 g per el (https://www.ars.usda.gov/is/np/NutritiveValueofFoods/NutritiveValueofFoods.pdf). Exacte receptbehoefte blijft in oorspronkelijke eenheden zichtbaar; verpakking en merk kunnen verschillen. Niet-onderbouwde conversies blijven gescheiden.
+- Voor gewone mayonaise en dijonmosterd wordt een nieuwe v3-koopsleutel gebruikt. Een oude positieve afvinkstatus of expliciete voorraadbevestiging voor slechts één eenheid wordt niet overgenomen; oude negatieve status blijft gelden. Oude specifieke koopaanpassingen worden niet automatisch omgerekend. Andere producten en persoonlijke gegevens blijven ongewijzigd.

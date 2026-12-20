@@ -14055,8 +14055,8 @@
     "heat": "Mild kruidig",
     "difficulty": "Gemiddeld (OFYR voor 20 personen; grotendeels vooraf voorbereid)",
     "date": "2026-11-11",
-    "updatedAt": "2026-12-18",
-    "version": 11,
+    "updatedAt": "2026-12-20",
+    "version": 12,
     "recipeType": "maaltijd",
     "featured": false,
     "tags": [
@@ -14393,7 +14393,7 @@
         "group": "Bijgerecht – frisse gemengde salade met glutenvrije citroen-mosterdvinaigrette"
       },
       {
-        "name": "Dijonmosterd",
+        "name": "Glutenvrije dijonmosterd",
         "qty": 15,
         "unit": "g",
         "group": "Bijgerecht – frisse gemengde salade met glutenvrije citroen-mosterdvinaigrette"
@@ -15026,6 +15026,11 @@
         "version": 11,
         "date": "2026-12-18",
         "description": "Haricots verts vervangen door 1,4 kg frisse gemengde salade met citroen-mosterdvinaigrette; ingrediënten, schaalbare hoeveelheden, voorbereiding en uitserveerplanning aangepast."
+      },
+      {
+        "version": 12,
+        "date": "2026-12-20",
+        "description": "Glutenvrije dijonmosterd als afzonderlijk ingrediënt geregistreerd, zodat de dieetvereiste ook op de boodschappenlijst behouden blijft. Hoeveelheden en bereiding ongewijzigd."
       }
     ],
     "nutrition": null,

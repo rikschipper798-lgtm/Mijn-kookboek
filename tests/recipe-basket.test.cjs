@@ -112,3 +112,45 @@ test('Koopadvies behoudt de oorspronkelijke behoefte bij verschillende maateenhe
  assert.equal(b.basketAmount(get(rows,'zout')),'1 pak (6 g + 1 tl nodig)');
  assert.equal(b.basketAmount(get(rows,'griekse yoghurt')),'ca. 115 g (100 g + 1 el nodig)');
 });
+
+test('Mayonaise en dijonmosterd combineren gram en lepel met indicatief koopadvies',()=>{
+ const r=recipe('a',[ing('Dijonmosterd',15,'g'),ing('Dijonmosterd',1,'tl'),ing('Mayonaise',14,'g'),ing('Mayonaise',1,'el')]);
+ const b=engine([r],{a:entry('a')}),rows=b.basketItems();
+ assert.equal(rows.length,2);
+ assert.equal(get(rows,'dijonmosterd').qty,20);
+ assert.equal(get(rows,'mayonaise').qty,30);
+ assert.equal(b.basketAmount(get(rows,'dijonmosterd')),'ca. 1 pot (15 g + 5 ml nodig)');
+ assert.equal(b.basketAmount(get(rows,'mayonaise')),'ca. 1 pot (14 g + 15 ml nodig)');
+});
+test('Glutenvrije dijonmosterd blijft los van gewone dijonmosterd in recept, boodschappen en standaardvoorraad',()=>{
+ const I=require('../ingredients.js'),catalog=require('../recepten.json');
+ const kerst=catalog.find(r=>r.id==='kerstmenu-18-personen-ofyr-bavette-varkenshaas');
+ assert.equal(kerst.ingredients[52].name,'Glutenvrije dijonmosterd');
+ assert.ok(I.registeredName('Glutenvrije dijonmosterd'));
+ assert.ok(I.canonical('Glutenvrije dijonmosterd')!==I.canonical('Dijonmosterd'));
+ const r=recipe('a',[ing('Dijonmosterd',1,'tl'),ing('Glutenvrije dijonmosterd',15,'g'),ing('Glutenvrije dijonmosterd',1,'tl')]);
+ const b=engine([r],{a:entry('a')}),rows=b.basketItems(),ordinary=get(rows,'dijonmosterd'),gf=get(rows,'glutenvrije dijonmosterd');
+ assert.equal(rows.length,2);assert.equal(gf.qty,20);
+ assert.equal(gf.name,'Glutenvrije dijonmosterd');
+ assert.equal(B.savedStatus(gf,{[ordinary.key]:true,'winkel:dijonmosterd':true}),undefined);
+ assert.equal(B.savedStatus(gf,{['al-in-huis:'+ordinary.key]:true},'al-in-huis:'),undefined);
+ const stock=P.create({getItem:()=>JSON.stringify([{id:'dijonmosterd',name:'Dijonmosterd',group:'Zelf toegevoegd',have:true}])},'stock',P.canonical);
+ assert.ok(stock.isHome('Dijonmosterd'));assert.equal(stock.isHome('Glutenvrije dijonmosterd'),false);
+ const actual=engine([kerst],{k:entry(kerst.id,{servings:20})}).basketItems();
+ assert.equal(get(actual,'glutenvrije dijonmosterd').qty,15);
+ assert.ok(!get(actual,'dijonmosterd'));
+ assert.ok(B.parseManual('15 g glutenvrije dijonmosterd'));
+});
+test('Oude positieve afvinkstatus geldt niet voor de nieuwe gecombineerde rij',()=>{
+ const r=recipe('a',[ing('Mayonaise',14,'g'),ing('Mayonaise',1,'el')]);
+ const row=get(engine([r],{a:entry('a')}).basketItems(),'mayonaise');
+ assert.equal(row.key,'winkel:v3:mayonaise');
+ assert.equal(B.savedStatus(row,{'winkel:mayonaise':true}),undefined);
+ assert.equal(B.savedStatus(row,{'winkel:mayonaise|gewicht|gewicht':true}),undefined);
+ assert.equal(B.savedStatus(row,{'al-in-huis:winkel:mayonaise':false},'al-in-huis:'),false);
+ assert.equal(B.savedStatus(row,{[row.key]:true}),true);
+});
+test('Producten zonder betrouwbare omrekening houden incompatibele eenheden gescheiden',()=>{
+ const r=recipe('a',[ing('Onbekend product',30,'g'),ing('Onbekend product',15,'ml')]);
+ assert.equal(engine([r],{a:entry('a')}).basketItems().length,2);
+});
