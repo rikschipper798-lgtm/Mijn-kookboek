@@ -281,7 +281,14 @@ async function testWeekBatches(page){
  assert.equal(await recipesPanel.locator('[data-portion-key]').count(),0);
  await recipesPanel.locator('[data-optional="'+key+'"]').check();
  assert.equal(JSON.parse((await snapshot())[0])[key].includeOptional,true);
- await eggs.getByRole('checkbox').check();
+ // Afvinken verplaatst de regel direct naar het (ingeklapte) onderdeel Afgerond.
+ // Een role-locator ziet de nieuwe checkbox dan niet meer; verifieer de
+ // verplaatsing en de opgeslagen vink op de nieuwe DOM-regel.
+ await eggs.getByRole('checkbox').click();
+ assert.equal(await page.locator('.basket-primary [aria-label="Ei afvinken"]').count(),0);
+ const doneEgg=page.locator('#basketDonePanel [aria-label="Ei afvinken"]');
+ assert.equal(await doneEgg.count(),1);
+ assert.equal(await doneEgg.isChecked(),true);
  const before=await snapshot();
  // Een ontbrekende portie mag geen stille terugval naar twee veroorzaken.
  await planRows.nth(1).locator('.plan-portions').fill('');
