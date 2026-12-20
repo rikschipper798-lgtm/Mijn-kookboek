@@ -2,6 +2,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {validateStep}=require('../recipe-scaling.js');
+const {validTimerSpec}=require('../recipe-cook-mode.js');
 const {validateCatalog}=require('../meal-composer.js');
 const Ingredients=require('../ingredients.js');
 const UNITS=new Set(Ingredients.supportedUnits);
@@ -158,6 +159,11 @@ function validateRecipes(data,{rootDir=path.resolve(__dirname,'..'),existsFile=(
    if(!step||typeof step!=='object'||Array.isArray(step)){fail(loc,'ongeldig stapobject');return;}
    required(step,'title',loc);required(step,'body',loc);
    if(step.duration!==undefined&&!isText(step.duration))fail(loc+'.duration','lege tijdsaanduiding');
+   if(step.timerAlternatives!==undefined&&typeof step.timerAlternatives!=='boolean')fail(loc+'.timerAlternatives','true/false vereist');
+   if(step.timerAlternatives===true&&(!Array.isArray(step.timers)||step.timers.length<2||
+    !step.timers.every(t=>validTimerSpec(t)&&Number.isInteger(t.seconds)&&!t.optional)||
+    new Set(step.timers.map(t=>t.label)).size!==step.timers.length))
+    fail(loc+'.timerAlternatives','minimaal twee unieke, expliciete controletimers voor alternatieve bereidingsmethoden vereist');
    if(!Array.isArray(step.ingredientIndices))fail(loc+'.ingredientIndices','ingrediëntverwijzingen ontbreken');
    else{
     const local=new Set();

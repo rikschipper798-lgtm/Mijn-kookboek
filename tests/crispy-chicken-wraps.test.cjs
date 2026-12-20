@@ -44,3 +44,24 @@ test('Eigen AI-receptfoto is beschikbaar als WebP',()=>{
  assert.ok(image.length>10000);
  assert.match(recipe.image_source,/AI-afbeelding/);
 });
+test('Airfryer en oven zijn volwaardige alternatieven in dezelfde schaalbare kookstap',()=>{
+ assert.equal(recipe.version,2);
+ for(const servings of [1,2,4,6]){
+  const step=C.cookSteps(recipe,servings/recipe.servings,S.renderStep)[1];
+  assert.equal(step.timerAlternatives,true);
+  assert.match(step.body,/Kies één bereidingsmethode/);
+  assert.match(step.body,/Airfryer:.*10–14 minuten op 190 °C/);
+  assert.match(step.body,/Oven:.*15 minuten op 225 °C boven- en onderwarmte/);
+  assert.match(step.body,/minstens 75 °C/);
+  assert.ok(step.body.includes((175*servings)+' g kipfilet'));
+  assert.ok(step.body.includes((20*servings)+' g Santa Maria Crispy Chicken Seasoning Mix'));
+  assert.deepEqual(C.cookStepTimers(step),[
+   {label:'Kip in airfryer',seconds:600,maxSeconds:840,perBatch:true},
+   {label:'Kip in oven',seconds:900,maxSeconds:900,perBatch:true}
+  ]);
+  assert.deepEqual(step.ingredientIndices,[0,1,2]);
+ }
+ assert.match(recipe.cookPlan[0].action,/oven zo nodig op extra tijd/);
+ assert.match(recipe.timeNote,/Ovenvoorverwarming en meerdere bakrondes/);
+ assert.match(recipe.cookingCue,/airfryer of oven/);
+});

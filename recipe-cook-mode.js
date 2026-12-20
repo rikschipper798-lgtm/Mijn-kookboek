@@ -13,6 +13,7 @@ function cookSteps(view,mult,scaledStepBody){
   duration:typeof step==='string'?'':step.duration||'',
   body:scaledStepBody(view,step,mult),
   ...(Array.isArray(step?.timers)?{timers:step.timers}:{}),
+  ...(step?.timerAlternatives===true?{timerAlternatives:true}:{}),
   ...(view.timerContexts?.[index]?{timerContext:view.timerContexts[index]}:{}),
   // Indices verwijzen naar de ingrediënten van de gekozen receptvariant.
   ingredientIndices:typeof step==='object'&&Array.isArray(step.ingredientIndices)?step.ingredientIndices:null
@@ -70,6 +71,26 @@ function cookStepTimers(step){
  if(Array.isArray(step?.timers))return step.timers.filter(validTimerSpec);
  const inferred=inferStepTimerSuggestion(step);
  return inferred?[{label:step.title||'Bereiding',...inferred}]:[];
+}
+// Alternatieve apparaten zijn één bereiding per ronde, geen reeks verplichte
+// timers. Behoud de gekozen optie binnen de sessie en herstel een gebruikte
+// methode aan de hand van de laatst bewaarde timer van deze stap.
+function timerEntryLabel(step,spec){
+ const label=spec?.label||step.title;
+ return label+(spec?.perSide?' (per kant)':spec?.perBatch?' (per ronde)':'');
+}
+function timerChoiceForStep(step,preferred,timers=[]){
+ const options=cookStepTimers(step);
+ if(step.timerAlternatives===true){
+  if(preferred===-1||Number.isInteger(preferred)&&options[preferred]&&!options[preferred].external)return preferred;
+  for(const entry of [...timers].reverse()){
+   if(entry.step!==step.index)continue;
+   const candidate=options.findIndex(spec=>!spec.external&&timerEntryLabel(step,spec)===entry.label);
+   if(candidate>=0)return candidate;
+  }
+ }
+ const first=options.findIndex(t=>!t.external&&!t.optional);
+ return first>=0?first:options.findIndex(t=>!t.external);
 }
 function cookStepTimerSuggestion(step){
  return cookStepTimers(step).find(t=>validSeconds(t.seconds))||null;
@@ -186,5 +207,5 @@ function progress(index,done,basis){return {step:index,done:Boolean(done),...(ba
 function relevantIngredients(items,step,showAll){
  return showAll||step.ingredientIndices===null?items:step.ingredientIndices.map(index=>items[index]).filter(Boolean);
 }
-return {sessionKey,timerStorageKey,restoreTimers,cookSteps,unfinishedTimers,repeatTimer,timerOverview,timerEntryContext,timerResourceConflicts,cookStepTimerMinutes,cookStepTimerSuggestion,cookStepTimers,validTimerSpec,durationRanges,cookTimerText,emptyTimer,currentSeconds,validMinutes,validSeconds,tick,action,actionSeconds,extendTimer,tickTimers,resumeIndex,resumeStatus,cookBasis,progress,relevantIngredients};
+return {sessionKey,timerStorageKey,restoreTimers,cookSteps,unfinishedTimers,repeatTimer,timerOverview,timerEntryContext,timerResourceConflicts,timerEntryLabel,timerChoiceForStep,cookStepTimerMinutes,cookStepTimerSuggestion,cookStepTimers,validTimerSpec,durationRanges,cookTimerText,emptyTimer,currentSeconds,validMinutes,validSeconds,tick,action,actionSeconds,extendTimer,tickTimers,resumeIndex,resumeStatus,cookBasis,progress,relevantIngredients};
 });

@@ -21829,7 +21829,8 @@
       "Santa Maria",
       "Cheddar",
       "Airfryer",
-      "Mexicaans"
+      "Mexicaans",
+      "Oven"
     ],
     "ingredients": [
       {
@@ -22022,7 +22023,7 @@
       },
       {
         "title": "Crispy chicken bereiden",
-        "body": "Verwarm de airfryer voor op 190 °C. Snijd 350 g kipfilet in gelijkmatige reepjes en meng met 1 el zonnebloemolie en circa 40 g Santa Maria Crispy Chicken Seasoning Mix (volg bij afwijkingen de verpakking). Verdeel de kip in één laag over het mandje, zo nodig in rondes. Bak circa 10–14 minuten op 190 °C en schud halverwege voorzichtig om. Controleer het dikste stuk met een schone thermometer: minstens 75 °C. Volg zo nodig de verpakking en verleng de baktijd tot de kip gaar is. Gebruik schone materialen voor de overige ingrediënten.",
+        "body": "Kies één bereidingsmethode en verwarm de airfryer voor op 190 °C of de oven op 225 °C boven- en onderwarmte. Snijd 350 g kipfilet in gelijkmatige reepjes en meng met 1 el zonnebloemolie en circa 40 g Santa Maria Crispy Chicken Seasoning Mix (volg bij afwijkingen de verpakking).\n\nAirfryer: verdeel de kip in één laag over het mandje, zo nodig in rondes. Bak circa 10–14 minuten op 190 °C en schud halverwege voorzichtig om.\n\nOven: leg de kip in één laag op een met bakpapier beklede bakplaat en bak in de voorverwarmde oven circa 15 minuten op 225 °C boven- en onderwarmte.\n\nVoor beide methoden: controleer het dikste stuk met een schone thermometer: minstens 75 °C. Volg zo nodig de verpakking en verleng de baktijd tot de kip gaar is. Gebruik schone materialen voor de overige ingrediënten.",
         "ingredientIndices": [
           0,
           1,
@@ -22048,9 +22049,16 @@
             "seconds": 600,
             "maxSeconds": 840,
             "perBatch": true
+          },
+          {
+            "label": "Kip in oven",
+            "seconds": 900,
+            "maxSeconds": 900,
+            "perBatch": true
           }
         ],
-        "duration": "10–14 min per ronde"
+        "duration": "Airfryer: 10–14 min per ronde · oven: ca. 15 min per ronde",
+        "timerAlternatives": true
       },
       {
         "title": "Paprika roosteren",
@@ -22196,21 +22204,21 @@
         "timers": []
       }
     ],
-    "tips": "Laat de ui goed uitlekken, droog de rauwe groenten en voeg de kip en saus vlak voor het eten toe. Bij grotere porties kan de airfryer meerdere rondes nodig hebben. Ovenalternatief: bak de kip volgens de verpakking in een voorverwarmde oven op 225 °C boven- en onderwarmte, circa 15 minuten; controleer altijd op minimaal 75 °C in de kern. Gebruik de op het actuele zakje aangegeven dosering en voeg geen extra zout aan de kip toe.",
+    "tips": "Laat de ui goed uitlekken, droog de rauwe groenten en voeg de kip en saus vlak voor het eten toe. Bij grotere porties kan de airfryer meerdere rondes nodig hebben. Kies de airfryer of oven in de bereidingsstap, controleer altijd op minimaal 75 °C in de kern. Gebruik de op het actuele zakje aangegeven dosering en voeg geen extra zout aan de kip toe.",
     "recipeType": "maaltijd",
-    "cookingCue": "Kip krokant bakken in de airfryer",
+    "cookingCue": "Kip krokant bakken in airfryer of oven",
     "totalTimeEstimated": true,
-    "timeNote": "De ui marineert minstens 15 minuten tijdens de overige bereiding. Paprika, saus en rauwe groenten worden voorbereid terwijl de kip bakt. Meerdere bakrondes verlengen de tijd.",
+    "timeNote": "Richttijd circa 30 minuten met de airfryer. De ui marineert minstens 15 minuten tijdens de overige bereiding. Paprika, saus en rauwe groenten worden voorbereid terwijl de kip bakt. Ovenvoorverwarming en meerdere bakrondes kunnen de totale tijd verlengen.",
     "marinateMinutes": 15,
     "marinateTiming": "parallel",
     "cookPlan": [
       {
         "when": "0–5 min",
-        "action": "Rode ui marineren en airfryer voorverwarmen."
+        "action": "Richtplanning airfryer; reken bij de oven zo nodig op extra tijd. Rode ui marineren en gekozen apparaat voorverwarmen."
       },
       {
         "when": "5–10 min",
-        "action": "Kip snijden en coaten; start de airfryer."
+        "action": "Kip snijden en coaten; start de gekozen bereiding zodra het apparaat op temperatuur is."
       },
       {
         "when": "10–22 min",
@@ -22223,8 +22231,14 @@
     ],
     "image": "images/crispy-chicken-cheese-wraps.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor de crispy chicken & cheese wraps",
-    "version": 1,
-    "updatedAt": null,
-    "changeLog": []
+    "version": 2,
+    "updatedAt": "2026-12-20",
+    "changeLog": [
+      {
+        "version": 2,
+        "date": "2026-12-20",
+        "description": "Airfryer- en ovenbereiding met afzonderlijke controletimers geïntegreerd in de kookstap; kookplanning en tips verduidelijkt."
+      }
+    ]
   }
 ]
