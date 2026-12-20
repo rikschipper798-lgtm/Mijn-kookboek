@@ -78,11 +78,15 @@ function validPersonal(payload,pantry){
   value.entries.every(r=>backupObject(r)&&typeof r.key==='string'&&r.key.length>0&&r.key.length<=2000&&
    (r.qty===null||Number.isFinite(r.qty)&&r.qty>=0&&r.qty<=1e12))&&
   new Set(value.entries.map(r=>r.key)).size===value.entries.length);
- const basketData=backupMap(data.basket,'boodschappenrecepten',value=>
+ const basketData=backupMap(data.basket,'boodschappenrecepten',(value,key)=>
   backupObject(value)&&typeof value.id==='string'&&backupKey(value.id)&&
   (value.variantId===undefined||typeof value.variantId==='string'&&value.variantId.length<=200)&&
   Number.isFinite(value.servings)&&value.servings>=1&&value.servings<=1000&&
-  (value.includeOptional===undefined||typeof value.includeOptional==='boolean'),1000);
+  (value.includeOptional===undefined||typeof value.includeOptional==='boolean')&&
+  (value.weekBatches===undefined||key.startsWith('weekmenu:')&&Array.isArray(value.weekBatches)&&
+   value.weekBatches.length>=2&&value.weekBatches.length<=7&&
+   value.weekBatches.every(n=>Number.isInteger(n)&&n>=1)&&
+   value.weekBatches.reduce((sum,n)=>sum+n,0)===value.servings),1000);
  const basketChecks=backupMap(data.basketChecks,'boodschappenstatussen',(value,key)=>{
   if(key==='boodschappen-voorkeuren'){
    const departments=['Groente en fruit','Vlees en vis','Zuivel en eieren','Brood en bakkerij','Diepvries','Voorraad en overige','Extra boodschappen'];

@@ -6,7 +6,7 @@ const S=require('../recipe-scaling.js');
 const P=require('../pantry.js');
 const ing=(name,qty,unit,extra={})=>({name,qty,unit,...extra});
 const recipe=(id,ingredients,extra={})=>({id,title:id,servings:2,ingredients,...extra});
-const engine=(recipes,basket,checked={})=>B.create({aliases:P.aliases,recipes,basket,checked,
+const engine=(recipes,basket,checked={},manualChecks={})=>B.create({aliases:P.aliases,recipes,basket,checked,manualChecks,
  allIngredients:r=>r.ingredients||[],viewFor:(r,id)=>({...r,...r.variants?.find(v=>v.id===id)}),
  portions:r=>r.servings||2,listKey:(id,v)=>id+':'+v,scaledIngredientQty:S.ingredientQty,
  fmtQty:S.formatQty,amount:(i,m)=>S.formatQty(S.ingredientQty(i,m),i.unit)+' '+i.unit,title:r=>r.title,number:x=>Number(x)||0});
@@ -153,4 +153,71 @@ test('Oude positieve afvinkstatus geldt niet voor de nieuwe gecombineerde rij',(
 test('Producten zonder betrouwbare omrekening houden incompatibele eenheden gescheiden',()=>{
  const r=recipe('a',[ing('Onbekend product',30,'g'),ing('Onbekend product',15,'ml')]);
  assert.equal(engine([r],{a:entry('a')}).basketItems().length,2);
+});
+
+test('Weekmenu bewaart afzonderlijke bereidingsporties, ook bij gelijk totaal en verplaatsing',()=>{
+ const key='cake:klassiek',days=['2026-12-21','2026-12-22','2026-12-23'];
+ const id='weekmenu:'+days[0]+':'+key,basket={[id]:entry('cake',{variantId:'klassiek',servings:4})};
+ const plan={[days[0]]:{recipe:key,servings:1},[days[1]]:{recipe:key,servings:3}};
+ const state=B.weekSelection(plan,days,basket);
+ assert.deepEqual(state.batches.get(key),[1,3]);
+ assert.equal(state.upToDate,false);assert.deepEqual(state.changes,[{recipeKey:key,before:4,after:4,beforeBatches:[4],afterBatches:[1,3]}]);
+ basket[id].weekBatches=[1,3];
+ assert.equal(B.weekSelection(plan,days,basket).upToDate,true);
+ const moved={[days[2]]:plan[days[0]],[days[1]]:plan[days[1]]};
+ assert.equal(B.weekSelection(moved,days,basket).upToDate,true);
+ assert.equal(B.weekSelection({[days[0]]:{recipe:key,servings:2},[days[1]]:{recipe:key,servings:2}},days,basket).upToDate,false);
+});
+
+test('Vaste en afgeronde ingrediënten worden per bereiding en niet per week berekend',()=>{
+ const r=recipe('cake',[ing('Ei',2,'stuks',{scaleRoundTo:2}),ing('Zonnebloemolie',1200,'ml',{scaleFixed:true}),ing('Rijst',100,'g'),ing('Feta',50,'g',{optional:true})]);
+ const key='weekmenu:2026-12-21:cake:klassiek';
+ const basket={[key]:entry('cake',{servings:4,weekBatches:[1,3],variantId:'klassiek',includeOptional:false})};
+ const rows=engine([r],basket).basketItems();
+ assert.equal(get(rows,'ei').qty,6);
+ assert.equal(get(rows,'zonnebloemolie').qty,2400);
+ assert.equal(get(rows,'rijst').qty,200);
+ assert.equal(get(rows,'feta'),undefined);
+ const legacy=engine([r],{[key]:entry('cake',{servings:4,variantId:'klassiek'})}).basketItems();
+ assert.equal(get(legacy,'ei').qty,4);assert.equal(get(legacy,'zonnebloemolie').qty,1200);
+ const checked={'cake:klassiek':B.setIngredientCheck(r.ingredients,2,undefined,0,true,S.ingredientQty)};
+ assert.equal(get(engine([r],basket,checked).basketItems(),'ei').qty,6);
+ assert.equal(engine([r],basket,checked).alreadyHomeFromRecipes().length,0);
+ checked['cake:klassiek']=B.setIngredientCheck(r.ingredients,3,undefined,0,true,S.ingredientQty);
+ assert.equal(get(engine([r],basket,checked).basketItems(),'ei'),undefined);
+ assert.equal(engine([r],basket,checked).alreadyHomeFromRecipes()[0].quantity,'6 stuks');
+ const newRows=engine([r],{...basket,'cake:klassiek':entry('cake',{variantId:'klassiek'})},checked).basketItems();
+ assert.equal(get(newRows,'ei').qty,6); // de zes bevestigde eieren mogen niet dubbel tellen
+});
+
+test('Gegevenscontract bewaart geldige weekbereidingen en weigert inconsistente back-ups',()=>{
+ const D=require('../account-data.js'),key='weekmenu:2026-12-21:cake:klassiek',pantry=P.create({getItem:()=>null},'voorraad',P.canonical);
+ const base={favorites:[],ingredientChecks:{},basket:{[key]:entry('cake',{servings:4,weekBatches:[1,3]})},basketChecks:{},notes:{},cookProgress:{},pantry:pantry.defaults()};
+ assert.deepEqual(D.personal(base,pantry).basket[key].weekBatches,[1,3]);
+ for(const invalid of [[1,2],[0,4],[1.5,2.5],[],[4],[1,1,1,1,1,1,1,1]]){
+  assert.throws(()=>D.personal({...base,basket:{[key]:{...base.basket[key],weekBatches:invalid}}},pantry),/Ongeldige boodschappenrecepten/);
+ }
+ assert.throws(()=>D.personal({...base,basket:{'cake:klassiek':base.basket[key]}},pantry),/Ongeldige boodschappenrecepten/);
+});
+
+test('Werkelijke lavacake-week met twee varianten, losse eieren en afgevinkte voorraad',()=>{
+ const r=require('../recepten.json').find(r=>r.id==='chocolade-lavacake-pure-chocolade');
+ const key='weekmenu:2026-12-21:'+r.id+':klassiek',variantKey='weekmenu:2026-12-21:'+r.id+':melkchocolade';
+ const basket={[key]:entry(r.id,{variantId:'klassiek',servings:4,weekBatches:[2,2],includeOptional:false}),
+  [variantKey]:entry(r.id,{variantId:'melkchocolade',servings:1,includeOptional:false})};
+ const checks={'extra-boodschap:2 eieren':true,'extra-boodschap:Keukenrol':true};
+ const before=engine([r],basket,{},checks).basketItems(),egg=get(before,'ei');
+ assert.equal(egg.qty,8);
+ checks[egg.key]=true;
+ const nextBasket={...basket,[key]:{...basket[key],weekBatches:[1,3]}};
+ const nextEngine=engine([r],nextBasket,{},checks),after=nextEngine.basketItems(),newEgg=get(after,'ei');
+ assert.equal(newEgg.qty,10);
+ assert.equal(newEgg.manualQty,2);
+ assert.equal(newEgg.recipeQty,8);
+ const next=B.revalidateChecks(before,after,checks);
+ assert.equal(next[egg.key],false);
+ assert.equal(next['extra-boodschap:2 eieren'],false);
+ assert.equal(next['extra-boodschap:Keukenrol'],true);
+ assert.match(B.exportList(after,nextEngine.basketAmount,row=>B.savedStatus(row,next)===true),/Ei — 10 stuks/);
+ assert.equal(basket[key].weekBatches.join('+'),'2+2');
 });

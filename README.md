@@ -12,6 +12,13 @@ Persoonlijk online kookboek met recepten, kookmodus en boodschappenlijst.
   voor vervangen. Kookhistorie blijft bij de oorspronkelijke datum.
 - Werk de boodschappenlijst daarna bewust bij via het weekmenu; bestaande
   losse boodschappen blijven behouden. Verplaatsen/kopiëren wijzigt de lijst niet.
+- Plan je dezelfde variant op meerdere dagen, dan blijven de porties per
+  bereiding bewaard. Ingrediënten met vaste of afgeronde hoeveelheden (zoals
+  eieren voor lavacake) worden apart geschaald en daarna opgeteld. Wijzig
+  weekporties per dag in de planner; losse recepten blijven apart aanpasbaar.
+  Een oudere samengevoegde lijstregel vraagt eenmalig bewust bijwerken als
+  dezelfde variant meerdere keren in de week is gepland. Er verandert niets
+  automatisch aan je bestaande persoonlijke lijst.
 - Zoek op de boodschappenlijst in **Te kopen**, **Afgerond** en **Al in huis**.
   Zoeken verbergt alleen niet-passende producten; kopiëren en delen blijven de
   volledige te kopen lijst gebruiken.

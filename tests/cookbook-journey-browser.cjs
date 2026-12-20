@@ -250,6 +250,80 @@ async function testWeekAndVariant(page){
   assert.equal(await page.locator('#recipeQty').inputValue(),'1');
 }
 
+// Dezelfde variant op meerdere dagen kan andere koophoeveelheden hebben bij
+// hetzelfde aantal porties. Verifieer de echte winkelrij, status, extra's,
+// herladen, keuzes en undo in plaats van alleen de totalen in opslag.
+async function testWeekBatches(page){
+ await page.locator('#shoppingNav').click();
+ await page.locator('#basketExtra').fill('2 eieren\nKeukenrol');
+ await page.locator('#basketExtraForm button[type=submit]').click();
+ await page.locator('[aria-label="Keukenrol afvinken"]').check();
+ await page.locator('#weeklyPlanner summary').click();
+ const recipe='chocolade-lavacake-pure-chocolade',classic=recipe+':klassiek',variant=recipe+':melkchocolade';
+ const planRows=page.locator('.plan-day'),apply=page.locator('#applyWeek');
+ const choose=async(index,key,servings)=>{
+  const row=planRows.nth(index);
+  await row.locator('.plan-recipe').selectOption(key);
+  await row.locator('.plan-portions').fill(String(servings));
+  await row.locator('.plan-portions').press('Tab');
+ };
+ const snapshot=()=>page.evaluate(()=>['mijn-kookboek-boodschappen','mijn-kookboek-boodschappenchecks'].map(key=>localStorage.getItem(key)));
+ const eggs=page.locator('.basket-product-row').filter({has:page.locator('[aria-label="Ei afvinken"]')});
+ await choose(0,classic,2);await choose(1,classic,2);await choose(2,variant,1);
+ await apply.click();
+ const key=Object.keys(JSON.parse((await snapshot())[0])).find(k=>k.endsWith(classic));
+ const variantKey=Object.keys(JSON.parse((await snapshot())[0])).find(k=>k.endsWith(variant));
+ assert.deepEqual(JSON.parse((await snapshot())[0])[key].weekBatches,[2,2]);
+ assert.match(await eggs.innerText(),/8 stuks/);
+ const recipesPanel=page.locator('#basketRecipesPanel');
+ await recipesPanel.locator('summary').click();
+ assert.match(await recipesPanel.innerText(),/Bereidingen: 2 \+ 2 porties/);
+ assert.equal(await recipesPanel.locator('[data-portion-key]').count(),0);
+ await recipesPanel.locator('[data-optional="'+key+'"]').check();
+ assert.equal(JSON.parse((await snapshot())[0])[key].includeOptional,true);
+ // Afvinken verplaatst de regel direct naar het (ingeklapte) onderdeel Afgerond.
+ // Een role-locator ziet de nieuwe checkbox dan niet meer; verifieer de
+ // verplaatsing en de opgeslagen vink op de nieuwe DOM-regel.
+ await eggs.getByRole('checkbox').click();
+ assert.equal(await page.locator('.basket-primary [aria-label="Ei afvinken"]').count(),0);
+ const doneEgg=page.locator('#basketDonePanel [aria-label="Ei afvinken"]');
+ assert.equal(await doneEgg.count(),1);
+ assert.equal(await doneEgg.isChecked(),true);
+ const before=await snapshot();
+ // Een ontbrekende portie mag geen stille terugval naar twee veroorzaken.
+ await planRows.nth(1).locator('.plan-portions').fill('');
+ await planRows.nth(1).locator('.plan-portions').press('Tab');
+ await apply.click();
+ assert.deepEqual(await snapshot(),before);
+ assert.equal(await planRows.nth(1).locator('.plan-portions').evaluate(el=>el.validity.valueMissing),true);
+ await choose(0,classic,1);await choose(1,classic,3);
+ assert.match(await page.locator('#basketWeekState').innerText(),/verschillen/);
+ page.once('dialog',dialog=>{assert.match(dialog.message(),/4 → 4 porties; bereidingsporties 2 \+ 2 → 1 \+ 3/);return dialog.dismiss();});
+ await apply.click();assert.deepEqual(await snapshot(),before);
+ page.once('dialog',dialog=>dialog.accept());
+ await apply.click();
+ const updated=JSON.parse((await snapshot())[0]);
+ assert.deepEqual(updated[key].weekBatches,[1,3]);
+ assert.equal(updated[key].includeOptional,true);
+ assert.equal(updated[variantKey].servings,1);
+ assert.match(await eggs.innerText(),/10 stuks/);
+ assert.equal(await eggs.getByRole('checkbox').isChecked(),false);
+ assert.equal(await page.locator('[aria-label="Keukenrol afvinken"]').isChecked(),true);
+ await page.locator('#undoBasketRemoval').click();
+ assert.deepEqual(await snapshot(),before);
+ assert.match(await page.locator('#basketWeekState').innerText(),/verschillen/);
+ page.once('dialog',dialog=>dialog.accept());await apply.click();
+ const after=await snapshot();
+ await page.reload();
+ await page.locator('#basketWeekState').waitFor();
+ assert.deepEqual(await snapshot(),after);
+ assert.match(await page.locator('#basketWeekState').innerText(),/Actueel/);
+ assert.match(await eggs.innerText(),/10 stuks/);
+ assert.match(await page.locator('#basketExportPreview').inputValue(),/Ei — 10 stuks/);
+ const validated=await page.evaluate(()=>window.CookbookData.readPersonal(localStorage,pantry).basket);
+ assert.deepEqual(validated[key].weekBatches,[1,3]);
+}
+
 async function testBrowseJourney(page, width) {
   const cards = page.locator('#cards .card[data-recipe]');
   const ids = () => cards.evaluateAll(nodes => nodes.map(node => node.dataset.recipe));
@@ -721,6 +795,13 @@ async function testIntegratedJourney(page,width) {
       await page.reload();
       await page.locator('#cards .card').last().waitFor();
       await testWeekAndVariant(page);
+      await page.evaluate(()=>localStorage.clear());
+      await page.goto(url);
+      await page.reload();
+      await page.locator('#cards .card').last().waitFor();
+      await testWeekBatches(page);
+      results.push({width,passed:true,journey:'Weekbereidingen → varianten → extra boodschappen → herberekenen → undo → herladen'});
+
       await page.evaluate(()=>localStorage.clear());
       await page.goto(url);
       await page.locator('#cards .card').last().waitFor();

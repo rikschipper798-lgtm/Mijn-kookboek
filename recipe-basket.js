@@ -47,6 +47,14 @@ function setIngredientCheck(items,mult,state,index,marked,scale){
  else entries.delete(keys[index]);
  return {format:2,entries:[...entries].map(([key,qty])=>({key,qty}))};
 }
+// Een weekrecept blijft één winkelbron, maar de bereidingen hebben elk hun
+// eigen schaalronde. Oude lijstregels zonder verdeling blijven één bereiding
+// tot de gebruiker het weekmenu bewust opnieuw verwerkt.
+function entryBatches(entry){
+ const b=entry.weekBatches;
+ return Array.isArray(b)&&b.length>=2&&b.length<=7&&b.every(n=>Number.isInteger(n)&&n>=1)&&
+  b.reduce((sum,n)=>sum+n,0)===entry.servings?[...b].sort((a,b)=>a-b):[entry.servings];
+}
 function create({aliases,recipes,findRecipe=id=>recipes.find(r=>r.id===id),basket,checked,allIngredients,viewFor,portions,listKey,scaledIngredientQty,fmtQty,amount,title,number,manualChecks={}}){
 // Een basisrecept kan als kant-en-klaar product worden gekocht of worden
 // uitgesplitst in grondstoffen op basis van de werkelijke opbrengst.
@@ -70,6 +78,12 @@ function hasOptionalIngredients(view,entry,visited=new Set()){
 // Een bevestigde receptregel is een eindige voorraad, niet opnieuw beschikbaar
 // voor iedere vermelding van hetzelfde recept. Verdeel per exacte receptvariant
 // en regel; dek alleen volledige regels af (bestaande veilige opschaalregel).
+const multipliers=(entry,view)=>entryBatches(entry).map(n=>Math.max(1,number(n))/portions(view));
+const entryScale=(entry,view)=>(item)=>multipliers(entry,view).reduce((sum,m)=>sum+scaledIngredientQty(item,m),0);
+function entryAmount(item,entry,view){
+ if(item.qty===null||item.qty===undefined)return amount(item,1);
+ return amount({...item,qty:entryScale(entry,view)(item),scaleFixed:false,scaleRoundTo:0},1);
+}
 let allocatedChecks;
 function allocateChecks(){
  const groups=new Map(),result=new Map();
@@ -90,12 +104,12 @@ function allocateChecks(){
   for(const {entry,recipe,variant} of entries){
    const view=viewFor(recipe,variant),items=allIngredients(view),keys=ingredientKeys(items);
    const mult=Math.max(1,number(entry.servings))/portions(view),indices=[];
-   const status=ingredientCheckStatus(items,mult,state,scaledIngredientQty);
+   const scale=entryScale(entry,view),status=ingredientCheckStatus(items,mult,state,scale);
    for(const index of status.indices){
     const item=items[index],key=keys[index];
     if(item.optional&&entry.includeOptional===false)continue;
     if(!remaining.has(key))continue;
-    const have=remaining.get(key),need=neededQty(item,mult,scaledIngredientQty);
+    const have=remaining.get(key),need=neededQty(item,mult,scale);
     if(need===null&&have===null){indices.push(index);remaining.delete(key);}
     else if(Number.isFinite(need)&&Number.isFinite(have)&&have>=need-1e-8){
      indices.push(index);remaining.set(key,Math.max(0,have-need));
@@ -108,24 +122,23 @@ function allocateChecks(){
 }
 function basketEntryCheckStatus(entry,view,recipeId){
  if(!allocatedChecks)allocatedChecks=allocateChecks();
- return allocatedChecks.get(entry)||ingredientCheckStatus(allIngredients(view),Math.max(1,number(entry.servings))/portions(view),checked[listKey(recipeId,entry.variantId||'klassiek')],scaledIngredientQty);
+ return allocatedChecks.get(entry)||ingredientCheckStatus(allIngredients(view),Math.max(1,number(entry.servings))/portions(view),checked[listKey(recipeId,entry.variantId||'klassiek')],entryScale(entry,view));
 }
 function basketIngredients(entry,view,recipeId){
- const mult=Math.max(1,number(entry.servings))/portions(view);
  const available=new Set(basketEntryCheckStatus(entry,view,recipeId).indices);
  const rows=[];
  function expand(item,factor,mode,visited){
   if(item.optional&&entry.includeOptional===false)return;
   const component=componentRecipe(item);
   if(component&&mode!=='buy'&&!visited.has(component.id)){
-   const next=factor*Number(item.qty)/Number(component.outputQty);
+   const next=scaledIngredientQty(item,factor)/Number(component.outputQty);
    for(const sub of allIngredients(component))expand(sub,next,'make',new Set([...visited,component.id]));
    return;
   }
   rows.push({item:component&&mode==='buy'?{...item,name:item.readyMadeName||item.name}:item,mult:factor});
  }
  allIngredients(view).forEach((item,index)=>{
-  if(!available.has(index))expand(item,mult,componentMode(entry,index),new Set([recipeId]));
+  if(!available.has(index))for(const mult of multipliers(entry,view))expand(item,mult,componentMode(entry,index),new Set([recipeId]));
  });
  return rows;
 }
@@ -237,19 +250,18 @@ function alreadyHomeFromRecipes(){
   const recipe=findRecipe(entry.id);
   if(!recipe)continue;
   const view=viewFor(recipe,entry.variantId),items=allIngredients(view);
-  const mult=Math.max(1,number(entry.servings))/portions(view);
   const selected=basketEntryCheckStatus(entry,view,recipe.id).indices;
   for(const index of selected){
    if(!Number.isInteger(index)||index<0||index>=items.length)continue;
    const item=items[index];
    if(item.optional&&entry.includeOptional===false)continue;
-   result.push({name:item.name,quantity:amount(item,mult),recipe:title(view)});
+   result.push({name:item.name,quantity:entryAmount(item,entry,view),recipe:title(view)});
   }
  }
  return result;
 }
 
- return {componentRecipe,componentMode,hasOptionalIngredients,basketEntryCheckStatus,basketIngredients,basketItems,basketAmount,alreadyHomeFromRecipes};
+ return {componentRecipe,componentMode,entryAmount,hasOptionalIngredients,basketEntryCheckStatus,basketIngredients,basketItems,basketAmount,alreadyHomeFromRecipes};
 }
 
 // De actieve boodschappenweek volgt uit de bestaande bronvermeldingen.
@@ -260,7 +272,9 @@ function weekSources(basket){
 }
 function weekSelection(plan,days,basket,valid=()=>true){
  const week=days[0],sources=weekSources(basket),activeWeeks=[...new Set(sources.map(s=>s.week))].sort();
- const totals=new Map(),existing=new Map(sources.filter(s=>s.week===week).map(s=>[s.recipeKey,s.entry.servings]));
+ const totals=new Map(),batches=new Map(),localSources=sources.filter(s=>s.week===week);
+ const existing=new Map(localSources.map(s=>[s.recipeKey,s.entry.servings]));
+ const previousBatches=new Map(localSources.map(s=>[s.recipeKey,entryBatches(s.entry)]));
  const other=sources.filter(s=>s.week!==week);
  let error='';
  for(const day of days){
@@ -270,9 +284,16 @@ function weekSelection(plan,days,basket,valid=()=>true){
   const total=(totals.get(entry.recipe)||0)+entry.servings;
   if(!Number.isInteger(total)||total<1||total>1000){error='Kies maximaal 1000 porties per recept per week.';break;}
   totals.set(entry.recipe,total);
+  const sizes=batches.get(entry.recipe)||[];
+  sizes.push(entry.servings);batches.set(entry.recipe,sizes);
+
  }
- const changes=error?[]:[...new Set([...existing.keys(),...totals.keys()])].map(recipeKey=>({recipeKey,before:existing.get(recipeKey)||0,after:totals.get(recipeKey)||0})).filter(c=>c.before!==c.after);
- return {week,activeWeeks,totals,existing,other,changes,error,applied:existing.size>0,upToDate:!error&&existing.size>0&&!changes.length&&!other.length};
+ for(const sizes of batches.values())sizes.sort((a,b)=>a-b);
+ const changes=error?[]:[...new Set([...existing.keys(),...totals.keys()])].map(recipeKey=>({
+  recipeKey,before:existing.get(recipeKey)||0,after:totals.get(recipeKey)||0,
+  beforeBatches:previousBatches.get(recipeKey)||[],afterBatches:batches.get(recipeKey)||[]
+ })).filter(c=>c.before!==c.after||JSON.stringify(c.beforeBatches)!==JSON.stringify(c.afterBatches));
+ return {week,activeWeeks,totals,batches,existing,other,changes,error,applied:existing.size>0,upToDate:!error&&existing.size>0&&!changes.length&&!other.length};
 }
 
 // Presentatie en export delen dezelfde winkelindeling; onbekende producten blijven zichtbaar.
@@ -433,5 +454,5 @@ function exportList(rows,amount,isChecked,prefs=defaultPrefs()){
  return groups.map(group=>group.name.toLocaleUpperCase('nl')+'\n'+group.items.map(line).join('\n')).join('\n\n');
 }
 
-return {weekSources,weekSelection,revalidateChecks,prefsKey,preferences,clearList,remember,categoryIdentity,moveDepartment,suggestions,bulkLines,parseManual,adjustmentKey,adjustmentUnit,adjustment,purchaseRow,departments,manualRows,manualKey,department,grouped,compactAmount,exportList,create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
+return {weekSources,weekSelection,entryBatches,revalidateChecks,prefsKey,preferences,clearList,remember,categoryIdentity,moveDepartment,suggestions,bulkLines,parseManual,adjustmentKey,adjustmentUnit,adjustment,purchaseRow,departments,manualRows,manualKey,department,grouped,compactAmount,exportList,create,pieceEquivalent,normalizedUnit,basketName,basketConversion,savedStatus,ingredientCheckStatus,setIngredientCheck};
 });

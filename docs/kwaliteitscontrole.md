@@ -167,3 +167,23 @@ kookproeven, criteria, feedbackregistratie en besluitregels voor receptrevisies.
 - Een expliciete dieetvereiste hoort in de ingrediëntnaam én in het register; gewone dijonmosterd en glutenvrije dijonmosterd hebben afzonderlijke productidentiteiten, voorraad- en afvinkstatussen. Controleer altijd de verpakking; de app verifieert geen individuele productlabels.
 - De cataloguscontrole op gemengde gewicht- en volumematen wees mayonaise en dijonmosterd aan als nog gescheiden koopregels. Indicatieve dichtheden uitsluitend voor het koopadvies: mosterd 5 g per tl (https://www.woebermustard.com/wp-content/uploads/2016/08/supreme_dijon.pdf), mayonaise 14 g per el (https://www.ars.usda.gov/is/np/NutritiveValueofFoods/NutritiveValueofFoods.pdf). Exacte receptbehoefte blijft in oorspronkelijke eenheden zichtbaar; verpakking en merk kunnen verschillen. Niet-onderbouwde conversies blijven gescheiden.
 - Voor gewone mayonaise en dijonmosterd wordt een nieuwe v3-koopsleutel gebruikt. Een oude positieve afvinkstatus of expliciete voorraadbevestiging voor slechts één eenheid wordt niet overgenomen; oude negatieve status blijft gelden. Oude specifieke koopaanpassingen worden niet automatisch omgerekend. Andere producten en persoonlijke gegevens blijven ongewijzigd.
+
+## Weekmenu: afzonderlijke bereidingen
+
+Een weekbron bewaart naast het totale aantal porties bij meerdere bereidingen
+de gesorteerde portieverdeling (`weekBatches`, maximaal zeven positieve gehele
+waarden, som gelijk aan de porties). De weekstatus vergelijkt deze verdeling
+naast de totalen; een verplaatsing zonder andere verdeling houdt de lijst actueel.
+Oude bronnen blijven één bereiding totdat de gebruiker de week opnieuw toepast.
+De boodschappenmodule schaalt vaste en afgeronde ingrediënten en onderdelen
+per bereiding, voegt daarna de winkelbehoeften samen en rekent bevestigde
+receptvoorraad niet dubbel. Winkelcorrecties en optionele keuzes blijven
+behouden volgens het bestaande contract; afvinkstatus wordt opnieuw beoordeeld
+bij extra behoefte. Weekporties zijn uitsluitend in het weekmenu aanpasbaar.
+De gegevensvalidatie accepteert alleen consistente verdelingen in weekbronnen.
+
+De browserroute controleert klassiek en melkchocolade van lavacake, losse eieren,
+losse afgevinkte Keukenrol, optionele ingrediënten, ontbrekende porties, een
+verandering van 2 + 2 naar 1 + 3 met gelijk totaal, annuleren, daadwerkelijk
+bijwerken (8 naar 10 eieren inclusief losse/variantbehoefte), undo, herladen,
+export en back-upvalidatie op 390 en 1280 pixels.
