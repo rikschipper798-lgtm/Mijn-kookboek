@@ -12,11 +12,11 @@ zijn waargenomen.
 | Recept (stabiele ID) | Versie | Open praktijkvraag | Status |
 | --- | --- | --- | --- |
 | `kruidige-gehaktballen` | 2 | Sappig én stevig na weken, garen en rusten? | Open |
-| `runderdoner-uit-de-oven` | 1 | Dunne lagen, stevig bij uitrollen, krokante randen zonder uitdrogen? | Open |
+| `runderdoner-uit-de-oven` | 1 | Dunne lagen, stevig bij uitrollen, krokante randen zonder uitdrogen? | Bereid; resultaat nog uit te vragen |
 | `krokante-rundertacos-honing-chipotle` | 1 | Vulling zonder bouillon smaakvol; tortilla krokant en niet week? | Open |
 | `marry-me-chicken-pasta-courgette-cherrytomaten` | 1 | Sappige kip, stevige groente, saus bindt goed? | Open |
 | `crispy-chicken-cheese-wraps` | 2 | Krokante kip met gesmolten kaas; passen de vulling, airfryer- en oventiming? | Open |
-| `kerstmenu-18-personen-ofyr-bavette-varkenshaas` | 13 | Hoeveelheden voor 20 personen, haalbaarheid draaiboek en gelijktijdig uitserveren? | Open — terugkoppeling nodig |
+| `kerstmenu-18-personen-ofyr-bavette-varkenshaas` | 13 | Hoeveelheden voor 20 personen, haalbaarheid draaiboek en gelijktijdig uitserveren? | Eerdere bereiding positief; v13-planning nog open |
 
 De eerste drie vormen de oorspronkelijke prioriteit; de pasta is meegenomen
 omdat dit eveneens recent is toegevoegd. Test ze bij voorkeur als gewone
@@ -108,6 +108,11 @@ controleren; bij slappe randen overtollig vocht en panbelasting; bij droog
 vlees eerst afbakduur en gaarheid. Behoud de ingrediëntenverhouding totdat
 de waarnemingen aanleiding geven om deze gericht te testen.
 
+**Terugkoppeling 20 december 2026:** het dönerrecept is in de praktijk
+bereid. De gebruikte versie en beoordeling van smaak, textuur, gaarheid
+en de werkelijke bereidingstijd zijn nog niet gespecificeerd. De verdere
+validatie blijft daarom open; wijzig het recept nog niet op deze basis.
+
 ## Proef 3 — Krokante rundertaco's met honing-chipotle saus
 
 **Uitgangspunt v1:** zes kleine zachte tarwetortilla's, 250 g rundergehakt,
@@ -187,10 +192,15 @@ Verander hoeveelheden alleen wanneer de werkelijke consumptie of restanten
 daar aanleiding toe geven; verander timings op basis van de werkelijke
 planning en aanwezige apparatuur.
 
-**Status:** de nieuwe planning is redactioneel gecontroleerd; er is nog geen
-gedeelde evaluatie met voldoende waarnemingen om de fysieke proef af te
-tekenen. Persoonlijke feedback blijft in de app. Noteer bij een volgende
-revisie alleen de concrete, geanonimiseerde waarneming waarop die is gebaseerd.
+**Terugkoppeling 20 december 2026:** het diner voor twintig personen op
+19 december is volgens de gedeelde praktijkervaring goed gelukt; er zijn
+geen grote aanpassingen nodig. Dit betreft de eerdere bereiding, niet een
+afzonderlijke proef van v13. Exacte gebruikte receptversie, portierestanten,
+bereidingstijden en afzonderlijke gerechtbeoordelingen zijn niet opgegeven.
+Daarom blijft de detailvalidatie van de nieuwe planning open; er is geen
+aanleiding om nu ingrediënten of hoeveelheden te wijzigen.
+Persoonlijke feedback blijft in de app. Noteer bij een volgende revisie
+alleen de concrete, geanonimiseerde waarneming waarop die is gebaseerd.
 
 ## Kort invulformat voor de app
 
