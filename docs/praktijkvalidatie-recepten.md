@@ -5,14 +5,14 @@
 Automatische tests controleren de structuur, porties, timers, boodschappen en
 app-samenhang. Ze bewijzen niet dat een gerecht lekker, sappig of krokant wordt.
 De onderstaande recepten zijn redactioneel beoordeeld op basis van de
-catalogusversies op 18 december 2026 en latere gerichte revisies. **De fysieke proeven staan nog open.**
+catalogusversies op 18 december 2026 en latere gerichte revisies. **De fysieke proeven staan deels nog open; ontvangen terugkoppeling staat per recept vermeld.**
 Er zijn geen kookresultaten, scores of metingen ingevuld die niet daadwerkelijk
 zijn waargenomen.
 
 | Recept (stabiele ID) | Versie | Open praktijkvraag | Status |
 | --- | --- | --- | --- |
 | `kruidige-gehaktballen` | 2 | Sappig én stevig na weken, garen en rusten? | Open |
-| `runderdoner-uit-de-oven` | 1 | Dunne lagen, stevig bij uitrollen, krokante randen zonder uitdrogen? | Bereid; resultaat nog uit te vragen |
+| `runderdoner-uit-de-oven` | 2 | Dunne lagen, stevige krokante randen en de nieuwe knoflooksaus? | v1 bereid; saus vervangen; v2 hertest open |
 | `krokante-rundertacos-honing-chipotle` | 1 | Vulling zonder bouillon smaakvol; tortilla krokant en niet week? | Open |
 | `marry-me-chicken-pasta-courgette-cherrytomaten` | 1 | Sappige kip, stevige groente, saus bindt goed? | Open |
 | `crispy-chicken-cheese-wraps` | 2 | Krokante kip met gesmolten kaas; passen de vulling, airfryer- en oventiming? | Open |
@@ -82,10 +82,10 @@ vormen en binding beoordelen; wijzig niet tegelijk melk en paneermeel.
 
 ## Proef 2 — Krokante runderdöner uit de oven
 
-**Uitgangspunt v1:** 350 g koud rundergehakt (bij voorkeur circa 15% vet),
+**Uitgangspunt v2:** 350 g koud rundergehakt (bij voorkeur circa 15% vet),
 60 g ui, 30 g Griekse yoghurt; twee dunne rollen. Rasp en knijp de ui uit,
 meng totdat het gehakt bindt en volg de oventijd en gaarheidscontrole.
-Haal het papier volledig weg vóór het krokant bakken in de pan.
+Haal het papier volledig weg vóór het krokant bakken in de pan. Maak tijdens het ovenbakken dezelfde koude knoflooksaus als bij de kipshawarmawraps: mayonaise, Griekse yoghurt, knoflook, citroensap, gedroogde peterselie, zout en peper.
 
 **Vastleggen:**
 - Vetpercentage, gewicht van het uitgeknepen uienmengsel indien handig en
@@ -96,11 +96,11 @@ Haal het papier volledig weg vóór het krokant bakken in de pan.
   hoeveelheid vrijgekomen vocht, of het papier schoon loskomt en de plakken
   samenhangen. Noteer ook hoe lang het afbakken per ronde duurt.
 - Krokantheid van de randen, sappigheid van het vlees, kruiding en smaak van
-  de geroosterde knoflooksaus.
+  de nieuwe knoflooksaus.
 
 **Gewenst resultaat:** dunne, samenhangende stukken met krokante randen,
 geen papperige of droge textuur, en flatbreads die soepel blijven.
-Beoordeel of circa 50 minuten inclusief voorverwarmen en parallel roosteren
+Beoordeel of circa 50 minuten inclusief voorverwarmen en parallel de salade en saus maken
 haalbaar is.
 
 **Als de uitkomst afwijkt:** bij uiteenvallen eerst vocht, menging en laagdikte
@@ -108,10 +108,13 @@ controleren; bij slappe randen overtollig vocht en panbelasting; bij droog
 vlees eerst afbakduur en gaarheid. Behoud de ingrediëntenverhouding totdat
 de waarnemingen aanleiding geven om deze gericht te testen.
 
-**Terugkoppeling 20 december 2026:** het dönerrecept is in de praktijk
-bereid. De gebruikte versie en beoordeling van smaak, textuur, gaarheid
-en de werkelijke bereidingstijd zijn nog niet gespecificeerd. De verdere
-validatie blijft daarom open; wijzig het recept nog niet op deze basis.
+**Terugkoppeling 20 december 2026:** de eerdere versie is bereid en werd
+niet als bijzonder ervaren. Vooral de geroosterde knoflooksaus voldeed
+niet; de voorkeur gaat uit naar de saus van de kipshawarmawraps.
+In v2 is uitsluitend de saus vervangen en de bijbehorende voorbereiding
+aangepast. Er is geen specifieke kritiek gedeeld op de kruiding, garing
+of textuur van het vlees; laat die bereiding daarom intact. Proef de
+nieuwe combinatie opnieuw voordat verdere receptwijzigingen worden gedaan.
 
 ## Proef 3 — Krokante rundertaco's met honing-chipotle saus
 
