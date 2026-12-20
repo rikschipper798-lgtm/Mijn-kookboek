@@ -5,7 +5,7 @@
 Automatische tests controleren de structuur, porties, timers, boodschappen en
 app-samenhang. Ze bewijzen niet dat een gerecht lekker, sappig of krokant wordt.
 De onderstaande recepten zijn redactioneel beoordeeld op basis van de
-catalogusversies op 18 december 2026. **De fysieke proeven staan nog open.**
+catalogusversies op 18 december 2026 en latere gerichte revisies. **De fysieke proeven staan nog open.**
 Er zijn geen kookresultaten, scores of metingen ingevuld die niet daadwerkelijk
 zijn waargenomen.
 
@@ -15,7 +15,7 @@ zijn waargenomen.
 | `runderdoner-uit-de-oven` | 1 | Dunne lagen, stevig bij uitrollen, krokante randen zonder uitdrogen? | Open |
 | `krokante-rundertacos-honing-chipotle` | 1 | Vulling zonder bouillon smaakvol; tortilla krokant en niet week? | Open |
 | `marry-me-chicken-pasta-courgette-cherrytomaten` | 1 | Sappige kip, stevige groente, saus bindt goed? | Open |
-| `crispy-chicken-cheese-wraps` | 1 | Krokante kip met gesmolten kaas; passen de vulling en timing? | Open |
+| `crispy-chicken-cheese-wraps` | 2 | Krokante kip met gesmolten kaas; passen de vulling, airfryer- en oventiming? | Open |
 
 De eerste drie vormen de oorspronkelijke prioriteit; de pasta is meegenomen
 omdat dit eveneens recent is toegevoegd. Test ze bij voorkeur als gewone
@@ -153,9 +153,9 @@ controleren; bij droge kip eerst dikte en werkelijke gaartijd beoordelen.
 
 ## Proef 5 — Crispy chicken & cheese wraps
 
-**Uitgangspunt v1:** 350 g kipfilet, circa 40 g Santa Maria-mix, vier middelgrote wraps, 80 g cheddar, gebakken paprika, gemarineerde rode ui, komkommer, ijsbergsla en knoflooksaus. Fysieke kookproef staat open.
+**Uitgangspunt v2:** 350 g kipfilet, circa 40 g Santa Maria-mix, vier middelgrote wraps, 80 g cheddar, gebakken paprika, gemarineerde rode ui, komkommer, ijsbergsla en knoflooksaus. Fysieke kookproef staat open.
 
-**Vastleggen:** hoeveelheid mix en aantal airfryerrondes, werkelijke baktijd en kernmeting, of de kaas goed smelt, of de wraps goed dicht kunnen en de kip krokant blijft. Beoordeel zout/pit van de mix en frisheid van de saus en ui. Toets de totale tijd van circa 30 minuten. Wijzig bij afwijkingen één factor tegelijk.
+**Vastleggen:** hoeveelheid mix, gekozen apparaat (airfryer 190 °C of oven 225 °C boven- en onderwarmte), aantal bakrondes, werkelijke baktijd en kernmeting, of de kaas goed smelt, of de wraps goed dicht kunnen en de kip krokant blijft. Beoordeel zout/pit van de mix en frisheid van de saus en ui. Toets de totale tijd van circa 30 minuten voor de airfryer en leg een eventuele langere oventijd apart vast. De twee bereidingsmethoden zijn nog niet fysiek gevalideerd. Wijzig bij afwijkingen één factor tegelijk.
 
 ## Kort invulformat voor de app
 

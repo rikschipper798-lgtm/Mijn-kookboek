@@ -324,6 +324,61 @@ async function testWeekBatches(page){
  assert.deepEqual(validated[key].weekBatches,[1,3]);
 }
 
+// Controleer de echte alternatieve bereidingen en dat de keuze niet
+// verloren gaat bij navigatie of het herstellen van een actieve timer.
+async function testCookMethodChoice(page){
+ await page.goto(url+'#recept/crispy-chicken-cheese-wraps?variant=klassiek&porties=4');
+ await page.locator('#startCooking').waitFor();
+ assert.equal(await page.locator('#detail').getAttribute('data-current-servings'),'4');
+ await page.locator('#startCooking').click();
+ await page.locator('#cookTimerStart').click(); // parallelle ui-marinade
+ await page.locator('#cookNext').click();
+ const body=page.locator('.cook-step-body'),airfryer=page.locator('[data-cook-timer-choice="0"]'),oven=page.locator('[data-cook-timer-choice="1"]');
+ const minutes=page.locator('#cookTimerMinutes'),active=page.locator('#cookActiveTimers');
+ assert.match(await body.innerText(),/700 g kipfilet/);
+ assert.match(await body.innerText(),/190 °C/);
+ assert.match(await body.innerText(),/225 °C/);
+ assert.match(await body.innerText(),/minstens 75 °C/);
+ assert.match(await page.locator('#cookMethodHint').innerText(),/Kies één bereidingsmethode per ronde/);
+ assert.match(await airfryer.innerText(),/10:00–14:00/);
+ assert.match(await oven.innerText(),/15:00/);
+ assert.equal(await airfryer.getAttribute('aria-pressed'),'true');
+ assert.equal(await minutes.inputValue(),'10');
+ await oven.click();
+ assert.equal(await oven.getAttribute('aria-pressed'),'true');
+ assert.equal(await minutes.inputValue(),'15');
+ assert.equal(await active.locator('[data-timer-id]').count(),1);
+ // Ook zonder de timer al te starten blijft de gekozen methode bewaard.
+ await page.locator('#cookNext').click();
+ assert.equal(await page.locator('#cookMethodHint').count(),0);
+ await page.locator('#cookPrev').click();
+ assert.equal(await oven.getAttribute('aria-pressed'),'true');
+ assert.equal(await minutes.inputValue(),'15');
+ await page.locator('#cookTimerStart').click();
+ assert.equal(await active.locator('[data-timer-id]').count(),2);
+ assert.match(await active.innerText(),/Kip in oven \(per ronde\)/);
+ // Herladen herstelt beide lopende timers en selecteert de gebruikte oven.
+ page.once('dialog',dialog=>dialog.accept());
+ await page.reload();
+ page.removeAllListeners('dialog');
+ await page.locator('#startCooking').click();
+ assert.match(await page.locator('.cook-step-number').innerText(),/Stap 2/);
+ assert.equal(await oven.getAttribute('aria-pressed'),'true');
+ assert.equal(await minutes.inputValue(),'15');
+ assert.equal(await active.locator('[data-timer-id]').count(),2);
+ await active.locator('[data-timer-id]').filter({hasText:'Kip in oven'}).locator('[data-action="remove"]').click();
+ await airfryer.click();
+ assert.equal(await minutes.inputValue(),'10');
+ await page.locator('#cookTimerStart').click();
+ assert.equal(await active.locator('[data-timer-id]').count(),2);
+ assert.match(await active.innerText(),/Kip in airfryer \(per ronde\)/);
+ assert.doesNotMatch(await active.innerText(),/Kip in oven/);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+ page.once('dialog',dialog=>dialog.accept());
+ await page.locator('#cookClose').click();
+ assert.equal(await page.locator('#cookOverlay').isVisible(),false);
+}
+
 async function testBrowseJourney(page, width) {
   const cards = page.locator('#cards .card[data-recipe]');
   const ids = () => cards.evaluateAll(nodes => nodes.map(node => node.dataset.recipe));
@@ -801,6 +856,13 @@ async function testIntegratedJourney(page,width) {
       await page.locator('#cards .card').last().waitFor();
       await testWeekBatches(page);
       results.push({width,passed:true,journey:'Weekbereidingen → varianten → extra boodschappen → herberekenen → undo → herladen'});
+      await page.evaluate(()=>localStorage.clear());
+      await page.goto(url);
+      await page.reload();
+      await page.locator('#cards .card').last().waitFor();
+      await testCookMethodChoice(page);
+      results.push({width,passed:true,journey:'Crispy chicken → airfryer/oven kiezen → parallelle timers → hervatten → wisselen'});
+
 
       await page.evaluate(()=>localStorage.clear());
       await page.goto(url);

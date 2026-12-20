@@ -184,3 +184,22 @@ test('Herstelde timers behouden absolute tijd, pauze en verlopen melding',()=>{
  assert.equal(C.restoreTimers({...record,timers:[entry(1,first),entry(1,paused)]},record.key,'basis',3,41000),null);
  assert.equal(C.restoreTimers({...record,timers:[{...entry(1,first),step:4}]},record.key,'basis',3,41000),null);
 });
+
+test('Alternatieve timermethoden onthouden de expliciete keuze en herstellen de gebruikte methode',()=>{
+ const step={index:1,title:'Kip bereiden',timerAlternatives:true,timers:[
+  {label:'Kip in airfryer',seconds:600,maxSeconds:840,perBatch:true},
+  {label:'Kip in oven',seconds:900,maxSeconds:900,perBatch:true}
+ ]};
+ const oven={step:1,label:C.timerEntryLabel(step,step.timers[1]),id:2};
+ assert.equal(oven.label,'Kip in oven (per ronde)');
+ assert.equal(C.timerChoiceForStep(step,undefined,[]),0);
+ assert.equal(C.timerChoiceForStep(step,1,[]),1);
+ assert.equal(C.timerChoiceForStep(step,-1,[oven]),-1);
+ assert.equal(C.timerChoiceForStep(step,undefined,[{...oven,step:0},oven]),1);
+ assert.equal(C.timerChoiceForStep(step,undefined,[{...oven,step:0}]),0);
+ assert.equal(C.timerChoiceForStep(step,0,[oven]),0);
+ // Gewone deeltimers zijn geen alternatieve methoden.
+ assert.equal(C.timerChoiceForStep({...step,timerAlternatives:false},1,[oven]),0);
+ assert.equal(C.timerChoiceForStep({index:2,title:'Serveren',timers:[]},undefined,[oven]),-1);
+ assert.equal(C.timerChoiceForStep({...step,timers:[{label:'Verpakking',manual:true},{label:'Kip in oven',seconds:900,maxSeconds:900}]},undefined,[]),0);
+});

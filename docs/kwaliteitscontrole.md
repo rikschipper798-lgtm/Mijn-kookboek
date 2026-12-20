@@ -187,3 +187,21 @@ losse afgevinkte Keukenrol, optionele ingrediënten, ontbrekende porties, een
 verandering van 2 + 2 naar 1 + 3 met gelijk totaal, annuleren, daadwerkelijk
 bijwerken (8 naar 10 eieren inclusief losse/variantbehoefte), undo, herladen,
 export en back-upvalidatie op 390 en 1280 pixels.
+
+## Kookmodus: alternatieve bereidingsmethoden
+
+Een stap met `timerAlternatives: true` bevat minimaal twee unieke, expliciete
+controletimers. De kookmodus toont dat één methode per ronde gekozen wordt;
+bij gewone stappen kunnen deeltimers onafhankelijk blijven lopen. Kiezen
+start geen timer. Een keuze blijft binnen de kooksessie behouden bij het
+wisselen van stappen; na herladen wordt de methode van de laatst bewaarde
+timer voor die stap geselecteerd. Een timer per ronde is een controlemoment,
+geen bewijs van gaarheid.
+
+Crispy chicken & cheese wraps v2: airfryer 190 °C, controle na 10 minuten
+(richttijd 10–14), of oven 225 °C boven- en onderwarmte, controle na circa
+15 minuten. Porties schalen ingrediënten, niet temperaturen of tijden per
+ronde. De browserroute op 390 en 1280 pixels controleert beide keuzeknoppen,
+de juiste timer bij vier porties, een onafhankelijke marinadetimer,
+navigatie, stoppen, hervatten en wisselen. De oven- en airfryerbereiding
+blijven openstaande fysieke praktijkproeven; zie praktijkvalidatie.

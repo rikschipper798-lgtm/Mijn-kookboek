@@ -136,3 +136,9 @@ rejects('Voedingswaarden vereisen een portiedefinitie',data=>{delete data[0].nut
 rejects('Voedingswaarden vereisen een rekenbasis',data=>{delete data[0].nutrition.basis;},/nutrition.basis/);
 rejects('Onbekende voedingswaarden vereisen een specifieke reden',data=>{data[0].nutrition=null;data[0].nutritionNote='Voedingswaarden nog niet berekend.';},/voedingswaarden per portie ontbreken/);
 rejects('Langere wachttijd vereist tijdstoelichting',data=>{data[0].minutes+=30;delete data[0].timeNote;},/wachttijd zonder toelichting/);
+
+const crispyStep=data=>data.find(r=>r.id==='crispy-chicken-cheese-wraps').steps[1];
+rejects('Alternatieve timermethoden vereisen minimaal twee expliciete timers',data=>{crispyStep(data).timers.pop();},/timerAlternatives.*minimaal twee unieke/);
+rejects('Alternatieve timermethoden mogen geen dubbele labels hebben',data=>{crispyStep(data).timers[1].label=crispyStep(data).timers[0].label;},/timerAlternatives.*minimaal twee unieke/);
+rejects('Alternatieve timerkeuze is een expliciete boolean',data=>{crispyStep(data).timerAlternatives='ja';},/timerAlternatives.*true\/false/);
+rejects('Alternatieve timermethode moet een geldige controletijd hebben',data=>{crispyStep(data).timers[1].maxSeconds=30;},/timerAlternatives.*minimaal twee unieke/);
