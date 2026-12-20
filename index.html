@@ -2247,7 +2247,9 @@ function weeklyPlanner(){
  }
  function changeLabel(change){
   const label=choices.get(change.recipeKey)?.label||change.recipeKey;
-  return '• '+label+' ('+change.before+' → '+change.after+' porties)';
+  const split=change.beforeBatches.length>1||change.afterBatches.length>1;
+  return '• '+label+' ('+change.before+' → '+change.after+' porties'+
+   (split?'; bereidingsporties '+(change.beforeBatches.join(' + ')||'—')+' → '+(change.afterBatches.join(' + ')||'—'):'')+')';
  }
  const ordered=[...choices.entries()].sort((a,b)=>Number(!!b[1].meal)-Number(!!a[1].meal)||a[1].label.localeCompare(b[1].label,'nl'));
  const rows=days.map(day=>{
@@ -2256,7 +2258,7 @@ function weeklyPlanner(){
   const missing=entry.recipe&&!choices.has(entry.recipe)?'<option selected disabled>Recept niet meer beschikbaar</option>':'';
   const planned=plannedRecipe(entry.recipe?entry:null,day);
   return '<div class="plan-day" data-plan-day="'+day+'"><label>'+safe(label)+'<select class="plan-recipe"><option value="">Geen recept gepland</option>'+missing+options+'</select></label>'+
-   '<label>Porties<input type="number" class="plan-portions" min="1" max="1000" value="'+safe(entry.servings||2)+'"'+(choices.has(entry.recipe)?'':' disabled')+'></label><a class="plan-open"'+(planned?' href="'+safe(planned.href)+'"':' hidden')+'>Open recept</a></div>';
+   '<label>Porties<input type="number" class="plan-portions" min="1" max="1000" required value="'+safe(entry.servings||2)+'"'+(choices.has(entry.recipe)?'':' disabled')+'></label><a class="plan-open"'+(planned?' href="'+safe(planned.href)+'"':' hidden')+'>Open recept</a></div>';
  }).join('');
  const html='<div class="basket-week-context" id="basketWeekContext"><p id="basketWeekState" role="status">'+safe(activeMessage())+'</p><button class="btn alt" type="button" id="openShoppingWeek"'+(selection().activeWeeks.length!==1?' hidden':'')+'>Bekijk boodschappenweek</button></div>'+
   '<details class="basket-fold" id="weeklyPlanner"'+(plannerOpen?' open':'')+'><summary><strong>Weekmenu</strong><span>'+safe(weekLabel)+'</span></summary>'+
@@ -2266,7 +2268,7 @@ function weeklyPlanner(){
   '<label for="planTo">Naar datum</label><input id="planTo" type="date">'+
   '<div class="plan-transfer-actions"><button type="button" class="btn alt" id="planMove">Verplaatsen / wisselen</button><button type="button" class="btn alt" id="planCopy">Kopiëren</button></div></div>'+
   '<p id="weekPlanDifference" role="status">'+safe(selectedMessage())+'</p>'+
-  '<p>Je weekmenu wordt niet automatisch op je boodschappenlijst gezet. Bijwerken behoudt losse toevoegingen en vraagt akkoord voordat een bestaande week verandert. Afgevinkte koophoeveelheden worden opnieuw gecontroleerd als de behoefte toeneemt.</p>'+
+  '<p>Je weekmenu wordt niet automatisch op je boodschappenlijst gezet. Wijzig weekporties hier per dag. Bijwerken behoudt losse toevoegingen en vraagt akkoord voordat een bestaande week verandert. Afgevinkte koophoeveelheden worden opnieuw gecontroleerd als de behoefte toeneemt.</p>'+
   '<button class="btn" type="button" id="applyWeek">Boodschappenlijst bijwerken</button><span id="weekPlanStatus" role="status"></span></div></details>';
  function bind(){
   const status=message=>{el('weekPlanStatus').textContent=message;};
@@ -2327,7 +2329,7 @@ function weeklyPlanner(){
    const select=row.querySelector('select'),input=row.querySelector('input');
    input.disabled=!select.value;
    if(select.value&&!input.reportValidity())return;
-   const day=row.dataset.planDay,servings=Number(input.value)||2;
+   const day=row.dataset.planDay,servings=select.value?input.valueAsNumber:2;
    if(!setPlanDay(day,select.value,servings)){
     renderBasket();status('Weekmenu opslaan mislukt.');return;
    }
@@ -2342,7 +2344,7 @@ function weeklyPlanner(){
    if(invalid){invalid.reportValidity();return;}
    let latest;
    try{latest=currentPlan();}catch{status('Weekmenu laden mislukt.');return;}
-   const state=selection(plannerMonday,latest),{totals}=state;
+   const state=selection(plannerMonday,latest),{totals,batches}=state;
    if(state.error){status(state.error);return;}
    if(state.upToDate){status('Boodschappenlijst is al actueel.');return;}
    if(!totals.size&&!state.applied){status('Deze week is leeg. Plan eerst een gerecht om de boodschappenlijst bij te werken.');return;}
@@ -2362,7 +2364,10 @@ function weeklyPlanner(){
    const next=Object.fromEntries(Object.entries(current).filter(([key])=>!key.startsWith('weekmenu:')));
    for(const [recipeKey,servings] of totals){
     const key='weekmenu:'+plannerMonday+':'+recipeKey,{id,variantId}=choices.get(recipeKey);
-    next[key]={includeOptional:false,...current[key],id,variantId,servings};
+    const entry={includeOptional:false,...current[key],id,variantId,servings};
+    const sizes=batches.get(recipeKey);
+    if(sizes.length>1)entry.weekBatches=sizes;else delete entry.weekBatches;
+    next[key]=entry;
    }
    if(!confirmBasketOverlap(current,next)){status('Niet bijgewerkt. Je boodschappenlijst is ongewijzigd.');return;}
    const retained=Object.fromEntries(Object.entries(current).filter(([key])=>!key.startsWith('weekmenu:')||key.startsWith('weekmenu:'+plannerMonday+':')));
@@ -2392,8 +2397,8 @@ function renderBasket(){
   const components=allIngredients(view).map((item,index)=>({item,index}))
    .filter(({item,index})=>engine.componentRecipe(item)&&!selectedItems.has(index));
   const componentChoices=components.map(({item,index})=>{
-   const base=engine.componentRecipe(item),mode=engine.componentMode(entry,index),factor=entry.servings/portions(view);
-   return '<div class="basket-component-choice"><label for="component-'+safe(key)+'-'+index+'">'+safe(amount(item,factor))+' '+safe(item.name)+'</label>'+
+   const base=engine.componentRecipe(item),mode=engine.componentMode(entry,index);
+   return '<div class="basket-component-choice"><label for="component-'+safe(key)+'-'+index+'">'+safe(engine.entryAmount(item,entry,view))+' '+safe(item.name)+'</label>'+
     '<select id="component-'+safe(key)+'-'+index+'" data-component-key="'+safe(key)+'" data-component-index="'+index+'" aria-label="Bereiding van '+safe(item.name)+'">'+
     '<option value="make"'+(mode==='make'?' selected':'')+'>Zelf maken</option>'+
     '<option value="buy"'+(mode==='buy'?' selected':'')+'>Kant-en-klaar kopen</option></select>'+
@@ -2403,8 +2408,9 @@ function renderBasket(){
     '</small></div>';
   }).join('');
   const scalable=allIngredients(view).some(i=>typeof i.qty==='number');
-  const controls=scalable?'<div class="basket-portions"><button type="button" class="btn alt" data-portion-key="'+safe(key)+'" data-portion-change="-1" aria-label="Minder porties '+safe(title(view))+'"'+(entry.servings<=1?' disabled':'')+'>−</button><span>'+safe(portionsLabel(view,entry.servings))+'</span><button type="button" class="btn alt" data-portion-key="'+safe(key)+'" data-portion-change="1" aria-label="Meer porties '+safe(title(view))+'"'+(entry.servings>=1000?' disabled':'')+'>+</button></div>':'<span>'+safe(portionsLabel(view,entry.servings))+'</span>';
-  return '<div class="basket-recipe"><div class="basket-recipe-info"><strong>'+safe(title(view))+(key.startsWith('weekmenu:')?' · weekmenu':' · los toegevoegd')+'</strong>'+controls+(checkStatus.review?'<small class="ingredient-helper">'+safe(ingredientReviewText)+'</small>':'')+componentChoices+optional+'</div><button class="btn alt" data-remove="'+safe(key)+'" aria-label="Verwijder '+safe(title(view))+'">Verwijder</button></div>';
+  const controls=scalable&&!key.startsWith('weekmenu:')?'<div class="basket-portions"><button type="button" class="btn alt" data-portion-key="'+safe(key)+'" data-portion-change="-1" aria-label="Minder porties '+safe(title(view))+'"'+(entry.servings<=1?' disabled':'')+'>−</button><span>'+safe(portionsLabel(view,entry.servings))+'</span><button type="button" class="btn alt" data-portion-key="'+safe(key)+'" data-portion-change="1" aria-label="Meer porties '+safe(title(view))+'"'+(entry.servings>=1000?' disabled':'')+'>+</button></div>':'<span>'+safe(portionsLabel(view,entry.servings))+'</span>';
+  const sizes=B.entryBatches(entry),batches=sizes.length>1?' <small>'+safe('Bereidingen: '+sizes.join(' + ')+' porties')+'</small>':'';
+  return '<div class="basket-recipe"><div class="basket-recipe-info"><strong>'+safe(title(view))+(key.startsWith('weekmenu:')?' · weekmenu':' · los toegevoegd')+'</strong>'+controls+batches+(checkStatus.review?'<small class="ingredient-helper">'+safe(ingredientReviewText)+'</small>':'')+componentChoices+optional+'</div><button class="btn alt" data-remove="'+safe(key)+'" aria-label="Verwijder '+safe(title(view))+'">Verwijder</button></div>';
  }).join('');
  const products=engine.basketItems();
  const shoppingList=products.filter(item=>!isAlreadyHome(item));
@@ -2614,6 +2620,7 @@ function renderBasket(){
   const servings=Math.max(1,Math.min(1000,entry.servings+delta));
   if(servings===entry.servings)return;
   const next={...basket,[key]:{...entry,servings}};
+  if(key.startsWith('weekmenu:'))return; // Weekporties worden in het weekmenu gewijzigd.
   if(!commitBasketDemand(next)){status('Opslaan mislukt. Probeer opnieuw.');return;}
   basketRecipesExpanded=true;renderBasket();
   const buttons=[...el('basket').querySelectorAll('[data-portion-key]')];
