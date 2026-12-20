@@ -1470,37 +1470,27 @@
           "optional": true
         },
         {
-          "name": "Knoflook",
-          "qty": 6,
-          "unit": "teentjes"
+          "name": "Mayonaise",
+          "qty": 2,
+          "unit": "el"
         },
         {
-          "name": "Olijfolie",
+          "name": "Griekse yoghurt",
+          "qty": 3,
+          "unit": "el"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 1,
+          "unit": "teentje"
+        },
+        {
+          "name": "Citroensap",
           "qty": 1,
           "unit": "tl"
         },
         {
-          "name": "Griekse yoghurt (naturel)",
-          "qty": 80,
-          "unit": "g"
-        },
-        {
-          "name": "Mayonaise",
-          "qty": 25,
-          "unit": "g"
-        },
-        {
-          "name": "Citroensap",
-          "qty": 2,
-          "unit": "tl"
-        },
-        {
-          "name": "Paprikapoeder",
-          "qty": 0.5,
-          "unit": "tl"
-        },
-        {
-          "name": "Gemalen komijn",
+          "name": "Peterselie (gedroogd)",
           "qty": 0.25,
           "unit": "tl"
         },
@@ -1572,7 +1562,7 @@
         {
           "indices": [
             1,
-            24
+            22
           ],
           "source": "onion",
           "grams": 55,
@@ -1581,20 +1571,20 @@
         {
           "indices": [
             2,
-            13
+            15
           ],
           "source": "garlic",
-          "grams": 12,
-          "assumption": "8 tenen van geschat 3 g gepeld per stuk, gedeeld door twee."
+          "grams": 4,
+          "assumption": "Twee tenen in het vlees geschat op 3 g per stuk, één teentje in de saus op 2 g volgens de shawarma-audit; gedeeld door twee."
         },
         {
           "indices": [
             3,
-            15
+            14
           ],
           "source": "donerYogurt",
-          "grams": 55,
-          "assumption": "110 g volle Griekse yoghurt verdeeld over twee."
+          "grams": 37.5,
+          "assumption": "30 g voor het vlees en 3 el (45 g) voor de saus, verdeeld over twee."
         },
         {
           "indices": [
@@ -1605,44 +1595,34 @@
             8,
             9,
             11,
-            18,
+            17,
             19,
-            21,
-            26
+            24
           ],
           "source": "spices",
-          "grams": 5.5,
-          "assumption": "Droge specerijen geschat op 11 g samen; generieke kruidenmix als proxy, ook voor sumak."
+          "grams": 5.625,
+          "assumption": "5,625 tl droge kruiden plus sumak totaal; geschat 2 g per tl, verdeeld over twee."
         },
         {
           "indices": [
-            14,
-            30
+            28
           ],
           "source": "olive",
-          "grams": 4.6,
-          "assumption": "2 tl olie van circa 4,6 g elk, volledig meegerekend."
+          "grams": 2.3,
+          "assumption": "1 tl olie van circa 4,6 g voor het afbakken, verdeeld over twee."
         },
         {
           "indices": [
-            16
-          ],
-          "source": "donerMayo",
-          "grams": 12.5,
-          "assumption": "25 g over twee porties."
-        },
-        {
-          "indices": [
-            17,
-            27
+            16,
+            25
           ],
           "source": "lemon",
-          "grams": 12.5,
-          "assumption": "25 ml sap geschat op 25 g, verdeeld over twee."
+          "grams": 10,
+          "assumption": "1 tl en 1 el citroensap, samen circa 20 g, verdeeld over twee."
         },
         {
           "indices": [
-            22
+            20
           ],
           "source": "donerTomato",
           "grams": 60,
@@ -1650,7 +1630,7 @@
         },
         {
           "indices": [
-            23
+            21
           ],
           "source": "donerCucumber",
           "grams": 50,
@@ -1658,7 +1638,7 @@
         },
         {
           "indices": [
-            25
+            23
           ],
           "source": "parsley",
           "grams": 5,
@@ -1666,19 +1646,27 @@
         },
         {
           "indices": [
-            29
+            27
           ],
           "source": "donerFlatbread",
           "grams": 100,
           "assumption": "Twee grote flatbreads van geschat 100 g per stuk."
+        },
+        {
+          "indices": [
+            13
+          ],
+          "source": "donerMayo",
+          "grams": 20,
+          "assumption": "2 royale el mayonaise (40 g; zelfde aanname als de shawarma-audit), verdeeld over twee."
         }
       ],
       "excluded": [
         {
           "indices": [
             10,
-            20,
-            28
+            18,
+            26
           ],
           "reason": "Zout levert geen kcal, eiwit, koolhydraten, vet of vezels."
         },
@@ -1690,10 +1678,10 @@
         }
       ],
       "values": {
-        "kcal": 980,
-        "proteinG": 47.8,
-        "carbsG": 64.3,
-        "fatG": 56.7,
+        "kcal": 975,
+        "proteinG": 46.8,
+        "carbsG": 61.4,
+        "fatG": 58,
         "fiberG": 6.3
       }
     },

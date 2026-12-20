@@ -310,3 +310,23 @@ test('Voorraadmodule wordt online vernieuwd en blijft offline beschikbaar',async
  assert.ok(pwa.state.requests.includes('pantry.js'));
  pwa.state.online=false;assert.equal((await pwa.dispatch('fetch',request)).status,200);
 });
+
+test('De bijgewerkte kerstdinerillustratie vervangt het receptpad zonder de fotocache te wissen',async()=>{
+ const recipe=catalog.find(r=>r.id==='kerstmenu-18-personen-ofyr-bavette-varkenshaas');
+ const previous='images/kerstmenu-18-personen-ofyr-bavette-varkenshaas.webp';
+ const pwa=createWorker([{...recipe,image:previous}]);
+ await pwa.install();
+ const photos=await pwa.cacheFor('images');
+ assert.ok(await photos.match(baseUrl+previous));
+ assert.notEqual(recipe.image,previous);
+ pwa.state.data=[recipe];
+ await pwa.fetchRecipe();
+ assert.ok(await photos.match(baseUrl+recipe.image));
+ assert.ok(await photos.match(baseUrl+previous));
+ pwa.state.online=false;
+ const offlineRecipe=await (await pwa.fetchRecipe()).json();
+ assert.equal(offlineRecipe[0].image,recipe.image);
+ const picture=await pwa.fetchImage(recipe.image);
+ assert.equal(picture.status,200);
+ assert.equal(await picture.text(),'foto:'+recipe.image);
+});

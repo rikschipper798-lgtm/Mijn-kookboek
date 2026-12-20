@@ -209,16 +209,29 @@ test('Kerstmenu: alle losse carpacciotoppings zijn verplicht en wortelen en vers
  assert.match(ui.recipeText(v,1),/Gemengde sla/i);
 });
 
-test('Kerstmenu: vrijdag uitsluitend boodschappen en zaterdag alle voorbereiding vóór 15.00',()=>{
+test('Kerstmenu: herbruikbare voorbeeldplanning, uitsluitend inkopen vooraf en voorbereiding op de dinerdag',()=>{
  const v=view('kerstmenu-18-personen-ofyr-bavette-varkenshaas');
- assert.equal(v.steps.filter(s=>s.title.startsWith('Vrijdag')).length,1);
+ assert.equal(v.steps.filter(s=>s.title.startsWith('Dag vóór het diner')).length,1);
  assert.match(v.steps[0].title,/boodschappen/);
- assert.match(v.steps[1].title,/Zaterdag.*12\.00/);
+ assert.match(v.steps[0].body,/Verschuif alle kloktijden mee/);
+ assert.match(v.steps[1].title,/Dinerdag.*12\.00/);
  assert.match(v.steps[1].body,/uiterlijk 12\.40/);
  assert.equal(v.steps[1].timers[0].seconds,14400);
  assert.match(v.timeNote,/14\.30–15\.00/);
- assert.match(v.tips,/Vrijdag 18 december: alleen boodschappen doen/);
+ assert.match(v.timeNote,/19\.00 uur \(T\)/);
+ assert.match(v.tips,/Dag vóór het diner: alleen boodschappen doen/);
+ assert.match(v.steps[6].body,/werken parallel/);
+ assert.match(v.steps[10].body,/19\.20 uur.*19\.30 uur/);
+ assert.match(v.steps[14].body,/klok is een richttijd/);
  assert.ok(v.steps.findIndex(s=>s.title.includes('carpacciotoppings voorbereiden'))<v.steps.findIndex(s=>s.title.includes('salade en dressing voorbereiden')));
+ const active=[v.title,v.subtitle,v.timeNote,v.tips,v.cookingCue,...v.steps.flatMap(s=>[s.title,s.body])].join(' ');
+ assert.doesNotMatch(active,/vrijdag|zaterdag|18 december|19 december|2026/i);
+ const copy=ui.recipeText(v,1),cooking=ui.cookSteps(v,1);
+ assert.match(copy,/Verschuif alle kloktijden mee/);
+ assert.match(cooking[0].body,/Verschuif alle kloktijden mee/);
+ assert.equal(v.image,'images/kerstmenu-bavette-varkenshaas-salade.webp');
+ assert.match(v.image_source,/AI-receptillustratie.*gemengde salade/);
+ assert.doesNotMatch(v.image_source,/haricots verts|niet afgebeeld/);
 });
 
 

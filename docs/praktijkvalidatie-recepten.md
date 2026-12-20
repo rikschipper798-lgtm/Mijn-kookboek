@@ -5,17 +5,18 @@
 Automatische tests controleren de structuur, porties, timers, boodschappen en
 app-samenhang. Ze bewijzen niet dat een gerecht lekker, sappig of krokant wordt.
 De onderstaande recepten zijn redactioneel beoordeeld op basis van de
-catalogusversies op 18 december 2026 en latere gerichte revisies. **De fysieke proeven staan nog open.**
+catalogusversies op 18 december 2026 en latere gerichte revisies. **De fysieke proeven staan deels nog open; ontvangen terugkoppeling staat per recept vermeld.**
 Er zijn geen kookresultaten, scores of metingen ingevuld die niet daadwerkelijk
 zijn waargenomen.
 
 | Recept (stabiele ID) | Versie | Open praktijkvraag | Status |
 | --- | --- | --- | --- |
 | `kruidige-gehaktballen` | 2 | Sappig én stevig na weken, garen en rusten? | Open |
-| `runderdoner-uit-de-oven` | 1 | Dunne lagen, stevig bij uitrollen, krokante randen zonder uitdrogen? | Open |
+| `runderdoner-uit-de-oven` | 2 | Dunne lagen, stevige krokante randen en de nieuwe knoflooksaus? | v1 bereid; saus vervangen; v2 hertest open |
 | `krokante-rundertacos-honing-chipotle` | 1 | Vulling zonder bouillon smaakvol; tortilla krokant en niet week? | Open |
 | `marry-me-chicken-pasta-courgette-cherrytomaten` | 1 | Sappige kip, stevige groente, saus bindt goed? | Open |
 | `crispy-chicken-cheese-wraps` | 2 | Krokante kip met gesmolten kaas; passen de vulling, airfryer- en oventiming? | Open |
+| `kerstmenu-18-personen-ofyr-bavette-varkenshaas` | 13 | Hoeveelheden voor 20 personen, haalbaarheid draaiboek en gelijktijdig uitserveren? | Eerdere bereiding positief; v13-planning nog open |
 
 De eerste drie vormen de oorspronkelijke prioriteit; de pasta is meegenomen
 omdat dit eveneens recent is toegevoegd. Test ze bij voorkeur als gewone
@@ -81,10 +82,10 @@ vormen en binding beoordelen; wijzig niet tegelijk melk en paneermeel.
 
 ## Proef 2 — Krokante runderdöner uit de oven
 
-**Uitgangspunt v1:** 350 g koud rundergehakt (bij voorkeur circa 15% vet),
+**Uitgangspunt v2:** 350 g koud rundergehakt (bij voorkeur circa 15% vet),
 60 g ui, 30 g Griekse yoghurt; twee dunne rollen. Rasp en knijp de ui uit,
 meng totdat het gehakt bindt en volg de oventijd en gaarheidscontrole.
-Haal het papier volledig weg vóór het krokant bakken in de pan.
+Haal het papier volledig weg vóór het krokant bakken in de pan. Maak tijdens het ovenbakken dezelfde koude knoflooksaus als bij de kipshawarmawraps: mayonaise, Griekse yoghurt, knoflook, citroensap, gedroogde peterselie, zout en peper.
 
 **Vastleggen:**
 - Vetpercentage, gewicht van het uitgeknepen uienmengsel indien handig en
@@ -95,17 +96,25 @@ Haal het papier volledig weg vóór het krokant bakken in de pan.
   hoeveelheid vrijgekomen vocht, of het papier schoon loskomt en de plakken
   samenhangen. Noteer ook hoe lang het afbakken per ronde duurt.
 - Krokantheid van de randen, sappigheid van het vlees, kruiding en smaak van
-  de geroosterde knoflooksaus.
+  de nieuwe knoflooksaus.
 
 **Gewenst resultaat:** dunne, samenhangende stukken met krokante randen,
 geen papperige of droge textuur, en flatbreads die soepel blijven.
-Beoordeel of circa 50 minuten inclusief voorverwarmen en parallel roosteren
+Beoordeel of circa 50 minuten inclusief voorverwarmen en parallel de salade en saus maken
 haalbaar is.
 
 **Als de uitkomst afwijkt:** bij uiteenvallen eerst vocht, menging en laagdikte
 controleren; bij slappe randen overtollig vocht en panbelasting; bij droog
 vlees eerst afbakduur en gaarheid. Behoud de ingrediëntenverhouding totdat
 de waarnemingen aanleiding geven om deze gericht te testen.
+
+**Terugkoppeling 20 december 2026:** de eerdere versie is bereid en werd
+niet als bijzonder ervaren. Vooral de geroosterde knoflooksaus voldeed
+niet; de voorkeur gaat uit naar de saus van de kipshawarmawraps.
+In v2 is uitsluitend de saus vervangen en de bijbehorende voorbereiding
+aangepast. Er is geen specifieke kritiek gedeeld op de kruiding, garing
+of textuur van het vlees; laat die bereiding daarom intact. Proef de
+nieuwe combinatie opnieuw voordat verdere receptwijzigingen worden gedaan.
 
 ## Proef 3 — Krokante rundertaco's met honing-chipotle saus
 
@@ -156,6 +165,45 @@ controleren; bij droge kip eerst dikte en werkelijke gaartijd beoordelen.
 **Uitgangspunt v2:** 350 g kipfilet, circa 40 g Santa Maria-mix, vier middelgrote wraps, 80 g cheddar, gebakken paprika, gemarineerde rode ui, komkommer, ijsbergsla en knoflooksaus. Fysieke kookproef staat open.
 
 **Vastleggen:** hoeveelheid mix, gekozen apparaat (airfryer 190 °C of oven 225 °C boven- en onderwarmte), aantal bakrondes, werkelijke baktijd en kernmeting, of de kaas goed smelt, of de wraps goed dicht kunnen en de kip krokant blijft. Beoordeel zout/pit van de mix en frisheid van de saus en ui. Toets de totale tijd van circa 30 minuten voor de airfryer en leg een eventuele langere oventijd apart vast. De twee bereidingsmethoden zijn nog niet fysiek gevalideerd. Wijzig bij afwijkingen één factor tegelijk.
+
+## Proef 6 — Kerstdiner voor twintig personen
+
+**Uitgangspunt v13:** hetzelfde menu en dezelfde 55 ingrediënten als v12,
+met een datumonafhankelijke planning en actuele receptillustratie. Voor
+de evaluatie van een eerdere bereiding moet de werkelijk gebruikte versie
+worden vermeld. Een geslaagde eerdere maaltijd bewijst niet automatisch
+dat ieder aangepast tijdstip in het nieuwe draaiboek haalbaar is.
+
+**Vastleggen:**
+- Aantal daadwerkelijke eters, hoeveelheid bereid en over per onderdeel:
+  carpaccio, bavette, varkenshaas, krieltjes, wortelen, salade, beide sauzen
+  en mousse. Waren er onderdelen die op waren of waarvan veel overbleef?
+- Tijd waarop voorbereiden begon/eindigde, duur van het opstijven van de
+  mousse, OFYR-start, aantal bakrondes, daadwerkelijke uitserveertijden en
+  eventueel oponthoud. Noteer hoeveel mensen tegelijk hielpen.
+- Sappigheid en garing per vleessoort, krokantheid van de aardappelen,
+  stevigheid van wortelen en salade, smaak en dikte van beide sauzen en
+  smaak en stevigheid van het dessert.
+- Afwijkingen van de receptbasis: eventuele vervangingen van kant-en-klare
+  sauzen of gewijzigde bijgerechten, extra champignons, andere porties of
+  presentatie van de mousse in een grote schaal in plaats van glaasjes.
+
+**Gewenst resultaat:** voldoende eten voor de aanwezige gasten zonder
+onnodige overschotten, een haalbare voorbereiding op de dinerdag, en een
+hoofdgerecht dat warm en met verse salade kan worden uitgeserveerd.
+Verander hoeveelheden alleen wanneer de werkelijke consumptie of restanten
+daar aanleiding toe geven; verander timings op basis van de werkelijke
+planning en aanwezige apparatuur.
+
+**Terugkoppeling 20 december 2026:** het diner voor twintig personen op
+19 december is volgens de gedeelde praktijkervaring goed gelukt; er zijn
+geen grote aanpassingen nodig. Dit betreft de eerdere bereiding, niet een
+afzonderlijke proef van v13. Exacte gebruikte receptversie, portierestanten,
+bereidingstijden en afzonderlijke gerechtbeoordelingen zijn niet opgegeven.
+Daarom blijft de detailvalidatie van de nieuwe planning open; er is geen
+aanleiding om nu ingrediënten of hoeveelheden te wijzigen.
+Persoonlijke feedback blijft in de app. Noteer bij een volgende revisie
+alleen de concrete, geanonimiseerde waarneming waarop die is gebaseerd.
 
 ## Kort invulformat voor de app
 
