@@ -16,6 +16,7 @@ zijn waargenomen.
 | `krokante-rundertacos-honing-chipotle` | 1 | Vulling zonder bouillon smaakvol; tortilla krokant en niet week? | Open |
 | `marry-me-chicken-pasta-courgette-cherrytomaten` | 1 | Sappige kip, stevige groente, saus bindt goed? | Open |
 | `crispy-chicken-cheese-wraps` | 2 | Krokante kip met gesmolten kaas; passen de vulling, airfryer- en oventiming? | Open |
+| `kerstmenu-18-personen-ofyr-bavette-varkenshaas` | 13 | Hoeveelheden voor 20 personen, haalbaarheid draaiboek en gelijktijdig uitserveren? | Open — terugkoppeling nodig |
 
 De eerste drie vormen de oorspronkelijke prioriteit; de pasta is meegenomen
 omdat dit eveneens recent is toegevoegd. Test ze bij voorkeur als gewone
@@ -156,6 +157,40 @@ controleren; bij droge kip eerst dikte en werkelijke gaartijd beoordelen.
 **Uitgangspunt v2:** 350 g kipfilet, circa 40 g Santa Maria-mix, vier middelgrote wraps, 80 g cheddar, gebakken paprika, gemarineerde rode ui, komkommer, ijsbergsla en knoflooksaus. Fysieke kookproef staat open.
 
 **Vastleggen:** hoeveelheid mix, gekozen apparaat (airfryer 190 °C of oven 225 °C boven- en onderwarmte), aantal bakrondes, werkelijke baktijd en kernmeting, of de kaas goed smelt, of de wraps goed dicht kunnen en de kip krokant blijft. Beoordeel zout/pit van de mix en frisheid van de saus en ui. Toets de totale tijd van circa 30 minuten voor de airfryer en leg een eventuele langere oventijd apart vast. De twee bereidingsmethoden zijn nog niet fysiek gevalideerd. Wijzig bij afwijkingen één factor tegelijk.
+
+## Proef 6 — Kerstdiner voor twintig personen
+
+**Uitgangspunt v13:** hetzelfde menu en dezelfde 55 ingrediënten als v12,
+met een datumonafhankelijke planning en actuele receptillustratie. Voor
+de evaluatie van een eerdere bereiding moet de werkelijk gebruikte versie
+worden vermeld. Een geslaagde eerdere maaltijd bewijst niet automatisch
+dat ieder aangepast tijdstip in het nieuwe draaiboek haalbaar is.
+
+**Vastleggen:**
+- Aantal daadwerkelijke eters, hoeveelheid bereid en over per onderdeel:
+  carpaccio, bavette, varkenshaas, krieltjes, wortelen, salade, beide sauzen
+  en mousse. Waren er onderdelen die op waren of waarvan veel overbleef?
+- Tijd waarop voorbereiden begon/eindigde, duur van het opstijven van de
+  mousse, OFYR-start, aantal bakrondes, daadwerkelijke uitserveertijden en
+  eventueel oponthoud. Noteer hoeveel mensen tegelijk hielpen.
+- Sappigheid en garing per vleessoort, krokantheid van de aardappelen,
+  stevigheid van wortelen en salade, smaak en dikte van beide sauzen en
+  smaak en stevigheid van het dessert.
+- Afwijkingen van de receptbasis: eventuele vervangingen van kant-en-klare
+  sauzen of gewijzigde bijgerechten, extra champignons, andere porties of
+  presentatie van de mousse in een grote schaal in plaats van glaasjes.
+
+**Gewenst resultaat:** voldoende eten voor de aanwezige gasten zonder
+onnodige overschotten, een haalbare voorbereiding op de dinerdag, en een
+hoofdgerecht dat warm en met verse salade kan worden uitgeserveerd.
+Verander hoeveelheden alleen wanneer de werkelijke consumptie of restanten
+daar aanleiding toe geven; verander timings op basis van de werkelijke
+planning en aanwezige apparatuur.
+
+**Status:** de nieuwe planning is redactioneel gecontroleerd; er is nog geen
+gedeelde evaluatie met voldoende waarnemingen om de fysieke proef af te
+tekenen. Persoonlijke feedback blijft in de app. Noteer bij een volgende
+revisie alleen de concrete, geanonimiseerde waarneming waarop die is gebaseerd.
 
 ## Kort invulformat voor de app
 
