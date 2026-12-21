@@ -9,7 +9,7 @@
  const words={een:1,'één':1,twee:2,drie:3,vier:4,vijf:5,zes:6};
  const number='(?:\\d{1,4}(?:[.,]\\d{1,3})?[⅛¼⅓⅜½⅝⅔¾⅞]?|[⅛¼⅓⅜½⅝⅔¾⅞]|één|een|twee|drie|vier|vijf|zes)';
  const leading=new RegExp('^('+number+')(?:([–-])('+number+'))?(?=\\s|$)','iu');
- const forms=[['stuk','stuks'],['teentje','teentjes'],['teen','tenen'],['plakje','plakjes'],['plak','plakken'],['blaadje','blaadjes'],['slablaadje','slablaadjes'],['laurierblaadje','laurierblaadjes'],['plantje','plantjes'],['basilicumplantje','basilicumplantjes'],['snee','sneetjes'],['portie','porties'],['stokbrood','stokbroden'],['brood','broden'],['pitabroodje','pitabroodjes'],['platbrood','platbroden'],['flatbread','flatbreads'],['wrap','wraps'],['broodje','broodjes'],['bol','bollen'],['mok','mokken'],['schnitzel','schnitzels'],['kipschnitzel','kipschnitzels'],['burger','burgers'],['bord','borden'],['filet','filets'],['wijnglas','wijnglazen'],['glas','glazen'],['ramequin','ramequins'],['vormpje','vormpjes'],['kofta',"kofta's"],['paprika',"paprika's"],['courgette','courgettes'],['komkommer','komkommers'],['wortel','wortels'],['tomaat','tomaten'],['ui','uien'],['peper','pepers'],['sjalot','sjalotten'],['ei','eieren'],['bolletje','bolletjes'],['snufje','snufjes']];
+ const forms=[['stuk','stuks'],['teentje','teentjes'],['teen','tenen'],['plakje','plakjes'],['plak','plakken'],['blaadje','blaadjes'],['slablaadje','slablaadjes'],['laurierblaadje','laurierblaadjes'],['plantje','plantjes'],['basilicumplantje','basilicumplantjes'],['snee','sneetjes'],['portie','porties'],['stokbrood','stokbroden'],['brood','broden'],['pitabroodje','pitabroodjes'],['platbrood','platbroden'],['flatbread','flatbreads'],['wrap','wraps'],['broodje','broodjes'],['bol','bollen'],['mok','mokken'],['schnitzel','schnitzels'],['kipschnitzel','kipschnitzels'],['burger','burgers'],['bord','borden'],['filet','filets'],['wijnglas','wijnglazen'],['glas','glazen'],['dessertglaasje','dessertglaasjes'],['ramequin','ramequins'],['vormpje','vormpjes'],['kofta',"kofta's"],['paprika',"paprika's"],['courgette','courgettes'],['komkommer','komkommers'],['wortel','wortels'],['tomaat','tomaten'],['ui','uien'],['peper','pepers'],['sjalot','sjalotten'],['ei','eieren'],['bolletje','bolletjes'],['snufje','snufjes']];
  forms.push(['afbakstokbrood','afbakstokbroden'],['stukje','stukjes'],['schijfje','schijfjes'],['stuk','stukken']);
  const units='(?:kg|g|ml|l|tl|el|eetlepels?|'+forms.flat().sort((a,b)=>b.length-a.length).join('|')+')';
  const adjectives='(?:(?:Perzisch|Perzische|rode|witte|verse|rijpe|grote|kleine|klein|dunne|grote,|gelijke|warme|bereide|krokante|ingevette|ovenbestendige|zachte|heel|losgeklopt|losgeklopte|geperst|geperste|fijngehakte|fijngehakt|fijngeraspt)\\s+){0,3}';
@@ -22,6 +22,9 @@
   let n=fraction?raw.slice(0,-1):raw;
   if(/^\d{1,3}\.\d{3}$/.test(n))n=n.replace('.','');
   return (n?Number(n.replace(',','.')):0)+fraction;
+ }
+ function smallMeasure(item,qty){
+  return item?.unit==='tl'&&item.name==='Zout'&&qty>0&&qty<=1/16?'een klein snufje':'';
  }
  function formatQty(n,unit){
   if(!['g','kg','ml','l'].includes(unit)){
@@ -86,6 +89,11 @@
    if(!position||!match)throw Error('Hoeveelheidsverwijzing past niet bij de bereidingsstap');
    const qty=referenceQty(view,ref,mult);
    const tail=ref.text.slice(match[0].length),unit=tail.trim().split(/\s/)[0];
+   const measure=!match[3]&&unit==='tl'&&smallMeasure(view.ingredients[ref.ingredientIndex],qty);
+   if(measure){
+    edits.push({...position,text:tail.replace(/^\s+tl\b/,measure)});
+    continue;
+   }
    const range=match[3]?match[2]+format(qty*parseNumber(match[3])/parseNumber(match[1]),unit):'';
    edits.push({...position,text:format(qty,unit)+range+inflect(tail,qty)});
   }
@@ -135,5 +143,5 @@
   }
   return errors;
  }
- return {renderStep,validateStep,ingredientQty,formatQty};
+ return {renderStep,validateStep,ingredientQty,formatQty,smallMeasure};
 });

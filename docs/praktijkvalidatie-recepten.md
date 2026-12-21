@@ -16,7 +16,7 @@ zijn waargenomen.
 | `krokante-rundertacos-honing-chipotle` | 1 | Vulling zonder bouillon smaakvol; tortilla krokant en niet week? | Open |
 | `marry-me-chicken-pasta-courgette-cherrytomaten` | 1 | Sappige kip, stevige groente, saus bindt goed? | Open |
 | `crispy-chicken-cheese-wraps` | 2 | Krokante kip met gesmolten kaas; passen de vulling, airfryer- en oventiming? | Open |
-| `kerstmenu-18-personen-ofyr-bavette-varkenshaas` | 13 | Hoeveelheden voor 20 personen, haalbaarheid draaiboek en gelijktijdig uitserveren? | Eerdere bereiding positief; v13-planning nog open |
+| `kerstmenu-18-personen-ofyr-bavette-varkenshaas` | 14 | Hoeveelheden voor 20 personen, haalbaarheid draaiboek en gelijktijdig uitserveren? | Eerdere bereiding positief; v14-planning nog open |
 
 De eerste drie vormen de oorspronkelijke prioriteit; de pasta is meegenomen
 omdat dit eveneens recent is toegevoegd. Test ze bij voorkeur als gewone
@@ -168,8 +168,11 @@ controleren; bij droge kip eerst dikte en werkelijke gaartijd beoordelen.
 
 ## Proef 6 — Kerstdiner voor twintig personen
 
-**Uitgangspunt v13:** hetzelfde menu en dezelfde 55 ingrediënten als v12,
-met een datumonafhankelijke planning en actuele receptillustratie. Voor
+**Uitgangspunt v14** met hetzelfde menu en dezelfde 55 ingrediënten als v13.
+De negen uur van 12.00 tot 21.00 omvatten de pauze en het koelen.
+Toets de schatting van 4½ uur werk apart. Noteer of de keukenhulp
+de sauzen vanaf 19.20, de wortelen vanaf 19.45 en de salade vanaf
+19.55 na elkaar kan afwerken. Voor
 de evaluatie van een eerdere bereiding moet de werkelijk gebruikte versie
 worden vermeld. Een geslaagde eerdere maaltijd bewijst niet automatisch
 dat ieder aangepast tijdstip in het nieuwe draaiboek haalbaar is.
@@ -198,7 +201,7 @@ planning en aanwezige apparatuur.
 **Terugkoppeling 20 december 2026:** het diner voor twintig personen op
 19 december is volgens de gedeelde praktijkervaring goed gelukt; er zijn
 geen grote aanpassingen nodig. Dit betreft de eerdere bereiding, niet een
-afzonderlijke proef van v13. Exacte gebruikte receptversie, portierestanten,
+afzonderlijke proef van v13 of v14. Exacte gebruikte receptversie, portierestanten,
 bereidingstijden en afzonderlijke gerechtbeoordelingen zijn niet opgegeven.
 Daarom blijft de detailvalidatie van de nieuwe planning open; er is geen
 aanleiding om nu ingrediënten of hoeveelheden te wijzigen.

@@ -142,3 +142,7 @@ rejects('Alternatieve timermethoden vereisen minimaal twee expliciete timers',da
 rejects('Alternatieve timermethoden mogen geen dubbele labels hebben',data=>{crispyStep(data).timers[1].label=crispyStep(data).timers[0].label;},/timerAlternatives.*minimaal twee unieke/);
 rejects('Alternatieve timerkeuze is een expliciete boolean',data=>{crispyStep(data).timerAlternatives='ja';},/timerAlternatives.*true\/false/);
 rejects('Alternatieve timermethode moet een geldige controletijd hebben',data=>{crispyStep(data).timers[1].maxSeconds=30;},/timerAlternatives.*minimaal twee unieke/);
+
+rejects('Actieve tijd kan niet langer zijn dan het hele recept',data=>{
+ data[0].activeMinutes=data[0].minutes+1;
+},/activeMinutes/);

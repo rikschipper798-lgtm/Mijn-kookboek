@@ -1261,7 +1261,7 @@ function timeBadges(r){
   optionalRange?'<span class="tag">'+optionalRange+' '+safe(t.optionalWaitType)+' (optioneel)</span>':'',
   t.coldRise?'<span class="tag">'+niceTime(t.coldRise)+' nachtrijs (inbegrepen)</span>':'',
   t.finalProof?'<span class="tag">'+niceTime(t.finalProof)+' narijzen (inbegrepen)</span>':'',
-  t.active?'<span class="tag">'+niceTime(t.active)+' actief</span>':''
+  t.active?'<span class="tag">ca. '+niceTime(t.active)+' actief</span>':''
  ].join('');
 }
 function timeBreakdown(r){
@@ -1322,7 +1322,7 @@ function amount(i,mult){
  if(i.qty!==undefined){
   const n=scaledIngredientQty(i,mult);
   const unit=Number.isFinite(n)?displayUnit(i.unit||'',n):i.unit||'';
-  const primary=(Number.isFinite(n)?fmtQty(n,i.unit):String(i.qty))+(unit?' '+unit:'');
+  const primary=window.CookbookScaling.smallMeasure(i,n)||((Number.isFinite(n)?fmtQty(n,i.unit):String(i.qty))+(unit?' '+unit:''));
   const equivalent=window.CookbookBasket.pieceEquivalent(i,n,window.CookbookPantry.aliases,fmtQty);
   return equivalent?primary+' ('+equivalent+')':primary;
  }
@@ -3539,7 +3539,7 @@ function renderDetail(){
  const steps=(view.steps||[]).map((s,i)=>'<li><span class="num">'+(i+1)+'</span><div>'+(typeof s==='string'?safe(scaledStepBody(view,s,mult)):'<strong>'+safe(s.title||'Stap '+(i+1))+'</strong>'+(s.duration?' <small>('+safe(s.duration)+')</small>':'')+'<div>'+safe(scaledStepBody(view,s,mult))+'</div>')+'</div></li>').join('');
  const tips=typeof view.tips==='string'?[view.tips]:(view.tips||[]);
  const remarks=[...tips,...(view.portions_note?[view.portions_note]:[])];
- const scaleNote=current!==original?'<p class="scale-note">Ingrediënten en gekoppelde hoeveelheden in de bereidingsstappen zijn omgerekend naar '+safe(portionsLabel(view,current))+'. Temperaturen, tijden en afmetingen blijven gelijk. Bij grotere porties kan een grotere pan of bereiding in meerdere batches nodig zijn. Vaste hoeveelheden per stuk, zoals garnering per glas, blijven gelijk.'+(view.servingUnit==='stokbroden'?' Gebruik bij stokbrood circa 150 ml stoomwater per ovenronde; bak extra broden zo nodig in een tweede ronde.':'')+'</p>':'';
+ const scaleNote=current!==original?'<p class="scale-note">Ingrediënten en gekoppelde hoeveelheden in de bereidingsstappen zijn omgerekend naar '+safe(portionsLabel(view,current))+'. Temperaturen, afmetingen en timers per ronde blijven gelijk. De totaaltijd geldt voor het basisrecept. Reken bij extra bakrondes op meer tijd. Vaste hoeveelheden per stuk, zoals garnering per glas, blijven gelijk.'+(view.servingUnit==='stokbroden'?' Gebruik bij stokbrood circa 150 ml stoomwater per ovenronde; bak extra broden zo nodig in een tweede ronde.':'')+'</p>':'';
  const jumpNav='<nav class="recipe-jumps" aria-label="Direct naar receptonderdelen"><span>Ga naar</span><button type="button" id="jumpIngredients">Ingrediënten</button><button type="button" id="jumpSteps">Bereiding</button><button type="button" id="jumpCook">Kookmodus</button></nav>';
  const originId=r.composed&&link.basketOrigin!==r.id&&link.basketOrigin;
  const originKey=originId&&listKey(originId,'klassiek');
