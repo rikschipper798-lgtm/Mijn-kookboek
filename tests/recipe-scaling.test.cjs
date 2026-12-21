@@ -197,7 +197,7 @@ test('Kerstmenu: alle losse carpacciotoppings zijn verplicht en wortelen en vers
  assert.equal(v.steps[prep].timers.length,0);
  assert.equal(v.steps[toppings].timers.length,1);
  assert.match(v.steps[prep].body,/pas vlak voor het serveren/);
- assert.match(v.steps[finish].title,/19\.50/);
+ assert.match(v.steps[finish].title,/19\.55/);
  assert.match(render(id,finish,20),/Serveer direct/);
  for(const i of [46,47,48,49]){
   assert.ok(v.steps[finish].ingredientIndices.includes(i));
@@ -308,3 +308,36 @@ for(const [id,index,ingredientIndex,expected] of [
   assert.ok(scaling.validateStep(r,unlinked).some(msg=>msg.includes('zonder expliciete koppeling')));
  });
 }
+
+test('Kerstdiner scheidt het tijdvak tot serveren van werk en parallel koelen',()=>{
+ const r=view('kerstmenu-18-personen-ofyr-bavette-varkenshaas');
+ assert.equal(r.minutes,(21-12)*60);
+ assert.equal(r.activeMinutes,r.prep+r.cook);
+ assert.equal(r.activeMinutes,270);
+ assert.match(r.timeNote,/12\.00.*21\.00/);
+ assert.match(r.cookPlan.map(p=>p.action).join(' '),/16\.40/);
+ assert.match(r.steps[11].title,/19\.20/);
+ assert.match(r.steps[12].title,/19\.45/);
+ assert.match(r.tips,/19\.20 kant-en-klare sauzen.*19\.55 met de dressing/);
+ for(const n of [1,10,20]){
+  const steps=ui.cookSteps(r,n/20),mousse=steps[1];
+  assert.equal(mousse.timers[0].seconds,4*3600);
+  assert.match(mousse.body,/uiterlijk 12\.40/);
+  assert.match(steps[10].body,/8–10 minuten rusten/);
+  assert.match(mousse.body,new RegExp(n===1?'1 klein dessertglaasje':n+' kleine dessertglaasjes'));
+  assert.doesNotMatch(mousse.body,/\b0 tl zout/);
+  if(n<=10)assert.match(mousse.body,/een klein snufje zout/);
+  if(n===20)assert.match(mousse.body,/⅛ tl zout/);
+  assert.ok(ui.recipeText(r,n/20).includes(mousse.body));
+ }
+});
+
+test('Satékip telt de eerste tien minuten niet dubbel bij langer marineren',()=>{
+ const r=view('kip-satesaus'),[start,extra]=r.steps[0].timers;
+ assert.equal(r.marinateTiming,'parallel');
+ assert.equal(start.seconds,r.marinateMinutes*60);
+ assert.equal(extra.optional,true);
+ assert.equal(extra.seconds,r.optionalWaitMinMinutes*60);
+ assert.equal(extra.maxSeconds,r.optionalWaitMaxMinutes*60);
+ assert.deepEqual([start.seconds+extra.seconds,start.seconds+extra.maxSeconds],[1800,3600]);
+});

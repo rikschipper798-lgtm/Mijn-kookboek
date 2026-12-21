@@ -9645,7 +9645,7 @@
     "steps": [
       {
         "title": "Kip voorbereiden en marineren",
-        "body": "Snijd 530 g kipdijfilet in stukken van circa 3 cm. Kneus ¾ tl komijnzaad en rasp 10 g verse gember. Meng met 1 el zonnebloemolie, 4 tl ketjap manis, ¾ tl gerookt paprikapoeder, 1½ tl kerrie, ¾ tl knoflookpoeder, ¾ tl uienpoeder, ½ tl zwarte peper, ⅓ tl zout, ¼ tl chilipoeder, 1 tl sojasaus en 2 tl citroensap. Schep de kip door de marinade en laat afgedekt in de koelkast minimaal 10 minuten marineren terwijl je de rijst en groenten voorbereidt. Voor meer diepgang bij voorkeur 30–60 minuten; reken dan op extra wachttijd.",
+        "body": "Snijd 530 g kipdijfilet in stukken van circa 3 cm. Kneus ¾ tl komijnzaad en rasp 10 g verse gember. Meng met 1 el zonnebloemolie, 4 tl ketjap manis, ¾ tl gerookt paprikapoeder, 1½ tl kerrie, ¾ tl knoflookpoeder, ¾ tl uienpoeder, ½ tl zwarte peper, ⅓ tl zout, ¼ tl chilipoeder, 1 tl sojasaus en 2 tl citroensap. Schep de kip door de marinade en laat afgedekt in de koelkast minimaal 10 minuten marineren terwijl je de rijst en groenten voorbereidt. Voor meer diepgang kun je na de eerste timer nog 20–50 minuten extra marineren, dus 30–60 minuten in totaal.",
         "duration": "5 min + 10 min marineren (parallel)",
         "ingredientIndices": [
           0,
@@ -9728,9 +9728,9 @@
             "maxSeconds": 600
           },
           {
-            "label": "Langere marinade",
-            "seconds": 1800,
-            "maxSeconds": 3600,
+            "label": "Extra marineren na de eerste 10 minuten",
+            "seconds": 1200,
+            "maxSeconds": 3000,
             "optional": true
           }
         ]
@@ -9953,9 +9953,9 @@
     "image_source": "AI-afbeelding speciaal gemaakt voor kruidige kipdij met satésaus, jasmijnrijst en wokgroenten (paprika, ui en courgette), met optionele bosui, gebakken uitjes en pinda's.",
     "optionalWaitMinMinutes": 20,
     "optionalWaitMaxMinutes": 50,
-    "optionalWaitType": "marineren",
-    "version": 9,
-    "updatedAt": "2026-12-07",
+    "optionalWaitType": "extra marineren",
+    "version": 10,
+    "updatedAt": "2026-12-21",
     "changeLog": [
       {
         "version": 2,
@@ -9996,10 +9996,18 @@
         "version": 9,
         "date": "2026-12-07",
         "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      },
+      {
+        "version": 10,
+        "date": "2026-12-21",
+        "description": "De eerste 10 minuten marineren vallen binnen de voorbereiding. De optionele tweede timer telt alleen de extra marineertijd."
       }
     ],
     "recipeType": "maaltijd",
-    "cookingCue": "Groenten in porties wokken"
+    "cookingCue": "Groenten in porties wokken",
+    "marinateMinutes": 10,
+    "marinateTiming": "parallel",
+    "timeNote": "De eerste 10 minuten marineren vallen samen met de voorbereiding. Voor een langere marinade van 30–60 minuten in totaal komt er 20–50 minuten bij."
   },
   {
     "id": "mexicaanse-kipwraps",
@@ -14066,7 +14074,7 @@
     "category": "Rundvlees",
     "kind": "Driegangenmenu",
     "cuisine": "Europees, klassiek kerstmenu",
-    "minutes": 270,
+    "minutes": 540,
     "prep": 180,
     "cook": 90,
     "servings": 20,
@@ -14074,8 +14082,8 @@
     "heat": "Mild kruidig",
     "difficulty": "Gemiddeld (OFYR voor 20 personen; grotendeels vooraf voorbereid)",
     "date": "2026-11-11",
-    "updatedAt": "2026-12-20",
-    "version": 13,
+    "updatedAt": "2026-12-21",
+    "version": 14,
     "recipeType": "maaltijd",
     "featured": false,
     "tags": [
@@ -14092,7 +14100,7 @@
       "Vooraf bereiden",
       "Salade"
     ],
-    "timeNote": "Voorbeeldplanning bij het voorgerecht om 19.00 uur (T). Verschuif alle kloktijden mee als je eerder of later wilt eten; behoud de bereidingstijden en minimaal 4 uur opstijven. Bij andere aantallen of extra bakrondes: plan extra tijd. Dag vóór het diner: alleen boodschappen. Dinerdag: 12.00 mousse, uiterlijk 12.40 koelen; 12.40 toppings, 13.00–14.10 krieltjes en wortelen, 14.10–14.30 salade en dressing, 14.30–15.00 terugkoelen en opruimen. Vrij tot 18.00: OFYR aan. 18.40 carpaccio opmaken; 19.00 voorgerecht; 19.10 aardappelen en varkenshaas; 19.20–19.30 bavette; 19.25 sauzen (parallel); 19.45–19.55 wortelen en vlees laten rusten; 19.50 salade mengen; 20.00 hoofdgerecht, 21.00 dessert.",
+    "timeNote": "Van de start om 12.00 uur tot het dessert om 21.00 uur zit 9 uur, inclusief pauze en minimaal 4 uur koelen. De circa 4½ uur werk is een schatting voor de basisplanning met hulp. De boodschappen doe je de dag ervoor. Voorbeeldplanning bij het voorgerecht om 19.00 uur (T). Verschuif alle kloktijden mee als je eerder of later wilt eten; behoud de bereidingstijden en minimaal 4 uur opstijven. Bij andere aantallen of extra bakrondes: plan extra tijd. Mousse uiterlijk 12.40 koud. 14.30–15.00 terugkoelen en opruimen. Pauze tot 18.00. Serveer om 19.00, 20.00 en 21.00 uur.",
     "ingredients": [
       {
         "name": "Rundercarpaccio (alleen vlees)",
@@ -14433,7 +14441,7 @@
     "steps": [
       {
         "title": "Dag vóór het diner – boodschappen doen en inkopen controleren",
-        "body": "Controleer of 1400 g rundercarpaccio (alleen vlees) en alle losse ingrediënten voor het voorgerecht aanwezig zijn, plus 1100 ml glutenvrije kant-en-klare rodewijnsaus of rodewijnjus en 1100 ml glutenvrije kant-en-klare champignonroomsaus. Kijk naar het werkelijke gewicht en het actuele etiket. Koop alleen producten die geschikt zijn voor de betreffende glutenallergie of coeliakie en bewaar gekoelde producten volgens de verpakking. Voor gasten die geen rauw vlees mogen eten, is een apart, veilig voorgerecht nodig. De dag vóór het diner is uitsluitend voor de boodschappen. Voorbeeldplanning bij het voorgerecht om 19.00 uur (T). Verschuif alle kloktijden mee als je eerder of later wilt eten; behoud de bereidingstijden en minimaal 4 uur opstijven. Bij andere aantallen of extra bakrondes: plan extra tijd. Begin op de dinerdag om 12.00 uur (T − 7 uur).",
+        "body": "Controleer of 1400 g rundercarpaccio (alleen vlees) en alle losse ingrediënten voor het voorgerecht aanwezig zijn, plus 1100 ml glutenvrije kant-en-klare rodewijnsaus of rodewijnjus en 1100 ml glutenvrije kant-en-klare champignonroomsaus. Kijk naar het werkelijke gewicht en het actuele etiket. Koop alleen producten die geschikt zijn voor de betreffende glutenallergie of coeliakie en bewaar gekoelde producten volgens de verpakking. Voor gasten die geen rauw vlees mogen eten, is een apart, veilig voorgerecht nodig. De dag vóór het diner is uitsluitend voor de boodschappen. Voorbeeldplanning bij het voorgerecht om 19.00 uur (T). Verschuif alle kloktijden mee als je eerder of later wilt eten; behoud de bereidingstijden en minimaal 4 uur opstijven. Bij andere aantallen of extra bakrondes: plan extra tijd. Begin op de dinerdag om 12.00 uur (T − 7 uur). Reken in dit voorbeeld op 9 uur tot het dessert, inclusief de middagpauze en het koelen van de mousse. De geschatte werktijd is circa 4½ uur met hulp.",
         "ingredientIndices": [
           0,
           3,
@@ -14460,7 +14468,7 @@
       },
       {
         "title": "Dinerdag 12.00 (T − 7 uur) – chocolademousse maken",
-        "body": "Hak 500 g pure chocolade 60–70% cacao, glutenvrij fijn. Verwarm 500 ml slagroom voor chocoladebasis tot heet maar niet kokend, haal van het vuur en roer de chocolade erdoor tot glad. Meng 7 ml vanille-extract en ⅛ tl zout erdoor. Laat afkoelen tot ongeveer 28–30 °C. Klop 1000 ml slagroom voor opkloppen gekoeld tot zachte pieken en spatel eerst een derde en daarna de rest door de chocoladebasis. Verdeel over 20 kleine dessertglaasjes, dek af en laat minimaal 4 uur opstijven in de koelkast. Zet de glaasjes uiterlijk 12.40 uur koud, zodat ze tot het dessert om 21.00 uur ruim de tijd hebben om op te stijven.",
+        "body": "Hak 500 g pure chocolade 60–70% cacao, glutenvrij fijn. Verwarm 500 ml slagroom voor chocoladebasis tot heet maar niet kokend, haal van het vuur en roer de chocolade erdoor tot glad. Meng 7 ml vanille-extract en ⅛ tl zout erdoor. Laat afkoelen tot ongeveer 28–30 °C. Klop 1000 ml slagroom voor opkloppen gekoeld tot zachte pieken en spatel eerst een derde en daarna de rest door de chocoladebasis. Verdeel over 20 kleine dessertglaasjes, dek af en laat minimaal 4 uur opstijven in de koelkast. Zet de mousse uiterlijk 12.40 uur koud en start dan de koeltimer. Ga intussen verder met de toppings. Laat de mousse ook na het timersignaal gekoeld staan tot het dessert om 21.00 uur.",
         "ingredientIndices": [
           32,
           33,
@@ -14838,8 +14846,8 @@
         ]
       },
       {
-        "title": "Dinerdag 19.25 (parallel) – kant-en-klare sauzen opwarmen",
-        "body": "Verwarm vanaf circa 19.25 uur 1100 ml glutenvrije kant-en-klare rodewijnsaus of rodewijnjus en 1100 ml glutenvrije kant-en-klare champignonroomsaus in twee aparte pannen volgens de aanwijzingen op de verpakking tot door en door heet. Roer regelmatig en laat de roomsaus niet hard doorkoken. Voor extra champignons: bak optioneel 280 g extra kastanjechampignons voor de saus 6–8 minuten bruin in 15 ml zonnebloemolie en roer ze door de warme champignonroomsaus. Klop optioneel vlak voor het serveren 35 g koude roomboter voor extra glans in de jus door de hete, niet-kokende rodewijnjus. Proef beide sauzen en houd goed warm tot het serveren.",
+        "title": "Dinerdag 19.20 (parallel) – kant-en-klare sauzen opwarmen",
+        "body": "Verwarm vanaf circa 19.20 uur 1100 ml glutenvrije kant-en-klare rodewijnsaus of rodewijnjus en 1100 ml glutenvrije kant-en-klare champignonroomsaus in twee aparte pannen volgens de aanwijzingen op de verpakking tot door en door heet. Roer regelmatig en laat de roomsaus niet hard doorkoken. Voor extra champignons: bak optioneel 280 g extra kastanjechampignons voor de saus 6–8 minuten bruin in 15 ml zonnebloemolie en roer ze door de warme champignonroomsaus. Klop optioneel vlak voor het serveren 35 g koude roomboter voor extra glans in de jus door de hete, niet-kokende rodewijnjus. Proef beide sauzen en houd goed warm tot het serveren. Houd de sauzen vanaf 19.45 uur warm terwijl je de wortelen glaceert.",
         "ingredientIndices": [
           3,
           4,
@@ -14932,7 +14940,7 @@
         ]
       },
       {
-        "title": "Dinerdag 19.50 – salade afmaken",
+        "title": "Dinerdag 19.55 – salade afmaken",
         "body": "Laat eventueel uitgelekt vocht van de tomaten en komkommer weglopen. Verdeel de gemengde sla, tomaten, komkommer en rode ui over twee ruime schalen. Schud de vinaigrette goed, voeg eerst ongeveer twee derde toe en schep luchtig om. Proef en voeg alleen zoveel extra dressing toe als nodig. Serveer direct, zodat de sla fris en krokant blijft.",
         "ingredientIndices": [
           46,
@@ -14987,7 +14995,7 @@
         "timers": []
       }
     ],
-    "tips": "Herbruikbaar driegangen-kerstmenu voor 20 personen. Voorbeeldplanning bij het voorgerecht om 19.00 uur (T). Verschuif alle kloktijden mee als je eerder of later wilt eten; behoud de bereidingstijden en minimaal 4 uur opstijven. Bij andere aantallen of extra bakrondes: plan extra tijd. Koop 1,4 kg losse rundercarpaccio en de losse toppings; maak het voorgerecht zelf op. Koop 1,1 liter rodewijnjus/-saus en circa 1,1 liter champignonroomsaus kant-en-klaar. Serveer 2 kg honing-tijmwortelen en 1,4 kg frisse gemengde salade (170 g rauwe groente per persoon samen), met een lichte citroen-mosterdvinaigrette. Gebruik glutenvrije dijonmosterd. Controleer de actuele allergeneninformatie van ALLE verpakte onderdelen, inclusief carpacciotoppings en sauzen. Een product dat geschikt is voor coeliakie is niet automatisch geschikt bij tarweallergie. Voorkom kruiscontact op de OFYR, borden, pannen en serveerbestek. Rauwe carpaccio is niet geschikt voor onder meer zwangeren, jonge kinderen en personen met een verminderde weerstand; bied zo nodig een alternatief. De 6,7 kg vlees (3,35 kg bavette en 3,35 kg varkenshaas) is bewust royaal voor grotere vleeseters. Stuur garing op kerntemperatuur; voor kwetsbare gasten aparte volledig doorbakken porties voorzien. De ruime, eerder beproefde pan boven het OFYR-vuur is voor de krieltjes, maar zorg dat 3,6 kg krieltjes niet gaan stomen; bak eventueel in twee rondes met de oven als korte warmhoudmogelijkheid. Dag vóór het diner: alleen boodschappen doen. Dinerdag: start om 12.00 met de chocolademousse en zet deze uiterlijk 12.40 koud. Bereid daarna de carpacciotoppings voor. Maak vanaf 13.00 krieltjes en groenten schoon, kook de krieltjes vanaf 13.30 voor, blancheer de wortelen rond 13.50 en bereid de salade en dressing rond 14.10 apart voor. Koel elke portie onmiddellijk na bereiding snel terug in ondiepe bakken of ijswater en bewaar afgedekt bij maximaal 4 °C. Reserveer tot 15.00 voor terugkoelen, opruimen en eventuele uitloop. De middag daarna is vrij. Bewaar carpaccio en gekochte sauzen zoals op de verpakking aangegeven. Dinerdag: 18.00 OFYR aan; ca. 18.40 carpaccioborden opmaken; 19.00 voorgerecht; 19.10–19.15 aardappelen en varkenshaas; 19.20–19.30 bavette; 19.25 kant-en-klare sauzen opwarmen; 19.45–19.55 wortelen glaceren, salade pas rond 19.50 met de dressing mengen en vlees laten rusten; circa 20.00 hoofdgerecht; 21.00 dessert. Zorg voor minimaal twee mensen bij de OFYR (vlees en aardappelen) plus één keukenhulp. Evalueer na het diner de werkelijke tijden, porties, bakrondes en eventuele restanten voordat je de planning voor een volgend diner aanpast. Voedingswaarden niet berekend vanwege merkafhankelijke kant-en-klare producten en individuele vleesporties.",
+    "tips": "Herbruikbaar driegangen-kerstmenu voor 20 personen. Voorbeeldplanning bij het voorgerecht om 19.00 uur (T). Verschuif alle kloktijden mee als je eerder of later wilt eten; behoud de bereidingstijden en minimaal 4 uur opstijven. Bij andere aantallen of extra bakrondes: plan extra tijd. Koop 1,4 kg losse rundercarpaccio en de losse toppings; maak het voorgerecht zelf op. Koop 1,1 liter rodewijnjus/-saus en circa 1,1 liter champignonroomsaus kant-en-klaar. Serveer 2 kg honing-tijmwortelen en 1,4 kg frisse gemengde salade (170 g rauwe groente per persoon samen), met een lichte citroen-mosterdvinaigrette. Gebruik glutenvrije dijonmosterd. Controleer de actuele allergeneninformatie van ALLE verpakte onderdelen, inclusief carpacciotoppings en sauzen. Een product dat geschikt is voor coeliakie is niet automatisch geschikt bij tarweallergie. Voorkom kruiscontact op de OFYR, borden, pannen en serveerbestek. Rauwe carpaccio is niet geschikt voor onder meer zwangeren, jonge kinderen en personen met een verminderde weerstand; bied zo nodig een alternatief. De 6,7 kg vlees (3,35 kg bavette en 3,35 kg varkenshaas) is bewust royaal voor grotere vleeseters. Stuur garing op kerntemperatuur; voor kwetsbare gasten aparte volledig doorbakken porties voorzien. De ruime, eerder beproefde pan boven het OFYR-vuur is voor de krieltjes, maar zorg dat 3,6 kg krieltjes niet gaan stomen; bak eventueel in twee rondes met de oven als korte warmhoudmogelijkheid. Dag vóór het diner: alleen boodschappen doen. Dinerdag: start om 12.00 met de chocolademousse en zet deze uiterlijk 12.40 koud. Bereid daarna de carpacciotoppings voor. Maak vanaf 13.00 krieltjes en groenten schoon, kook de krieltjes vanaf 13.30 voor, blancheer de wortelen rond 13.50 en bereid de salade en dressing rond 14.10 apart voor. Koel elke portie onmiddellijk na bereiding snel terug in ondiepe bakken of ijswater en bewaar afgedekt bij maximaal 4 °C. Reserveer tot 15.00 voor terugkoelen, opruimen en eventuele uitloop. De middag daarna is vrij. Bewaar carpaccio en gekochte sauzen zoals op de verpakking aangegeven. Dinerdag: 18.00 OFYR aan; ca. 18.40 carpaccioborden opmaken; 19.00 voorgerecht; 19.10–19.15 aardappelen en varkenshaas; 19.20–19.30 bavette; 19.20 kant-en-klare sauzen opwarmen; 19.45–19.55 wortelen glaceren, salade pas rond 19.55 met de dressing mengen en vlees laten rusten; circa 20.00 hoofdgerecht; 21.00 dessert. Zorg voor minimaal twee mensen bij de OFYR (vlees en aardappelen) plus één keukenhulp. Evalueer na het diner de werkelijke tijden, porties, bakrondes en eventuele restanten voordat je de planning voor een volgend diner aanpast. Voedingswaarden niet berekend vanwege merkafhankelijke kant-en-klare producten en individuele vleesporties.",
     "image": "images/kerstmenu-bavette-varkenshaas-salade.webp",
     "image_source": "AI-receptillustratie van het actuele driegangenmenu: carpaccio, bavette, varkenshaas, twee sauzen, krieltjes, honing-tijmwortelen, gemengde salade en chocolademousse met frambozen.",
     "changeLog": [
@@ -15055,11 +15063,48 @@
         "version": 13,
         "date": "2026-12-20",
         "description": "Kerstdiner datumonafhankelijk gemaakt met verschuifbare voorbeeldplanning en parallelle werkstations; actuele salade en menu afgebeeld op een nieuwe WebP-receptillustratie. Ingrediënten en hoeveelheden behouden."
+      },
+      {
+        "version": 14,
+        "date": "2026-12-21",
+        "description": "Tijd tot het dessert en geschatte werktijd apart vermeld. Kookoverzicht toegevoegd met koeltijd, pauze en taakverdeling. Salade na de wortelen afmaken."
       }
     ],
     "nutrition": null,
     "nutritionNote": "Niet berekend vanwege merkafhankelijke kant-en-klare producten en individuele vleesporties.",
-    "cookingCue": "Boodschappen dag vooraf; kookwerk op de dinerdag"
+    "cookingCue": "12.00–21.00 uur inclusief pauze en koeltijd",
+    "activeMinutes": 270,
+    "totalTimeEstimated": true,
+    "cookPlan": [
+      {
+        "when": "Dag vooraf",
+        "action": "Doe de boodschappen en controleer de etiketten."
+      },
+      {
+        "when": "12.00–12.40",
+        "action": "Maak de mousse. Laat minimaal 4 uur opstijven. Bij een start van de koeling om 12.40 is dat tot 16.40. Laat gekoeld staan tot het dessert."
+      },
+      {
+        "when": "12.40–15.00",
+        "action": "Maak de toppings, kook de krieltjes voor en blancheer de wortelen. Bereid de salade en dressing apart voor. Koel terug en ruim op."
+      },
+      {
+        "when": "15.00–18.00",
+        "action": "Pauze. De mousse koelt verder."
+      },
+      {
+        "when": "18.00–19.00",
+        "action": "Steek de OFYR aan. Verdeel het werk over twee koks buiten en een keukenhulp. Maak de carpaccio om 18.40 op."
+      },
+      {
+        "when": "19.00–20.00",
+        "action": "Serveer de carpaccio. Start om 19.10 met krieltjes en varkenshaas en vanaf 19.20 met bavette. Begin binnen om 19.20 met de sauzen, daarna de wortelen en als laatste de salade. Houd rekening met de rusttijd van het vlees."
+      },
+      {
+        "when": "20.00 en 21.00",
+        "action": "Serveer het hoofdgerecht zodra alles klaar is. Haal de mousse pas vlak voor het dessert uit de koelkast."
+      }
+    ]
   },
   {
     "id": "kaiserschmarrn-klassiek-koekenpan",

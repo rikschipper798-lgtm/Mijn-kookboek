@@ -40,6 +40,7 @@ function validateRecipes(data,{rootDir=path.resolve(__dirname,'..'),existsFile=(
  function time(r,p){
   for(const k of TIME_KEYS)if(r[k]!==undefined&&(!Number.isInteger(r[k])||r[k]<0))fail(p+'.'+k,'minuten moeten een niet-negatief geheel getal zijn');
   for(const k of ['minutes','prep','cook'])if(r[k]===undefined)fail(p+'.'+k,'tijd ontbreekt');
+  if(r.activeMinutes>r.minutes)fail(p+'.activeMinutes','actieve tijd langer dan de totale tijd');
   if(r.minutes!==undefined&&r.minutes<=0)fail(p+'.minutes','moet groter dan nul zijn');
   if(Number.isFinite(r.minutes)&&Number.isFinite(r.prep)&&Number.isFinite(r.cook)){
    if(r.minutes<Math.max(r.prep,r.cook))fail(p+'.minutes','totaal korter dan afzonderlijke fase');
