@@ -163,7 +163,7 @@ async function run(name,fn){
     return {noSilentOverwrite:true,journalKept:true};
    }finally{await a.close();await b.close();}
   });
-  await run('5b. Offline favoriet overleeft herladen en bereikt een tweede apparaat',async()=>{
+  await run('5. Offline favoriet overleeft herladen en bereikt een tweede apparaat',async()=>{
    const account='user-a',a=await device(account,'offline-first'),b=await device(account,'offline-second');
    const key='mijn-kookboek-persoonlijk-herstel-v1:'+account,fav='crispy-chicken-cheese-wraps';
    try{
@@ -225,7 +225,7 @@ async function run(name,fn){
     return {snapshotPerAction:true,secondDevice:true,clearUndo:true};
    }finally{await a.close();}
   });
-  await run('5. Ander account kan de gegevens van eerste account niet laden',async()=>{
+  await run('7. Ander account kan de gegevens van eerste account niet laden',async()=>{
    const b=await device('user-b','separate-user',['eigen-favoriet']);
    try{
     assert.equal(await b.page.locator('#personalCloudLoad').isVisible(),false);
@@ -239,6 +239,6 @@ async function run(name,fn){
   server.kill();
   fs.writeFileSync(dir+'/resultaten.json',JSON.stringify(results,null,2));
   console.log('PERSOONLIJKE CLOUD BROWSER '+results.filter(x=>x.passed).length+'/'+results.length+' geslaagd');
-  if(results.length!==6||results.some(x=>!x.passed))process.exitCode=1;
+  if(results.length!==7||results.some(x=>!x.passed))process.exitCode=1;
  }
 })().catch(e=>{console.log(e.stack);process.exitCode=2;server.kill();});
