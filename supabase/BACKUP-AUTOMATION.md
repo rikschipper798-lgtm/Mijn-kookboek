@@ -4,13 +4,12 @@
 succesvolle eerste back-up.**
 
 De repo heeft een GitHub Actions-workflow die iedere dag om **03.17 UTC**
-een PostgreSQL-dump maakt van de Supabase-schema's `public`, `auth` en
-`storage`. De eerste uitvoering
+een PostgreSQL-dump maakt van de Supabase-schema's `public`, `auth`,
+`storage` en `app_private`. De eerste uitvoering met de oorspronkelijke selectie
 [42685890232](https://github.com/rikschipper798-lgtm/Mijn-kookboek/actions/runs/42685890232)
 is geslaagd na het corrigeren van de Session Pooler-URI; het versleutelde
 artifact is aangetroffen en het archief is met `pg_restore --list` gecontroleerd.
-De eerste werkelijk geplande uitvoering moet nog slagen; een volledige restore
-in een afzonderlijke database is nog **niet** uitgevoerd.
+Het herstel van een echt productiearchief in een apart Supabase-project staat nog open.
 De dump wordt tijdens het streamen met AES-256-GCM versleuteld en alleen
 **als versleuteld GitHub Actions-artifact** bewaard, 30 dagen lang.
 De originele database en het voedingsdagboek worden niet gewijzigd.
@@ -105,10 +104,33 @@ De workflow gebruikt `postgres:17.11`, passend bij de huidige
 PostgreSQL-majorversie. Update deze image indien de Supabase-database later
 naar een nieuwere majorversie wordt gebracht.
 
+## Automatische herstelproef met fictieve gegevens
+
+Voer als gewone gebruiker met Node, OpenSSL en PostgreSQL-servertools
+`PATH="$(pg_config --bindir):$PATH" bash tests/restore-database.sh` uit.
+De kwaliteitscontrole doet dit ook. De proef maakt een tijdelijke lokale
+cluster met een eigen wachtwoord, sleutel en twee fictieve accounts. Hij
+gebruikt de SQL uit deze repo, vereenvoudigde auth- en storage-tabellen en
+dezelfde dumpopties en versleuteling als de workflow.
+
+Na herstel en herstart moeten negen rijen exact gelijk zijn, vier verwijzingen
+naar gebruikers bestaan en een dagboekwijziging een historische versie maken.
+De export laat rechten weg. De proef past daarom de app-SQL en benodigde
+schemarechten opnieuw toe en controleert wat de ingelogde testrol kan lezen.
+Controleer bij een echte proef ook Supabase-rollen, rechten, extensies, login,
+bestandsopslag en de koppeling met de app.
+
+Oudere archieven kunnen de trigger voor dagboekhistorie bevatten zonder de
+bijbehorende functie in `app_private`. Controleer in de archieflijst of
+`capture_previous_nutrition_diary` als functie aanwezig is. Bij een ontbrekende
+functie moet de passende versie uit `supabase/history.sql` in de geïsoleerde
+herstelomgeving beschikbaar zijn voordat de trigger wordt aangemaakt.
+Bestaande archieven veranderen niet door deze aanpassing.
+
 ## Wat zit er in deze back-up?
 
-Een `pg_dump --format=custom` van de schema's `auth`, `public` en
-`storage`, inclusief de app-dagboekrecords en huidige gebruikersidentiteiten.
+Een `pg_dump --format=custom` van de schema's `auth`, `public`,
+`storage` en `app_private`, inclusief de app-dagboekrecords en huidige gebruikersidentiteiten.
 De dump wordt **niet** aan `recepten.json` toegevoegd of als leesbaar artifact
 gepubliceerd.
 
@@ -129,8 +151,8 @@ tabellen na restore correct werken.
   ze zijn bedoeld als tussentijdse, onafhankelijke herstelkopie.
 - Gratis gebruik is onderworpen aan GitHub Actions-opslag- en gebruikslimieten.
 - De dagelijkse planning **staat aan**. De eerste succesvolle export en
-  archiefcontrole zijn bevestigd. De eerste geplande run en een volledige
-  testrestore op een afzonderlijke database blijven nog te controleren.
+  archiefcontrole zijn bevestigd. Controleer na wijziging de eerstvolgende geplande export en test
+  het resulterende archief in een apart, afgeschermd Supabase-project.
 - Voor langdurige en onafhankelijke dataretentie of een hogere
   herstelgarantie kies je later een externe storageprovider of Supabase Pro,
   met expliciete kosten- en privacyafspraken.

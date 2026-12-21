@@ -3944,6 +3944,7 @@ el('appInstall').onclick=async()=>{
  try{await prompt.prompt();await prompt.userChoice}catch(error){}
 };
 el('appUpdate').onclick=()=>{
+ if(activeCook)return;
  const worker=pwaState.registration?.waiting;
  if(!worker)return;
  pwaState.reloadOnControllerChange=true;
@@ -3961,7 +3962,11 @@ window.addEventListener('online',pwaUpdateStatus);
 window.addEventListener('offline',pwaUpdateStatus);
 if('serviceWorker' in navigator&&window.isSecureContext){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
-  if(pwaState.reloadOnControllerChange){window.location.reload();return}
+  if(pwaState.reloadOnControllerChange){
+   pwaState.reloadOnControllerChange=false;
+   if(!activeCook){window.location.reload();return}
+   // De nieuwe worker is actief. Behoud de lopende bereiding tot de volgende navigatie.
+  }
   pwaUpdateStatus();pwaCheckUpdate();
  });
  window.addEventListener('load',()=>{
@@ -4033,7 +4038,11 @@ function renderCurrentRecipes(){
  // route() zou de pagina naar boven scrollen; bij synchronisatie doen we dat niet.
 }
 function applyRecipeUpdate(data,signature){
- if(signature===recipeSignature){deferredRecipeUpdate=null;return false}
+ if(signature===recipeSignature){
+  if(deferredRecipeUpdate)setRecipeSyncStatus('');
+  deferredRecipeUpdate=null;
+  return false;
+ }
  if(activeCook||recipeEditorFocused()){
   deferredRecipeUpdate={data,signature};
   setRecipeSyncStatus('Nieuwe receptgegevens ontvangen. Ze verschijnen na het koken of bewerken van je gegevens.');
@@ -4089,7 +4098,7 @@ async function refreshRecipeCollection(initial=false){
    throw Error('Ongeldige receptenlijst');
   }
   const signature=JSON.stringify(data);
-  if(signature!==recipeSignature)applyRecipeUpdate(data,signature);
+  applyRecipeUpdate(data,signature);
  })();
  recipeRefreshPromise=work;
  try{await work}catch(error){

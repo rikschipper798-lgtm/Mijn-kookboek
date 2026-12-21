@@ -324,6 +324,65 @@ async function testWeekBatches(page){
  assert.deepEqual(validated[key].weekBatches,[1,3]);
 }
 
+async function testCookContinuity(page){
+ const id='crispy-chicken-cheese-wraps',original=catalog.find(r=>r.id===id).title;
+ let latest=catalog;
+ await page.route('**/recepten.json',route=>route.fulfill({json:latest}));
+ await page.goto(url+'#recept/'+id);
+ await page.locator('#startCooking').click();
+ await page.locator('#cookNext').click();
+ const saved=()=>page.evaluate(()=>localStorage.getItem(STORAGE.cook));
+ const before=await saved();
+ assert.ok(before);
+ await page.evaluate(()=>{
+  const write=Storage.prototype.setItem;
+  window.restoreStorage=()=>{Storage.prototype.setItem=write;};
+  Storage.prototype.setItem=function(key,value){
+   if(key===STORAGE.cook||key===cookTimerStorageKey(activeCook))throw new DOMException('Vol','QuotaExceededError');
+   return write.call(this,key,value);
+  };
+ });
+ await page.locator('#cookTimerStart').click();
+ await page.locator('#cookNext').click();
+ assert.match(await page.locator('#cookOverlay').innerText(),/Kookvoortgang kon niet worden bewaard/);
+ assert.equal(await page.locator('#cookTimerStorageStatus').isVisible(),true);
+ assert.equal(await saved(),before);
+ await page.evaluate(()=>window.restoreStorage());
+ await page.locator('#cookPrev').click();
+ await page.locator('#cookTimerStart').click();
+ await page.locator('#cookNext').click();
+ assert.notEqual(await saved(),before);
+ assert.equal(await page.locator('#cookTimerStorageStatus').isVisible(),false);
+ page.once('dialog',dialog=>dialog.accept());
+ await page.reload();
+ page.removeAllListeners('dialog');
+ await page.locator('#startCooking').click();
+ const timers=page.locator('#cookActiveTimers [data-timer-id]');
+ assert.equal(await timers.count(),2);
+ // Simuleer een al aangevraagde app-update die pas tijdens het koken activeert.
+ await page.evaluate(()=>{
+  pwaState.reloadOnControllerChange=true;
+  navigator.serviceWorker.dispatchEvent(new Event('controllerchange'));
+ });
+ assert.equal(await page.evaluate(()=>pwaState.reloadOnControllerChange),false);
+ const refresh=async data=>{
+  latest=data;
+  await page.evaluate(()=>refreshRecipeCollection(true));
+ };
+ const changed=catalog.map(r=>r.id===id?{...r,title:'Testversie'}:r);
+ await refresh(changed);
+ assert.equal(await page.evaluate(()=>!!deferredRecipeUpdate),true);
+ await refresh(catalog);
+ assert.equal(await page.evaluate(()=>!!deferredRecipeUpdate),false,'Teruggetrokken update mag niet meer worden toegepast');
+ await refresh(changed);
+ assert.equal(await page.evaluate(id=>recipes.find(r=>r.id===id).title,id),original);
+ assert.match(await page.locator('.cook-step-number').innerText(),/Stap 3/);
+ assert.equal(await timers.count(),2);
+ page.once('dialog',dialog=>dialog.accept());
+ await page.locator('#cookClose').click();
+ await page.waitForFunction(id=>recipes.find(r=>r.id===id).title==='Testversie',id);
+}
+
 // Controleer de echte alternatieve bereidingen en dat de keuze niet
 // verloren gaat bij navigatie of het herstellen van een actieve timer.
 async function testCookMethodChoice(page){
@@ -836,6 +895,11 @@ async function testIntegratedJourney(page,width) {
       await context.route('**/*', route => new URL(route.request().url()).origin === new URL(url).origin
         ? route.continue() : route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
       await context.route('**/cloud-config.js', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: 'window.COOKBOOK_CLOUD_CONFIG={active:false};' }));
+      const continuity=await context.newPage();
+      continuity.setDefaultTimeout(10000);
+      await testCookContinuity(continuity);
+      await continuity.evaluate(()=>localStorage.clear());
+      await continuity.close();
       page = await context.newPage();
       page.setDefaultTimeout(10000);
       const errors = [];
