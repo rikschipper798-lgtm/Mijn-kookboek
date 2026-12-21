@@ -4561,8 +4561,8 @@
     "optionalWaitMinMinutes": 15,
     "optionalWaitMaxMinutes": 30,
     "optionalWaitType": "rusten",
-    "version": 10,
-    "updatedAt": "2026-12-07",
+    "version": 11,
+    "updatedAt": "2026-12-21",
     "changeLog": [
       {
         "version": 2,
@@ -4608,6 +4608,11 @@
         "version": 10,
         "date": "2026-12-07",
         "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      },
+      {
+        "version": 11,
+        "date": "2026-12-21",
+        "description": "Rik maakte een burger van 150 g en vond de kruidenmix lekker. Deze variant met ketjap en nootmuskaat is nu apart te kiezen."
       }
     ],
     "recipeType": "onderdeel",
@@ -4690,6 +4695,161 @@
           "finishFrom": 3,
           "sourceMinutes": 30
         }
+      }
+    ],
+    "defaultVariantLabel": "Met komijn en paprika",
+    "variants": [
+      {
+        "id": "ketjap",
+        "label": "Runderburger met ketjap en nootmuskaat",
+        "subtitle": "Een hartige burger met gerookte paprika, een vleugje nootmuskaat en het zoete van ketjap manis. Lekker bij aardappelen en sperziebonen.",
+        "servings": 1,
+        "servingUnit": "personen",
+        "minutes": 18,
+        "prep": 5,
+        "cook": 13,
+        "optionalWaitMinMinutes": 0,
+        "optionalWaitMaxMinutes": 0,
+        "optionalWaitType": null,
+        "heat": "Mild",
+        "cookingCue": "Losjes vormen en bakken",
+        "ingredients": [
+          {
+            "name": "Rundergehakt",
+            "qty": 150,
+            "unit": "g",
+            "group": "Basis"
+          },
+          {
+            "name": "Gerookt paprikapoeder",
+            "qty": 0.5,
+            "unit": "tl",
+            "group": "Kruiden"
+          },
+          {
+            "name": "Knoflookpoeder",
+            "qty": 0.25,
+            "unit": "tl",
+            "group": "Kruiden"
+          },
+          {
+            "name": "Uienpoeder",
+            "qty": 0.25,
+            "unit": "tl",
+            "group": "Kruiden"
+          },
+          {
+            "name": "Zwarte peper",
+            "qty": 0.25,
+            "unit": "tl",
+            "group": "Kruiden"
+          },
+          {
+            "name": "Nootmuskaat",
+            "qty": 1,
+            "unit": "klein snufje",
+            "group": "Kruiden"
+          },
+          {
+            "name": "Ketjap manis",
+            "qty": 1,
+            "unit": "tl",
+            "group": "Kruiden"
+          },
+          {
+            "name": "Zout",
+            "qty": 0.125,
+            "unit": "tl",
+            "group": "Kruiden"
+          },
+          {
+            "name": "Olie",
+            "qty": 1,
+            "unit": "tl",
+            "group": "Bereiding"
+          }
+        ],
+        "steps": [
+          {
+            "title": "Gehakt kruiden",
+            "body": "Meng gerookt paprikapoeder, knoflookpoeder, uienpoeder, zwarte peper en nootmuskaat. Verdeel de kruiden en de ketjap manis over het koude rundergehakt. Meng kort met een vork.",
+            "ingredientIndices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "quantityRefs": [],
+            "timers": []
+          },
+          {
+            "title": "Burger vormen",
+            "body": "Vorm per persoon een burger van 150 g gehakt, ongeveer 1½–2 cm dik. Druk een klein kuiltje in het midden zodat de burger gelijkmatig gaart.",
+            "ingredientIndices": [
+              0
+            ],
+            "quantityRefs": [
+              {
+                "text": "150 g",
+                "fixed": true
+              }
+            ],
+            "timers": []
+          },
+          {
+            "body": "Verwarm een koekenpan met de olie 2–3 minuten op middelhoog vuur. Verdeel het zout vlak voor het bakken over beide kanten van het vlees.",
+            "title": "Pan verwarmen en burger zouten",
+            "duration": "2–3 min voorverwarmen",
+            "ingredientIndices": [
+              8,
+              7,
+              0
+            ],
+            "quantityRefs": [],
+            "timers": [
+              {
+                "label": "Pan voorverwarmen",
+                "seconds": 120,
+                "maxSeconds": 180
+              }
+            ]
+          },
+          {
+            "body": "Bak de burger 4–6 minuten per kant op middelhoog vuur. Keer voorzichtig en druk het vlees niet plat. Zet het vuur lager als de ketjap snel donker kleurt. Bak zo nodig langer tot de kern 71 °C bereikt.",
+            "title": "Burger bakken",
+            "duration": "4–6 min per kant",
+            "ingredientIndices": [
+              0
+            ],
+            "quantityRefs": [],
+            "timers": [
+              {
+                "label": "Burger bakken",
+                "seconds": 240,
+                "maxSeconds": 360,
+                "perSide": true
+              }
+            ]
+          }
+        ],
+        "tips": "Kneed zo min mogelijk voor een malse burger. Gebruik bij meerdere porties een ruime pan of bak in rondes.",
+        "nutrition": {
+          "per": "portie",
+          "kcal": 400,
+          "proteinG": 28.8,
+          "carbsG": 4.5,
+          "fatG": 29.6,
+          "fiberG": 1,
+          "estimated": true,
+          "portionLabel": "1 burger van 150 g rauw gehakt, zonder bijgerechten",
+          "basis": "Geschat met gemiddelde waarden van het Voedingscentrum voor gehakt, kruiden, ketjap en olie. Alle bakolie is meegerekend. Het vetgehalte van het gehakt kan verschillen."
+        },
+        "version": 1,
+        "updatedAt": null,
+        "changeLog": []
       }
     ]
   },
