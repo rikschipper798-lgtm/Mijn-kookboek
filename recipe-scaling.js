@@ -9,10 +9,10 @@
  const words={een:1,'één':1,twee:2,drie:3,vier:4,vijf:5,zes:6};
  const number='(?:\\d{1,4}(?:[.,]\\d{1,3})?[⅛¼⅓⅜½⅝⅔¾⅞]?|[⅛¼⅓⅜½⅝⅔¾⅞]|één|een|twee|drie|vier|vijf|zes)';
  const leading=new RegExp('^('+number+')(?:([–-])('+number+'))?(?=\\s|$)','iu');
- const forms=[['stuk','stuks'],['teentje','teentjes'],['teen','tenen'],['plakje','plakjes'],['plak','plakken'],['blaadje','blaadjes'],['slablaadje','slablaadjes'],['laurierblaadje','laurierblaadjes'],['plantje','plantjes'],['basilicumplantje','basilicumplantjes'],['snee','sneetjes'],['portie','porties'],['stokbrood','stokbroden'],['brood','broden'],['pitabroodje','pitabroodjes'],['flatbread','flatbreads'],['wrap','wraps'],['broodje','broodjes'],['bol','bollen'],['mok','mokken'],['schnitzel','schnitzels'],['kipschnitzel','kipschnitzels'],['burger','burgers'],['bord','borden'],['filet','filets'],['wijnglas','wijnglazen'],['glas','glazen'],['ramequin','ramequins'],['vormpje','vormpjes'],['kofta',"kofta's"],['paprika',"paprika's"],['courgette','courgettes'],['komkommer','komkommers'],['wortel','wortels'],['tomaat','tomaten'],['ui','uien'],['peper','pepers'],['sjalot','sjalotten'],['ei','eieren'],['bolletje','bolletjes'],['snufje','snufjes']];
+ const forms=[['stuk','stuks'],['teentje','teentjes'],['teen','tenen'],['plakje','plakjes'],['plak','plakken'],['blaadje','blaadjes'],['slablaadje','slablaadjes'],['laurierblaadje','laurierblaadjes'],['plantje','plantjes'],['basilicumplantje','basilicumplantjes'],['snee','sneetjes'],['portie','porties'],['stokbrood','stokbroden'],['brood','broden'],['pitabroodje','pitabroodjes'],['platbrood','platbroden'],['flatbread','flatbreads'],['wrap','wraps'],['broodje','broodjes'],['bol','bollen'],['mok','mokken'],['schnitzel','schnitzels'],['kipschnitzel','kipschnitzels'],['burger','burgers'],['bord','borden'],['filet','filets'],['wijnglas','wijnglazen'],['glas','glazen'],['ramequin','ramequins'],['vormpje','vormpjes'],['kofta',"kofta's"],['paprika',"paprika's"],['courgette','courgettes'],['komkommer','komkommers'],['wortel','wortels'],['tomaat','tomaten'],['ui','uien'],['peper','pepers'],['sjalot','sjalotten'],['ei','eieren'],['bolletje','bolletjes'],['snufje','snufjes']];
  forms.push(['afbakstokbrood','afbakstokbroden'],['stukje','stukjes'],['schijfje','schijfjes'],['stuk','stukken']);
  const units='(?:kg|g|ml|l|tl|el|eetlepels?|'+forms.flat().sort((a,b)=>b.length-a.length).join('|')+')';
- const adjectives='(?:(?:rode|witte|verse|rijpe|grote|kleine|klein|dunne|grote,|gelijke|warme|bereide|krokante|ingevette|ovenbestendige|zachte|heel|losgeklopt|losgeklopte|geperst|geperste|fijngehakte|fijngehakt|fijngeraspt)\\s+){0,3}';
+ const adjectives='(?:(?:Perzisch|Perzische|rode|witte|verse|rijpe|grote|kleine|klein|dunne|grote,|gelijke|warme|bereide|krokante|ingevette|ovenbestendige|zachte|heel|losgeklopt|losgeklopte|geperst|geperste|fijngehakte|fijngehakt|fijngeraspt)\\s+){0,3}';
  // This is a validation guard, never a rule for deciding how a quantity scales.
  const measuredNumber=number.replace('|een|','|');
  const measured=new RegExp('(?<![\\p{L}\\p{N}.,–-])'+measuredNumber+'(?:[–-]'+measuredNumber+')?\\s+'+adjectives+units+'\\b','giu');
@@ -61,11 +61,11 @@
  function inflect(tail,qty){
   // Only the first unit/noun following the quantity; ingredient names later in
   // the anchor must never be pluralised (e.g. "1 tl zwarte peper").
-  return tail.replace(/^(\s+(?:(?:rode|witte|verse|rijpe|grote|kleine|klein|dunne|grote,|gelijke|warme|bereide|krokante|ingevette|ovenbestendige|zachte|losgeklopt|losgeklopte|geperst|geperste|fijngehakte|fijngehakt|fijngeraspt)\s+){0,3})([\p{L}'’]+)/u,(_,prefix,noun)=>{
+  return tail.replace(/^(\s+(?:(?:Perzisch|Perzische|rode|witte|verse|rijpe|grote|kleine|klein|dunne|grote,|gelijke|warme|bereide|krokante|ingevette|ovenbestendige|zachte|losgeklopt|losgeklopte|geperst|geperste|fijngehakte|fijngehakt|fijngeraspt)\s+){0,3})([\p{L}'’]+)/u,(_,prefix,noun)=>{
    const pair=forms.find(pair=>pair.includes(noun.toLowerCase().replace('’',"'")));
    if(!pair)return prefix+noun;
    const single=qty<=1+.000001;
-   for(const adjective of ['losgeklopt','geperst','fijngeraspt','fijngehakt','klein'])
+   for(const adjective of ['Perzisch','losgeklopt','geperst','fijngeraspt','fijngehakt','klein'])
     prefix=prefix.replace(new RegExp(adjective+'(?:e)? '),adjective+(single?'':'e')+' ');
    if(single&&['wijnglas','glas'].includes(pair[0]))prefix=prefix.replace('grote ','groot ');
    return prefix+pair[single?0:1];

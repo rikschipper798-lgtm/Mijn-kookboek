@@ -5199,7 +5199,12 @@
           27,
           28
         ],
-        "quantityRefs": [],
+        "quantityRefs": [
+          {
+            "text": "4 platbroden",
+            "ingredientIndex": 1
+          }
+        ],
         "timers": []
       },
       {
@@ -5251,8 +5256,8 @@
     "marinateMinutes": 30,
     "marinateTiming": "included",
     "timeNote": "De 30 minuten marineren vallen binnen de 70 minuten totaaltijd. Maak de saus en snijd de groenten terwijl de kip in de koelkast marineert.",
-    "version": 12,
-    "updatedAt": "2026-12-07",
+    "version": 13,
+    "updatedAt": "2026-12-21",
     "changeLog": [
       {
         "version": 2,
@@ -5308,6 +5313,11 @@
         "version": 12,
         "date": "2026-12-07",
         "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      },
+      {
+        "version": 13,
+        "date": "2026-12-21",
+        "description": "Het aantal platbroden bij het vullen volgt nu de gekozen porties in de stappen, kookmodus en kopie."
       }
     ],
     "recipeType": "maaltijd",
@@ -5337,7 +5347,7 @@
         "stepOrder": [
           12
         ],
-        "basis": "eebd81d9",
+        "basis": "6a8eda9d",
         "auditedNutrition": {
           "kcal": 45.4,
           "proteinG": 1.945,
@@ -5346,7 +5356,7 @@
           "fiberG": 2.78
         },
         "planning": {
-          "basis": "eebd81d9",
+          "basis": "6a8eda9d",
           "cold": true,
           "tasks": [
             {
@@ -10616,13 +10626,17 @@
       },
       {
         "title": "Flatbread kort voorbakken",
-        "body": "Bestrijk de bovenkant en de randen van 1 Perzisch flatbread dun met 1 tl olijfolie. Leg het voorzichtig op de hete bakplaat en bak circa 3 minuten op de middelste richel, totdat de bovenkant iets droger aanvoelt. Het hoeft nog niet bruin te zijn.",
+        "body": "Gebruik 1 Perzisch flatbread. Bestrijk de bovenkant en de randen dun met 1 tl olijfolie. Bak op de hete bakplaat op de middelste richel circa 3 minuten voor, tot de bovenkant iets droger aanvoelt. Het brood hoeft nog niet bruin te zijn. Werk bij ruimtegebrek in rondes en verdeel de olie over alle bodems.",
         "duration": "3 min",
         "ingredientIndices": [
           0,
           12
         ],
         "quantityRefs": [
+          {
+            "text": "1 Perzisch flatbread",
+            "ingredientIndex": 0
+          },
           {
             "text": "1 tl olijfolie",
             "ingredientIndex": 12
@@ -10743,8 +10757,8 @@
     "tips": "Deze hoeveelheden zijn bedoeld voor één groot Perzisch flatbread: één royale lunch of twee kleine porties. Bak het brood eerst kort voor voor een krokante bodem. Verwijder natte tomatenzaadlijsten en snijd champignons dun; door de kleine hoeveelheid van 35 g hoef je de champignons niet vooraf te bakken. Gebruik pesto met mate om een vette of zompige bodem te voorkomen. Kaas in twee lagen helpt het beleg bijeenhouden. Voeg geen extra zout toe: pesto, salami en kaas zijn al zout. Voeg verse basilicum pas na het bakken toe. Voor een mildere variant kun je circa 20 g salami vervangen door 25 g ham. Serveer bij gebruik als hoofdgerecht eventueel met een salade.",
     "image": "images/italiaanse-pesto-salamipizza-flatbread.webp",
     "image_source": "AI-gegenereerde afbeelding speciaal gemaakt voor deze pesto-salamipizza met champignons en verse basilicum",
-    "version": 7,
-    "updatedAt": "2026-12-07",
+    "version": 8,
+    "updatedAt": "2026-12-21",
     "changeLog": [
       {
         "version": 2,
@@ -10775,6 +10789,11 @@
         "version": 7,
         "date": "2026-12-07",
         "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      },
+      {
+        "version": 8,
+        "date": "2026-12-21",
+        "description": "Het aantal flatbreads bij het voorbakken volgt nu de gekozen porties in de stappen, kookmodus en kopie."
       }
     ],
     "recipeType": "maaltijd",

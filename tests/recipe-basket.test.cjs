@@ -221,3 +221,14 @@ test('Werkelijke lavacake-week met twee varianten, losse eieren en afgevinkte vo
  assert.match(B.exportList(after,nextEngine.basketAmount,row=>B.savedStatus(row,next)===true),/Ei — 10 stuks/);
  assert.equal(basket[key].weekBatches.join('+'),'2+2');
 });
+
+test('Shawarma en flatbreadpizza behouden de behoefte bij afronden op hele broden',()=>{
+ const recipes=require('../recepten.json');
+ for(const [i,servings] of [1,2,3,4,6].entries()){
+  const basket={wrap:entry('shawarma',{servings}),pizza:entry('italiaanse-pesto-salamipizza-flatbread',{servings})};
+  const b=engine(recipes,basket),rows=b.basketItems();
+  assert.equal(b.basketAmount(rows.find(r=>/libanese platbroden/i.test(r.name))),2*servings+' stuks');
+  assert.equal(b.basketAmount(rows.find(r=>/Perzisch flatbread/i.test(r.name))),
+   ['1 stuk (½ stuk nodig)','1 stuk','2 stuks (1½ stuks nodig)','2 stuks','3 stuks'][i]);
+ }
+});
