@@ -78,7 +78,7 @@ jobs:
           docker run --rm --network=host \
             -e SUPABASE_BACKUP_DB_URL \
             postgres:17.11 \
-            sh -ec 'exec pg_dump -d "$SUPABASE_BACKUP_DB_URL" --format=custom --no-owner --no-privileges --schema=public --schema=auth --schema=storage' \
+            sh -ec 'exec pg_dump -d "$SUPABASE_BACKUP_DB_URL" --format=custom --no-owner --no-privileges --schema=public --schema=auth --schema=storage --schema=app_private' \
             | node scripts/backup-database.cjs encrypt - "$backup"
           node scripts/backup-database.cjs verify "$backup"
 

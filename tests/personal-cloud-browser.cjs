@@ -163,6 +163,33 @@ async function run(name,fn){
     return {noSilentOverwrite:true,journalKept:true};
    }finally{await a.close();await b.close();}
   });
+  await run('5. Offline favoriet overleeft herladen en bereikt een tweede apparaat',async()=>{
+   const account='user-a',a=await device(account,'offline-first'),b=await device(account,'offline-second');
+   const key='mijn-kookboek-persoonlijk-herstel-v1:'+account,fav='crispy-chicken-cheese-wraps';
+   try{
+    for(const {page} of [a,b]){
+     await page.evaluate(()=>window.confirm=()=>true);
+     await page.locator('#personalCloudLoad').click();
+     await page.locator('#personalConflictReview [data-choice="cloud"]').click();
+     await page.waitForFunction(()=>document.querySelector('#personalCloudShort').textContent.includes('account gekoppeld'));
+    }
+    const rev=rows.get(account).revision;
+    offline.add(a.id);
+    await a.page.evaluate(id=>toggleFav(id),fav);
+    await a.page.waitForFunction(k=>localStorage.getItem(k)!==null,key);
+    await a.page.reload();
+    await a.page.waitForFunction(()=>!document.querySelector('#personalCloudStatus').textContent.includes('controleren'));
+    assert.ok(await a.page.evaluate(k=>localStorage.getItem(k),key));
+    assert.equal(rows.get(account).revision,rev);
+    offline.delete(a.id);
+    await a.page.evaluate(()=>window.dispatchEvent(new Event('online')));
+    await awaitRow(account,r=>r.revision===rev+1&&r.data.favorites.includes(fav),'favoriet na herverbinden');
+    await a.page.waitForFunction(k=>localStorage.getItem(k)===null,key);
+    await b.page.evaluate(()=>window.dispatchEvent(new Event('online')));
+    await b.page.waitForFunction(id=>JSON.parse(localStorage.getItem('mijn-kookboek-favorieten')).includes(id),fav);
+    assert.equal(rows.get(account).revision,rev+1);
+   }finally{offline.delete(a.id);await a.close();await b.close();}
+  });
   await run('6. Boodschappeninterface synchroniseert iedere zelfstandige mutatie direct',async()=>{
    const account='shopping-integratie',a=await device(account,'shopping-first',['bruschetta']);
    try{
@@ -198,7 +225,7 @@ async function run(name,fn){
     return {snapshotPerAction:true,secondDevice:true,clearUndo:true};
    }finally{await a.close();}
   });
-  await run('5. Ander account kan de gegevens van eerste account niet laden',async()=>{
+  await run('7. Ander account kan de gegevens van eerste account niet laden',async()=>{
    const b=await device('user-b','separate-user',['eigen-favoriet']);
    try{
     assert.equal(await b.page.locator('#personalCloudLoad').isVisible(),false);
@@ -212,6 +239,6 @@ async function run(name,fn){
   server.kill();
   fs.writeFileSync(dir+'/resultaten.json',JSON.stringify(results,null,2));
   console.log('PERSOONLIJKE CLOUD BROWSER '+results.filter(x=>x.passed).length+'/'+results.length+' geslaagd');
-  if(results.length!==6||results.some(x=>!x.passed))process.exitCode=1;
+  if(results.length!==7||results.some(x=>!x.passed))process.exitCode=1;
  }
 })().catch(e=>{console.log(e.stack);process.exitCode=2;server.kill();});

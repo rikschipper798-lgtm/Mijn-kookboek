@@ -30,6 +30,8 @@ jobs:
       # de eerste ouder is de basis waarop de wijziging wordt beoordeeld.
       - name: Recept-preflight uitvoeren (validatie, revisies, syntax en regressietests)
         run: node scripts/recipe-preflight.cjs --base HEAD^
+      - name: Herstelproef in tijdelijke PostgreSQL-cluster
+        run: PATH="$(pg_config --bindir):$PATH" bash tests/restore-database.sh
 
   browser:
     name: Browser — ${{ matrix.name }}
