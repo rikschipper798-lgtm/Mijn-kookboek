@@ -291,3 +291,20 @@ test('Gehaktballen: weekboodschappen tellen porties en eenheden op zonder water 
  assert.equal(row('zonnebloemolie').recipeNeeds.get('ml'),15);
  assert.equal(row('water'),undefined);
 });
+
+for(const [id,index,ingredientIndex,expected] of [
+ ['shawarma',5,1,['2 platbroden','4 platbroden','6 platbroden','8 platbroden','12 platbroden']],
+ ['italiaanse-pesto-salamipizza-flatbread',1,0,['½ Perzisch flatbread','1 Perzisch flatbread','1½ Perzische flatbreads','2 Perzische flatbreads','3 Perzische flatbreads']]
+]){
+ test(id+': broodhoeveelheid volgt het ingrediënt in detail, kookmodus en kopie',()=>{
+  const r=view(id),step=r.steps[index];
+  for(const [i,n] of [1,2,3,4,6].entries()){
+   const mult=n/r.servings;
+   assert.ok(render(id,index,n).includes(expected[i]),expected[i]);
+   assert.ok(ui.cookSteps(r,mult)[index].body.includes(expected[i]));
+   assert.ok(ui.recipeText(r,mult).includes(expected[i]));
+  }
+  const unlinked={...step,quantityRefs:step.quantityRefs.filter(ref=>ref.ingredientIndex!==ingredientIndex)};
+  assert.ok(scaling.validateStep(r,unlinked).some(msg=>msg.includes('zonder expliciete koppeling')));
+ });
+}
