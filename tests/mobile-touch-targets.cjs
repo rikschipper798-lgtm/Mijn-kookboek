@@ -41,10 +41,40 @@ async function withPage(width,fn){
  const page=await ctx.newPage();
  try{await fn(page);}finally{await ctx.close();}
 }
+async function scanRecipeWidths(){
+ const cases=require('../recepten.json').flatMap(recipe=>
+  ['klassiek',...(recipe.variants||[]).map(v=>v.id)].flatMap(variant=>
+   [...new Set([recipe.servings,1])].map(servings=>({id:recipe.id,variant,servings}))));
+ const measurements=[];
+ for(const width of [320,360,390,412]){
+  await withPage(width,async page=>{
+   await page.goto(host+'/index.html',{waitUntil:'domcontentloaded'});
+   await page.locator('#cards .card').first().waitFor();
+   await page.evaluate(()=>document.fonts.ready.then(()=>true));
+   for(const {id,variant,servings} of cases){
+    const params=new URLSearchParams({porties:servings});
+    if(variant!=='klassiek')params.set('variant',variant);
+    await page.evaluate(hash=>{location.hash=hash;},'#recept/'+encodeURIComponent(id)+'?'+params);
+    const detail=page.locator('#detail[data-recipe-id="'+id+'"][data-variant-id="'+variant+'"][data-current-servings="'+servings+'"]');
+    await detail.locator('#startCooking').waitFor({state:'visible'});
+    const scrollWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
+    measurements.push({id,variant,servings,width,scrollWidth});
+   }
+  });
+ }
+ fs.writeFileSync(output+'/receptbreedtes.json',JSON.stringify(measurements,null,2));
+ const failures=measurements.filter(m=>m.scrollWidth>m.width);
+ console.log('RECEPTDETAILS '+measurements.length+' metingen, '+failures.length+' te breed');
+ if(!measurements.length||failures.length){
+  console.log(JSON.stringify(failures));
+  process.exitCode=1;
+ }
+}
 (async()=>{
  try{
   for(let i=0;i<50;i++){try{if((await fetch(host+'/index.html',{method:'HEAD'})).ok)break;}catch(error){}if(i===49)throw Error('Server niet bereikbaar');await delay(200);}
   browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  await scanRecipeWidths();
   for(const width of [390,320]){
    await withPage(width,async page=>{
     await page.goto(host+'/index.html',{waitUntil:'domcontentloaded'});
