@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-21",
+  "method": "Overgenomen uit de pilot in voedingswaarden-audit.md van 29 november 2026. Per portie berekend met de destijds vastgelegde bronwaarden. Energie afgerond op 5 kcal en overige waarden op 0,1 g.",
+  "sources": {
+    "potato": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/aardappelen-rauw.aspx",
+      "grams": 400,
+      "values": {
+        "kcal": 352,
+        "proteinG": 8,
+        "carbsG": 76,
+        "fatG": 0,
+        "fiberG": 7.2
+      }
+    },
+    "oil": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/zonnebloemolie.aspx",
+      "grams": 30,
+      "values": {
+        "kcal": 270,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 30,
+        "fiberG": 0
+      }
+    },
+    "mayo": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/mayonaise.aspx",
+      "grams": 30,
+      "values": {
+        "kcal": 199.5,
+        "proteinG": 0.3,
+        "carbsG": 1.05,
+        "fatG": 21.45,
+        "fiberG": 0
+      }
+    }
+  },
+  "recipes": {
+    "vlaamse-friet-kruidenzout-mayonaise": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Bintje- of Agria-aardappelen",
+          "qty": 800,
+          "unit": "g"
+        },
+        {
+          "name": "Geraffineerde zonnebloemolie om te frituren (niet volledig opgenomen)",
+          "qty": 1200,
+          "unit": "ml"
+        },
+        {
+          "name": "Fijn zeezout",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Gedroogde peterselie",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilipoeder",
+          "qty": 0.125,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Gepasteuriseerde eidooier",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Zonnebloemolie",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "name": "Dijonmosterd",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 2,
+          "unit": "tl"
+        },
+        {
+          "name": "Fijn zout",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.125,
+          "unit": "tl"
+        }
+      ],
+      "rows": [
+        {
+          "source": "potato",
+          "indices": [
+            0
+          ],
+          "grams": 400,
+          "assumption": "De helft van 800 g rauwe aardappelen."
+        },
+        {
+          "source": "oil",
+          "indices": [
+            1
+          ],
+          "grams": 30,
+          "assumption": "Geschatte vetopname per portie. De hoeveelheid in de frituurpan telt niet volledig mee."
+        },
+        {
+          "source": "mayo",
+          "indices": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "grams": 30,
+          "assumption": "30 g gegeten mayonaise per persoon. Gemiddelde mayonaise benadert de zelfgemaakte saus. De ingrediënten van de saus zijn hiermee al meegerekend."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reason": "Kleine hoeveelheden kruidenzout en optioneel chilipoeder buiten beschouwing zoals in de pilot."
+        }
+      ],
+      "values": {
+        "kcal": 820,
+        "proteinG": 8.3,
+        "carbsG": 77.1,
+        "fatG": 51.5,
+        "fiberG": 7.2
+      }
+    }
+  }
+}

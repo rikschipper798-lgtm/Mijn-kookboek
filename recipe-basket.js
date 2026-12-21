@@ -167,7 +167,7 @@ function basketItems(){
     const oldCombinedKey=basketName(ingredient.name)+'|'+basketConversion(ingredient.unit).group;
     if(!combined.has(key))combined.set(key,{
      key,name:p.name,pantryId:Ingredients.canonical(ingredient.name),unit:p.unit||p.base,qty:0,numeric:false,text:false,optional:true,
-     type:p.type,base:p.base,size:p.size,grams:0,originalUnits:new Set(),legacyKeys:new Set(),legacyGroups:new Map(),legacyShopGroups:new Map(),recipeNeeds:new Map(),recipeSources:new Set(),manualSources:[],manualQty:0,recipeQty:0,approxWeight:false,approxVolume:false
+     type:p.type,base:p.base,size:p.size,grams:0,gratedGrams:0,originalUnits:new Set(),legacyKeys:new Set(),legacyGroups:new Map(),legacyShopGroups:new Map(),recipeNeeds:new Map(),recipeSources:new Set(),manualSources:[],manualQty:0,recipeQty:0,approxWeight:false,approxVolume:false
     });
     const row=combined.get(key);
     if(manual)row.manualSources.push(manual);else row.recipeSources.add(source);
@@ -193,13 +193,29 @@ function basketItems(){
      const contribution=scaled?qty:qty*mult;
      row.qty+=contribution;
      if(manual)row.manualQty+=contribution;else row.recipeQty+=contribution;
-     if(measure.group==='gewicht')row.grams+=needed*measure.factor;
+     if(measure.group==='gewicht'){
+      row.grams+=needed*measure.factor;
+      // Preserve the combined stock/check key while retaining the form in the shopping list.
+      if(['mozzarella','jong belegen kaas','cheddar'].includes(row.pantryId)&&basketName(ingredient.name).startsWith('geraspte ')){
+       row.gratedGrams+=needed*measure.factor;
+      }
+     }
      row.numeric=true;
     }
     else row.text=true;
    });
  }
+ for(const row of combined.values()){
+  if(row.gratedGrams>0&&Math.abs(row.gratedGrams-row.qty)<1e-8)row.name='Geraspte '+row.pantryId;
+ }
  return [...combined.values()].sort((a,b)=>a.name.localeCompare(b.name,'nl'));
+}
+function spoonHint(item){
+ if(item.adjusted||item.text||item.base!=='ml'||!(item.qty>0&&item.qty<5)||
+    !item.originalUnits?.size||![...item.originalUnits].every(u=>u==='tl'||u==='el'))return '';
+ const teaspoons=item.qty/5;
+ const label=fmtQty(teaspoons,'tl');
+ return label==='0'?'':label+' tl';
 }
 function recipeNeedText(item){
  const singular={stuks:'stuk',teentjes:'teentje',plantjes:'plantje',blaadjes:'blaadje',bladen:'blad',plakken:'plak',plakjes:'plakje',sneetjes:'snee',snufjes:'snufje'};
@@ -226,15 +242,22 @@ function basketAmount(item){
    const counted=slices>1e-8?fmtQty(slices,'sneetjes')+' '+(slices<=1?'snee':'sneetjes')+' + ':'';
    return buy+' ('+counted+fmtQty(item.grams,'g')+' g nodig)';
   }
-  const need=recipeNeedText(item);
+  const spoon=spoonHint(item);
+  const need=recipeNeedText(item)+(spoon?' ≈ '+spoon:'');
   return need?buy+' ('+need+' nodig)':buy;
  }
  if(!item.numeric)return item.text?(item.unit==='naar smaak'?'naar smaak':item.unit):'';
  if(item.type==='weight'||item.unit==='g'){
   const weight=item.qty>=1000?fmtQty(item.qty/1000,'kg')+' kg':fmtQty(item.qty,'g')+' g';
+  if(!item.adjusted&&item.gratedGrams>0&&item.qty-item.gratedGrams>1e-8){
+   return weight+' ('+fmtQty(item.qty-item.gratedGrams,'g')+' g ongeraspt + '+fmtQty(item.gratedGrams,'g')+' g geraspt)';
+  }
   return item.approxWeight?'ca. '+weight+' ('+recipeNeedText(item)+' nodig)':weight;
  }
- if(item.unit==='ml')return item.qty>=1000?fmtQty(item.qty/1000,'l')+' l':fmtQty(item.qty,'ml')+' ml';
+ if(item.unit==='ml'){
+  const spoon=spoonHint(item);
+  return item.qty>=1000?fmtQty(item.qty/1000,'l')+' l':fmtQty(item.qty,'ml')+' ml'+(spoon?' ('+spoon+')':'');
+ }
  // Ook onbekende stukseenheden worden op hele winkelproducten afgerond.
  if(item.unit==='stuks'){
   const n=Math.max(1,Math.ceil(item.qty-1e-8));
@@ -355,7 +378,9 @@ function revalidateChecks(before,after,checks){
  const previous=new Map(before.map(row=>[row.key,row])),next={...checks};
  for(const row of after){
   const old=previous.get(row.key);
-  if(old&&row.qty<=old.qty+1e-8&&row.manualQty<=(old.manualQty||0)+1e-8&&row.recipeQty<=(old.recipeQty||0)+1e-8&&(old.text||!row.text))continue;
+  const sameForms=old&&(row.gratedGrams||0)<=(old.gratedGrams||0)+1e-8&&
+   row.qty-(row.gratedGrams||0)<=old.qty-(old.gratedGrams||0)+1e-8;
+  if(sameForms&&row.qty<=old.qty+1e-8&&row.manualQty<=(old.manualQty||0)+1e-8&&row.recipeQty<=(old.recipeQty||0)+1e-8&&(old.text||!row.text))continue;
   if(savedStatus(row,next)===true||row.manualSources?.some(m=>m.checked))next[row.key]=false;
   for(const manual of row.manualSources||[])if(next[manual.key]===true)next[manual.key]=false;
   if(savedStatus(row,next,'al-in-huis:')===true)next['al-in-huis:'+row.key]=false;

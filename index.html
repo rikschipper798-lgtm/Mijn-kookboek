@@ -1397,24 +1397,13 @@ function scalingIngredients(view,step){
  if(typeof step!=='object'||!Array.isArray(step.ingredientIndices))return items;
  return step.ingredientIndices.map(index=>items[index]).filter(Boolean);
 }
-function scaledEggDirections(mult){
- const available=Math.ceil(mult),needed=2*available;
- if(Math.abs(mult-Math.round(mult))<1e-9){
-  const whole=fmtQty(mult,'stuk');
-  return 'Neem '+needed+' eieren: gebruik '+whole+' '+(mult===1?'heel ei':'hele eieren')+
-   ' en alleen de '+(mult===1?'dooier':'dooiers')+' van '+whole+' '+(mult===1?'ander ei':'andere eieren')+'.';
- }
- return 'Neem '+needed+' eieren. Klop '+available+' hele eieren los en weeg hiervan circa '+
-  fmtQty(50*mult,'g')+' g af. Scheid '+available+' andere eieren en weeg hiervan circa '+
-  fmtQty(18*mult,'g')+' g eidooier af. Meng de afgewogen hoeveelheden.';
-}
 function scaledStepBody(view,step,mult){
  let body=Array.isArray(step.quantityRefs)
   ?window.CookbookScaling.renderStep({...view,servings:portions(view)},step,mult,fmtQty)
   :scaleStep(typeof step==='string'?step:step.body||'',scalingIngredients(view,step),mult,portions(view));
  if(Math.abs(mult-1)<1e-9||typeof step!=='object')return body;
  if(step.scaleEggMixture){
-  body=body.replace(/Neem \d+[⅛¼⅓⅜½⅝⅔¾⅞]* eieren: gebruik 1 heel ei en alleen de dooier van het tweede ei\./u,scaledEggDirections(mult));
+  body=body.replace(/Neem \d+[⅛¼⅓⅜½⅝⅔¾⅞]* eieren: gebruik 1 heel ei en alleen de dooier van het tweede ei\./u,window.CookbookScaling.eggDirections(mult,fmtQty));
  }
  if(step.scaleServingSummary){
   body=body.replace('vier porties; vijf kleinere porties kan ook',

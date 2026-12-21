@@ -232,3 +232,52 @@ test('Shawarma en flatbreadpizza behouden de behoefte bij afronden op hele brode
    ['1 stuk (½ stuk nodig)','1 stuk','2 stuks (1½ stuks nodig)','2 stuks','3 stuks'][i]);
  }
 });
+
+test('Kaasvormen blijven zichtbaar bij samenvoegen, voorraad en export',()=>{
+ const recipes=require('../recepten.json'),taco='krokante-rundertacos-honing-chipotle';
+ const one=engine(recipes,{t:entry(taco)});
+ const single=get(one.basketItems(),'mozzarella');
+ assert.equal(single.name,'Geraspte mozzarella');
+ assert.equal(get(one.basketItems(),'cheddar').name,'Geraspte cheddar');
+ for(const basket of [{g:entry('gnocchi',{servings:4}),t:entry(taco)},{t:entry(taco),g:entry('gnocchi',{servings:4})}]){
+  const b=engine(recipes,basket),rows=b.basketItems(),row=get(rows,'mozzarella');
+  assert.equal(rows.filter(x=>x.pantryId==='mozzarella').length,1);
+  assert.equal(row.key,single.key);
+  assert.equal(row.qty,190);
+  assert.equal(row.name,'Mozzarella');
+  assert.equal(b.basketAmount(row),'190 g (150 g ongeraspt + 40 g geraspt)');
+  assert.match(B.exportList(rows,b.basketAmount,()=>false),/Mozzarella — 190 g \(150 g ongeraspt \+ 40 g geraspt\)/);
+  assert.equal(b.basketAmount(B.purchaseRow(row,{[B.adjustmentKey(row)]:{stock:50,unit:'g'}})),'140 g');
+  assert.equal(B.revalidateChecks([single],[row],{[row.key]:true})[row.key],false);
+ }
+ const other=engine(recipes,{a:entry('klassieke-krokante-kip-cordon-bleu'),b:entry('gevuld-kruidenboterstokbrood-kaas-oregano')});
+ assert.equal(other.basketAmount(get(other.basketItems(),'jong belegen kaas')),'90 g (60 g ongeraspt + 30 g geraspt)');
+});
+
+test('Kleine lepelmaten naast ml zonder dubbele inkoop of verouderde maat na correctie',()=>{
+ const r=recipe('a',[ing('Chilipoeder',.125,'tl'),ing('Knoflookpoeder',.25,'tl'),ing('Water',1,'ml')]);
+ const b=engine([r],{a:entry('a')}),rows=b.basketItems(),row=get(rows,'chilipoeder');
+ assert.equal(row.qty,.625);
+ assert.equal(b.basketAmount(row),'0,63 ml (⅛ tl)');
+ assert.equal(b.basketAmount(get(rows,'knoflookpoeder')),'1 potje (1,25 ml ≈ ¼ tl nodig)');
+ assert.equal(b.basketAmount(B.purchaseRow(row,{[B.adjustmentKey(row)]:{fixed:3,unit:'ml'}})),'3 ml');
+ const mixed=engine([r],{a:entry('a')},{},{'extra-boodschap:1 ml chilipoeder':false});
+ assert.equal(mixed.basketAmount(get(mixed.basketItems(),'chilipoeder')),'1,63 ml');
+});
+
+test('Een andere kaasvorm bij gelijk gewicht vereist opnieuw afvinken, ook bij handmatige invoer',()=>{
+ const r=recipe('a',[ing('Mozzarella',100,'g')]);
+ const before=engine([r],{a:entry('a')}).basketItems();
+ const key=before[0].key,checks={[key]:true,['al-in-huis:'+key]:true};
+ const next=engine([r],{a:entry('a',{servings:1})},{},{'extra-boodschap:50 g geraspte mozzarella':false});
+ const rows=next.basketItems();
+ assert.equal(next.basketAmount(rows[0]),'100 g (50 g ongeraspt + 50 g geraspt)');
+ const changed=B.revalidateChecks(before,rows,checks);
+ assert.equal(changed[key],false);
+ assert.equal(changed['al-in-huis:'+key],false);
+ assert.equal(B.revalidateChecks(rows,rows,checks)[key],true);
+ const grated=recipe('b',[ing('Geraspte mozzarella',100,'g')]);
+ const other=engine([grated],{b:entry('b')}).basketItems();
+ assert.equal(B.revalidateChecks(before,other,checks)[key],false);
+ assert.equal(B.revalidateChecks(other,before,checks)[key],false);
+});

@@ -90,7 +90,7 @@ test('Alle bestaande voedingswaarden hebben een auditbasis en unieke rekenregist
  const audited=audits.flatMap(a=>Object.keys(a.recipes));assert.equal(new Set(audited).size,audited.length);
  for(const base of catalog)for(const [id,r] of [[base.id,base],...(base.variants||[]).map(v=>[base.id+'::'+v.id,v])]){
   if(r.nutrition===null){assert.ok(r.nutritionNote&&r.nutritionNote.length>=20);continue;}
-  assert.ok(r.nutrition.basis,id);assert.ok(audited.includes(id)||id==='vlaamse-friet-kruidenzout-mayonaise',id);
+  assert.ok(r.nutrition.basis,id);assert.ok(audited.includes(id),id);
  }
 });
 test('Kruidenboter in gevuld stokbrood volgt de ongeronde componentberekening',()=>{
@@ -116,4 +116,16 @@ test('Courgetteroerbak biedt twee afzonderlijke smaakprofielen met eigen voeding
  assert.notEqual(base.nutrition.kcal,v.nutrition.kcal);
  const e=N.fromRecipe({id:base.id,variant:v.variantId,title:v.label,version:v.version,baseVersion:base.version,nutrition:v.nutrition,portionLabel:N.portionLabel(v)},1,'ketjap-variant');
  assert.equal(e.recipe.variantId,'ketjap');assert.equal(e.nutrition.kcal,v.nutrition.kcal);
+});
+
+test('Vlaamse friet rekent per persoon alleen opgenomen olie en gegeten mayonaise',()=>{
+ const id='vlaamse-friet-kruidenzout-mayonaise',r=recipeView(id);
+ const entry=historical['voedingswaarden-'+id+'.json'].recipes[id];
+ assert.deepEqual(entry.rows.map(x=>x.grams),[r.ingredients[0].qty/r.servings,30,30]);
+ assert.equal(r.ingredients[1].scaleFixed,true);
+ assert.equal(r.nutrition.carbsG,77.1);
+ const half=N.fromRecipe({id,title:r.title,version:r.version,variant:'klassiek',baseVersion:r.version,nutrition:r.nutrition,portionLabel:N.portionLabel(r)},.5,'friet-half');
+ assert.equal(half.nutrition.kcal,410);
+ assert.equal(half.nutrition.carbsG,38.6); // Dagboek rondt 38,55 g af op één decimaal.
+ assert.deepEqual(N.cleanEntry(JSON.parse(JSON.stringify(half))),half);
 });
