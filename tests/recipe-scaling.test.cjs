@@ -341,3 +341,16 @@ test('Satékip telt de eerste tien minuten niet dubbel bij langer marineren',()=
  assert.equal(extra.maxSeconds,r.optionalWaitMaxMinutes*60);
  assert.deepEqual([start.seconds+extra.seconds,start.seconds+extra.maxSeconds],[1800,3600]);
 });
+
+test('Lavacakes en pangasius lezen natuurlijk voor één persoon en blijven schaalbaar',()=>{
+ for(const variant of [undefined,'melkchocolade']){
+  const id='chocolade-lavacake-pure-chocolade';
+  assert.match(render(id,2,1,variant),/1 heel ei los.*25 g.*1 ander ei.*9 g eidooier/);
+  assert.match(render(id,2,3,variant),/2 hele eieren los.*75 g.*2 andere eieren.*27 g eidooier/);
+  assert.match(render(id,4,1,variant),/1 vormpje\b/);
+  assert.match(render(id,4,4,variant),/4 vormpjes\b/);
+ }
+ const fish='pangasius-tuinkruiden-sperziebonen-citroen-rosti';
+ assert.match(render(fish,2,1),/1 pangasiusfilet .*160 g/);
+ assert.match(render(fish,2,4),/4 pangasiusfilets .*640 g/);
+});

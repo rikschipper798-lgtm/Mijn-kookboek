@@ -33,7 +33,9 @@ beschouwing wegens kleine hoeveelheid.
 | Zonnebloemolie | 30 g | 270 | 0 | 0 | 30 | 0 |
 | Mayonaise gemiddeld | 30 g | 199,5 | 0,3 | 1,05 | 21,45 | 0 |
 | Totaal onafgerond | | 821,5 | 8,3 | 77,05 | 51,45 | 7,2 |
-| Afgerond in kookboek | | 820 | 8,3 | 77 | 51,5 | 7,2 |
+| Afgerond in kookboek | | 820 | 8,3 | 77,1 | 51,5 | 7,2 |
+
+Sinds 21 december 2026 controleert de [automatische berekening](voedingswaarden-vlaamse-friet-kruidenzout-mayonaise.json) ook deze pilot. De som van 77,05 g koolhydraten rondt op één decimaal af naar 77,1 g. De oorspronkelijke bronnen en aannames zijn behouden.
 
 Oude waarden: 830 kcal, 9 g eiwit, 70 g koolhydraten, 56 g vet, 7 g vezels.
 Onzekerheid blijft substantieel door olieopname, aardappelgewicht na schillen
@@ -159,7 +161,7 @@ Volledige rekenregistratie: [voedingswaarden-ronde-6-7.json](voedingswaarden-ron
 | Kruidige groentetraybake met courgette, paprika en wortel | 230 | 225 | 3.4 | 17.6 | 14.3 | 6.4 |
 | Pangasius met tuinkruiden, sperziebonen en rösti | 680 | 630 | 34.6 | 46 | 31.8 | 11.9 |
 
-Alle 38 beschikbare schattingen zijn nu herberekend en voorzien van een specifieke rekenbasis. Eén kerstmenu blijft bewust zonder voedingswaarden. Bronkwaliteit verschilt: oudere referenties en aannames zijn geen onafhankelijk opnieuw gecontroleerde etiketten. Dit is afronding van de rekenronde, geen garantie op exacte voedingswaarden. Historische dagboekregels, ingrediënten en bereiding blijven ongewijzigd. De Vlaamse friet heeft de oorspronkelijke gedocumenteerde berekening in dit auditdocument; de overige 37 schattingen hebben JSON-rekenregistraties.
+Alle 38 beschikbare schattingen zijn nu herberekend en voorzien van een specifieke rekenbasis. Eén kerstmenu blijft bewust zonder voedingswaarden. Bronkwaliteit verschilt: oudere referenties en aannames zijn geen onafhankelijk opnieuw gecontroleerde etiketten. Dit is afronding van de rekenronde, geen garantie op exacte voedingswaarden. Historische dagboekregels, ingrediënten en bereiding blijven ongewijzigd. Destijds hadden 37 schattingen een JSON-rekenregistratie. De Vlaamse friet kreeg die op 21 december 2026.
 
 ## Ronde 8 – volledigheid van receptgegevens (6 december 2026)
 
