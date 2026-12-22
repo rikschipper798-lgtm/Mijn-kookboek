@@ -22987,5 +22987,239 @@
     "changeLog": [],
     "recipeType": "overig",
     "cookingCue": "Spatel de room bij 28–30 °C door de chocoladebasis"
+  },
+  {
+    "id": "kersttrifle-witte-chocolade-frambozen-bastogne",
+    "title": "Kersttrifle met witte chocolade, frambozen en Bastogne",
+    "subtitle": "Luchtige vanille-mascarponeroom met frisse frambozencoulis, krokante Bastogne en geroosterde pistachenoten. Direct uit het glas te eten.",
+    "category": "Desserts",
+    "kind": "Nagerecht",
+    "cuisine": "Huisgemaakt",
+    "minutes": 15,
+    "prep": 5,
+    "cook": 10,
+    "activeMinutes": 15,
+    "timeNote": "Geen koeltijd. Maak de glazen vlak voor het serveren op.",
+    "servings": 2,
+    "servingUnit": "personen",
+    "nutrition": {
+      "per": "portie",
+      "kcal": 535,
+      "proteinG": 6.4,
+      "carbsG": 30.6,
+      "fatG": 41.6,
+      "fiberG": 2.5,
+      "estimated": true,
+      "portionLabel": "1 glas kersttrifle",
+      "basis": "Per glas onder meer 30 g mascarpone, 50 ml slagroom, 75 g frambozen en anderhalve koek. Zonder optionele suiker, munt en kleine hoeveelheden citroen, zout en vanille-extract."
+    },
+    "heat": "Niet pittig",
+    "difficulty": "Makkelijk",
+    "featured": false,
+    "date": "2026-12-22",
+    "tags": [
+      "Kerst",
+      "Dessert",
+      "Toetje",
+      "Trifle",
+      "Frambozen",
+      "Bastogne",
+      "Pistache",
+      "Witte chocolade",
+      "Zonder koeltijd"
+    ],
+    "ingredients": [
+      {
+        "name": "Mascarpone",
+        "qty": 60,
+        "unit": "g",
+        "group": "Vanille-mascarponeroom"
+      },
+      {
+        "name": "Slagroom",
+        "qty": 100,
+        "unit": "ml",
+        "group": "Vanille-mascarponeroom"
+      },
+      {
+        "name": "Vanillesuiker",
+        "qty": 4,
+        "unit": "g",
+        "group": "Vanille-mascarponeroom"
+      },
+      {
+        "name": "Vanille-extract",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Vanille-mascarponeroom"
+      },
+      {
+        "name": "Citroenrasp",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Vanille-mascarponeroom"
+      },
+      {
+        "name": "Verse frambozen",
+        "qty": 150,
+        "unit": "g",
+        "group": "Frambozen en coulis"
+      },
+      {
+        "name": "Citroensap",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Frambozen en coulis"
+      },
+      {
+        "name": "Suiker",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Frambozen en coulis",
+        "optional": true
+      },
+      {
+        "name": "Witte chocolade",
+        "qty": 30,
+        "unit": "g",
+        "group": "Laagjes en garnering"
+      },
+      {
+        "name": "Bastognekoeken",
+        "qty": 3,
+        "unit": "stuks",
+        "group": "Laagjes en garnering"
+      },
+      {
+        "name": "Ongezouten gepelde pistachenoten",
+        "qty": 15,
+        "unit": "g",
+        "group": "Laagjes en garnering"
+      },
+      {
+        "name": "Zout",
+        "qty": 1,
+        "unit": "klein snufje",
+        "group": "Laagjes en garnering"
+      },
+      {
+        "name": "Verse munt",
+        "qty": 2,
+        "unit": "blaadjes",
+        "group": "Laagjes en garnering",
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "title": "Pistachenoten roosteren",
+        "body": "Rooster de gepelde pistachenoten in een droge koekenpan op middelhoog vuur ongeveer 2 minuten. Schud regelmatig en stort ze op een bord zodra ze geuren. Laat afkoelen terwijl je de rest voorbereidt.",
+        "ingredientIndices": [
+          10
+        ],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Pistachenoten roosteren",
+            "seconds": 120,
+            "maxSeconds": 120
+          }
+        ]
+      },
+      {
+        "title": "Koek en witte chocolade verdelen",
+        "body": "Verkruimel de Bastognekoeken grof en meng er een klein snufje zout door. Bewaar een derde van de kruimels voor bovenop. Schaaf met een dunschiller krullen van een derde van de witte chocolade. Hak de rest in kleine stukjes.",
+        "ingredientIndices": [
+          9,
+          11,
+          8
+        ],
+        "quantityRefs": [],
+        "timers": []
+      },
+      {
+        "title": "Frambozencoulis maken",
+        "body": "Spoel de frambozen voorzichtig en dep ze droog. Houd 60 g frambozen apart voor de laagjes en de garnering. Prak de overige 90 g frambozen met het citroensap. Proef en voeg alleen bij erg zuur fruit beetje bij beetje maximaal 1 tl suiker toe.",
+        "ingredientIndices": [
+          5,
+          6,
+          7
+        ],
+        "quantityRefs": [
+          {
+            "text": "60 g frambozen",
+            "ingredientIndex": 5,
+            "factor": 0.4
+          },
+          {
+            "text": "90 g frambozen",
+            "ingredientIndex": 5,
+            "factor": 0.6
+          },
+          {
+            "text": "1 tl suiker",
+            "ingredientIndex": 7
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Vanilleroom kloppen",
+        "body": "Roer de koude mascarpone kort los met de vanillesuiker, het vanille-extract en de fijn geraspte gele schil van een gewassen citroen. Gebruik alleen de aangegeven hoeveelheid rasp. Schenk de koude ongezoete slagroom erbij. Klop met een handmixer eerst laag en daarna op middelhoge snelheid in 1–2 minuten tot zachte pieken. Stop zodra de room zijn vorm houdt.",
+        "ingredientIndices": [
+          0,
+          2,
+          3,
+          4,
+          1
+        ],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Stevigheid van de room controleren",
+            "seconds": 60,
+            "maxSeconds": 120
+          }
+        ]
+      },
+      {
+        "title": "Laagjes maken",
+        "body": "Verdeel de kruimels voor de bodem over 2 glazen. Schep er de helft van de room op en daarna het grootste deel van de coulis. Halveer enkele achtergehouden frambozen en verdeel ze met de stukjes witte chocolade over de coulis. Dek af met de rest van de room.",
+        "ingredientIndices": [
+          9,
+          0,
+          5,
+          8
+        ],
+        "quantityRefs": [
+          {
+            "text": "2 glazen",
+            "perServing": 1
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Krokant afwerken",
+        "body": "Hak de afgekoelde pistachenoten grof. Verdeel de laatste coulis en de hele frambozen over de room. Maak af met de noten, chocoladekrullen, achtergehouden koekkruimels en eventueel verse munt. Serveer meteen.",
+        "ingredientIndices": [
+          10,
+          5,
+          8,
+          9,
+          12
+        ],
+        "quantityRefs": [],
+        "timers": []
+      }
+    ],
+    "tips": "Gebruik per persoon een helder glas van 300–350 ml en slagroom met minstens 35% vet. Rasp de citroen voordat je hem uitperst. Schep de room met een lepel dicht boven de vorige laag om de randen schoon te houden.",
+    "image": "images/kersttrifle-witte-chocolade-frambozen-bastogne.webp",
+    "image_source": "AI-afbeelding van twee kersttrifles met Bastogne, vanilleroom, frambozen, witte chocolade en pistachenoten.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "recipeType": "overig",
+    "cookingCue": "Voeg de laatste koekkruimels pas bij het serveren toe"
   }
 ]

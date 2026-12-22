@@ -143,6 +143,8 @@ const SHOP_SPICES=new Set('italiaanse kruiden|dille|gerookt paprikapoeder|gedroo
 
 // De maten zijn gangbare supermarktverpakkingen, geen exacte merkvoorschriften.
 const SHOP_PACKS={
+ 'mascarpone':['bakje',250,'g'],'witte chocolade':['reep',100,'g'],
+ 'ongezouten gepelde pistachenoten':['zakje',70,'g'],
  'passata':['pak',500,'g'], 'tomatenpuree':['blikje',70,'g'], "grand'italia basilico pastasaus":['pot',400,'g'],
  'satésaus (bereid)':['pot',350,'g'],'instantgist':['zakje',7,'g'],
  'appelstroop':['pot',350,'ml'],'honing':['pot',350,'ml'],
@@ -171,6 +173,11 @@ const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',
  const legacyCanonical=name=>lookup(legacyAliases,basketName(name));
  const canonical=name=>lookup(aliases,basketName(name));
  const registered=new Set([
+  "bastognekoeken",
+  "mascarpone",
+  "ongezouten gepelde pistachenoten",
+  "verse munt",
+  "witte chocolade",
   "haricots verts",
   "pijnboompitten",
   "glutenvrije truffelmayonaise",
