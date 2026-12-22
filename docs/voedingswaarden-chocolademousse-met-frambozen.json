@@ -1,0 +1,138 @@
+{
+  "sources": {
+    "dark": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/pure-chocolade.aspx",
+      "grams": 7,
+      "values": {
+        "kcal": 37,
+        "proteinG": 0.5,
+        "carbsG": 3.3,
+        "fatG": 2.4,
+        "fiberG": 0.5
+      },
+      "status": "direct",
+      "note": "Generieke pure chocolade als proxy voor 65–70% cacao; cacaopercentage niet gespecificeerd in bron."
+    },
+    "cream": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/slagroom-ongeklopt.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 34,
+        "proteinG": 0.2,
+        "carbsG": 0.3,
+        "fatG": 3.5,
+        "fiberG": 0
+      }
+    },
+    "fruit": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/frambozen.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 37,
+        "proteinG": 1.4,
+        "carbsG": 4.5,
+        "fatG": 0.3,
+        "fiberG": 2.5
+      }
+    }
+  },
+  "recipes": {
+    "chocolademousse-met-frambozen": {
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "Pure chocolade 60–70% cacao, glutenvrij",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Slagroom voor chocoladebasis",
+          "qty": 100,
+          "unit": "ml"
+        },
+        {
+          "name": "Slagroom voor opkloppen",
+          "qty": 200,
+          "unit": "ml"
+        },
+        {
+          "name": "Vanille-extract",
+          "qty": 1.4,
+          "unit": "ml"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.025,
+          "unit": "tl"
+        },
+        {
+          "name": "Verse frambozen",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Extra pure chocolade voor garnering",
+          "qty": 10,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "name": "Poedersuiker",
+          "qty": 5,
+          "unit": "g",
+          "optional": true
+        }
+      ],
+      "rows": [
+        {
+          "source": "dark",
+          "grams": 25,
+          "indices": [
+            0
+          ],
+          "assumption": "Gemiddelde pure chocolade als benadering voor 60–70% cacao."
+        },
+        {
+          "source": "cream",
+          "grams": 75,
+          "indices": [
+            1,
+            2
+          ],
+          "assumption": "25 ml verwarmde en 50 ml koude slagroom per persoon, circa 1 g/ml."
+        },
+        {
+          "source": "fruit",
+          "grams": 20,
+          "indices": [
+            5
+          ],
+          "assumption": "Een kwart van de verse frambozen."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            3,
+            4
+          ],
+          "reason": "Verwaarloosbare hoeveelheid vanille en zout."
+        },
+        {
+          "indices": [
+            6,
+            7
+          ],
+          "reason": "Optionele chocoladerasp en poedersuiker."
+        }
+      ],
+      "values": {
+        "kcal": 395,
+        "proteinG": 3.6,
+        "carbsG": 14.9,
+        "fatG": 34.9,
+        "fiberG": 2.3
+      }
+    }
+  }
+}
