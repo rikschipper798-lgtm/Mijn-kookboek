@@ -22778,5 +22778,214 @@
         "description": "Airfryer- en ovenbereiding met afzonderlijke controletimers geïntegreerd in de kookstap; kookplanning en tips verduidelijkt."
       }
     ]
+  },
+  {
+    "id": "chocolademousse-met-frambozen",
+    "title": "Chocolademousse met frambozen",
+    "subtitle": "De luchtige chocolademousse uit het kerstdiner, met pure chocolade, een vleugje vanille en frisse frambozen. Zonder ei.",
+    "category": "Desserts",
+    "kind": "Nagerecht",
+    "cuisine": "Huisgemaakt",
+    "minutes": 270,
+    "prep": 5,
+    "cook": 25,
+    "activeMinutes": 20,
+    "restMinutes": 240,
+    "restTiming": "included",
+    "timeNote": "Reken op ongeveer 30 minuten voor het maken en afwerken, inclusief het afkoelen van de chocoladebasis. Laat de mousse minstens 4 uur opstijven in de koelkast.",
+    "servings": 4,
+    "servingUnit": "personen",
+    "nutrition": {
+      "per": "portie",
+      "kcal": 395,
+      "proteinG": 3.6,
+      "carbsG": 14.9,
+      "fatG": 34.9,
+      "fiberG": 2.3,
+      "estimated": true,
+      "portionLabel": "1 portie (¼ basisrecept) met frambozen",
+      "basis": "Per persoon 25 g pure chocolade, 75 ml slagroom en 20 g frambozen. Gemiddelde waarden van het Voedingscentrum. Zonder optionele chocoladerasp en poedersuiker. Vanille en zout buiten beschouwing gelaten."
+    },
+    "heat": "Niet pittig",
+    "difficulty": "Makkelijk",
+    "featured": false,
+    "date": "2026-12-22",
+    "tags": [
+      "Dessert",
+      "Toetje",
+      "Chocolademousse",
+      "Pure chocolade",
+      "Frambozen",
+      "Zonder ei",
+      "Vooraf maken",
+      "Kerst"
+    ],
+    "ingredients": [
+      {
+        "name": "Pure chocolade 60–70% cacao, glutenvrij",
+        "qty": 100,
+        "unit": "g",
+        "group": "Mousse"
+      },
+      {
+        "name": "Slagroom voor chocoladebasis",
+        "qty": 100,
+        "unit": "ml",
+        "group": "Mousse"
+      },
+      {
+        "name": "Slagroom voor opkloppen",
+        "qty": 200,
+        "unit": "ml",
+        "group": "Mousse"
+      },
+      {
+        "name": "Vanille-extract",
+        "qty": 1.4,
+        "unit": "ml",
+        "group": "Mousse"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.025,
+        "unit": "tl",
+        "group": "Mousse"
+      },
+      {
+        "name": "Verse frambozen",
+        "qty": 80,
+        "unit": "g",
+        "group": "Garnering"
+      },
+      {
+        "name": "Extra pure chocolade voor garnering",
+        "qty": 10,
+        "unit": "g",
+        "group": "Garnering",
+        "optional": true
+      },
+      {
+        "name": "Poedersuiker",
+        "qty": 5,
+        "unit": "g",
+        "group": "Mousse",
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "title": "Chocolade fijnhakken",
+        "body": "Hak 100 g pure chocolade fijn en doe in een ruime kom. Houd de slagroom voor het opkloppen koud.",
+        "ingredientIndices": [
+          0,
+          2
+        ],
+        "quantityRefs": [
+          {
+            "text": "100 g pure chocolade",
+            "ingredientIndex": 0
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Chocoladebasis maken",
+        "body": "Verwarm 100 ml slagroom in een steelpan op middellaag vuur tot de room dampt en er belletjes langs de rand verschijnen. Laat niet koken. Schenk over de chocolade en roer vanuit het midden tot een glad, glanzend mengsel. Roer er 1,4 ml vanille-extract en een klein snufje zout door.",
+        "ingredientIndices": [
+          1,
+          0,
+          3,
+          4
+        ],
+        "quantityRefs": [
+          {
+            "text": "100 ml slagroom",
+            "ingredientIndex": 1
+          },
+          {
+            "text": "1,4 ml vanille-extract",
+            "ingredientIndex": 3
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Laten afkoelen",
+        "body": "Laat de chocoladebasis ongeveer 10–15 minuten afkoelen tot 28–30 °C. Roer af en toe. De chocolade moet nog soepel vloeibaar zijn en nauwelijks warm aanvoelen. Klop intussen de slagroom.",
+        "ingredientIndices": [],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Chocoladebasis controleren",
+            "seconds": 600,
+            "maxSeconds": 900
+          }
+        ]
+      },
+      {
+        "title": "Slagroom lobbig kloppen",
+        "body": "Klop 200 ml koude slagroom met een garde of handmixer tot zachte pieken die ombuigen als je de garde optilt. Voeg voor een zoetere mousse tijdens het kloppen eventueel 5 g poedersuiker toe. Zet de room koel tot de chocoladebasis op temperatuur is.",
+        "ingredientIndices": [
+          2,
+          7
+        ],
+        "quantityRefs": [
+          {
+            "text": "200 ml koude slagroom",
+            "ingredientIndex": 2
+          },
+          {
+            "text": "5 g poedersuiker",
+            "ingredientIndex": 7
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Luchtig mengen en koelen",
+        "body": "Roer eerst een derde van de geklopte room door de chocoladebasis. Spatel de rest er voorzichtig door tot er geen witte strepen meer te zien zijn. Verdeel over 4 dessertglaasjes of schep in een ondiepe schaal. Dek af en laat minimaal 4 uur opstijven in de koelkast.",
+        "ingredientIndices": [],
+        "quantityRefs": [
+          {
+            "text": "4 dessertglaasjes",
+            "perServing": 1
+          }
+        ],
+        "timers": [
+          {
+            "label": "Chocolademousse opstijven",
+            "seconds": 14400,
+            "maxSeconds": 14400
+          }
+        ]
+      },
+      {
+        "title": "Garneren en serveren",
+        "body": "Verdeel vlak voor het serveren 80 g verse frambozen over de mousse. Rasp er eventueel 10 g extra pure chocolade over.",
+        "ingredientIndices": [
+          5,
+          6
+        ],
+        "quantityRefs": [
+          {
+            "text": "80 g verse frambozen",
+            "ingredientIndex": 5
+          },
+          {
+            "text": "10 g extra pure chocolade",
+            "ingredientIndex": 6
+          }
+        ],
+        "timers": []
+      }
+    ],
+    "tips": "Gebruik ongezoete slagroom met minstens 35% vet. Is de chocolade al te dik om te spatelen? Zet de kom kort boven lauw water en roer de basis weer soepel voordat je de room toevoegt. Maak je de mousse in een schaal, schep hem dan met een warme, afgedroogde lepel op de bordjes.",
+    "image": "images/chocolademousse-met-frambozen.webp",
+    "image_source": "AI-afbeelding van huisgemaakte chocolademousse met verse frambozen en chocoladerasp.",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "recipeType": "overig",
+    "cookingCue": "Spatel de room bij 28–30 °C door de chocoladebasis"
   }
 ]
