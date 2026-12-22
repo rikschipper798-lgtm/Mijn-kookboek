@@ -2741,6 +2741,320 @@
     "cookingCue": "Kip marineren terwijl je groenten snijdt"
   },
   {
+    "id": "gevulde-champignons-gehakt-kaas",
+    "title": "Gevulde champignons met gehakt, knoflook en belegen kaas",
+    "subtitle": "Grote champignons met sappig rundergehakt, sjalot en peterselie onder een krokant korstje van Goudse kaas, Parmezaan en panko.",
+    "category": "Borrelhapjes",
+    "kind": "Borrelhap",
+    "cuisine": "Europees",
+    "minutes": 40,
+    "prep": 10,
+    "cook": 30,
+    "servings": 2,
+    "servingUnit": "personen",
+    "nutrition": {
+      "per": "portie",
+      "kcal": 480,
+      "proteinG": 27.2,
+      "fatG": 34.8,
+      "carbsG": 6.5,
+      "fiberG": 5.5,
+      "estimated": true,
+      "portionLabel": "4 gevulde champignons",
+      "basis": "Uitgaande van 450 g vulchampignons, regulier rundergehakt en alle bakvet. Jong belegen 48+ als benadering voor belegen kaas."
+    },
+    "heat": "Mild pittig",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-22",
+    "tags": [
+      "Borrel",
+      "Voorgerecht",
+      "Bijgerecht",
+      "Oven",
+      "Rundvlees"
+    ],
+    "ingredients": [
+      {
+        "name": "Grote vulchampignons",
+        "qty": 8,
+        "unit": "stuks",
+        "group": "Champignons en vulling"
+      },
+      {
+        "name": "Rundergehakt",
+        "qty": 125,
+        "unit": "g",
+        "group": "Champignons en vulling"
+      },
+      {
+        "name": "Sjalot",
+        "qty": 30,
+        "unit": "g",
+        "group": "Champignons en vulling"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 2,
+        "unit": "teentjes",
+        "group": "Champignons en vulling"
+      },
+      {
+        "name": "Naturel roomkaas",
+        "qty": 30,
+        "unit": "g",
+        "group": "Champignons en vulling"
+      },
+      {
+        "name": "Parmezaanse kaas",
+        "qty": 20,
+        "unit": "g",
+        "group": "Champignons en vulling"
+      },
+      {
+        "name": "Ongezouten roomboter",
+        "qty": 10,
+        "unit": "g",
+        "group": "Champignons en vulling"
+      },
+      {
+        "name": "Olijfolie",
+        "qty": 3,
+        "unit": "tl",
+        "group": "Champignons en vulling"
+      },
+      {
+        "name": "Sojasaus",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Champignons en vulling"
+      },
+      {
+        "name": "Citroensap",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Champignons en vulling"
+      },
+      {
+        "name": "Verse peterselie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Gerookt paprikapoeder",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Gedroogde tijm",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Chilipoeder",
+        "qty": 1,
+        "unit": "snufje",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Zout",
+        "qty": null,
+        "unit": "naar smaak",
+        "group": "Kruiden"
+      },
+      {
+        "name": "Belegen Goudse kaas",
+        "qty": 40,
+        "unit": "g",
+        "group": "Kaaslaag"
+      },
+      {
+        "name": "Panko",
+        "qty": 10,
+        "unit": "g",
+        "group": "Kaaslaag"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Champignons voorbereiden",
+        "body": "Verwarm de oven voor op 200 °C hetelucht of 220 °C boven- en onderwarmte. Veeg de champignons schoon en draai de steeltjes eruit. Hak de steeltjes fijn. Snipper de sjalot en hak de knoflook en peterselie apart fijn. Rasp beide kazen.",
+        "ingredientIndices": [
+          0,
+          2,
+          3,
+          10,
+          5,
+          16
+        ],
+        "quantityRefs": [],
+        "timers": []
+      },
+      {
+        "title": "Hoeden voorbakken",
+        "body": "Bestrijk de buitenkant van de hoeden met 1 tl olijfolie. Leg ze met de opening omlaag op een metalen bakplaat en bak 7 minuten. Begin intussen aan het gehakt. Laat de hoeden op keukenpapier uitlekken en dep de plaat droog.",
+        "ingredientIndices": [
+          0,
+          7
+        ],
+        "quantityRefs": [
+          {
+            "text": "1 tl olijfolie",
+            "ingredientIndex": 7,
+            "factor": 0.3333333333333333
+          }
+        ],
+        "timers": [
+          {
+            "label": "Hoeden voorbakken",
+            "seconds": 420,
+            "maxSeconds": 420
+          }
+        ]
+      },
+      {
+        "title": "Gehakt bruinen",
+        "body": "Verhit 1 tl olijfolie in een ruime koekenpan op middelhoog tot hoog vuur. Druk het gehakt in een dunne laag in de pan. Laat 1 minuut bruinen en bak daarna in 3–4 minuten grof rul en helemaal gaar. Schep op een schoon bord.",
+        "ingredientIndices": [
+          1,
+          7
+        ],
+        "quantityRefs": [
+          {
+            "text": "1 tl olijfolie",
+            "ingredientIndex": 7,
+            "factor": 0.3333333333333333
+          }
+        ],
+        "timers": [
+          {
+            "label": "Gehakt bruinen",
+            "seconds": 60,
+            "maxSeconds": 60
+          },
+          {
+            "label": "Rul bakken",
+            "seconds": 180,
+            "maxSeconds": 240
+          }
+        ]
+      },
+      {
+        "title": "Steeltjes en sjalot bakken",
+        "body": "Smelt de boter in dezelfde pan op middelhoog vuur. Fruit de sjalot 2 minuten en roer de aanbaksels los. Voeg de steeltjes toe en bak 4–5 minuten tot het vocht verdampt is en de stukjes lichtbruin zijn.",
+        "ingredientIndices": [
+          6,
+          2,
+          0
+        ],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Sjalot fruiten",
+            "seconds": 120,
+            "maxSeconds": 120
+          },
+          {
+            "label": "Steeltjes bakken",
+            "seconds": 240,
+            "maxSeconds": 300
+          }
+        ]
+      },
+      {
+        "title": "Vulling op smaak brengen",
+        "body": "Zet het vuur laag. Bak de knoflook, het paprikapoeder, de tijm, zwarte peper en chili 30 seconden mee. Schep het gehakt en de sojasaus erdoor. Haal de pan van het vuur. Roer de roomkaas, 10 g Parmezaanse kaas, peterselie en het citroensap erdoor. Proef en voeg alleen indien nodig zout toe.",
+        "ingredientIndices": [
+          3,
+          11,
+          12,
+          13,
+          14,
+          1,
+          8,
+          4,
+          5,
+          10,
+          9,
+          15
+        ],
+        "quantityRefs": [
+          {
+            "text": "10 g Parmezaanse kaas",
+            "ingredientIndex": 5,
+            "factor": 0.5
+          }
+        ],
+        "timers": [
+          {
+            "label": "Knoflook en kruiden",
+            "seconds": 30,
+            "maxSeconds": 30
+          }
+        ]
+      },
+      {
+        "title": "Vullen en bestrooien",
+        "body": "Zet de hoeden met de opening omhoog terug op de bakplaat. Verdeel de vulling in kleine bergjes over de hoeden. Meng de panko met de laatste 1 tl olijfolie, de belegen Goudse kaas en de overige 10 g Parmezaanse kaas. Verdeel over de vulling en druk licht aan.",
+        "ingredientIndices": [
+          0,
+          17,
+          7,
+          16,
+          5
+        ],
+        "quantityRefs": [
+          {
+            "text": "1 tl olijfolie",
+            "ingredientIndex": 7,
+            "factor": 0.3333333333333333
+          },
+          {
+            "text": "10 g Parmezaanse kaas",
+            "ingredientIndex": 5,
+            "factor": 0.5
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Goudbruin gratineren",
+        "body": "Bak midden in de oven 10–12 minuten tot de kaas borrelt en de panko goudbruin is. Laat 2 minuten rusten en serveer warm.",
+        "ingredientIndices": [],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Gratineren",
+            "seconds": 600,
+            "maxSeconds": 720
+          },
+          {
+            "label": "Rusten",
+            "seconds": 120,
+            "maxSeconds": 120
+          }
+        ]
+      }
+    ],
+    "tips": "Kies diepe vulchampignons van 6–7 cm doorsnee. Reken op vier per persoon als voorgerecht of twee per persoon bij de borrel. Gebruik desgewenst per eetlepel verse peterselie een theelepel gedroogde en bak die met de tijm mee.",
+    "recipeType": "overig",
+    "cookingCue": "Laat de hoeden met de opening omlaag uitlekken",
+    "timeNote": "Bak het gehakt terwijl de hoeden in de oven staan. De rusttijd is inbegrepen.",
+    "image": "images/gevulde-champignons-gehakt-kaas.webp",
+    "image_source": "AI-gegenereerde receptillustratie met OpenAI",
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": []
+  },
+  {
     "id": "bruschetta",
     "title": "Bruschetta met tomaat en basilicum",
     "subtitle": "Klassieke bruschetta voor circa 50–60 hapjes: krokant geroosterd stokbrood met goed uitgelekte tomaat, verse basilicum, knoflook en extra vierge olijfolie.",

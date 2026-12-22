@@ -1,0 +1,20 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const r=require('../recepten.json').find(r=>r.id==='gevulde-champignons-gehakt-kaas');
+const I=require('../ingredients.js');
+const S=require('../recipe-scaling.js');
+test('Vulchampignons per stuk, belegen kaas in gram en verdeelde hoeveelheden voor vier personen',()=>{
+ assert.equal(r.servings,2);
+ const [caps,cheese]=[r.ingredients[0],r.ingredients[16]];
+ assert.equal(I.profile(caps).base,'pieces');
+ assert.equal(S.ingredientQty(caps,2),16);
+ assert.equal(cheese.name,'Belegen Goudse kaas');
+ assert.equal(I.profile(cheese).base,'g');
+ assert.equal(S.ingredientQty(cheese,2),80);
+ const steps=r.steps.map(s=>S.renderStep(r,s,2)).join(' ');
+ assert.equal(steps.match(/2 tl olijfolie/g).length,3);
+ assert.equal(steps.match(/20 g Parmezaanse kaas/g).length,2);
+ assert.match(steps,/200 °C/);
+ assert.deepEqual(r.steps.at(-1).timers.map(t=>[t.seconds,t.maxSeconds]),[[600,720],[120,120]]);
+});
