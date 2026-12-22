@@ -1,0 +1,238 @@
+{
+  "sources": {
+    "cream": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/slagroom-ongeklopt.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 34,
+        "proteinG": 0.2,
+        "carbsG": 0.3,
+        "fatG": 3.5,
+        "fiberG": 0
+      }
+    },
+    "fruit": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/frambozen.aspx",
+      "grams": 100,
+      "values": {
+        "kcal": 37,
+        "proteinG": 1.4,
+        "carbsG": 4.5,
+        "fatG": 0.3,
+        "fiberG": 2.5
+      }
+    },
+    "koek": {
+      "url": "https://www.ah.nl/producten/product/wi3640/bastogne-original",
+      "grams": 100,
+      "values": {
+        "kcal": 486,
+        "proteinG": 5,
+        "carbsG": 71,
+        "fatG": 20,
+        "fiberG": 1.5
+      }
+    },
+    "mascarpone": {
+      "url": "https://www.ah.nl/producten/product/wi497554/mascarpone-80",
+      "grams": 100,
+      "values": {
+        "kcal": 370,
+        "proteinG": 3,
+        "carbsG": 4,
+        "fatG": 38,
+        "fiberG": 0
+      }
+    },
+    "wit": {
+      "url": "https://www.ah.nl/producten/product/wi435940/reep-wit",
+      "grams": 100,
+      "values": {
+        "kcal": 546,
+        "proteinG": 6.4,
+        "carbsG": 58,
+        "fatG": 32,
+        "fiberG": 0
+      }
+    },
+    "pistache": {
+      "url": "https://www.ah.nl/producten/product/wi610763/ah-gepeld-pistachenoten-ongezouten",
+      "grams": 100,
+      "values": {
+        "kcal": 656,
+        "proteinG": 21,
+        "carbsG": 17,
+        "fatG": 55,
+        "fiberG": 4.4
+      }
+    },
+    "suiker": {
+      "url": "https://www.ah.nl/producten/product/wi54149/vanillesuiker",
+      "grams": 100,
+      "values": {
+        "kcal": 400,
+        "proteinG": 0,
+        "carbsG": 100,
+        "fatG": 0,
+        "fiberG": 0
+      }
+    }
+  },
+  "recipes": {
+    "kersttrifle-witte-chocolade-frambozen-bastogne": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Mascarpone",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Slagroom",
+          "qty": 100,
+          "unit": "ml"
+        },
+        {
+          "name": "Vanillesuiker",
+          "qty": 4,
+          "unit": "g"
+        },
+        {
+          "name": "Vanille-extract",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroenrasp",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Verse frambozen",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Suiker",
+          "qty": 1,
+          "unit": "tl",
+          "optional": true
+        },
+        {
+          "name": "Witte chocolade",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Bastognekoeken",
+          "qty": 3,
+          "unit": "stuks"
+        },
+        {
+          "name": "Ongezouten gepelde pistachenoten",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Zout",
+          "qty": 1,
+          "unit": "klein snufje"
+        },
+        {
+          "name": "Verse munt",
+          "qty": 2,
+          "unit": "blaadjes",
+          "optional": true
+        }
+      ],
+      "rows": [
+        {
+          "source": "mascarpone",
+          "grams": 30,
+          "indices": [
+            0
+          ],
+          "assumption": "Mascarpone 80+."
+        },
+        {
+          "source": "cream",
+          "grams": 50,
+          "indices": [
+            1
+          ],
+          "assumption": "Slagroom, ongeveer 1 g per ml."
+        },
+        {
+          "source": "suiker",
+          "grams": 2,
+          "indices": [
+            2
+          ],
+          "assumption": "Vanillesuiker, vezels nihil."
+        },
+        {
+          "source": "fruit",
+          "grams": 75,
+          "indices": [
+            5
+          ],
+          "assumption": "Alle frambozen inclusief pitjes."
+        },
+        {
+          "source": "wit",
+          "grams": 15,
+          "indices": [
+            8
+          ],
+          "assumption": "Stukjes en krullen samen."
+        },
+        {
+          "source": "koek",
+          "grams": 17.727272727272727,
+          "indices": [
+            9
+          ],
+          "assumption": "Anderhalve koek uit een pak van 260 g met 22 stuks."
+        },
+        {
+          "source": "pistache",
+          "grams": 7.5,
+          "indices": [
+            10
+          ],
+          "assumption": "Gepeld gewicht."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            3,
+            4,
+            6,
+            11
+          ],
+          "reason": "Kleine hoeveelheden vanille-extract, citroen en zout buiten de schatting."
+        },
+        {
+          "indices": [
+            7,
+            12
+          ],
+          "reason": "Optionele suiker en munt."
+        }
+      ],
+      "values": {
+        "kcal": 535,
+        "proteinG": 6.4,
+        "carbsG": 30.6,
+        "fatG": 41.6,
+        "fiberG": 2.5
+      }
+    }
+  }
+}
