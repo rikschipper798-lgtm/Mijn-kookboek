@@ -2921,7 +2921,7 @@
         ]
       },
       {
-        "title": "Gehakt bruinen",
+        "title": "Gehakt in een dunne laag bruinen",
         "body": "Verhit 1 tl olijfolie in een ruime koekenpan op middelhoog tot hoog vuur. Druk het gehakt in een dunne laag in de pan. Laat 1 minuut bruinen en bak daarna in 3–4 minuten grof rul en helemaal gaar. Schep op een schoon bord.",
         "ingredientIndices": [
           1,
@@ -2936,7 +2936,7 @@
         ],
         "timers": [
           {
-            "label": "Gehakt bruinen",
+            "label": "Eerste kant bruinen",
             "seconds": 60,
             "maxSeconds": 60
           },
