@@ -626,6 +626,30 @@
       },
       "status": "direct",
       "note": "Geraadpleegd 2026-12-16; proxy voor uitgelekte tomaten in olie."
+    },
+    "speklap": {
+      "url": "https://www.ah.nl/producten/product/wi165266/ah-speklapjes-naturel",
+      "grams": 100,
+      "values": {
+        "kcal": 320,
+        "proteinG": 17,
+        "carbsG": 0,
+        "fatG": 28,
+        "fiberG": 0
+      },
+      "status": "direct"
+    },
+    "boerenkaas": {
+      "url": "https://www.ah.nl/producten/product/wi506074/streeckgenoten-stolwijker-extra-belegen",
+      "grams": 100,
+      "values": {
+        "kcal": 437,
+        "proteinG": 26,
+        "carbsG": 0,
+        "fatG": 37,
+        "fiberG": 0
+      },
+      "status": "direct"
     }
   },
   "recipes": {
@@ -1856,48 +1880,43 @@
       "servings": 2,
       "ingredients": [
         {
+          "name": "Speklap naturel zonder zwoerd",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Gerookt paprikapoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Uienpoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
           "name": "Voorgekookte aardappelschijfjes",
           "qty": 500,
           "unit": "g"
         },
         {
-          "name": "Gerookte spekreepjes",
-          "qty": 80,
-          "unit": "g"
-        },
-        {
-          "name": "Eieren",
-          "qty": 4,
-          "unit": "stuks"
-        },
-        {
-          "name": "Kastanjechampignons",
-          "qty": 250,
-          "unit": "g"
-        },
-        {
-          "name": "Rode paprika",
-          "qty": 150,
-          "unit": "g"
-        },
-        {
-          "name": "Gele ui",
-          "qty": 100,
-          "unit": "g"
-        },
-        {
           "name": "Zonnebloemolie",
           "qty": 2,
-          "unit": "tl"
-        },
-        {
-          "name": "Grove mosterd",
-          "qty": 1,
-          "unit": "tl"
-        },
-        {
-          "name": "Appelazijn",
-          "qty": 1,
           "unit": "tl"
         },
         {
@@ -1911,14 +1930,74 @@
           "unit": "tl"
         },
         {
-          "name": "Gedroogde peterselie",
+          "name": "Zout",
           "qty": 0.5,
           "unit": "tl"
         },
         {
           "name": "Zwarte peper",
-          "qty": null,
-          "unit": "naar smaak"
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Kastanjechampignons",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "name": "Gele ui",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "name": "Rode paprika",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Ongezouten roomboter",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Marjoraan (gedroogd)",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Gedroogde peterselie",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Extra belegen boerenkaas",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Eieren",
+          "qty": 2,
+          "unit": "stuks"
+        },
+        {
+          "name": "Ongezouten roomboter",
+          "qty": 5,
+          "unit": "g"
         }
       ],
       "rows": [
@@ -1926,113 +2005,197 @@
           "indices": [
             0
           ],
-          "source": "potato",
-          "grams": 250,
-          "assumption": "Rauwe aardappel als benadering voor voorgekookte aardappel zonder olie."
-        },
-        {
-          "indices": [
-            1
-          ],
-          "source": "bacon",
-          "grams": 40,
-          "assumption": "80 g/ml-equivalent voor twee personen, alles meegerekend."
+          "source": "speklap",
+          "grams": 100,
+          "assumption": "Al het vet meegerekend, ook als er na het bakken vet overblijft."
         },
         {
           "indices": [
             2
           ],
-          "source": "egg",
-          "grams": 100,
-          "assumption": "Vier eieren à circa 50 g eetbaar gewicht."
+          "source": "pepper",
+          "grams": 0.25,
+          "assumption": "Geschat gewicht per portie op basis van een afgestreken theelepel."
         },
         {
           "indices": [
             3
           ],
-          "source": "mushroom",
-          "grams": 125,
-          "assumption": "250 g/ml-equivalent voor twee personen, alles meegerekend."
+          "source": "spices",
+          "grams": 0.5,
+          "assumption": "Geschat gewicht per portie op basis van een afgestreken theelepel."
         },
         {
           "indices": [
             4
           ],
-          "source": "paprika",
-          "grams": 75,
-          "assumption": "150 g/ml-equivalent voor twee personen, alles meegerekend."
+          "source": "spices",
+          "grams": 0.375,
+          "assumption": "Geschat gewicht per portie op basis van een afgestreken theelepel."
         },
         {
           "indices": [
             5
           ],
-          "source": "onion",
-          "grams": 50,
-          "assumption": "100 g/ml-equivalent voor twee personen, alles meegerekend."
+          "source": "spices",
+          "grams": 0.3,
+          "assumption": "Geschat gewicht per portie op basis van een afgestreken theelepel."
         },
         {
           "indices": [
             6
           ],
-          "source": "sunflower",
-          "grams": 4.5,
-          "assumption": "9 g/ml-equivalent voor twee personen, alles meegerekend."
+          "source": "potato",
+          "grams": 250,
+          "assumption": "Rauwe aardappel als benadering voor voorgekookte schijfjes zonder olie."
         },
         {
           "indices": [
             7
           ],
-          "source": "mustard",
-          "grams": 2.5,
-          "assumption": "5 g/ml-equivalent voor twee personen, alles meegerekend."
+          "source": "sunflower",
+          "grams": 4.5,
+          "assumption": "Alle olie meegerekend, 4,5 g per tl."
+        },
+        {
+          "indices": [
+            8
+          ],
+          "source": "spices",
+          "grams": 0.5,
+          "assumption": "Geschat gewicht per portie op basis van een afgestreken theelepel."
         },
         {
           "indices": [
             9
           ],
           "source": "spices",
-          "grams": 0.5,
-          "assumption": "1 g/ml-equivalent voor twee personen, alles meegerekend."
-        },
-        {
-          "indices": [
-            10
-          ],
-          "source": "spices",
           "grams": 0.75,
-          "assumption": "1.5 g/ml-equivalent voor twee personen, alles meegerekend."
+          "assumption": "Geschat gewicht per portie op basis van een afgestreken theelepel."
         },
         {
           "indices": [
             11
           ],
-          "source": "spices",
-          "grams": 0.15,
-          "assumption": "0.3 g/ml-equivalent voor twee personen, alles meegerekend."
+          "source": "pepper",
+          "grams": 0.25,
+          "assumption": "Geschat gewicht per portie op basis van een afgestreken theelepel."
         },
         {
           "indices": [
             12
           ],
+          "source": "mushroom",
+          "grams": 125,
+          "assumption": "De helft van de recepthoeveelheid per persoon."
+        },
+        {
+          "indices": [
+            13
+          ],
+          "source": "onion",
+          "grams": 100,
+          "assumption": "De helft van de recepthoeveelheid per persoon."
+        },
+        {
+          "indices": [
+            14
+          ],
+          "source": "paprika",
+          "grams": 75,
+          "assumption": "De helft van de recepthoeveelheid per persoon."
+        },
+        {
+          "indices": [
+            15
+          ],
+          "source": "garlic",
+          "grams": 3,
+          "assumption": "3 g per teentje."
+        },
+        {
+          "indices": [
+            16
+          ],
+          "source": "butter",
+          "grams": 5,
+          "assumption": "De helft van de recepthoeveelheid per persoon."
+        },
+        {
+          "indices": [
+            17
+          ],
+          "source": "spices",
+          "grams": 0.15,
+          "assumption": "Geschat gewicht per portie op basis van een afgestreken theelepel."
+        },
+        {
+          "indices": [
+            18
+          ],
+          "source": "spices",
+          "grams": 0.3,
+          "assumption": "Geschat gewicht per portie op basis van een afgestreken theelepel."
+        },
+        {
+          "indices": [
+            19
+          ],
           "source": "pepper",
           "grams": 0.25,
-          "assumption": "0.5 g/ml-equivalent voor twee personen, alles meegerekend."
+          "assumption": "Geschat gewicht per portie op basis van een afgestreken theelepel."
+        },
+        {
+          "indices": [
+            21
+          ],
+          "source": "boerenkaas",
+          "grams": 25,
+          "assumption": "Extra belegen boerderijkaas als benadering."
+        },
+        {
+          "indices": [
+            22
+          ],
+          "source": "egg",
+          "grams": 50,
+          "assumption": "Eén ei van 50 g zonder schaal."
+        },
+        {
+          "indices": [
+            23
+          ],
+          "source": "butter",
+          "grams": 2.5,
+          "assumption": "De helft van de recepthoeveelheid per persoon."
         }
       ],
       "excluded": [
         {
           "indices": [
-            8
+            1
           ],
-          "reason": "Geen relevante energiebijdrage (water/zout/kleine hoeveelheid azijn)."
+          "reason": "Zout levert geen energie."
+        },
+        {
+          "indices": [
+            10
+          ],
+          "reason": "Zout levert geen energie."
+        },
+        {
+          "indices": [
+            20
+          ],
+          "reason": "Zout levert geen energie."
         }
       ],
       "values": {
-        "kcal": 575,
-        "proteinG": 27.9,
-        "carbsG": 54.9,
-        "fatG": 23.4,
-        "fiberG": 10.1
+        "kcal": 910,
+        "proteinG": 39.7,
+        "carbsG": 59.8,
+        "fatG": 52.8,
+        "fiberG": 11.8
       }
     },
     "thaise-rode-curry-kip-groenten": {

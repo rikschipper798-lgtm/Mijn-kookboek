@@ -90,7 +90,7 @@ test('Regressie: bekende gemiste timers in de actuele recepten',()=>{
  const cases=[
   ['Arayes in de oven volledig garen',480],['Zalm in de oven garen',720],
   ['Curry zachtjes garen',720],['Currypasta fruiten',60],
-  ['Aardappelen starten',900],['Groenten bruinen',420],['Gehakt bruinen',300],
+  ['Aardappelschijfjes in de airfryer',1080],['Champignons apart bruinen',300],['Gehakt bruinen',300],
   ['Komkommer inleggen',600],['Krieltjes kruiden en roosteren',1800],
   ['Courgette afzonderlijk wokken',240],['Biersaus maken',900],
   ['Paneermeel weken en kruiden toevoegen',300],['Chocolade en boter smelten',180],
