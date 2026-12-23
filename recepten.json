@@ -20226,14 +20226,14 @@
   },
   {
     "id": "boerenpannetje-aardappel-spek-ei",
-    "title": "Boerenpannetje met krokante aardappelen, spek en ei",
-    "subtitle": "Krokante aardappelschijfjes uit de airfryer, goudbruine champignons, paprika en ui, krokant spek en gebakken eieren met een frisse mosterdtoets.",
+    "title": "Veluws boerenpannetje met krokant spek en boerenkaas",
+    "subtitle": "Goudbruine aardappelschijfjes met krokante speklap, kastanjechampignons, zoete ui en paprika. Extra belegen boerenkaas smelt tussen de aardappeltjes, met een spiegelei op elk bord.",
     "category": "Varkensvlees",
     "kind": "Hoofdgerecht",
     "cuisine": "Nederlands geïnspireerd",
-    "minutes": 30,
+    "minutes": 45,
     "prep": 10,
-    "cook": 20,
+    "cook": 35,
     "servings": 2,
     "servingUnit": "personen",
     "heat": "Mild",
@@ -20241,33 +20241,94 @@
     "date": "2026-12-05",
     "tags": [
       "Aardappelen",
-      "Spek",
+      "Speklap",
       "Ei",
       "Airfryer",
-      "Binnen 30 min"
+      "Boerenkaas",
+      "Kroegklassieker"
     ],
     "ingredients": [
+      {
+        "name": "Speklap naturel zonder zwoerd",
+        "qty": 200,
+        "unit": "g",
+        "group": "Speklap"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Speklap"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Speklap"
+      },
+      {
+        "name": "Gerookt paprikapoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Speklap"
+      },
+      {
+        "name": "Knoflookpoeder",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Speklap"
+      },
+      {
+        "name": "Uienpoeder",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Speklap"
+      },
       {
         "name": "Voorgekookte aardappelschijfjes",
         "qty": 500,
         "unit": "g",
-        "group": "Basis"
+        "group": "Aardappelen"
       },
       {
-        "name": "Gerookte spekreepjes",
-        "qty": 80,
-        "unit": "g",
-        "group": "Basis"
+        "name": "Zonnebloemolie",
+        "qty": 2,
+        "unit": "tl",
+        "group": "Aardappelen"
       },
       {
-        "name": "Eieren",
-        "qty": 4,
-        "unit": "stuks",
-        "group": "Basis"
+        "name": "Gerookt paprikapoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Aardappelen"
+      },
+      {
+        "name": "Knoflookpoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Aardappelen"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Aardappelen"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Aardappelen"
       },
       {
         "name": "Kastanjechampignons",
         "qty": 250,
+        "unit": "g",
+        "group": "Groenten"
+      },
+      {
+        "name": "Gele ui",
+        "qty": 200,
         "unit": "g",
         "group": "Groenten"
       },
@@ -20278,190 +20339,277 @@
         "group": "Groenten"
       },
       {
-        "name": "Gele ui",
-        "qty": 100,
+        "name": "Knoflook",
+        "qty": 2,
+        "unit": "teentjes",
+        "group": "Groenten"
+      },
+      {
+        "name": "Ongezouten roomboter",
+        "qty": 10,
         "unit": "g",
         "group": "Groenten"
       },
       {
-        "name": "Zonnebloemolie",
-        "qty": 2,
-        "unit": "tl",
-        "group": "Basis"
-      },
-      {
-        "name": "Grove mosterd",
-        "qty": 1,
-        "unit": "tl",
-        "group": "Afwerking"
-      },
-      {
-        "name": "Appelazijn",
-        "qty": 1,
-        "unit": "tl",
-        "group": "Afwerking"
-      },
-      {
-        "name": "Gerookt paprikapoeder",
+        "name": "Marjoraan (gedroogd)",
         "qty": 0.5,
         "unit": "tl",
-        "group": "Kruiden"
-      },
-      {
-        "name": "Knoflookpoeder",
-        "qty": 0.5,
-        "unit": "tl",
-        "group": "Kruiden"
+        "group": "Groenten"
       },
       {
         "name": "Gedroogde peterselie",
-        "qty": 0.5,
+        "qty": 1,
         "unit": "tl",
-        "group": "Kruiden"
+        "group": "Groenten"
       },
       {
         "name": "Zwarte peper",
-        "qty": null,
-        "unit": "naar smaak",
-        "group": "Kruiden"
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Groenten"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Groenten"
+      },
+      {
+        "name": "Extra belegen boerenkaas",
+        "qty": 50,
+        "unit": "g",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Eieren",
+        "qty": 2,
+        "unit": "stuks",
+        "group": "Afwerking"
+      },
+      {
+        "name": "Ongezouten roomboter",
+        "qty": 5,
+        "unit": "g",
+        "group": "Afwerking"
       }
     ],
     "steps": [
       {
-        "title": "Aardappelen starten",
-        "body": "Dep aardappelschijfjes droog, meng met zonnebloemolie en start de airfryer volgens verpakking. Schud halverwege om. Snijd intussen champignons, paprika en ui.",
-        "duration": "ca. 15–20 min, parallel",
+        "title": "Voorbereiden",
+        "body": "Snijd de champignons in kwarten, de ui in halve ringen en de paprika in grove blokjes. Hak de knoflook fijn en rasp de kaas. Dep de aardappelen droog. Snijd als laatste de speklap in stukjes van 1–1,5 cm en dep droog.",
+        "duration": "10 min",
+        "ingredientIndices": [
+          12,
+          13,
+          14,
+          15,
+          21,
+          6,
+          0
+        ],
+        "quantityRefs": [],
+        "timers": []
+      },
+      {
+        "title": "Spek rustig uitbakken",
+        "body": "Meng het vlees met het zout en de peper uit de groep Speklap. Verdeel over een koude, droge koekenpan van 30–32 cm. Bak op middelhoog vuur en schep geregeld om tot het vet grotendeels is uitgesmolten. Start na ongeveer 9 minuten de aardappelen.",
+        "duration": "10–12 min",
         "ingredientIndices": [
           0,
-          3,
-          4,
-          5,
-          6
-        ],
-        "quantityRefs": [],
-        "timers": [
-          {
-            "label": "Aardappelen airfryer (verpakking leidend)",
-            "seconds": 900,
-            "maxSeconds": 1200
-          }
-        ]
-      },
-      {
-        "title": "Spek bakken",
-        "body": "Bak spekreepjes krokant in een ruime koekenpan. Schep uit de pan en laat een dun laagje spekvet achter.",
-        "duration": "4–5 min",
-        "ingredientIndices": [
-          1
-        ],
-        "quantityRefs": [],
-        "timers": [
-          {
-            "label": "Spek bakken",
-            "seconds": 240,
-            "maxSeconds": 300
-          }
-        ]
-      },
-      {
-        "title": "Groenten bruinen",
-        "body": "Bak champignons op hoog vuur goudbruin. Voeg ui en paprika toe en bak beetgaar. Voeg gerookt paprikapoeder, knoflookpoeder en peper toe. Schep spek terug en haal van het vuur; meng met mosterd en appelazijn.",
-        "duration": "7–9 min",
-        "ingredientIndices": [
           1,
-          3,
-          4,
-          5,
-          7,
-          8,
-          9,
-          10,
-          12
-        ],
-        "quantityRefs": [],
-        "timers": [
-          {
-            "label": "Groenten bruinen",
-            "seconds": 420,
-            "maxSeconds": 540
-          }
-        ]
-      },
-      {
-        "title": "Eieren bakken",
-        "body": "Schep groenten op warme borden. Bak de eieren in de vrijgekomen pan tot het eiwit gestold is; voor kwetsbare personen ook de dooier volledig garen.",
-        "duration": "3–5 min",
-        "ingredientIndices": [
           2
         ],
         "quantityRefs": [],
         "timers": [
           {
-            "label": "Eieren bakken",
-            "seconds": 180,
-            "maxSeconds": 300
+            "label": "Vet uitsmelten",
+            "seconds": 600,
+            "maxSeconds": 720
           }
         ]
       },
       {
-        "title": "Serveren",
-        "body": "Verdeel krokante aardappelen en het groentemengsel over de borden. Leg de eieren erop en strooi peterselie erover. Proef eerst; het spek levert al zout.",
-        "duration": "1 min",
+        "title": "Aardappelen in de airfryer",
+        "body": "Meng de schijfjes met de olie en alle kruiden uit de groep Aardappelen. Gebruik bij voorgezouten schijfjes minder zout. Bak op 190 °C goudbruin en krokant. Schud tweemaal om en ga intussen direct verder met het spek.",
+        "duration": "18–22 min, parallel",
         "ingredientIndices": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
+          6,
+          7,
+          8,
+          9,
+          10,
           11
         ],
         "quantityRefs": [],
-        "timers": []
+        "timers": [
+          {
+            "label": "Aardappelen krokant bakken",
+            "seconds": 1080,
+            "maxSeconds": 1320
+          }
+        ]
+      },
+      {
+        "title": "Spek krokant bakken",
+        "body": "Zet het vuur iets hoger. Bak het spek in 4–7 minuten gaar en diep goudbruin met krokante randen. Bewaar wat spekvet voor de groenten. Zet het vuur laag en bak het paprika-, knoflook- en uienpoeder uit de groep Speklap 30 seconden mee. Laat het spek onafgedekt uitlekken op keukenpapier.",
+        "duration": "5–8 min",
+        "ingredientIndices": [
+          0,
+          3,
+          4,
+          5
+        ],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Spek bruinen",
+            "seconds": 240,
+            "maxSeconds": 420
+          },
+          {
+            "label": "Kruiden meebakken",
+            "seconds": 30
+          }
+        ]
+      },
+      {
+        "title": "Champignons apart bruinen",
+        "body": "Bak de champignons in een dun laagje spekvet op hoog vuur. Laat ze de eerste 2 minuten liggen. Schep daarna om en bak tot het vocht verdampt is en de snijvlakken goudbruin zijn. Schep uit de pan.",
+        "duration": "5–6 min",
+        "ingredientIndices": [
+          12
+        ],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Champignons bruinen",
+            "seconds": 300,
+            "maxSeconds": 360
+          }
+        ]
+      },
+      {
+        "title": "Ui en paprika bakken",
+        "body": "Voeg de boter voor de groenten toe aan een beetje spekvet. Bak de ui 5 minuten op middelhoog vuur tot de randen kleuren. Voeg de paprika toe en bak 3–4 minuten mee. Bak de knoflook, marjoraan, peterselie, peper en het zout voor de groenten de laatste minuut mee.",
+        "duration": "8–9 min",
+        "ingredientIndices": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Ui kleuren",
+            "seconds": 300
+          },
+          {
+            "label": "Paprika bakken",
+            "seconds": 180,
+            "maxSeconds": 240
+          }
+        ]
+      },
+      {
+        "title": "Spiegeleieren bakken",
+        "body": "Smelt de boter voor de afwerking in een tweede pan op matig vuur. Bak per persoon een spiegelei tot het eiwit volledig gestold is. Houd de dooier naar wens zacht of bak hem voor kwetsbare eters helemaal gaar. Maak intussen het pannetje af.",
+        "duration": "3–4 min, parallel",
+        "ingredientIndices": [
+          22,
+          23
+        ],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Spiegeleieren bakken",
+            "seconds": 180,
+            "maxSeconds": 240
+          }
+        ]
+      },
+      {
+        "title": "Boerenkaas laten smelten",
+        "body": "Bak de aardappelen 2 minuten mee met de groenten. Schep de champignons en het spek er kort door. Proef samen met een beetje kaas voordat je extra zout toevoegt. Strooi de kaas erover en laat op laag vuur zonder deksel licht smelten. Leg op elke portie een spiegelei en serveer direct.",
+        "duration": "3–4 min",
+        "ingredientIndices": [
+          6,
+          12,
+          0,
+          20,
+          21,
+          22
+        ],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Aardappelen afbakken",
+            "seconds": 120
+          },
+          {
+            "label": "Kaas smelten",
+            "seconds": 60,
+            "maxSeconds": 120
+          }
+        ]
       }
     ],
     "tips": [
-      "Laat aardappelen krokant blijven door ze pas op het bord met groenten te combineren. Reken voor de voedingswaarden al het spekvet mee; als je een deel afgiet is het gerecht iets lichter."
+      "Gebruik bij meer porties een extra pan en bak de aardappelen zo nodig in rondes. Reken dan op extra tijd.",
+      "Geef bleke stukjes spek langer de tijd voordat je de kruidenpoeders toevoegt. Zo worden de randjes krokant zonder dat de kruiden verbranden."
     ],
     "recipeType": "maaltijd",
-    "cookingCue": "Aardappelen in de airfryer terwijl je groenten bakt",
+    "cookingCue": "Bak de champignons apart en voeg het spek als laatste toe.",
     "totalTimeEstimated": true,
-    "timeNote": "25–30 minuten met voorgekookte aardappelschijfjes, een airfryer die 500 g in één ruime ronde aankan en een ruime koekenpan. Volg de verpakking; een kleine airfryer of rauwe aardappelen vraagt extra tijd.",
+    "timeNote": "Reken op 40–45 minuten met een ruime airfryer en twee koekenpannen. Begin tijdens het uitbakken van het spek met de aardappelen.",
     "cookPlan": [
       {
-        "when": "0–8 min",
-        "action": "Airfryer starten met aardappelen, groenten snijden."
+        "when": "0–10 min",
+        "action": "Snijd de ingrediënten en rasp de kaas."
       },
       {
-        "when": "8–22 min",
-        "action": "Spek en groenten bakken terwijl aardappelen krokant worden."
+        "when": "10–26 min",
+        "action": "Bak het spek uit en start rond minuut 19 de airfryer."
       },
       {
-        "when": "22–30 min",
-        "action": "Eieren bakken en direct serveren."
+        "when": "26–41 min",
+        "action": "Bak de champignons apart en laat daarna ui en paprika kleuren."
+      },
+      {
+        "when": "41–45 min",
+        "action": "Bak de eieren terwijl de aardappelen opbakken en de kaas smelt."
       }
     ],
     "image": "images/boerenpannetje-aardappel-spek-ei.webp",
-    "image_source": "AI-afbeelding speciaal gemaakt voor dit recept",
-    "version": 2,
-    "updatedAt": "2026-12-07",
+    "image_source": "AI-afbeelding speciaal gemaakt voor de versie met speklap en extra belegen boerenkaas",
+    "version": 3,
+    "updatedAt": "2026-12-23",
     "changeLog": [
       {
         "version": 2,
         "date": "2026-12-07",
         "description": "Bereidingsstappen voorzien van expliciete keukentimers, deelhandelingen en controlemomenten; receptbereiding en hoeveelheden blijven ongewijzigd."
+      },
+      {
+        "version": 3,
+        "date": "2026-12-23",
+        "description": "Speklap langer uitgebakken, aardappelen apart gekruid en champignons apart gebakken. Met extra belegen boerenkaas en een spiegelei per persoon, zonder mosterd en azijn."
       }
     ],
     "nutrition": {
       "per": "portie",
-      "kcal": 575,
-      "proteinG": 27.9,
-      "carbsG": 54.9,
-      "fatG": 23.4,
-      "fiberG": 10.1,
+      "kcal": 910,
+      "proteinG": 39.7,
+      "carbsG": 59.8,
+      "fatG": 52.8,
+      "fiberG": 11.8,
       "estimated": true,
       "portionLabel": "½ basisrecept: één compleet bord",
-      "basis": "Schatting per persoon uit eerder vastgelegde bronwaarden en actuele productreferenties; olie volledig meegerekend, optionele ingrediënten niet. Kleine smaakmakers en vergelijkbare producten soms benaderd. Zie docs/voedingswaarden-snelle-maaltijden.json voor bronwaarden en hoeveelheden."
+      "basis": "Schatting per persoon inclusief alle olie, boter en spekvet. Bij afgieten valt de werkelijke hoeveelheid vet lager uit. Zie docs/voedingswaarden-snelle-maaltijden.json."
     }
   },
   {
@@ -22349,7 +22497,7 @@
     "nutrition": {
       "per": "portie",
       "kcal": 985,
-      "proteinG": 64.0,
+      "proteinG": 64,
       "carbsG": 67.2,
       "fatG": 49.6,
       "fiberG": 5.9,
