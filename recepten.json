@@ -20429,7 +20429,7 @@
         ]
       },
       {
-        "title": "Aardappelen in de airfryer",
+        "title": "Aardappelschijfjes in de airfryer",
         "body": "Meng de schijfjes met de olie en alle kruiden uit de groep Aardappelen. Gebruik bij voorgezouten schijfjes minder zout. Bak op 190 °C goudbruin en krokant. Schud tweemaal om en ga intussen direct verder met het spek.",
         "duration": "18–22 min, parallel",
         "ingredientIndices": [
@@ -20468,7 +20468,8 @@
           },
           {
             "label": "Kruiden meebakken",
-            "seconds": 30
+            "seconds": 30,
+            "maxSeconds": 30
           }
         ]
       },
@@ -20506,7 +20507,8 @@
         "timers": [
           {
             "label": "Ui kleuren",
-            "seconds": 300
+            "seconds": 300,
+            "maxSeconds": 300
           },
           {
             "label": "Paprika bakken",
@@ -20548,7 +20550,8 @@
         "timers": [
           {
             "label": "Aardappelen afbakken",
-            "seconds": 120
+            "seconds": 120,
+            "maxSeconds": 120
           },
           {
             "label": "Kaas smelten",
