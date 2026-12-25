@@ -84,17 +84,17 @@
       "ingredients": [
         {
           "name": "Mascarpone",
-          "qty": 60,
+          "qty": 100,
           "unit": "g"
         },
         {
           "name": "Slagroom",
-          "qty": 100,
+          "qty": 150,
           "unit": "ml"
         },
         {
           "name": "Vanillesuiker",
-          "qty": 4,
+          "qty": 8,
           "unit": "g"
         },
         {
@@ -104,7 +104,7 @@
         },
         {
           "name": "Citroenrasp",
-          "qty": 0.5,
+          "qty": 0.25,
           "unit": "tl"
         },
         {
@@ -113,15 +113,9 @@
           "unit": "g"
         },
         {
-          "name": "Citroensap",
-          "qty": 0.5,
-          "unit": "tl"
-        },
-        {
           "name": "Suiker",
-          "qty": 1,
-          "unit": "tl",
-          "optional": true
+          "qty": 4,
+          "unit": "tl"
         },
         {
           "name": "Witte chocolade",
@@ -153,7 +147,7 @@
       "rows": [
         {
           "source": "mascarpone",
-          "grams": 30,
+          "grams": 50,
           "indices": [
             0
           ],
@@ -161,7 +155,7 @@
         },
         {
           "source": "cream",
-          "grams": 50,
+          "grams": 75,
           "indices": [
             1
           ],
@@ -169,7 +163,7 @@
         },
         {
           "source": "suiker",
-          "grams": 2,
+          "grams": 4,
           "indices": [
             2
           ],
@@ -184,18 +178,26 @@
           "assumption": "Alle frambozen inclusief pitjes."
         },
         {
+          "source": "suiker",
+          "grams": 6,
+          "indices": [
+            6
+          ],
+          "assumption": "Fijne kristalsuiker geschat als vanillesuiker. Drie afgestreken theelepels van 4 g voor twee glazen, zonder de extra suiker naar smaak."
+        },
+        {
           "source": "wit",
           "grams": 15,
           "indices": [
-            8
+            7
           ],
-          "assumption": "Stukjes en krullen samen."
+          "assumption": "Rasp en krullen samen."
         },
         {
           "source": "koek",
           "grams": 17.727272727272727,
           "indices": [
-            9
+            8
           ],
           "assumption": "Anderhalve koek uit een pak van 260 g met 22 stuks."
         },
@@ -203,7 +205,7 @@
           "source": "pistache",
           "grams": 7.5,
           "indices": [
-            10
+            9
           ],
           "assumption": "Gepeld gewicht."
         }
@@ -213,24 +215,22 @@
           "indices": [
             3,
             4,
-            6,
-            11
+            10
           ],
           "reason": "Kleine hoeveelheden vanille-extract, citroen en zout buiten de schatting."
         },
         {
           "indices": [
-            7,
-            12
+            11
           ],
-          "reason": "Optionele suiker en munt."
+          "reason": "Optionele munt."
         }
       ],
       "values": {
-        "kcal": 535,
-        "proteinG": 6.4,
-        "carbsG": 30.6,
-        "fatG": 41.6,
+        "kcal": 725,
+        "proteinG": 7.5,
+        "carbsG": 40.2,
+        "fatG": 57.9,
         "fiberG": 2.5
       }
     }
