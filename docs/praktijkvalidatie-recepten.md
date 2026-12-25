@@ -11,6 +11,7 @@ zijn waargenomen.
 
 | Recept (stabiele ID) | Versie | Open praktijkvraag | Status |
 | --- | --- | --- | --- |
+| `gevulde-champignons-gehakt-kaas` | 2 | Is de knoflook duidelijker en blijft de kaas zacht onder de krokante panko? | V1 was lekker, vooral de panko. De knoflook mocht sterker en de kaaslaag was wat droog. Hertest v2 open. |
 | `boerenpannetje-aardappel-spek-ei` | 3 | Is de speklap krokant en zijn de aardappelen voldoende gekruid? | Eerdere bereiding met speklap wat flauw, spek mocht langer bakken. Hertest v3 open. |
 | `kruidige-gehaktballen` | 2 | Sappig én stevig na weken, garen en rusten? | Open |
 | `runderdoner-uit-de-oven` | 2 | Dunne lagen, stevige krokante randen en de nieuwe knoflooksaus? | v1 bereid; saus vervangen; v2 hertest open |

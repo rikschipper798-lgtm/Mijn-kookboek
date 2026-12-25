@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-25",
   "description": "Schatting per persoon met brongegevens uit bestaande kookboekaudits. Alle bakvet meegerekend.",
   "sources": {
     "champignons": {
@@ -182,13 +182,13 @@
           "unit": "teentjes"
         },
         {
-          "name": "Naturel roomkaas",
-          "qty": 30,
+          "name": "Paturain knoflook en fijne kruiden",
+          "qty": 40,
           "unit": "g"
         },
         {
           "name": "Parmezaanse kaas",
-          "qty": 20,
+          "qty": 10,
           "unit": "g"
         },
         {
@@ -243,7 +243,7 @@
         },
         {
           "name": "Belegen Goudse kaas",
-          "qty": 40,
+          "qty": 50,
           "unit": "g"
         },
         {
@@ -279,27 +279,27 @@
         },
         {
           "source": "knoflook",
-          "grams": 3,
+          "grams": 5,
           "indices": [
             3
           ],
-          "assumption": "3 g per teen."
+          "assumption": "5 g per flinke teen."
         },
         {
           "source": "roomkaas",
-          "grams": 15,
+          "grams": 20,
           "indices": [
             4
           ],
-          "assumption": "Receptgewicht verdeeld over twee porties."
+          "assumption": "Paturain benaderd met volle roomkaas."
         },
         {
           "source": "parmezaanse-kaas",
-          "grams": 10,
+          "grams": 5,
           "indices": [
             5
           ],
-          "assumption": "Gelijk verdeeld over vulling en korst."
+          "assumption": "Alle Parmezaan gaat in de vulling."
         },
         {
           "source": "boter-ongezouten",
@@ -375,7 +375,7 @@
         },
         {
           "source": "kaas-48-plus-jong-belegen",
-          "grams": 20,
+          "grams": 25,
           "indices": [
             16
           ],
@@ -399,10 +399,10 @@
         }
       ],
       "values": {
-        "kcal": 480,
-        "proteinG": 27.2,
-        "fatG": 34.8,
-        "carbsG": 6.5,
+        "kcal": 495,
+        "proteinG": 26.8,
+        "fatG": 36.5,
+        "carbsG": 7.2,
         "fiberG": 5.5
       }
     }
