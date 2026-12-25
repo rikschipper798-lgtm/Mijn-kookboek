@@ -23287,7 +23287,8 @@
         "timers": [
           {
             "label": "Frambozen laten trekken",
-            "seconds": 300
+            "seconds": 300,
+            "maxSeconds": 300
           }
         ]
       },
