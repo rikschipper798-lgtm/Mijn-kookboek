@@ -2743,7 +2743,7 @@
   {
     "id": "gevulde-champignons-gehakt-kaas",
     "title": "Gevulde champignons met gehakt, knoflook en belegen kaas",
-    "subtitle": "Grote champignons met sappig rundergehakt, sjalot en peterselie onder een krokant korstje van Goudse kaas, Parmezaan en panko.",
+    "subtitle": "Grote champignons met rundergehakt, knoflook, Paturain en Parmezaan, afgedekt met gesmolten belegen kaas en krokante panko.",
     "category": "Borrelhapjes",
     "kind": "Borrelhap",
     "cuisine": "Europees",
@@ -2754,14 +2754,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 480,
-      "proteinG": 27.2,
-      "fatG": 34.8,
-      "carbsG": 6.5,
+      "kcal": 495,
+      "proteinG": 26.8,
+      "fatG": 36.5,
+      "carbsG": 7.2,
       "fiberG": 5.5,
       "estimated": true,
       "portionLabel": "4 gevulde champignons",
-      "basis": "Uitgaande van 450 g vulchampignons, regulier rundergehakt en alle bakvet. Jong belegen 48+ als benadering voor belegen kaas."
+      "basis": "Uitgaande van 450 g vulchampignons, regulier rundergehakt en alle bakvet. Jong belegen 48+ als benadering voor belegen kaas. Paturain benaderd met volle roomkaas."
     },
     "heat": "Mild pittig",
     "difficulty": "Makkelijk",
@@ -2799,14 +2799,14 @@
         "group": "Champignons en vulling"
       },
       {
-        "name": "Naturel roomkaas",
-        "qty": 30,
+        "name": "Paturain knoflook en fijne kruiden",
+        "qty": 40,
         "unit": "g",
         "group": "Champignons en vulling"
       },
       {
         "name": "Parmezaanse kaas",
-        "qty": 20,
+        "qty": 10,
         "unit": "g",
         "group": "Champignons en vulling"
       },
@@ -2872,7 +2872,7 @@
       },
       {
         "name": "Belegen Goudse kaas",
-        "qty": 40,
+        "qty": 50,
         "unit": "g",
         "group": "Kaaslaag"
       },
@@ -2886,7 +2886,7 @@
     "steps": [
       {
         "title": "Champignons voorbereiden",
-        "body": "Verwarm de oven voor op 200 °C hetelucht of 220 °C boven- en onderwarmte. Veeg de champignons schoon en draai de steeltjes eruit. Hak de steeltjes fijn. Snipper de sjalot en hak de knoflook en peterselie apart fijn. Rasp beide kazen.",
+        "body": "Verwarm de oven voor op 200 °C hetelucht of 220 °C boven- en onderwarmte. Veeg de champignons schoon en draai de steeltjes eruit. Hak de steeltjes fijn. Snipper de sjalot en hak de peterselie fijn. Kies flinke tenen knoflook en rasp ze fijn. Rasp de kazen apart.",
         "ingredientIndices": [
           0,
           2,
@@ -2900,7 +2900,7 @@
       },
       {
         "title": "Hoeden voorbakken",
-        "body": "Bestrijk de buitenkant van de hoeden met 1 tl olijfolie. Leg ze met de opening omlaag op een metalen bakplaat en bak 7 minuten. Begin intussen aan het gehakt. Laat de hoeden op keukenpapier uitlekken en dep de plaat droog.",
+        "body": "Bestrijk de buitenkant van de hoeden met 1 tl olijfolie. Leg ze met de opening omlaag op een metalen bakplaat en bak 7 minuten. Begin intussen aan het gehakt. Verlaag na het voorbakken de temperatuur naar 180 °C hetelucht of 200 °C boven- en onderwarmte. Laat de hoeden op keukenpapier uitlekken en dep de plaat droog.",
         "ingredientIndices": [
           0,
           7
@@ -2971,7 +2971,7 @@
       },
       {
         "title": "Vulling op smaak brengen",
-        "body": "Zet het vuur laag. Bak de knoflook, het paprikapoeder, de tijm, zwarte peper en chili 30 seconden mee. Schep het gehakt en de sojasaus erdoor. Haal de pan van het vuur. Roer de roomkaas, 10 g Parmezaanse kaas, peterselie en het citroensap erdoor. Proef en voeg alleen indien nodig zout toe.",
+        "body": "Zet het vuur laag. Bak de knoflook, het paprikapoeder, de tijm, zwarte peper en chili 30 seconden mee. Schep het gehakt en de sojasaus erdoor. Haal de pan van het vuur. Roer de Paturain, 10 g Parmezaanse kaas, peterselie en het citroensap erdoor. Proef en voeg alleen indien nodig zout toe.",
         "ingredientIndices": [
           3,
           11,
@@ -2990,7 +2990,7 @@
           {
             "text": "10 g Parmezaanse kaas",
             "ingredientIndex": 5,
-            "factor": 0.5
+            "factor": 1
           }
         ],
         "timers": [
@@ -3003,38 +3003,32 @@
       },
       {
         "title": "Vullen en bestrooien",
-        "body": "Zet de hoeden met de opening omhoog terug op de bakplaat. Verdeel de vulling in kleine bergjes over de hoeden. Meng de panko met de laatste 1 tl olijfolie, de belegen Goudse kaas en de overige 10 g Parmezaanse kaas. Verdeel over de vulling en druk licht aan.",
+        "body": "Zet de hoeden met de opening omhoog op de bakplaat. Verdeel de warme vulling over de hoeden. Strooi de versgeraspte belegen Goudse kaas direct op de vulling. Meng de panko met de laatste 1 tl olijfolie en strooi losjes over de kaas.",
         "ingredientIndices": [
           0,
-          17,
-          7,
           16,
-          5
+          17,
+          7
         ],
         "quantityRefs": [
           {
             "text": "1 tl olijfolie",
             "ingredientIndex": 7,
             "factor": 0.3333333333333333
-          },
-          {
-            "text": "10 g Parmezaanse kaas",
-            "ingredientIndex": 5,
-            "factor": 0.5
           }
         ],
         "timers": []
       },
       {
-        "title": "Goudbruin gratineren",
-        "body": "Bak midden in de oven 10–12 minuten tot de kaas borrelt en de panko goudbruin is. Laat 2 minuten rusten en serveer warm.",
+        "title": "Kaas laten smelten",
+        "body": "Bak midden in de oven op 180 °C hetelucht of 200 °C boven- en onderwarmte gedurende 8–10 minuten. Kijk na 8 minuten of de kaas gesmolten is en de panko licht goudbruin kleurt. Haal de champignons dan uit de oven en laat 2 minuten rusten. Serveer warm.",
         "ingredientIndices": [],
         "quantityRefs": [],
         "timers": [
           {
-            "label": "Gratineren",
-            "seconds": 600,
-            "maxSeconds": 720
+            "label": "Kaas laten smelten",
+            "seconds": 480,
+            "maxSeconds": 600
           },
           {
             "label": "Rusten",
@@ -3050,9 +3044,15 @@
     "timeNote": "Bak het gehakt terwijl de hoeden in de oven staan. De rusttijd is inbegrepen.",
     "image": "images/gevulde-champignons-gehakt-kaas.webp",
     "image_source": "AI-gegenereerde receptillustratie met OpenAI",
-    "version": 1,
-    "updatedAt": null,
-    "changeLog": []
+    "version": 2,
+    "updatedAt": "2026-12-25",
+    "changeLog": [
+      {
+        "version": 2,
+        "date": "2026-12-25",
+        "description": "Meer knoflooksmaak met Paturain en flinke tenen knoflook. Parmezaan alleen in de vulling, belegen kaas onder losse panko en korter bakken op lagere temperatuur."
+      }
+    ]
   },
   {
     "id": "bruschetta",

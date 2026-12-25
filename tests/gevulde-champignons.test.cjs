@@ -11,10 +11,21 @@ test('Vulchampignons per stuk, belegen kaas in gram en verdeelde hoeveelheden vo
  assert.equal(S.ingredientQty(caps,2),16);
  assert.equal(cheese.name,'Belegen Goudse kaas');
  assert.equal(I.profile(cheese).base,'g');
- assert.equal(S.ingredientQty(cheese,2),80);
+ assert.equal(S.ingredientQty(cheese,2),100);
  const steps=r.steps.map(s=>S.renderStep(r,s,2)).join(' ');
  assert.equal(steps.match(/2 tl olijfolie/g).length,3);
- assert.equal(steps.match(/20 g Parmezaanse kaas/g).length,2);
+ assert.equal(steps.match(/20 g Parmezaanse kaas/g).length,1);
  assert.match(steps,/200 °C/);
- assert.deepEqual(r.steps.at(-1).timers.map(t=>[t.seconds,t.maxSeconds]),[[600,720],[120,120]]);
+ assert.deepEqual(r.steps.at(-1).timers.map(t=>[t.seconds,t.maxSeconds]),[[480,600],[120,120]]);
+});
+test('Paturain schaalt in gram, Parmezaan blijft in de vulling en panko ligt bovenop',()=>{
+ const spread=r.ingredients[4];
+ assert.match(spread.name,/Paturain/);
+ assert.equal(I.profile(spread).base,'g');
+ assert.equal(S.ingredientQty(spread,2),80);
+ assert.equal(S.ingredientQty(r.ingredients[17],2),20);
+ assert.ok(r.steps[4].ingredientIndices.includes(5));
+ assert.ok(!r.steps[5].ingredientIndices.includes(5));
+ assert.match(r.steps[5].body,/panko.*losjes over de kaas/);
+ assert.match(S.renderStep(r,r.steps[6],2),/180 °C hetelucht of 200 °C/);
 });
