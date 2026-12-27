@@ -23569,11 +23569,13 @@
           {
             "label": "Korst bakken",
             "seconds": 90,
-            "perSide": true
+            "perSide": true,
+            "maxSeconds": 90
           },
           {
             "label": "Randen bakken",
-            "seconds": 30
+            "seconds": 30,
+            "maxSeconds": 30
           }
         ]
       },
@@ -23594,7 +23596,8 @@
         "timers": [
           {
             "label": "Kern controleren",
-            "seconds": 60
+            "seconds": 60,
+            "maxSeconds": 60
           }
         ]
       },
@@ -23615,7 +23618,8 @@
         "timers": [
           {
             "label": "Kruiden kort meewarmen",
-            "seconds": 30
+            "seconds": 30,
+            "maxSeconds": 30
           }
         ]
       },
@@ -23637,7 +23641,8 @@
         "timers": [
           {
             "label": "Ossenhaas rusten",
-            "seconds": 300
+            "seconds": 300,
+            "maxSeconds": 300
           }
         ]
       }
