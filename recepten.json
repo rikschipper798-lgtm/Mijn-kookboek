@@ -23411,5 +23411,331 @@
     ],
     "recipeType": "overig",
     "cookingCue": "Voeg de laatste koekkruimels pas bij het serveren toe"
+  },
+  {
+    "id": "ossenhaas-knoflook-kruidenboter",
+    "title": "Ossenhaas met knoflook-kruidenboter",
+    "subtitle": "Een donkerbruine korst en een rosé kern, met gedroogde tijm, rozemarijn en knoflook in de smeltende boter.",
+    "category": "Rundvlees",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Frans geïnspireerd",
+    "minutes": 23,
+    "prep": 10,
+    "cook": 8,
+    "restMinutes": 5,
+    "restTiming": "included",
+    "totalTimeEstimated": true,
+    "timeNote": "Inclusief 5 minuten rusten. Reken bij dikkere stukken of meerdere bakrondes op extra tijd.",
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-27",
+    "tags": [
+      "Ossenhaas",
+      "Tournedos",
+      "Biefstuk",
+      "Kruidenboter",
+      "Koekenpan",
+      "Binnen 30 min"
+    ],
+    "ingredients": [
+      {
+        "name": "Ossenhaas",
+        "qty": 300,
+        "unit": "g",
+        "group": "Ossenhaas"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Ossenhaas"
+      },
+      {
+        "name": "Zonnebloemolie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Ossenhaas"
+      },
+      {
+        "name": "Zwarte peper",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Ossenhaas"
+      },
+      {
+        "name": "Ongezouten roomboter",
+        "qty": 20,
+        "unit": "g",
+        "group": "Bakken"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 2,
+        "unit": "teentjes",
+        "group": "Bakken"
+      },
+      {
+        "name": "Ongezouten roomboter",
+        "qty": 20,
+        "unit": "g",
+        "group": "Kruidenboter"
+      },
+      {
+        "name": "Gedroogde tijm",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Kruidenboter"
+      },
+      {
+        "name": "Gedroogde rozemarijn",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kruidenboter"
+      },
+      {
+        "name": "Gedroogde peterselie",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kruidenboter"
+      },
+      {
+        "name": "Knoflookpoeder",
+        "qty": 0.125,
+        "unit": "tl",
+        "group": "Kruidenboter"
+      },
+      {
+        "name": "Citroensap",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Kruidenboter"
+      },
+      {
+        "name": "Zout",
+        "qty": 1,
+        "unit": "snufje",
+        "group": "Kruidenboter"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Maak de kruidenboter",
+        "body": "Hak de gedroogde rozemarijn heel fijn en wrijf de tijm tussen je vingers. Prak beide door 20 g zachte roomboter met de peterselie, het knoflookpoeder, het citroensap en een snufje zout. Proef de boter. Houd de helft apart voor het serveren. Kneus de gepelde knoflook met de platte kant van een mes.",
+        "ingredientIndices": [
+          8,
+          7,
+          6,
+          9,
+          10,
+          11,
+          12,
+          5
+        ],
+        "quantityRefs": [
+          {
+            "text": "20 g zachte roomboter",
+            "ingredientIndex": 6
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Droog en zout het vlees",
+        "body": "Gebruik per persoon een stuk ossenhaas van 150 g, liefst 3–4 cm dik. Dep rondom droog. Verhit een ruime, zware koekenpan op middelhoog tot hoog vuur. Voeg de olie toe. Verdeel het zout over alle kanten van het vlees zodra de olie glanst.",
+        "ingredientIndices": [
+          0,
+          2,
+          1
+        ],
+        "quantityRefs": [
+          {
+            "text": "150 g",
+            "fixed": true
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Bak de korst",
+        "body": "Leg de stukken met wat ruimte ertussen in de pan. Bak ongeveer 90 seconden per kant tot beide platte kanten mooi bruin zijn. Houd het vlees met een tang rechtop en bak ook alle randen rondom bruin, ongeveer 30 seconden in totaal.",
+        "ingredientIndices": [
+          0,
+          2
+        ],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Korst bakken",
+            "seconds": 90,
+            "perSide": true,
+            "maxSeconds": 90
+          },
+          {
+            "label": "Randen bakken",
+            "seconds": 30,
+            "maxSeconds": 30
+          }
+        ]
+      },
+      {
+        "title": "Lepel de knoflookboter over het vlees",
+        "body": "Zet het vuur middellaag. Voeg de overige 20 g roomboter en de gekneusde knoflook toe. Trek de pan even van het vuur als de boter snel donker wordt. Kantel de pan en lepel de schuimende boter over het vlees. Keer elke 30 seconden. Meet vanaf de zijkant in het midden van elk stuk. Controleer na 1 minuut en daarna bij elke keer dat je keert.",
+        "ingredientIndices": [
+          4,
+          5,
+          0
+        ],
+        "quantityRefs": [
+          {
+            "text": "20 g roomboter",
+            "ingredientIndex": 4
+          }
+        ],
+        "timers": [
+          {
+            "label": "Kern controleren",
+            "seconds": 60,
+            "maxSeconds": 60
+          }
+        ]
+      },
+      {
+        "title": "Laat de gedroogde kruiden geuren",
+        "body": "Voeg vlak voor de gewenste garing de helft van de kruidenboter toe aan de pan. Lepel de boter nog hooguit 30 seconden over het vlees. Haal elk stuk voor medium-rare bij 51–52 °C uit de pan. Is het al zover? Haal het meteen uit de pan en laat de kruidenboter op het vlees smelten.",
+        "ingredientIndices": [
+          0,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Kruiden kort meewarmen",
+            "seconds": 30,
+            "maxSeconds": 30
+          }
+        ]
+      },
+      {
+        "title": "Laat rusten en serveer",
+        "body": "Leg het vlees op een schoon, warm bord. Maal de zwarte peper erover en verdeel de apart gehouden kruidenboter over het vlees. Laat 5 minuten rusten. De kern komt doorgaans uit rond 54–55 °C. Schep de gesmolten boter en het vrijgekomen vleessap van het bord over de ossenhaas.",
+        "ingredientIndices": [
+          0,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Ossenhaas rusten",
+            "seconds": 300,
+            "maxSeconds": 300
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "De dikte en de begintemperatuur bepalen de baktijd. Gebruik bij voorkeur een kernthermometer en controleer dunne stukken al na het bakken van de korst.",
+      "Wil je vooraf zouten? Gebruik dezelfde hoeveelheid zout 45 minuten van tevoren en zet het vlees onafgedekt in de koelkast. Dep droog en sla het zouten bij het bakken over.",
+      "Bak alleen intact rundvlees uit één stuk rosé. Bak voor zwangeren, jonge kinderen, ouderen en mensen met verminderde weerstand het vlees door en door gaar."
+    ],
+    "recipeType": "onderdeel",
+    "cookingCue": "Voeg de kruidenboter pas op het laatst toe",
+    "image": "images/ossenhaas-knoflook-kruidenboter.webp",
+    "image_source": "AI-afbeelding speciaal gemaakt voor de ossenhaas met knoflook-kruidenboter.",
+    "nutrition": {
+      "per": "portie",
+      "kcal": 310,
+      "proteinG": 36.2,
+      "carbsG": 1,
+      "fatG": 17.6,
+      "fiberG": 0.2,
+      "estimated": true,
+      "portionLabel": "Een stuk ossenhaas met kruidenboter, zonder bijgerechten",
+      "basis": "150 g rauwe ossenhaas, naar schatting 14 g boter en 2,7 g olie per persoon. De hoeveelheid bakvet die in de pan achterblijft varieert."
+    },
+    "version": 1,
+    "composerParts": [
+      {
+        "key": "ossenhaas",
+        "shortLabel": "Ossenhaas",
+        "label": "Ossenhaas met knoflook-kruidenboter",
+        "type": "main",
+        "info": "23 min · koekenpan",
+        "order": 19,
+        "mode": "whole",
+        "equipment": [
+          "koekenpan"
+        ],
+        "stepOrder": [
+          15,
+          55,
+          70,
+          80,
+          85,
+          95
+        ],
+        "planning": {
+          "cold": false,
+          "tasks": [
+            {
+              "min": 4,
+              "max": 5,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 4,
+              "max": 5,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 3,
+              "max": 4,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 1,
+              "max": 3,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 1,
+              "max": 1,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 5,
+              "max": 5,
+              "mode": "active",
+              "resource": null
+            }
+          ],
+          "finishFrom": 1,
+          "sourceMinutes": 23,
+          "basis": "6a3496e7"
+        },
+        "basis": "6a3496e7"
+      }
+    ],
+    "updatedAt": null,
+    "changeLog": []
   }
 ]

@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-27",
+  "description": "Per persoon, zonder bijgerechten. Bakvetopname is geschat.",
+  "sources": {
+    "ossenhaas": {
+      "url": "https://www.ah.nl/producten/product/wi574681/ah-excellent-runder-ossenhaas",
+      "grams": 100,
+      "values": {
+        "kcal": 117,
+        "proteinG": 24,
+        "carbsG": 0,
+        "fatG": 2.3,
+        "fiberG": 0
+      }
+    },
+    "olie": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/zonnebloemolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      }
+    },
+    "boter-ongezouten": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/boter-ongezouten.aspx",
+      "grams": 15,
+      "values": {
+        "kcal": 111,
+        "proteinG": 0.1,
+        "carbsG": 0.2,
+        "fatG": 12.2,
+        "fiberG": 0
+      }
+    },
+    "knoflook": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/knoflook.aspx",
+      "grams": 2,
+      "values": {
+        "kcal": 3,
+        "proteinG": 0.1,
+        "carbsG": 0.6,
+        "fatG": 0,
+        "fiberG": 0
+      }
+    },
+    "citroensap": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/citroensap.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 5,
+        "proteinG": 0,
+        "carbsG": 0.8,
+        "fatG": 0,
+        "fiberG": 0
+      }
+    },
+    "gedroogde-kruiden-en-specerijen": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gedroogde-kruiden-en-specerijen.aspx",
+      "grams": 1,
+      "values": {
+        "kcal": 4,
+        "proteinG": 0.1,
+        "carbsG": 0.5,
+        "fatG": 0.1,
+        "fiberG": 0.2
+      }
+    }
+  },
+  "recipes": {
+    "ossenhaas-knoflook-kruidenboter": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Ossenhaas",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Zonnebloemolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Zwarte peper",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Ongezouten roomboter",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Ongezouten roomboter",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Gedroogde tijm",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Gedroogde rozemarijn",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Gedroogde peterselie",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Citroensap",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zout",
+          "qty": 1,
+          "unit": "snufje"
+        }
+      ],
+      "rows": [
+        {
+          "source": "ossenhaas",
+          "grams": 150,
+          "indices": [
+            0
+          ],
+          "assumption": "Rauw gewicht per stuk."
+        },
+        {
+          "source": "olie",
+          "grams": 2.7,
+          "indices": [
+            2
+          ],
+          "assumption": "40% van 13,5 g olie voor twee personen blijft aan het vlees."
+        },
+        {
+          "source": "boter-ongezouten",
+          "grams": 14,
+          "indices": [
+            4,
+            6
+          ],
+          "assumption": "Per persoon 5 g op het vlees en naar schatting 9 van de 15 g uit de pan."
+        },
+        {
+          "source": "knoflook",
+          "grams": 1,
+          "indices": [
+            5
+          ],
+          "assumption": "De gekneusde tenen blijven grotendeels in de pan."
+        },
+        {
+          "source": "citroensap",
+          "grams": 0.625,
+          "indices": [
+            11
+          ],
+          "assumption": "Een kwart theelepel verdeeld over twee porties."
+        },
+        {
+          "source": "gedroogde-kruiden-en-specerijen",
+          "grams": 1,
+          "indices": [
+            3,
+            7,
+            8,
+            9,
+            10
+          ],
+          "assumption": "Peper, kruiden en knoflookpoeder samen geschat op 2 g voor twee personen."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            1,
+            12
+          ],
+          "reason": "Zout levert geen energie."
+        }
+      ],
+      "values": {
+        "kcal": 310,
+        "proteinG": 36.2,
+        "carbsG": 1,
+        "fatG": 17.6,
+        "fiberG": 0.2
+      }
+    }
+  }
+}
