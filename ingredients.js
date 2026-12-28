@@ -143,6 +143,7 @@ const SHOP_SPICES=new Set('italiaanse kruiden|dille|gerookt paprikapoeder|gedroo
 
 // De maten zijn gangbare supermarktverpakkingen, geen exacte merkvoorschriften.
 const SHOP_PACKS={
+ 'witte snelkookrijst':['pak',400,'g'],
  'mascarpone':['bakje',250,'g'],'witte chocolade':['reep',100,'g'],
  'ongezouten gepelde pistachenoten':['zakje',70,'g'],
  'passata':['pak',500,'g'], 'tomatenpuree':['blikje',70,'g'], "grand'italia basilico pastasaus":['pot',400,'g'],
@@ -336,6 +337,7 @@ const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',
   "pure chocolade (65–70% cacao)",
   "pure chocolade 60–70% cacao, glutenvrij",
   "rijst",
+  "witte snelkookrijst",
   "rijstazijn",
   "rode peper",
   "rode ui",
