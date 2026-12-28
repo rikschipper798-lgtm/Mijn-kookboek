@@ -23737,5 +23737,292 @@
     ],
     "updatedAt": null,
     "changeLog": []
+  },
+  {
+    "id": "rijstwraps",
+    "title": "Zachte rijstwraps met snelkookrijst",
+    "subtitle": "Twee kleine wraps per persoon met knoflook en ui. Vouw ze warm om je favoriete vulling.",
+    "category": "Rijst",
+    "kind": "Bijgerecht",
+    "cuisine": "Internationaal",
+    "minutes": 40,
+    "prep": 5,
+    "cook": 22,
+    "restMinutes": 13,
+    "restTiming": "included",
+    "totalTimeEstimated": true,
+    "timeNote": "Inclusief afkoelen en rusten. Reken voor elke extra wrap op 3–4 minuten in dezelfde pan.",
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-28",
+    "tags": [
+      "Rijstwraps",
+      "Snelkookrijst",
+      "Maïzena",
+      "Basisrecept",
+      "Staafmixer"
+    ],
+    "ingredients": [
+      {
+        "name": "Witte snelkookrijst",
+        "qty": 100,
+        "unit": "g",
+        "group": "Rijst (droog gewogen)"
+      },
+      {
+        "name": "Ei",
+        "qty": 1,
+        "unit": "stuk",
+        "group": "Beslag"
+      },
+      {
+        "name": "Water",
+        "qty": 60,
+        "unit": "ml",
+        "group": "Beslag"
+      },
+      {
+        "name": "Maïzena",
+        "qty": 15,
+        "unit": "g",
+        "group": "Beslag"
+      },
+      {
+        "name": "Zonnebloemolie",
+        "qty": 2,
+        "unit": "tl",
+        "group": "Beslag"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Beslag"
+      },
+      {
+        "name": "Knoflookpoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Beslag"
+      },
+      {
+        "name": "Uienpoeder",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Beslag"
+      },
+      {
+        "name": "Zonnebloemolie",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Bakken"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Kook de rijst zacht",
+        "body": "Kook de witte snelkookrijst volgens de verpakking in ruim water. Is de kern nog stevig? Kook dan een minuut langer. Giet af zonder te spoelen. Weeg 250 g gekookte rijst af, spreid uit op een bord en laat ongeveer 5 minuten afkoelen tot lauwwarm.",
+        "ingredientIndices": [
+          0
+        ],
+        "quantityRefs": [
+          {
+            "text": "250 g gekookte rijst",
+            "perServing": 125
+          }
+        ],
+        "timers": [
+          {
+            "label": "Rijst afkoelen",
+            "seconds": 300,
+            "maxSeconds": 300
+          }
+        ]
+      },
+      {
+        "title": "Mix het beslag glad",
+        "body": "Doe de lauwwarme rijst in een hoge maatbeker met het ei, 60 ml lauwwarm water, de maïzena, 2 tl zonnebloemolie, het zout, het knoflookpoeder en het uienpoeder. Mix met een staafmixer 1–2 minuten tot je geen rijstkorrels meer ziet.",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "quantityRefs": [
+          {
+            "text": "60 ml lauwwarm water",
+            "ingredientIndex": 2
+          },
+          {
+            "text": "2 tl zonnebloemolie",
+            "ingredientIndex": 4
+          }
+        ],
+        "timers": [
+          {
+            "label": "Glad mixen",
+            "seconds": 60,
+            "maxSeconds": 120
+          }
+        ]
+      },
+      {
+        "title": "Laat rusten en controleer de dikte",
+        "body": "Laat het beslag 5 minuten rusten. Roer door. Het moet iets dikker zijn dan pannenkoekenbeslag en soepel van de lepel lopen. Voeg zo nodig telkens 10 ml water toe, tot maximaal 100 ml water in totaal.",
+        "ingredientIndices": [
+          2
+        ],
+        "quantityRefs": [
+          {
+            "text": "10 ml",
+            "fixed": true
+          },
+          {
+            "text": "100 ml",
+            "perServing": 50
+          }
+        ],
+        "timers": [
+          {
+            "label": "Beslag rusten",
+            "seconds": 300,
+            "maxSeconds": 300
+          }
+        ]
+      },
+      {
+        "title": "Bak de wraps één voor één",
+        "body": "Verwarm een koekenpan met antiaanbaklaag op middellaag vuur. Gebruik de resterende olie om de pan telkens dun in te vetten. Verdeel het beslag in 4 gelijke porties. Strijk per wrap een portie uit tot een cirkel van 18 cm. Bak 2–3 minuten tot de bovenkant gestold is en de rand loslaat. Keer met een brede spatel en bak nog 1 minuut tot de wrap gaar is en lichtgouden plekjes heeft. Stapel de wraps direct onder een schone theedoek.",
+        "ingredientIndices": [
+          8
+        ],
+        "quantityRefs": [
+          {
+            "text": "4 gelijke porties",
+            "perServing": 2
+          },
+          {
+            "text": "18 cm",
+            "fixed": true
+          }
+        ],
+        "timers": [
+          {
+            "label": "Eerste kant",
+            "seconds": 120,
+            "maxSeconds": 180
+          },
+          {
+            "label": "Tweede kant",
+            "seconds": 60,
+            "maxSeconds": 60
+          }
+        ]
+      },
+      {
+        "title": "Vouw de wraps warm dubbel",
+        "body": "Laat de stapel na de laatste wrap nog 3 minuten afgedekt rusten. Leg een kleine hoeveelheid vulling op één helft en vouw voorzichtig dubbel.",
+        "ingredientIndices": [],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Wraps rusten",
+            "seconds": 180,
+            "maxSeconds": 180
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Gebruik je een restje rijst? Ga uit van het gekookte gewicht in de eerste stap.",
+      "Scheurt de eerste wrap bij het keren? Laat de bovenkant eerst helemaal stollen. Harde randjes betekenen dat je de volgende wrap wat korter of op lager vuur kunt bakken.",
+      "Lekker met kipshawarma, komkommer en knoflooksaus. Laat vochtige vullingen eerst uitlekken."
+    ],
+    "recipeType": "onderdeel",
+    "cookingCue": "Keer pas als de bovenkant gestold is",
+    "image": "images/rijstwraps.webp",
+    "image_source": "AI-afbeelding speciaal gemaakt voor de rijstwraps met snelkookrijst.",
+    "nutrition": {
+      "per": "portie",
+      "kcal": 300,
+      "proteinG": 6.8,
+      "carbsG": 46.1,
+      "fatG": 9.6,
+      "fiberG": 1.1,
+      "estimated": true,
+      "portionLabel": "Twee rijstwraps zonder vulling",
+      "basis": "Per persoon circa 50 g droge rijst, een half ei en de helft van het beslag en de bakolie."
+    },
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "composerParts": [
+      {
+        "key": "rijstwraps",
+        "shortLabel": "Rijstwraps",
+        "label": "Zachte rijstwraps met snelkookrijst",
+        "type": "side",
+        "info": "40 min · kookpan en koekenpan",
+        "order": 20,
+        "mode": "whole",
+        "equipment": [
+          "kookpan",
+          "mengkom",
+          "koekenpan"
+        ],
+        "stepOrder": [
+          10,
+          25,
+          30,
+          50,
+          80
+        ],
+        "planning": {
+          "cold": false,
+          "tasks": [
+            {
+              "min": 13,
+              "max": 16,
+              "mode": "active",
+              "resource": "kookpan"
+            },
+            {
+              "min": 3,
+              "max": 4,
+              "mode": "active",
+              "resource": "mengkom"
+            },
+            {
+              "min": 5,
+              "max": 5,
+              "mode": "wait",
+              "resource": "mengkom"
+            },
+            {
+              "min": 13,
+              "max": 17,
+              "mode": "active",
+              "resource": "koekenpan"
+            },
+            {
+              "min": 3,
+              "max": 3,
+              "mode": "active",
+              "resource": null
+            }
+          ],
+          "finishFrom": 3,
+          "sourceMinutes": 40,
+          "basis": "9565dea9"
+        },
+        "basis": "9565dea9"
+      }
+    ]
   }
 ]

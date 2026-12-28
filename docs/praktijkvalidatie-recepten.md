@@ -11,6 +11,7 @@ zijn waargenomen.
 
 | Recept (stabiele ID) | Versie | Open praktijkvraag | Status |
 | --- | --- | --- | --- |
+| `rijstwraps` | 1 | Hoeveel water vraagt de rijst en kun je de warme wraps van 18 cm dubbelvouwen zonder scheuren? | Praktijktest open. |
 | `ossenhaas-knoflook-kruidenboter` | 1 | Hoeveel graden gaart de kern na bij deze dikte en is de kruidensmaak in balans? | Praktijktest open. |
 | `kersttrifle-witte-chocolade-frambozen-bastogne` | 2 | Is er genoeg room voor beide lagen en is het fruit zoet genoeg? | V1 was lekker, maar er was te weinig room en de frambozen waren met 2½ tl suiker nog zuur. Hertest v2 open. |
 | `gevulde-champignons-gehakt-kaas` | 2 | Is de knoflook duidelijker en blijft de kaas zacht onder de krokante panko? | V1 was lekker, vooral de panko. De knoflook mocht sterker en de kaaslaag was wat droog. Hertest v2 open. |
