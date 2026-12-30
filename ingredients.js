@@ -139,7 +139,7 @@ function basketConversion(u){
 
 const SHOP_PIECE_WEIGHTS={paprika:160,courgette:300,ui:130,'gele ui':130,'rode ui':120,sjalot:45,tomaat:120,wortel:100,komkommer:350,'rode peper':20,ei:55};
 const BREAD_SLICE_GRAMS=35;
-const SHOP_SPICES=new Set('italiaanse kruiden|dille|gerookt paprikapoeder|gedroogde basilicum|knoflookpoeder|uienpoeder|komijn|komijnzaad|korianderblad|kaneel|kerrie|kurkuma|laurierblad|marjoraan|oregano|paprikapoeder|peterselie (gedroogd)|rozemarijn|tijm|zwarte peper|zout'.split('|'));
+const SHOP_SPICES=new Set('witte peper|gemberpoeder|gemalen karwijzaad|gemalen piment|cayennepeper|italiaanse kruiden|dille|gerookt paprikapoeder|gedroogde basilicum|knoflookpoeder|uienpoeder|komijn|komijnzaad|korianderblad|kaneel|kerrie|kurkuma|laurierblad|marjoraan|oregano|paprikapoeder|peterselie (gedroogd)|rozemarijn|tijm|zwarte peper|zout'.split('|'));
 
 // De maten zijn gangbare supermarktverpakkingen, geen exacte merkvoorschriften.
 const SHOP_PACKS={
@@ -235,6 +235,11 @@ const SHOP_PLURALS={potje:'potjes',pot:'potten',blikje:'blikjes',fles:'flessen',
   "gedroogde basilicum",
   "gele ui",
   "gemalen korianderzaad",
+  "witte peper",
+  "gemberpoeder",
+  "gemalen karwijzaad",
+  "gemalen piment",
+  "cayennepeper",
   "gemengde sla",
   "gepasteuriseerde eidooier",
   "geraffineerde zonnebloemolie om te frituren (niet volledig opgenomen)",
