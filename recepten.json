@@ -17203,7 +17203,7 @@
   {
     "id": "pangasius-tuinkruiden-sperziebonen-citroen-rosti",
     "title": "Pangasius met tuinkruiden, sperziebonen en rösti",
-    "subtitle": "Licht krokante pangasius met een zelfgemaakte peterselie-dillekruidenkorst, sperziebonen in knoflook-citroenboter en kant-en-klare AH-rösti.",
+    "subtitle": "Goudbruine pangasius met een dun kruidenkorstje en knoflook-citroenboter, met sperziebonen en krokante rösti.",
     "category": "Vis",
     "kind": "Hoofdgerecht",
     "cuisine": "Nederlands geïnspireerd",
@@ -17214,14 +17214,14 @@
     "servingUnit": "personen",
     "nutrition": {
       "per": "portie",
-      "kcal": 630,
-      "proteinG": 34.6,
-      "carbsG": 46,
-      "fatG": 31.8,
-      "fiberG": 11.9,
+      "kcal": 655,
+      "proteinG": 34.7,
+      "carbsG": 46.9,
+      "fatG": 33.9,
+      "fiberG": 12.2,
       "estimated": true,
       "portionLabel": "½ basisrecept, inclusief sperziebonen en rösti",
-      "basis": "160 g naturel pangasius, 200 g sperziebonen, 162,5 g AH-rösti en 15 g boter per persoon. 70% bloem en alle bakolie aangenomen als gegeten; rösti uit oven/airfryer zonder extra olie. Bronwaarden: productetiketten, Voedingscentrum en eerdere auditreferenties. Gewichten en merken kunnen afwijken."
+      "basis": "Per persoon 160 g pangasius, 200 g bonen, 162,5 g rösti en 17,5 g boter. Alle olie en boter en 70% van de bloem en maizena meegerekend. Maizena benaderd met bloem, rasp met citroensap. Productetiketten en eerdere voedingsaudit."
     },
     "heat": "Niet pittig",
     "difficulty": "Makkelijk",
@@ -17245,50 +17245,50 @@
       },
       {
         "name": "Bloem",
-        "qty": 15,
+        "qty": 10,
         "unit": "g",
         "group": "Pangasius met tuinkruiden"
       },
       {
         "name": "Gedroogde peterselie",
-        "qty": 1,
+        "qty": 1.5,
         "unit": "tl",
         "group": "Pangasius met tuinkruiden"
       },
       {
         "name": "Gedroogde dille",
-        "qty": 0.5,
+        "qty": 0.75,
         "unit": "tl",
         "group": "Pangasius met tuinkruiden"
       },
       {
-        "name": "Gedroogde basilicum",
+        "name": "Gerookt paprikapoeder",
         "qty": 0.25,
         "unit": "tl",
         "group": "Pangasius met tuinkruiden"
       },
       {
         "name": "Knoflookpoeder",
-        "qty": 0.25,
+        "qty": 0.75,
         "unit": "tl",
         "group": "Pangasius met tuinkruiden"
       },
       {
         "name": "Uienpoeder",
-        "qty": 0.25,
+        "qty": 0.5,
         "unit": "tl",
         "group": "Pangasius met tuinkruiden"
       },
       {
         "name": "Zwarte peper",
-        "qty": 0.25,
+        "qty": 0.3333333333333333,
         "unit": "tl",
         "group": "Pangasius met tuinkruiden"
       },
       {
         "name": "Zout",
-        "qty": 0.25,
-        "unit": "tl",
+        "qty": 2.5,
+        "unit": "g",
         "group": "Pangasius met tuinkruiden"
       },
       {
@@ -17299,7 +17299,7 @@
       },
       {
         "name": "Ongezouten roomboter",
-        "qty": 10,
+        "qty": 25,
         "unit": "g",
         "group": "Pangasius met tuinkruiden"
       },
@@ -17311,19 +17311,19 @@
       },
       {
         "name": "Ongezouten roomboter",
-        "qty": 20,
+        "qty": 10,
         "unit": "g",
         "group": "Sperziebonen met citroen-knoflookboter"
       },
       {
         "name": "Verse knoflook",
-        "qty": 2,
+        "qty": 1,
         "unit": "teentjes",
         "group": "Sperziebonen met citroen-knoflookboter"
       },
       {
         "name": "Gedroogde peterselie",
-        "qty": 1,
+        "qty": 0.5,
         "unit": "tl",
         "group": "Sperziebonen met citroen-knoflookboter"
       },
@@ -17350,6 +17350,36 @@
         "qty": 325,
         "unit": "g",
         "group": "Rösti"
+      },
+      {
+        "name": "Maizena",
+        "qty": 5,
+        "unit": "g",
+        "group": "Pangasius met tuinkruiden"
+      },
+      {
+        "name": "Gedroogde tijm",
+        "qty": 0.125,
+        "unit": "tl",
+        "group": "Pangasius met tuinkruiden"
+      },
+      {
+        "name": "Chilipoeder",
+        "qty": 1,
+        "unit": "snufje",
+        "group": "Pangasius met tuinkruiden"
+      },
+      {
+        "name": "Verse knoflook",
+        "qty": 1,
+        "unit": "teentje",
+        "group": "Pangasius met tuinkruiden"
+      },
+      {
+        "name": "Citroen (voor rasp en sap)",
+        "qty": 1,
+        "unit": "stuk",
+        "group": "Pangasius met tuinkruiden"
       }
     ],
     "steps": [
@@ -17395,19 +17425,12 @@
         ]
       },
       {
-        "title": "Pangasius en kruidenmix voorbereiden",
-        "body": "Dep 2 pangasiusfilets (in totaal circa 320 g) goed droog en bestrooi de vis met ¼ tl zout. Meng 1 tl gedroogde peterselie, ½ tl gedroogde dille en ¼ tl gedroogde basilicum; verdeel dit mengsel in twee gelijke helften. Meng één helft door 15 g bloem, samen met ¼ tl knoflookpoeder, ¼ tl uienpoeder en ¼ tl zwarte peper. Bewaar de andere helft voor de kruidenboter.",
-        "duration": "3 minuten",
+        "title": "Pangasius vooraf zouten",
+        "body": "Dep 2 pangasiusfilets (samen 320 g) na volledig ontdooien goed droog. Verdeel 2,5 g zout over beide kanten van de ongezouten vis. Gebruik minder bij al gezouten filets. Laat 10 minuten in de koelkast staan en bereid intussen de kruiden en boter voor.",
+        "duration": "10 minuten, inclusief voorbereiding",
         "ingredientIndices": [
           0,
-          8,
-          2,
-          3,
-          4,
-          1,
-          5,
-          6,
-          7
+          8
         ],
         "quantityRefs": [
           {
@@ -17419,101 +17442,147 @@
             "ingredientIndex": 0
           },
           {
-            "text": "¼ tl zout",
+            "text": "2,5 g zout",
             "ingredientIndex": 8
-          },
-          {
-            "text": "1 tl gedroogde peterselie",
-            "ingredientIndex": 2
-          },
-          {
-            "text": "½ tl gedroogde dille",
-            "ingredientIndex": 3
-          },
-          {
-            "text": "¼ tl gedroogde basilicum",
-            "ingredientIndex": 4
-          },
-          {
-            "text": "15 g bloem",
-            "ingredientIndex": 1
-          },
-          {
-            "text": "¼ tl knoflookpoeder",
-            "ingredientIndex": 5
-          },
-          {
-            "text": "¼ tl uienpoeder",
-            "ingredientIndex": 6
-          },
-          {
-            "text": "¼ tl zwarte peper",
-            "ingredientIndex": 7
-          }
-        ],
-        "timers": []
-      },
-      {
-        "title": "Vis dun bebloemen",
-        "body": "Haal de vis aan beide kanten vlak voor het bakken door het gekruide bloemmengsel. Schud overtollige bloem af. Een dun laagje geeft een licht krokant korstje zonder de vis te overheersen.",
-        "duration": "1 minuut",
-        "ingredientIndices": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "quantityRefs": [],
-        "timers": []
-      },
-      {
-        "title": "Vis bakken",
-        "body": "Begin circa 9 minuten voordat de rösti klaar is. Verhit 1 el zonnebloemolie in een koekenpan op middelhoog vuur. Bak de vis circa 3–4 minuten aan de eerste kant zonder de vis te verschuiven. Keer één keer voorzichtig met een brede spatel en bak de andere kant nog circa 3–4 minuten, afhankelijk van de dikte. Verlaag het vuur als de kruiden te donker worden; controleer volledige gaarheid (richtwaarde 63 °C in het dikste deel).",
-        "duration": "6–9 minuten",
-        "ingredientIndices": [
-          9,
-          0
-        ],
-        "quantityRefs": [
-          {
-            "text": "1 el zonnebloemolie",
-            "ingredientIndex": 9
           }
         ],
         "timers": [
           {
-            "label": "Vis bakken",
-            "seconds": 180,
-            "maxSeconds": 240,
-            "perSide": true
+            "label": "Vis zouten",
+            "seconds": 600,
+            "maxSeconds": 600
           }
         ]
       },
       {
-        "title": "Bonen bakken in knoflookboter",
-        "body": "Begin tijdens de laatste 3–4 minuten van het bakken van de vis. Smelt 20 g ongezouten roomboter in een tweede koekenpan op middelhoog vuur. Bak de uitgelekte bonen 2 minuten. Voeg 2 fijngehakte teentjes verse knoflook en 1 tl gedroogde peterselie toe, verlaag het vuur iets en bak nog 1 minuut mee. Laat de knoflook geuren maar niet bruin worden.",
-        "duration": "3 minuten, tegelijk met vis",
+        "title": "Knoflookboter en citroen klaarzetten",
+        "body": "Meng 25 g zachte ongezouten roomboter met 1 teentje knoflook, fijngehakt, 1 tl gedroogde peterselie en ½ tl gedroogde dille. Maal er wat zwarte peper over. Was 1 citroen, rasp alleen het geel en pers wat sap uit. Zet ½ tl rasp en 1 tl sap apart voor de vis.",
+        "duration": "3 minuten, tijdens het zouten",
         "ingredientIndices": [
-          12,
+          7,
+          10,
+          22,
+          2,
+          3,
+          23
+        ],
+        "quantityRefs": [
+          {
+            "text": "25 g zachte ongezouten roomboter",
+            "ingredientIndex": 10
+          },
+          {
+            "text": "1 teentje knoflook",
+            "ingredientIndex": 22
+          },
+          {
+            "text": "1 tl gedroogde peterselie",
+            "ingredientIndex": 2,
+            "factor": 0.6666666666666666
+          },
+          {
+            "text": "½ tl gedroogde dille",
+            "ingredientIndex": 3,
+            "factor": 0.6666666666666666
+          },
+          {
+            "text": "1 citroen",
+            "ingredientIndex": 23
+          },
+          {
+            "text": "½ tl rasp",
+            "perServing": 0.25
+          },
+          {
+            "text": "1 tl sap",
+            "perServing": 0.5
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Kruiden en bloem apart mengen",
+        "body": "Meng ½ tl gedroogde peterselie, ¼ tl gedroogde dille, ¾ tl knoflookpoeder, ½ tl uienpoeder, ¼ tl gerookt paprikapoeder, ⅛ tl gedroogde tijm, ⅓ tl zwarte peper en 1 snufje chilipoeder. Meng op een apart bord 10 g bloem met 5 g maizena.",
+        "duration": "2 minuten, tijdens het zouten",
+        "ingredientIndices": [
+          2,
+          3,
+          5,
+          6,
+          4,
+          20,
+          7,
+          21,
+          1,
+          19
+        ],
+        "quantityRefs": [
+          {
+            "text": "½ tl gedroogde peterselie",
+            "ingredientIndex": 2,
+            "factor": 0.3333333333333333
+          },
+          {
+            "text": "¼ tl gedroogde dille",
+            "ingredientIndex": 3,
+            "factor": 0.3333333333333333
+          },
+          {
+            "text": "¾ tl knoflookpoeder",
+            "ingredientIndex": 5
+          },
+          {
+            "text": "½ tl uienpoeder",
+            "ingredientIndex": 6
+          },
+          {
+            "text": "¼ tl gerookt paprikapoeder",
+            "ingredientIndex": 4
+          },
+          {
+            "text": "⅛ tl gedroogde tijm",
+            "ingredientIndex": 20
+          },
+          {
+            "text": "⅓ tl zwarte peper",
+            "ingredientIndex": 7
+          },
+          {
+            "text": "1 snufje chilipoeder",
+            "ingredientIndex": 21
+          },
+          {
+            "text": "10 g bloem",
+            "ingredientIndex": 1
+          },
+          {
+            "text": "5 g maizena",
+            "ingredientIndex": 19
+          }
+        ],
+        "timers": []
+      },
+      {
+        "title": "Bonen in knoflookboter bakken",
+        "body": "Smelt 10 g ongezouten roomboter in een tweede koekenpan op middelhoog vuur. Bak de uitgedampte bonen 2 minuten. Zet het vuur lager en bak 1 teentje knoflook, fijngehakt, en ½ tl gedroogde peterselie 1 minuut mee. Haal de pan van het vuur en houd afgedekt warm.",
+        "duration": "3 minuten",
+        "ingredientIndices": [
           11,
+          12,
           13,
           14
         ],
         "quantityRefs": [
           {
-            "text": "20 g ongezouten roomboter",
+            "text": "10 g ongezouten roomboter",
             "ingredientIndex": 12
           },
           {
-            "text": "2 fijngehakte teentjes verse knoflook",
+            "text": "1 teentje knoflook",
             "ingredientIndex": 13
           },
           {
-            "text": "1 tl gedroogde peterselie",
+            "text": "½ tl gedroogde peterselie",
             "ingredientIndex": 14
           }
         ],
@@ -17531,33 +17600,53 @@
         ]
       },
       {
-        "title": "Vis afmaken met tuinkruidenboter",
-        "body": "Voeg tijdens de laatste minuut van het visbakken 10 g ongezouten roomboter en de apart gehouden helft van de tuinkruiden toe. Laat smelten en schep de kruidenboter 30–45 seconden over de vis. De vis is gaar wanneer deze ondoorzichtig is en gemakkelijk in vlokken uiteenvalt (bij voorkeur 63 °C in het dikste deel). Haal van het vuur.",
-        "duration": "laatste minuut",
+        "title": "Vis kruiden, goudbruin bakken en bedruipen",
+        "body": "Dep na 10 minuten zouten alleen het zichtbare vocht weg. Verdeel de kruidenmix direct over beide kanten. Haal de vis dun door het bloemmengsel en schud het teveel af. Verhit 1 el zonnebloemolie op middelhoog vuur in een ruime koekenpan. Bak bij circa 1,5 cm dikte de eerste kant 2–3 minuten tot goudbruin. Keer voorzichtig en bak op matig vuur nog 1–2 minuten. Controleer dunne filets eerder. Zet het vuur laag en lepel de bruisende knoflookboter 30–60 seconden over de vis. Haal de vis bij 63 °C in het dikste deel meteen uit de pan. Is hij al gaar vóór het bedruipen, laat de boter dan apart bruisen. Roer van het vuur de gereserveerde rasp en het sap door de boter. Schep die rond de vis zodat het korstje krokant blijft.",
+        "duration": "5–7 minuten inclusief kruiden",
         "ingredientIndices": [
-          10,
+          0,
+          1,
+          19,
           2,
           3,
           4,
-          0
+          5,
+          6,
+          7,
+          20,
+          21,
+          10,
+          22,
+          23,
+          9
         ],
         "quantityRefs": [
           {
-            "text": "10 g ongezouten roomboter",
-            "ingredientIndex": 10
+            "text": "1 el zonnebloemolie",
+            "ingredientIndex": 9
           }
         ],
         "timers": [
           {
-            "label": "Vis bedruipen",
+            "label": "Eerste kant",
+            "seconds": 120,
+            "maxSeconds": 180
+          },
+          {
+            "label": "Tweede kant",
+            "seconds": 60,
+            "maxSeconds": 120
+          },
+          {
+            "label": "Bedruipen",
             "seconds": 30,
-            "maxSeconds": 45
+            "maxSeconds": 60
           }
         ]
       },
       {
         "title": "Bonen fris afmaken en opdienen",
-        "body": "Zet het vuur onder de bonen uit. Schep er 1 tl citroensap en ¼ tl zwarte peper door. Proef en voeg alleen als nodig ⅛ tl zout toe of iets meer citroensap. Verdeel de vis, sperziebonen en krokante AH-rösti over 2 borden. Schep resterende kruidenboter uit de vispan over de vis, niet over de rösti, zodat die krokant blijft.",
+        "body": "Zet het vuur onder de bonen uit. Schep er 1 tl citroensap en ¼ tl zwarte peper door. Proef en voeg alleen als nodig ⅛ tl zout toe of iets meer citroensap. Verdeel de vis, sperziebonen en krokante AH-rösti over 2 borden. Serveer direct.",
         "duration": "1 minuut",
         "ingredientIndices": [
           15,
@@ -17589,15 +17678,14 @@
       }
     ],
     "tips": [
-      "Gebruik naturel, volledig ontdooide pangasiusfilets. Dep droog en bebloem vlak voor het bakken voor een dun, goudbruin korstje.",
-      "De gedroogde peterselie, dille en basilicum voor de vis worden verdeeld over het bloemmengsel en de boterafwerking. Voeg de tweede helft pas in de laatste minuut toe.",
-      "Voeg het citroensap pas na het bakken toe aan de bonen. Begin met 1 tl; proef op een subtiele frisheid. Gedroogde peterselie warm je kort mee met de knoflook.",
-      "Gebruik kant-en-klare AH-rösti en volg voor tijd en temperatuur altijd de verpakking. Houd de rösti droog en krokant.",
-      "Voedingswaarden zijn grof geschat per persoon en afhankelijk van de exacte AH-rösti en hoeveel bakvet achterblijft.",
-      "Aanvullende boodschappen: naturel pangasius, sperziebonen, AH-rösti, verse knoflook en ongezouten roomboter indien niet aanwezig. Bloem, kruiden, zonnebloemolie en citroensap komen uit de standaardvoorraad."
+      "Plan de vis als laatste. Begin met zouten als de rösti nog ongeveer 17 minuten nodig heeft. De bonen kun je tijdens het zouten afbakken.",
+      "Leg de dunste uiteinden aan de koelere rand van de pan. Bak zo nodig in porties en verdeel olie en kruidenboter over de bakbeurten.",
+      "Zonder thermometer is de vis gaar als het dikste deel ondoorzichtig is en met een vork gemakkelijk in vlokken uiteenvalt.",
+      "Gebruik voor de bonen sap van dezelfde citroen. Proef de boter voor het serveren en voeg naar smaak enkele druppels extra sap toe.",
+      "Haal naturel pangasius, sperziebonen, AH-rösti, ongezouten roomboter, verse knoflook en een citroen."
     ],
-    "version": 8,
-    "updatedAt": "2026-12-21",
+    "version": 9,
+    "updatedAt": "2027-01-02",
     "changeLog": [
       {
         "version": 2,
@@ -17633,12 +17721,17 @@
         "version": 8,
         "date": "2026-12-21",
         "description": "De stappen voor het kruiden en bakken van de vis werken ook met één filet."
+      },
+      {
+        "version": 9,
+        "date": "2027-01-02",
+        "description": "Na feedback over droge, flauwe vis kruiden we de filets rechtstreeks, bakken we beide kanten korter en maken we ze af met knoflook-citroenboter. De bonen krijgen minder boter en knoflook."
       }
     ],
     "recipeType": "maaltijd",
     "image": "images/pangasius-tuinkruiden-sperziebonen-citroen-rosti.webp",
     "image_source": "AI-afbeelding speciaal gemaakt voor de pangasius met tuinkruiden, sperziebonen en rösti.",
-    "cookingCue": "Rösti, vis en bonen tegelijk bereiden",
+    "cookingCue": "Zout de vis vooraf en bak hem als laatste",
     "composerParts": [
       {
         "key": "pangasius",
@@ -17652,56 +17745,57 @@
           4,
           6
         ],
-        "info": "ca. 15 min · koekenpan",
+        "info": "ca. 17 min · koekenpan",
         "order": 1,
         "mode": "selection",
         "equipment": [
           "koekenpan"
         ],
         "stepOrder": [
+          20,
           31,
-          61,
-          67,
+          42,
           96
         ],
-        "basis": "107efa37",
+        "basis": "f94da953",
         "auditedNutrition": {
-          "kcal": 253.6,
-          "proteinG": 26.40833,
-          "carbsG": 5.04417,
-          "fatG": 13.99917,
-          "fiberG": 0.71
+          "kcal": 319.43333,
+          "proteinG": 26.69167,
+          "carbsG": 6.60083,
+          "fatG": 20.2825,
+          "fiberG": 1.07667
         },
         "planning": {
-          "basis": "107efa37",
+          "basis": "f94da953",
           "cold": false,
           "tasks": [
             {
+              "min": 10,
+              "max": 10,
+              "mode": "wait",
+              "resource": "mengkom",
+              "overlapNext": true
+            },
+            {
               "min": 3,
-              "max": 4,
+              "max": 3,
               "mode": "active",
               "resource": null
             },
             {
-              "min": 1,
-              "max": 1,
+              "min": 2,
+              "max": 2,
               "mode": "active",
               "resource": null
             },
             {
-              "min": 6,
-              "max": 9,
-              "mode": "active",
-              "resource": "koekenpan"
-            },
-            {
-              "min": 1,
-              "max": 1,
+              "min": 5,
+              "max": 7,
               "mode": "active",
               "resource": "koekenpan"
             }
           ],
-          "finishFrom": 2,
+          "finishFrom": 3,
           "sourceMinutes": 35
         }
       },
@@ -17730,16 +17824,16 @@
           83,
           95
         ],
-        "basis": "107efa37",
+        "basis": "f94da953",
         "auditedNutrition": {
-          "kcal": 131.25,
-          "proteinG": 5.09167,
-          "carbsG": 5.15833,
-          "fatG": 8.65833,
-          "fiberG": 7.45
+          "kcal": 90.75,
+          "proteinG": 4.95833,
+          "carbsG": 4.54167,
+          "fatG": 4.54167,
+          "fiberG": 7.35
         },
         "planning": {
-          "basis": "107efa37",
+          "basis": "f94da953",
           "cold": false,
           "tasks": [
             {
@@ -17784,7 +17878,7 @@
         "stepOrder": [
           22
         ],
-        "basis": "107efa37",
+        "basis": "f94da953",
         "auditedNutrition": {
           "kcal": 245.375,
           "proteinG": 3.0875,
@@ -17793,7 +17887,7 @@
           "fiberG": 3.7375
         },
         "planning": {
-          "basis": "107efa37",
+          "basis": "f94da953",
           "cold": false,
           "tasks": [
             {
