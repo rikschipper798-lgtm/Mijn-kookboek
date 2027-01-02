@@ -354,3 +354,15 @@ test('Lavacakes en pangasius lezen natuurlijk voor één persoon en blijven scha
  assert.match(render(fish,2,1),/1 pangasiusfilet .*160 g/);
  assert.match(render(fish,2,4),/4 pangasiusfilets .*640 g/);
 });
+
+test('Pangasius heeft afzonderlijke baktimers en schaalbare kruidenboter',()=>{
+ const id='pangasius-tuinkruiden-sperziebonen-citroen-rosti',r=view(id);
+ assert.equal(r.steps[2].timers[0].seconds,600);
+ assert.deepEqual(r.steps[6].timers.map(t=>[t.seconds,t.maxSeconds]),[[120,180],[60,120],[30,60]]);
+ assert.match(render(id,3,4),/50 g zachte ongezouten roomboter.*2 tl gedroogde peterselie.*1 tl gedroogde dille/);
+ assert.match(render(id,4,4),/1 tl gedroogde peterselie.*½ tl gedroogde dille/);
+ assert.match(render(id,6,1),/63 °C/);
+ const I=require('../ingredients.js');
+ assert.ok(r.ingredients.every(i=>I.registeredName(i.name)));
+ assert.equal(r.ingredients.filter(i=>I.canonical(i.name)==='citroen').length,1);
+});

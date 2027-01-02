@@ -2157,43 +2157,43 @@
         },
         {
           "name": "Bloem",
-          "qty": 15,
+          "qty": 10,
           "unit": "g"
         },
         {
           "name": "Gedroogde peterselie",
-          "qty": 1,
+          "qty": 1.5,
           "unit": "tl"
         },
         {
           "name": "Gedroogde dille",
-          "qty": 0.5,
+          "qty": 0.75,
           "unit": "tl"
         },
         {
-          "name": "Gedroogde basilicum",
+          "name": "Gerookt paprikapoeder",
           "qty": 0.25,
           "unit": "tl"
         },
         {
           "name": "Knoflookpoeder",
-          "qty": 0.25,
+          "qty": 0.75,
           "unit": "tl"
         },
         {
           "name": "Uienpoeder",
-          "qty": 0.25,
+          "qty": 0.5,
           "unit": "tl"
         },
         {
           "name": "Zwarte peper",
-          "qty": 0.25,
+          "qty": 0.3333333333333333,
           "unit": "tl"
         },
         {
           "name": "Zout",
-          "qty": 0.25,
-          "unit": "tl"
+          "qty": 2.5,
+          "unit": "g"
         },
         {
           "name": "Zonnebloemolie",
@@ -2202,7 +2202,7 @@
         },
         {
           "name": "Ongezouten roomboter",
-          "qty": 10,
+          "qty": 25,
           "unit": "g"
         },
         {
@@ -2212,17 +2212,17 @@
         },
         {
           "name": "Ongezouten roomboter",
-          "qty": 20,
+          "qty": 10,
           "unit": "g"
         },
         {
           "name": "Verse knoflook",
-          "qty": 2,
+          "qty": 1,
           "unit": "teentjes"
         },
         {
           "name": "Gedroogde peterselie",
-          "qty": 1,
+          "qty": 0.5,
           "unit": "tl"
         },
         {
@@ -2244,6 +2244,31 @@
           "name": "AH rösti (kant-en-klaar, bijvoorbeeld rösti-rondjes)",
           "qty": 325,
           "unit": "g"
+        },
+        {
+          "name": "Maizena",
+          "qty": 5,
+          "unit": "g"
+        },
+        {
+          "name": "Gedroogde tijm",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Chilipoeder",
+          "qty": 1,
+          "unit": "snufje"
+        },
+        {
+          "name": "Verse knoflook",
+          "qty": 1,
+          "unit": "teentje"
+        },
+        {
+          "name": "Citroen (voor rasp en sap)",
+          "qty": 1,
+          "unit": "stuk"
         }
       ],
       "rows": [
@@ -2257,27 +2282,27 @@
         },
         {
           "source": "flour",
-          "grams": 5.25,
+          "grams": 3.5,
           "indices": [
             1
           ],
-          "assumption": "Bloem: 10.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+          "assumption": "70% van de bloem blijft aan de vis."
         },
         {
           "source": "spices",
-          "grams": 1,
+          "grams": 1.5,
           "indices": [
             2
           ],
-          "assumption": "Gedroogde peterselie: 2 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+          "assumption": "Gedroogde kruiden en specerijen geschat op 2 g per tl."
         },
         {
           "source": "spices",
-          "grams": 0.5,
+          "grams": 0.75,
           "indices": [
             3
           ],
-          "assumption": "Gedroogde dille: 1 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+          "assumption": "Gedroogde kruiden en specerijen geschat op 2 g per tl."
         },
         {
           "source": "spices",
@@ -2285,31 +2310,31 @@
           "indices": [
             4
           ],
-          "assumption": "Gedroogde basilicum: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+          "assumption": "Gedroogde kruiden en specerijen geschat op 2 g per tl."
         },
         {
           "source": "spices",
-          "grams": 0.25,
+          "grams": 0.75,
           "indices": [
             5
           ],
-          "assumption": "Knoflookpoeder: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+          "assumption": "Gedroogde kruiden en specerijen geschat op 2 g per tl."
         },
         {
           "source": "spices",
-          "grams": 0.25,
+          "grams": 0.5,
           "indices": [
             6
           ],
-          "assumption": "Uienpoeder: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+          "assumption": "Gedroogde kruiden en specerijen geschat op 2 g per tl."
         },
         {
           "source": "spices",
-          "grams": 0.25,
+          "grams": 0.3333333333333333,
           "indices": [
             7
           ],
-          "assumption": "Zwarte peper: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+          "assumption": "Gedroogde kruiden en specerijen geschat op 2 g per tl."
         },
         {
           "source": "sunflower",
@@ -2321,11 +2346,11 @@
         },
         {
           "source": "butter",
-          "grams": 5,
+          "grams": 12.5,
           "indices": [
             10
           ],
-          "assumption": "Ongezouten roomboter: 10 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+          "assumption": "Alle boter meegerekend."
         },
         {
           "source": "beans",
@@ -2337,27 +2362,27 @@
         },
         {
           "source": "butter",
-          "grams": 10,
+          "grams": 5,
           "indices": [
             12
           ],
-          "assumption": "Ongezouten roomboter: 20 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+          "assumption": "Alle boter meegerekend."
         },
         {
           "source": "garlic",
-          "grams": 2,
+          "grams": 1,
           "indices": [
             13
           ],
-          "assumption": "Verse knoflook: 4 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+          "assumption": "2 g per teen."
         },
         {
           "source": "spices",
-          "grams": 1,
+          "grams": 0.5,
           "indices": [
             14
           ],
-          "assumption": "Gedroogde peterselie: 2 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+          "assumption": "Gedroogde kruiden en specerijen geschat op 2 g per tl."
         },
         {
           "source": "lemon",
@@ -2373,7 +2398,7 @@
           "indices": [
             16
           ],
-          "assumption": "Zwarte peper: 0.5 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+          "assumption": "Gedroogde kruiden en specerijen geschat op 2 g per tl."
         },
         {
           "source": "rosti",
@@ -2382,6 +2407,46 @@
             18
           ],
           "assumption": "AH rösti (kant-en-klaar, bijvoorbeeld rösti-rondjes): 325 g gerekend per basisrecept; zie rekenmethode en portiebasis."
+        },
+        {
+          "source": "flour",
+          "grams": 1.75,
+          "indices": [
+            19
+          ],
+          "assumption": "70% van de maizena blijft zitten, benaderd met bloem."
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            20
+          ],
+          "assumption": "Gedroogde kruiden en specerijen geschat op 2 g per tl."
+        },
+        {
+          "source": "spices",
+          "grams": 0.125,
+          "indices": [
+            21
+          ],
+          "assumption": "Een snufje is geschat op 0,25 g."
+        },
+        {
+          "source": "garlic",
+          "grams": 1,
+          "indices": [
+            22
+          ],
+          "assumption": "2 g per teen."
+        },
+        {
+          "source": "lemon",
+          "grams": 3,
+          "indices": [
+            23
+          ],
+          "assumption": "5 g sap en 1 g rasp samen, gerekend als citroensap voor twee personen."
         }
       ],
       "excluded": [
@@ -2406,11 +2471,11 @@
         "fiberG": 8
       },
       "values": {
-        "kcal": 630,
-        "proteinG": 34.6,
-        "carbsG": 46,
-        "fatG": 31.8,
-        "fiberG": 11.9
+        "kcal": 655,
+        "proteinG": 34.7,
+        "carbsG": 46.9,
+        "fatG": 33.9,
+        "fiberG": 12.2
       }
     }
   }
