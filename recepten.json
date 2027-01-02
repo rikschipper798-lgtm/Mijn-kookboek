@@ -24118,5 +24118,357 @@
         "basis": "9565dea9"
       }
     ]
+  },
+  {
+    "id": "speklappen-airfryer",
+    "title": "Krokant gepaneerde slagersspeklappen uit de airfryer",
+    "subtitle": "De helft van de specerijen gaat op het vlees, de rest door het fijne paneermeel. Zo proef je de kruiding ook onder de krokante korst.",
+    "category": "Varkensvlees",
+    "kind": "Hoofdgerecht",
+    "cuisine": "Nederlands",
+    "minutes": 40,
+    "prep": 6,
+    "cook": 17,
+    "restMinutes": 17,
+    "restTiming": "included",
+    "totalTimeEstimated": true,
+    "timeNote": "Voor één mand. Zet de borden klaar tijdens het intrekken. Reken per extra bakronde op 17–18 minuten.",
+    "servings": 2,
+    "servingUnit": "personen",
+    "heat": "Mild",
+    "difficulty": "Makkelijk",
+    "date": "2026-12-30",
+    "tags": [
+      "Speklap",
+      "Airfryer",
+      "Gepaneerd",
+      "Speklapkruiden"
+    ],
+    "ingredients": [
+      {
+        "name": "Speklap naturel zonder zwoerd",
+        "qty": 320,
+        "unit": "g",
+        "group": "Vlees"
+      },
+      {
+        "name": "Bloem",
+        "qty": 2,
+        "unit": "el",
+        "group": "Paneerlaag"
+      },
+      {
+        "name": "Ei",
+        "qty": 1,
+        "unit": "stuk",
+        "group": "Paneerlaag"
+      },
+      {
+        "name": "Water",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Paneerlaag"
+      },
+      {
+        "name": "Fijn paneermeel",
+        "qty": 50,
+        "unit": "g",
+        "group": "Paneerlaag"
+      },
+      {
+        "name": "Zonnebloemolie",
+        "qty": 1,
+        "unit": "el",
+        "group": "Paneerlaag"
+      },
+      {
+        "name": "Zout",
+        "qty": 0.75,
+        "unit": "tl",
+        "group": "Speklapkruiden"
+      },
+      {
+        "name": "Gemalen korianderzaad",
+        "qty": 1,
+        "unit": "tl",
+        "group": "Speklapkruiden"
+      },
+      {
+        "name": "Uienpoeder",
+        "qty": 0.75,
+        "unit": "tl",
+        "group": "Speklapkruiden"
+      },
+      {
+        "name": "Witte peper",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Speklapkruiden"
+      },
+      {
+        "name": "Knoflookpoeder",
+        "qty": 0.5,
+        "unit": "tl",
+        "group": "Speklapkruiden"
+      },
+      {
+        "name": "Gemberpoeder",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Speklapkruiden"
+      },
+      {
+        "name": "Kurkuma",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Speklapkruiden"
+      },
+      {
+        "name": "Gemalen komijn",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Speklapkruiden"
+      },
+      {
+        "name": "Gemalen karwijzaad",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Speklapkruiden"
+      },
+      {
+        "name": "Zoet paprikapoeder",
+        "qty": 0.25,
+        "unit": "tl",
+        "group": "Speklapkruiden"
+      },
+      {
+        "name": "Nootmuskaat",
+        "qty": 0.125,
+        "unit": "tl",
+        "group": "Speklapkruiden"
+      },
+      {
+        "name": "Gemalen piment",
+        "qty": 0.125,
+        "unit": "tl",
+        "group": "Speklapkruiden"
+      },
+      {
+        "name": "Cayennepeper",
+        "qty": 1,
+        "unit": "snufje",
+        "group": "Speklapkruiden"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Kruid het vlees",
+        "body": "Neem per persoon één speklap van 150–175 g. Dep droog, maak de lap gelijkmatig 8–10 mm dik en snijd de vetrand om de 2–3 cm licht in. Verdeel al het fijne zout over beide kanten. Meng de overige specerijen en houd de helft apart voor de korst. Wrijf de rest in het vlees. Laat 10 minuten intrekken en zet intussen de borden klaar.",
+        "ingredientIndices": [
+          0,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "quantityRefs": [
+          {
+            "text": "150–175 g",
+            "fixed": true
+          }
+        ],
+        "timers": [
+          {
+            "label": "Kruiden laten intrekken",
+            "seconds": 600,
+            "maxSeconds": 600
+          }
+        ]
+      },
+      {
+        "title": "Zet drie borden klaar",
+        "body": "Doe de bloem op het eerste bord. Klop op het tweede het ei los met het water. Meng op het derde het fijne naturel paneermeel met de apart gehouden kruiden. Wrijf de olie er met je vingertoppen gelijkmatig doorheen.",
+        "ingredientIndices": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "quantityRefs": [],
+        "timers": []
+      },
+      {
+        "title": "Paneer en verwarm voor",
+        "body": "Haal het vlees door de bloem en schud het teveel af. Haal door het ei, laat uitlekken en druk de kruimels rondom licht aan. Laat 5 minuten rusten. Verwarm intussen de airfryer voor op 165 °C.",
+        "ingredientIndices": [],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Paneerlaag laten hechten",
+            "seconds": 300,
+            "maxSeconds": 300
+          }
+        ]
+      },
+      {
+        "title": "Bak de eerste kant",
+        "body": "Leg de speklappen zonder overlap rechtstreeks op het rooster, zonder bakpapier. Bak 8 minuten op 165 °C.",
+        "ingredientIndices": [],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Eerste kant",
+            "seconds": 480,
+            "maxSeconds": 480
+          }
+        ]
+      },
+      {
+        "title": "Keer voorzichtig",
+        "body": "Keer met een spatel en bak nog 7 minuten op 165 °C. Controleer het dikste stuk. Is het vet nog stevig of het vlees nog niet door en door gaar? Bak dan op dezelfde temperatuur verder en controleer elke minuut.",
+        "ingredientIndices": [],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Tweede kant",
+            "seconds": 420,
+            "maxSeconds": 420
+          }
+        ]
+      },
+      {
+        "title": "Maak de korst krokant",
+        "body": "Is de korst al goudbruin? Sla deze stap over. Bak anders nog 2–3 minuten op 195 °C. Controleer na 2 minuten en stop zodra de korst goudbruin is.",
+        "ingredientIndices": [],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Korst controleren",
+            "seconds": 120,
+            "maxSeconds": 180
+          }
+        ]
+      },
+      {
+        "title": "Laat rusten",
+        "body": "Laat 2 minuten onafgedekt op een rooster rusten zodat ook de onderkant krokant blijft. Serveer direct.",
+        "ingredientIndices": [],
+        "quantityRefs": [],
+        "timers": [
+          {
+            "label": "Rusten",
+            "seconds": 120,
+            "maxSeconds": 120
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Gebruik een flinke mespunt cayennepeper per twee personen. Maal heel karwijzaad fijn voor een gelijkmatige smaak.",
+      "Klop bij een halve portie het ei los en gebruik de helft.",
+      "Lekker met gebakken aardappeltjes en sperziebonen."
+    ],
+    "recipeType": "onderdeel",
+    "cookingCue": "Keer na 8 minuten en controleer de korst voor het afbakken.",
+    "image": "images/speklappen-airfryer.webp",
+    "image_source": "AI-afbeelding speciaal gemaakt voor de gepaneerde speklappen uit de airfryer.",
+    "nutrition": {
+      "per": "portie",
+      "kcal": 660,
+      "proteinG": 31.9,
+      "carbsG": 16.8,
+      "fatG": 50.9,
+      "fiberG": 2.3,
+      "estimated": true,
+      "portionLabel": "Eén speklap met korst",
+      "basis": "Per persoon 160 g rauwe speklap en een geschatte hoeveelheid paneerlaag. Uitgelekt vet is niet afgetrokken."
+    },
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "composerParts": [
+      {
+        "key": "speklappen",
+        "shortLabel": "Gepaneerde speklap",
+        "label": "Krokant gepaneerde slagersspeklappen uit de airfryer",
+        "type": "main",
+        "info": "40 min · airfryer",
+        "order": 21,
+        "mode": "whole",
+        "equipment": [
+          "airfryer"
+        ],
+        "stepOrder": [
+          10,
+          20,
+          35,
+          50,
+          65,
+          85,
+          95
+        ],
+        "planning": {
+          "cold": false,
+          "tasks": [
+            {
+              "min": 12,
+              "max": 12,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 2,
+              "max": 2,
+              "mode": "active",
+              "resource": null
+            },
+            {
+              "min": 7,
+              "max": 7,
+              "mode": "active",
+              "resource": "airfryer"
+            },
+            {
+              "min": 8,
+              "max": 8,
+              "mode": "wait",
+              "resource": "airfryer"
+            },
+            {
+              "min": 7,
+              "max": 7,
+              "mode": "wait",
+              "resource": "airfryer"
+            },
+            {
+              "min": 2,
+              "max": 3,
+              "mode": "active",
+              "resource": "airfryer"
+            },
+            {
+              "min": 2,
+              "max": 2,
+              "mode": "active",
+              "resource": null
+            }
+          ],
+          "finishFrom": 5,
+          "sourceMinutes": 40,
+          "basis": "8ee701e3"
+        },
+        "basis": "8ee701e3"
+      }
+    ]
   }
 ]

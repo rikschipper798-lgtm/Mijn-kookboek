@@ -1,0 +1,257 @@
+{
+  "date": "2026-12-30",
+  "description": "Per persoon zonder bijgerechten. Bronwaarden uit eerdere audits voor snelle maaltijden, rijstwraps en ronde 4c-5.",
+  "sources": {
+    "speklap": {
+      "url": "https://www.ah.nl/producten/product/wi165266/ah-speklapjes-naturel",
+      "grams": 100,
+      "values": {
+        "kcal": 320,
+        "proteinG": 17,
+        "carbsG": 0,
+        "fatG": 28,
+        "fiberG": 0
+      },
+      "status": "direct"
+    },
+    "flour": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/bloem.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 34,
+        "proteinG": 1,
+        "carbsG": 7.1,
+        "fatG": 0.1,
+        "fiberG": 0.4
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "egg": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/hard-gekookt-ei.aspx",
+      "grams": 50,
+      "values": {
+        "kcal": 64,
+        "proteinG": 6.2,
+        "carbsG": 0,
+        "fatG": 4.4,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-4c-5.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "breadcrumbs": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/paneermeel.aspx",
+      "grams": 5,
+      "values": {
+        "kcal": 18,
+        "proteinG": 0.6,
+        "carbsG": 3.5,
+        "fatG": 0.1,
+        "fiberG": 0.4
+      },
+      "status": "direct"
+    },
+    "oil": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/zonnebloemolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      }
+    },
+    "spices": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/gedroogde-kruiden-en-specerijen.aspx",
+      "grams": 1,
+      "values": {
+        "kcal": 4,
+        "proteinG": 0.1,
+        "carbsG": 0.5,
+        "fatG": 0.1,
+        "fiberG": 0.2
+      }
+    }
+  },
+  "recipes": {
+    "speklappen-airfryer": {
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "Speklap naturel zonder zwoerd",
+          "qty": 320,
+          "unit": "g"
+        },
+        {
+          "name": "Bloem",
+          "qty": 2,
+          "unit": "el"
+        },
+        {
+          "name": "Ei",
+          "qty": 1,
+          "unit": "stuk"
+        },
+        {
+          "name": "Water",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Fijn paneermeel",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Zonnebloemolie",
+          "qty": 1,
+          "unit": "el"
+        },
+        {
+          "name": "Zout",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Gemalen korianderzaad",
+          "qty": 1,
+          "unit": "tl"
+        },
+        {
+          "name": "Uienpoeder",
+          "qty": 0.75,
+          "unit": "tl"
+        },
+        {
+          "name": "Witte peper",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Knoflookpoeder",
+          "qty": 0.5,
+          "unit": "tl"
+        },
+        {
+          "name": "Gemberpoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Kurkuma",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Gemalen komijn",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Gemalen karwijzaad",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Zoet paprikapoeder",
+          "qty": 0.25,
+          "unit": "tl"
+        },
+        {
+          "name": "Nootmuskaat",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Gemalen piment",
+          "qty": 0.125,
+          "unit": "tl"
+        },
+        {
+          "name": "Cayennepeper",
+          "qty": 1,
+          "unit": "snufje"
+        }
+      ],
+      "rows": [
+        {
+          "source": "speklap",
+          "grams": 160,
+          "indices": [
+            0
+          ],
+          "assumption": "Rauw gewicht per persoon. Uitgelekt vet is niet afgetrokken."
+        },
+        {
+          "source": "flour",
+          "grams": 5,
+          "indices": [
+            1
+          ],
+          "assumption": "Geschatte hoeveelheid bloem die blijft zitten."
+        },
+        {
+          "source": "egg",
+          "grams": 15,
+          "indices": [
+            2
+          ],
+          "assumption": "Geschatte opname van losgeklopt ei."
+        },
+        {
+          "source": "breadcrumbs",
+          "grams": 16,
+          "indices": [
+            4
+          ],
+          "assumption": "Circa twee derde van het paneermeel blijft zitten."
+        },
+        {
+          "source": "oil",
+          "grams": 4,
+          "indices": [
+            5
+          ],
+          "assumption": "Olie naar rato van de gebruikte kruimels."
+        },
+        {
+          "source": "spices",
+          "grams": 4,
+          "indices": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "assumption": "Geschatte hoeveelheid specerijen op vlees en in de korst."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            3,
+            6
+          ],
+          "reason": "Water en zout leveren geen energie."
+        }
+      ],
+      "values": {
+        "kcal": 660,
+        "proteinG": 31.9,
+        "carbsG": 16.8,
+        "fatG": 50.9,
+        "fiberG": 2.3
+      }
+    }
+  }
+}
