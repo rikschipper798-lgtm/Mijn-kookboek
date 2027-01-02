@@ -1,0 +1,309 @@
+{
+  "date": "2027-01-02",
+  "description": "Een zesde van de plaat, zonder beleg. Gemiddelde bloem als benadering voor sterke bloem.",
+  "sources": {
+    "flour": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/bloem.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 34,
+        "proteinG": 1,
+        "carbsG": 7.1,
+        "fatG": 0.1,
+        "fiberG": 0.4
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-2.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "olive": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/olijfolie.aspx",
+      "grams": 10,
+      "values": {
+        "kcal": 90,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 10,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    },
+    "honey": {
+      "url": "https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/gezonde-voeding-en-voedingsstoffen/hoeveel-voedingswaarden-zitten-erin/honing.aspx",
+      "grams": 20,
+      "values": {
+        "kcal": 64,
+        "proteinG": 0.1,
+        "carbsG": 16,
+        "fatG": 0,
+        "fiberG": 0
+      },
+      "status": "eerdere-audit",
+      "note": "Overgenomen uit docs/voedingswaarden-ronde-3.json; niet opnieuw volledig extern gecontroleerd."
+    }
+  },
+  "recipes": {
+    "focaccia-knoflook-rozemarijn": {
+      "servings": 6,
+      "ingredients": [
+        {
+          "name": "Tarwebloem",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "name": "Water",
+          "qty": 350,
+          "unit": "ml"
+        },
+        {
+          "name": "Instantgist",
+          "qty": 5,
+          "unit": "g"
+        },
+        {
+          "name": "Honing",
+          "qty": 5,
+          "unit": "g"
+        },
+        {
+          "name": "Fijn zeezout",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Extra vierge olijfolie",
+          "qty": 25,
+          "unit": "ml"
+        },
+        {
+          "name": "Extra vierge olijfolie",
+          "qty": 25,
+          "unit": "ml"
+        },
+        {
+          "name": "Water",
+          "qty": 40,
+          "unit": "ml"
+        },
+        {
+          "name": "Fijn zeezout",
+          "qty": 2,
+          "unit": "g"
+        },
+        {
+          "name": "Extra vierge olijfolie",
+          "qty": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Extra vierge olijfolie",
+          "qty": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Rozemarijn",
+          "qty": 2,
+          "unit": "takjes"
+        },
+        {
+          "name": "Zout",
+          "qty": 1,
+          "unit": "snufje"
+        }
+      ],
+      "rows": [
+        {
+          "source": "flour",
+          "grams": 83.33333333333333,
+          "indices": [
+            0
+          ],
+          "assumption": "Gemiddelde tarwebloem als benadering."
+        },
+        {
+          "source": "olive",
+          "grams": 16.683333333333334,
+          "indices": [
+            5,
+            6,
+            9,
+            10
+          ],
+          "assumption": "Alle olie inclusief de bakplaat, 0,91 g/ml."
+        },
+        {
+          "source": "honey",
+          "grams": 0.8333333333333334,
+          "indices": [
+            3
+          ],
+          "assumption": "Volledige hoeveelheid honing."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            1,
+            4,
+            7,
+            8,
+            13
+          ],
+          "reason": "Water en zout leveren geen energie."
+        },
+        {
+          "indices": [
+            2,
+            11,
+            12
+          ],
+          "reason": "Kleine hoeveelheid gist niet meegerekend. Knoflook en rozemarijn worden uit de olie gezeefd."
+        }
+      ],
+      "values": {
+        "kcal": 435,
+        "proteinG": 8.3,
+        "carbsG": 59.8,
+        "fatG": 17.5,
+        "fiberG": 3.3
+      }
+    },
+    "focaccia-knoflook-rozemarijn::ultiem": {
+      "servings": 6,
+      "ingredients": [
+        {
+          "name": "Tarwebloem",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "name": "Water",
+          "qty": 350,
+          "unit": "ml"
+        },
+        {
+          "name": "Instantgist",
+          "qty": 2,
+          "unit": "g"
+        },
+        {
+          "name": "Honing",
+          "qty": 5,
+          "unit": "g"
+        },
+        {
+          "name": "Fijn zeezout",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Extra vierge olijfolie",
+          "qty": 25,
+          "unit": "ml"
+        },
+        {
+          "name": "Extra vierge olijfolie",
+          "qty": 25,
+          "unit": "ml"
+        },
+        {
+          "name": "Water",
+          "qty": 40,
+          "unit": "ml"
+        },
+        {
+          "name": "Fijn zeezout",
+          "qty": 2,
+          "unit": "g"
+        },
+        {
+          "name": "Extra vierge olijfolie",
+          "qty": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Extra vierge olijfolie",
+          "qty": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Knoflook",
+          "qty": 2,
+          "unit": "teentjes"
+        },
+        {
+          "name": "Rozemarijn",
+          "qty": 2,
+          "unit": "takjes"
+        },
+        {
+          "name": "Zout",
+          "qty": 1,
+          "unit": "snufje"
+        }
+      ],
+      "rows": [
+        {
+          "source": "flour",
+          "grams": 83.33333333333333,
+          "indices": [
+            0
+          ],
+          "assumption": "Gemiddelde tarwebloem als benadering."
+        },
+        {
+          "source": "olive",
+          "grams": 16.683333333333334,
+          "indices": [
+            5,
+            6,
+            9,
+            10
+          ],
+          "assumption": "Alle olie inclusief de bakplaat, 0,91 g/ml."
+        },
+        {
+          "source": "honey",
+          "grams": 0.8333333333333334,
+          "indices": [
+            3
+          ],
+          "assumption": "Volledige hoeveelheid honing."
+        }
+      ],
+      "excluded": [
+        {
+          "indices": [
+            1,
+            4,
+            7,
+            8,
+            13
+          ],
+          "reason": "Water en zout leveren geen energie."
+        },
+        {
+          "indices": [
+            2,
+            11,
+            12
+          ],
+          "reason": "Kleine hoeveelheid gist niet meegerekend. Knoflook en rozemarijn worden uit de olie gezeefd."
+        }
+      ],
+      "values": {
+        "kcal": 435,
+        "proteinG": 8.3,
+        "carbsG": 59.8,
+        "fatG": 17.5,
+        "fiberG": 3.3
+      }
+    }
+  }
+}

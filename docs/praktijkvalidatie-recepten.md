@@ -11,6 +11,7 @@ zijn waargenomen.
 
 | Recept (stabiele ID) | Versie | Open praktijkvraag | Status |
 | --- | --- | --- | --- |
+| `focaccia-knoflook-rozemarijn` | 1 | Is de bodem bij beide rijsmethoden krokant na 18–23 minuten en blijft de kruim zacht? Hoe sterk is het knoflookaroma? | Praktijktest open. |
 | `rijstwraps` | 1 | Hoeveel water vraagt de rijst en kun je de warme wraps van 18 cm dubbelvouwen zonder scheuren? | Praktijktest open. |
 | `ossenhaas-knoflook-kruidenboter` | 1 | Hoeveel graden gaart de kern na bij deze dikte en is de kruidensmaak in balans? | Praktijktest open. |
 | `kersttrifle-witte-chocolade-frambozen-bastogne` | 2 | Is er genoeg room voor beide lagen en is het fruit zoet genoeg? | V1 was lekker, maar er was te weinig room en de frambozen waren met 2½ tl suiker nog zuur. Hertest v2 open. |

@@ -8577,6 +8577,693 @@
     ]
   },
   {
+    "id": "focaccia-knoflook-rozemarijn",
+    "title": "Focaccia met knoflook en rozemarijn",
+    "category": "Brood & basis",
+    "kind": "Basisrecept",
+    "cuisine": "Italiaans",
+    "heat": "Niet pittig",
+    "difficulty": "Makkelijk",
+    "featured": false,
+    "date": "2027-01-02",
+    "tags": [
+      "Focaccia",
+      "Brood",
+      "Italiaans",
+      "Borrel",
+      "Oven",
+      "Knoflook",
+      "Rozemarijn"
+    ],
+    "image": "images/focaccia-knoflook-rozemarijn.webp",
+    "image_source": "AI-gegenereerde afbeelding voor deze focaccia met rozemarijn en knoflookolie.",
+    "subtitle": "Goudbruine focaccia met zachte, zilte kuiltjes en geurige knoflookolie. Kies voor twee rijsbeurten op kamertemperatuur of een nacht in de koelkast.",
+    "minutes": 270,
+    "prep": 25,
+    "cook": 20,
+    "activeMinutes": 25,
+    "timeNote": "Circa 4–5 uur inclusief twee rijsbeurten van 60–90 minuten. Maak de olie tijdens de tweede rijs.",
+    "cookingCue": "Vouw het deeg drie keer en laat het tweemaal rijzen",
+    "servings": 6,
+    "servingUnit": "personen",
+    "recipeType": "onderdeel",
+    "ingredients": [
+      {
+        "name": "Tarwebloem",
+        "qty": 500,
+        "unit": "g",
+        "group": "Deeg"
+      },
+      {
+        "name": "Water",
+        "qty": 350,
+        "unit": "ml",
+        "group": "Deeg"
+      },
+      {
+        "name": "Instantgist",
+        "qty": 5,
+        "unit": "g",
+        "group": "Deeg"
+      },
+      {
+        "name": "Honing",
+        "qty": 5,
+        "unit": "g",
+        "group": "Deeg"
+      },
+      {
+        "name": "Fijn zeezout",
+        "qty": 10,
+        "unit": "g",
+        "group": "Deeg"
+      },
+      {
+        "name": "Extra vierge olijfolie",
+        "qty": 25,
+        "unit": "ml",
+        "group": "Deeg"
+      },
+      {
+        "name": "Extra vierge olijfolie",
+        "qty": 25,
+        "unit": "ml",
+        "group": "Bakplaat"
+      },
+      {
+        "name": "Water",
+        "qty": 40,
+        "unit": "ml",
+        "group": "Salamoia"
+      },
+      {
+        "name": "Fijn zeezout",
+        "qty": 2,
+        "unit": "g",
+        "group": "Salamoia"
+      },
+      {
+        "name": "Extra vierge olijfolie",
+        "qty": 30,
+        "unit": "ml",
+        "group": "Salamoia"
+      },
+      {
+        "name": "Extra vierge olijfolie",
+        "qty": 30,
+        "unit": "ml",
+        "group": "Knoflookolie"
+      },
+      {
+        "name": "Knoflook",
+        "qty": 2,
+        "unit": "teentjes",
+        "group": "Knoflookolie"
+      },
+      {
+        "name": "Rozemarijn",
+        "qty": 2,
+        "unit": "takjes",
+        "group": "Knoflookolie"
+      },
+      {
+        "name": "Zout",
+        "qty": 1,
+        "unit": "snufje",
+        "group": "Afwerking"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Deeg mengen",
+        "body": "Roer 5 g instantgist en de honing door 350 ml lauwwarm water. Meng er sterke tarwebloem (12–13% eiwit) door tot alle bloem vochtig is. Dek af en laat 20 minuten rusten.",
+        "ingredientIndices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "duration": "5 min + 20 min rust",
+        "timers": [
+          {
+            "label": "Deeg laten rusten",
+            "seconds": 1200,
+            "maxSeconds": 1200
+          }
+        ],
+        "quantityRefs": [
+          {
+            "text": "5 g instantgist",
+            "ingredientIndex": 2
+          },
+          {
+            "text": "350 ml",
+            "ingredientIndex": 1
+          }
+        ]
+      },
+      {
+        "title": "Kneden en vouwen",
+        "body": "Kneed 10 g fijn zeezout en 25 ml olie in 5 minuten door het deeg. Trek met natte handen een rand omhoog en vouw naar het midden. Draai de kom en herhaal aan alle vier de kanten. Dek af. Herhaal deze ronde na 15 minuten en nogmaals 15 minuten later.",
+        "ingredientIndices": [
+          0,
+          4,
+          5
+        ],
+        "duration": "5 min + 2 × 15 min rust",
+        "timers": [
+          {
+            "label": "Kneden",
+            "seconds": 300,
+            "maxSeconds": 300
+          },
+          {
+            "label": "Tot tweede vouwronde",
+            "seconds": 900,
+            "maxSeconds": 900
+          },
+          {
+            "label": "Tot derde vouwronde",
+            "seconds": 900,
+            "maxSeconds": 900
+          }
+        ],
+        "quantityRefs": [
+          {
+            "text": "10 g",
+            "ingredientIndex": 4
+          },
+          {
+            "text": "25 ml",
+            "ingredientIndex": 5
+          }
+        ]
+      },
+      {
+        "title": "Eerste rijs",
+        "body": "Laat afgedekt 60–90 minuten op kamertemperatuur rijzen tot het deeg bijna verdubbeld is en luchtbelletjes heeft. Geef het in een koele keuken wat langer.",
+        "ingredientIndices": [
+          0,
+          2
+        ],
+        "duration": "60–90 min",
+        "timers": [
+          {
+            "label": "Eerste rijs",
+            "seconds": 3600,
+            "maxSeconds": 5400
+          }
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Deeg op de plaat",
+        "body": "Bestrijk bodem en randen van een metalen bakplaat met 25 ml olie. Gebruik bij de basishoeveelheid 30 × 40 cm. Laat het deeg op de plaat glijden. Duw het voorzichtig naar de hoeken. Veert het terug? Laat even ontspannen en probeer opnieuw.",
+        "ingredientIndices": [
+          0,
+          6
+        ],
+        "duration": "3 min",
+        "timers": [],
+        "quantityRefs": [
+          {
+            "text": "25 ml",
+            "ingredientIndex": 6
+          }
+        ]
+      },
+      {
+        "title": "Tweede rijs",
+        "body": "Laat afgedekt 60–90 minuten rijzen op kamertemperatuur. Maak intussen de kruidenolie en verwarm de oven de laatste 30 minuten voor op 230 °C boven- en onderwarmte of 210 °C hetelucht. Het deeg is klaar als het bol en luchtig is en zachtjes wiebelt.",
+        "ingredientIndices": [
+          0,
+          2
+        ],
+        "duration": "60–90 min",
+        "timers": [
+          {
+            "label": "Tweede rijs",
+            "seconds": 3600,
+            "maxSeconds": 5400
+          }
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Kruidenolie maken tijdens de rijs",
+        "body": "Kneus knoflook en verse rozemarijn. Verwarm ze 3 minuten in 30 ml olie op zeer laag vuur zonder te bruinen. Laat van het vuur 15 minuten trekken. Zeef en houd de helft van de olie apart voor na het bakken.",
+        "ingredientIndices": [
+          10,
+          11,
+          12
+        ],
+        "duration": "18 min tijdens de rijs",
+        "timers": [
+          {
+            "label": "Zacht verwarmen",
+            "seconds": 180,
+            "maxSeconds": 180
+          },
+          {
+            "label": "Laten trekken",
+            "seconds": 900,
+            "maxSeconds": 900
+          }
+        ],
+        "quantityRefs": [
+          {
+            "text": "30 ml",
+            "ingredientIndex": 10
+          }
+        ]
+      },
+      {
+        "title": "Salamoia en kuiltjes",
+        "body": "Los 2 g fijn zeezout op in 40 ml lauwwarm water en klop er 30 ml olie door. Verdeel over het deeg. Druk met ingevette vingers diepe kuiltjes tot bijna op de bodem. Besprenkel met de eerste helft van de kruidenolie en enkele vlokken grof zout. Laat 15 minuten rusten.",
+        "ingredientIndices": [
+          7,
+          8,
+          9,
+          10,
+          13
+        ],
+        "duration": "15 min rust",
+        "timers": [
+          {
+            "label": "Laatste rust",
+            "seconds": 900,
+            "maxSeconds": 900
+          }
+        ],
+        "quantityRefs": [
+          {
+            "text": "2 g",
+            "ingredientIndex": 8
+          },
+          {
+            "text": "40 ml",
+            "ingredientIndex": 7
+          },
+          {
+            "text": "30 ml",
+            "ingredientIndex": 9
+          }
+        ]
+      },
+      {
+        "title": "Goudbruin bakken",
+        "body": "Bak iets onder het midden van de oven in 18–23 minuten goudbruin. Kijk na 16 minuten alvast naar de kleur. Til een hoek op met een spatel om te controleren of de bodem krokant is.",
+        "ingredientIndices": [
+          0
+        ],
+        "duration": "18–23 min",
+        "timers": [
+          {
+            "label": "Kleur controleren",
+            "seconds": 960,
+            "maxSeconds": 960
+          },
+          {
+            "label": "Verder bakken na controle",
+            "seconds": 120,
+            "maxSeconds": 420
+          }
+        ],
+        "quantityRefs": []
+      },
+      {
+        "title": "Bestrijken en afkoelen",
+        "body": "Bestrijk direct met de rest van de kruidenolie. Schuif het brood van de plaat op een rooster en laat 10–15 minuten uitdampen. Snijd in stukken en serveer lauwwarm.",
+        "ingredientIndices": [
+          10
+        ],
+        "duration": "10–15 min",
+        "timers": [
+          {
+            "label": "Op het rooster",
+            "seconds": 600,
+            "maxSeconds": 900
+          }
+        ],
+        "quantityRefs": []
+      }
+    ],
+    "tips": "Gebruik een metalen plaat van 30 × 40 cm voor zes personen, 20 × 30 cm voor drie. Verdeel een dubbele hoeveelheid over twee platen. Houd de dikte gelijk. Voeg geen extra bloem toe aan het plakkerige deeg. Geen verse rozemarijn? Gebruik bij de basishoeveelheid één theelepel gedroogde rozemarijn en zeef de olie goed.",
+    "nutrition": {
+      "per": "portie",
+      "kcal": 435,
+      "proteinG": 8.3,
+      "carbsG": 59.8,
+      "fatG": 17.5,
+      "fiberG": 3.3,
+      "estimated": true,
+      "portionLabel": "Een zesde van de bakplaat",
+      "basis": "Gemiddelde tarwebloem, honing en alle olie meegerekend. Gist en gezeefde smaakmakers buiten beschouwing. Olie die op de plaat achterblijft verlaagt de werkelijke waarde."
+    },
+    "version": 1,
+    "updatedAt": null,
+    "changeLog": [],
+    "variantPrompt": "Wanneer wil je bakken?",
+    "defaultVariantLabel": "Vandaag maken",
+    "variants": [
+      {
+        "id": "ultiem",
+        "label": "Ultieme versie (18–24 uur koude rijs)",
+        "subtitle": "Een nacht koude rijs geeft het brood een diepere smaak. Begin de dag voor je wilt bakken.",
+        "minutes": 1590,
+        "prep": 25,
+        "cook": 20,
+        "activeMinutes": 25,
+        "timeNote": "Circa 22–29 uur totaal, waarvan 18–24 uur in de koelkast. Reken na de koelkast nog 3–4 uur.",
+        "cookingCue": "Laat het deeg 18–24 uur in de koelkast rijzen",
+        "servings": 6,
+        "servingUnit": "personen",
+        "recipeType": "onderdeel",
+        "ingredients": [
+          {
+            "name": "Tarwebloem",
+            "qty": 500,
+            "unit": "g",
+            "group": "Deeg"
+          },
+          {
+            "name": "Water",
+            "qty": 350,
+            "unit": "ml",
+            "group": "Deeg"
+          },
+          {
+            "name": "Instantgist",
+            "qty": 2,
+            "unit": "g",
+            "group": "Deeg"
+          },
+          {
+            "name": "Honing",
+            "qty": 5,
+            "unit": "g",
+            "group": "Deeg"
+          },
+          {
+            "name": "Fijn zeezout",
+            "qty": 10,
+            "unit": "g",
+            "group": "Deeg"
+          },
+          {
+            "name": "Extra vierge olijfolie",
+            "qty": 25,
+            "unit": "ml",
+            "group": "Deeg"
+          },
+          {
+            "name": "Extra vierge olijfolie",
+            "qty": 25,
+            "unit": "ml",
+            "group": "Bakplaat"
+          },
+          {
+            "name": "Water",
+            "qty": 40,
+            "unit": "ml",
+            "group": "Salamoia"
+          },
+          {
+            "name": "Fijn zeezout",
+            "qty": 2,
+            "unit": "g",
+            "group": "Salamoia"
+          },
+          {
+            "name": "Extra vierge olijfolie",
+            "qty": 30,
+            "unit": "ml",
+            "group": "Salamoia"
+          },
+          {
+            "name": "Extra vierge olijfolie",
+            "qty": 30,
+            "unit": "ml",
+            "group": "Knoflookolie"
+          },
+          {
+            "name": "Knoflook",
+            "qty": 2,
+            "unit": "teentjes",
+            "group": "Knoflookolie"
+          },
+          {
+            "name": "Rozemarijn",
+            "qty": 2,
+            "unit": "takjes",
+            "group": "Knoflookolie"
+          },
+          {
+            "name": "Zout",
+            "qty": 1,
+            "unit": "snufje",
+            "group": "Afwerking"
+          }
+        ],
+        "steps": [
+          {
+            "title": "Deeg mengen",
+            "body": "Roer 2 g instantgist en de honing door 350 ml water op kamertemperatuur. Meng er sterke tarwebloem (12–13% eiwit) door tot alle bloem vochtig is. Dek af en laat 20 minuten rusten.",
+            "ingredientIndices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "duration": "5 min + 20 min rust",
+            "timers": [
+              {
+                "label": "Deeg laten rusten",
+                "seconds": 1200,
+                "maxSeconds": 1200
+              }
+            ],
+            "quantityRefs": [
+              {
+                "text": "2 g instantgist",
+                "ingredientIndex": 2
+              },
+              {
+                "text": "350 ml",
+                "ingredientIndex": 1
+              }
+            ]
+          },
+          {
+            "title": "Kneden en vouwen",
+            "body": "Kneed 10 g fijn zeezout en 25 ml olie in 5 minuten door het deeg. Trek met natte handen een rand omhoog en vouw naar het midden. Draai de kom en herhaal aan alle vier de kanten. Dek af. Herhaal deze ronde na 15 minuten en nogmaals 15 minuten later.",
+            "ingredientIndices": [
+              0,
+              4,
+              5
+            ],
+            "duration": "5 min + 2 × 15 min rust",
+            "timers": [
+              {
+                "label": "Kneden",
+                "seconds": 300,
+                "maxSeconds": 300
+              },
+              {
+                "label": "Tot tweede vouwronde",
+                "seconds": 900,
+                "maxSeconds": 900
+              },
+              {
+                "label": "Tot derde vouwronde",
+                "seconds": 900,
+                "maxSeconds": 900
+              }
+            ],
+            "quantityRefs": [
+              {
+                "text": "10 g",
+                "ingredientIndex": 4
+              },
+              {
+                "text": "25 ml",
+                "ingredientIndex": 5
+              }
+            ]
+          },
+          {
+            "title": "Een nacht in de koelkast",
+            "body": "Zet de kom goed afgedekt 18–24 uur in de koelkast bij circa 4 °C. Zet een alarm op je telefoon en reken daarna nog ongeveer 3–4 uur tot het serveren.",
+            "ingredientIndices": [
+              0,
+              2
+            ],
+            "duration": "18–24 uur",
+            "timers": [
+              {
+                "label": "Koude rijs (18–24 uur, extern alarm)",
+                "external": true
+              }
+            ],
+            "quantityRefs": []
+          },
+          {
+            "title": "Deeg op de plaat",
+            "body": "Bestrijk bodem en randen van een metalen bakplaat met 25 ml olie. Gebruik bij de basishoeveelheid 30 × 40 cm. Laat het deeg op de plaat glijden. Laat afgedekt 30 minuten ontspannen. Duw het voorzichtig naar de hoeken. Veert het terug? Laat even ontspannen en probeer opnieuw.",
+            "ingredientIndices": [
+              0,
+              6
+            ],
+            "duration": "30 min rust",
+            "timers": [
+              {
+                "label": "Deeg ontspannen",
+                "seconds": 1800,
+                "maxSeconds": 1800
+              }
+            ],
+            "quantityRefs": [
+              {
+                "text": "25 ml",
+                "ingredientIndex": 6
+              }
+            ]
+          },
+          {
+            "title": "Tweede rijs",
+            "body": "Laat afgedekt 90–150 minuten rijzen op kamertemperatuur. Maak intussen de kruidenolie en verwarm de oven de laatste 30 minuten voor op 230 °C boven- en onderwarmte of 210 °C hetelucht. Het deeg is klaar als het bol en luchtig is en zachtjes wiebelt.",
+            "ingredientIndices": [
+              0,
+              2
+            ],
+            "duration": "90–150 min",
+            "timers": [
+              {
+                "label": "Tweede rijs",
+                "seconds": 5400,
+                "maxSeconds": 9000
+              }
+            ],
+            "quantityRefs": []
+          },
+          {
+            "title": "Kruidenolie maken tijdens de rijs",
+            "body": "Kneus knoflook en verse rozemarijn. Verwarm ze 3 minuten in 30 ml olie op zeer laag vuur zonder te bruinen. Laat van het vuur 15 minuten trekken. Zeef en houd de helft van de olie apart voor na het bakken.",
+            "ingredientIndices": [
+              10,
+              11,
+              12
+            ],
+            "duration": "18 min tijdens de rijs",
+            "timers": [
+              {
+                "label": "Zacht verwarmen",
+                "seconds": 180,
+                "maxSeconds": 180
+              },
+              {
+                "label": "Laten trekken",
+                "seconds": 900,
+                "maxSeconds": 900
+              }
+            ],
+            "quantityRefs": [
+              {
+                "text": "30 ml",
+                "ingredientIndex": 10
+              }
+            ]
+          },
+          {
+            "title": "Salamoia en kuiltjes",
+            "body": "Los 2 g fijn zeezout op in 40 ml lauwwarm water en klop er 30 ml olie door. Verdeel over het deeg. Druk met ingevette vingers diepe kuiltjes tot bijna op de bodem. Besprenkel met de eerste helft van de kruidenolie en enkele vlokken grof zout. Laat 15 minuten rusten.",
+            "ingredientIndices": [
+              7,
+              8,
+              9,
+              10,
+              13
+            ],
+            "duration": "15 min rust",
+            "timers": [
+              {
+                "label": "Laatste rust",
+                "seconds": 900,
+                "maxSeconds": 900
+              }
+            ],
+            "quantityRefs": [
+              {
+                "text": "2 g",
+                "ingredientIndex": 8
+              },
+              {
+                "text": "40 ml",
+                "ingredientIndex": 7
+              },
+              {
+                "text": "30 ml",
+                "ingredientIndex": 9
+              }
+            ]
+          },
+          {
+            "title": "Goudbruin bakken",
+            "body": "Bak iets onder het midden van de oven in 18–23 minuten goudbruin. Kijk na 16 minuten alvast naar de kleur. Til een hoek op met een spatel om te controleren of de bodem krokant is.",
+            "ingredientIndices": [
+              0
+            ],
+            "duration": "18–23 min",
+            "timers": [
+              {
+                "label": "Kleur controleren",
+                "seconds": 960,
+                "maxSeconds": 960
+              },
+              {
+                "label": "Verder bakken na controle",
+                "seconds": 120,
+                "maxSeconds": 420
+              }
+            ],
+            "quantityRefs": []
+          },
+          {
+            "title": "Bestrijken en afkoelen",
+            "body": "Bestrijk direct met de rest van de kruidenolie. Schuif het brood van de plaat op een rooster en laat 10–15 minuten uitdampen. Snijd in stukken en serveer lauwwarm.",
+            "ingredientIndices": [
+              10
+            ],
+            "duration": "10–15 min",
+            "timers": [
+              {
+                "label": "Op het rooster",
+                "seconds": 600,
+                "maxSeconds": 900
+              }
+            ],
+            "quantityRefs": []
+          }
+        ],
+        "tips": "Gebruik een metalen plaat van 30 × 40 cm voor zes personen, 20 × 30 cm voor drie. Verdeel een dubbele hoeveelheid over twee platen. Houd de dikte gelijk. Voeg geen extra bloem toe aan het plakkerige deeg. Geen verse rozemarijn? Gebruik bij de basishoeveelheid één theelepel gedroogde rozemarijn en zeef de olie goed.",
+        "nutrition": {
+          "per": "portie",
+          "kcal": 435,
+          "proteinG": 8.3,
+          "carbsG": 59.8,
+          "fatG": 17.5,
+          "fiberG": 3.3,
+          "estimated": true,
+          "portionLabel": "Een zesde van de bakplaat",
+          "basis": "Gemiddelde tarwebloem, honing en alle olie meegerekend. Gist en gezeefde smaakmakers buiten beschouwing. Olie die op de plaat achterblijft verlaagt de werkelijke waarde."
+        },
+        "version": 1,
+        "updatedAt": null,
+        "changeLog": []
+      }
+    ]
+  },
+  {
     "id": "stokbrood",
     "title": "Zelfgebakken stokbrood met nachtrijs",
     "subtitle": "Twee knapperige stokbroden met luchtig kruim, twee rek-en-vouwrondes, zorgvuldige vorming en een koude nachtrijs.",
