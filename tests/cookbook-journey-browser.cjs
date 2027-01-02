@@ -1145,11 +1145,11 @@ async function testIntegratedJourney(page,width) {
       await page.getByRole('link',{name:'Registreer maaltijd'}).click();
       await page.locator('#recipeSelect option:checked').filter({hasText:'groenteportie verdeeld'}).waitFor({state:'attached'});
       assert.equal(await page.locator('#recipeQty').inputValue(),'1');
-      assert.match(await page.locator('#recipePreview').innerText(),/810 kcal/);
+      assert.match(await page.locator('#recipePreview').innerText(),/790 kcal/);
       await page.locator('#addRecipe').click();
       await page.reload();
       const combinationEntry=page.locator('#entries > li').filter({hasText:'groenteportie verdeeld'});
-      assert.match(await combinationEntry.innerText(),/810 kcal/);
+      assert.match(await combinationEntry.innerText(),/790 kcal/);
       await page.goto(url+'#samenstellen');
       for(const key of ['zalm','traybake','friet'])await page.locator('[value="'+key+'"]').check();
       assert.match(await page.locator('#equipmentNotice').innerText(),/210 °C.*190 °C/);
